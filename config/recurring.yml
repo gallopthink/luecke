@@ -18,3 +18,5 @@ production: &recurring
 
 development:
   <<: *recurring
+  # the local SQLite database, every hour (Maintenance::DatabaseBackup: storage/backups, checked and gzipped)
+  backup_database: { class: Maintenance::BackupDatabaseJob, schedule: every hour at minute 7 }

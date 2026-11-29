@@ -1,9 +1,11 @@
 #!/usr/bin/env ruby
 # One-command local run: brings the database and the grammar data up to date (migrations, rule contexts, seeds, rechip), then starts
 # Puma with the Solid Queue supervisor inside it. Nothing has to be run by hand after an update. SKIP_PREPARE=1 skips the preparation.
+# First of all a backup of the database (storage/backups), so a migration or a bad update can never cost progress.
 ENV["SOLID_QUEUE_IN_PUMA"] ||= "1"
 unless ENV["SKIP_PREPARE"] == "1"
   puts "bin/dev: preparing database and grammar data..."
+  system({ "REASON" => "start" }, "./bin/rails", "db:backup") || warn("bin/dev: database backup failed (see above), starting anyway")
   system("./bin/rails", "db:prepare", "grammar:sync", "grammar:seed") || warn("bin/dev: preparation failed, starting anyway")
 end
 exec "./bin/rails", "server", *ARGV
