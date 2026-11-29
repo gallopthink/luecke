@@ -1,0 +1,8 @@
+<%# POST /runden/:id/antworten: filled sentence replaces the form, the panel goes into the persistent live region,
+    the Stimulus focus controller on the Weiter form moves focus to the button. @screen: Ui::ExerciseScreen (:answered). %>
+<%= turbo_stream.update "exercise" do %>
+  <%= render "rounds/exercise_body", screen: @screen %>
+<% end %>
+<%= turbo_stream.update "feedback" do %>
+  <%= render "answers/feedback", screen: @screen %>
+<% end %>

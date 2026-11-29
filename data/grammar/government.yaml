@@ -1,0 +1,60 @@
+# Government map (docs/data-formats.md section 5a): which "Warum dieser Kasus?" card explains an exercise, chosen by its trigger.
+# The resolver (lib/grammar/government.rb, mirrored in script/grammar/validate_all.py) works in this order:
+#   1. overrides["<kind>:<id>"]
+#   2. kind verb: nom -> erkennen; gen -> verb_gen; akk and dat -> verb_dat_akk when the verb governs both (dat also when it does not govern the dative
+#      itself: dative reflexive pronoun), else verb_dat or verb_akk
+#   3. kind prep: two_way prepositions -> prep_wechsel; otherwise by the case the preposition governs
+#   4. kind construction (free id): the by_case default of the exercise's gap case
+# Every card id must exist in rulecards/ with `kind: government`.
+version: 1
+cards:
+  erkennen: GOV.ERKENNEN
+  verb_akk: GOV.VERB.AKK
+  verb_dat: GOV.VERB.DAT
+  verb_dat_akk: GOV.VERB.DATAKK
+  verb_gen: GOV.VERB.GEN
+  verb_fest: GOV.VERB.FEST
+  prep_akk: GOV.PREP.AKK
+  prep_dat: GOV.PREP.DAT
+  prep_gen: GOV.PREP.GEN
+  prep_wechsel: GOV.PREP.WECHSEL
+by_case:                      # fallback for constructions without an override
+  nom: erkennen
+  akk: verb_akk
+  dat: verb_dat
+  gen: erkennen
+overrides:
+  # roles of a pronoun or noun in the sentence (subject, attribute, relative clause ...)
+  "construction:subjekt": erkennen
+  "construction:sein_praedikat": erkennen
+  "construction:genitivattribut": erkennen
+  "construction:relativsatz": erkennen
+  "construction:relativsatz_genitiv": erkennen
+  "construction:demonstrativ": erkennen
+  "construction:possessivpronomen": erkennen
+  # fixed verb + preposition
+  "construction:sprechen_ueber": verb_fest
+  "construction:investieren": verb_fest
+  "construction:investieren_in": verb_fest
+  "construction:sich_bewerben_um": verb_fest
+  # dative + accusative
+  "construction:ankündigen": verb_dat_akk
+  "construction:zur_verfuegung_stellen": verb_dat_akk
+  "construction:sich_holen": verb_dat_akk
+  "construction:sich_machen": verb_dat_akk
+  # genitive: prepositions and verbs
+  "construction:abseits": prep_gen
+  "construction:angesichts": prep_gen
+  "construction:anstelle": prep_gen
+  "construction:dank": prep_gen
+  "construction:infolge": prep_gen
+  "construction:mangels": prep_gen
+  "construction:mithilfe": prep_gen
+  "construction:seitens": prep_gen
+  "construction:ungeachtet": prep_gen
+  "construction:vorbehaltlich": prep_gen
+  "construction:zwecks": prep_gen
+  "construction:sich_annehmen": verb_gen
+  "construction:sich_erinnern": verb_gen
+  "construction:sich_schämen": verb_gen
+  "construction:sicher_sein": verb_gen

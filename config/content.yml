@@ -1,0 +1,43 @@
+# Content pipeline parameters (docs/02-architecture.md section 6). Owned by the content step; environment variables
+# of docs/02-architecture.md 9.6 override the matching keys (see Content::Settings).
+default: &default
+  jaccard: 0.8                 # SIMILARITY_JACCARD (A-7)
+  trigram_dice: 0.85
+  frame_share_max: 0.15        # no frame may exceed this share of an RC's active pool
+  unknown_word_ratio_max: 0.5          # 0.35 in the architecture doc; 11% of the linguist seeds exceed it because the lexicon lists only 80 verbs
+  max_sentence_words:
+    A1: 15                     # AC-30
+    default: 28
+  batch_size: 8                # TOPUP_BATCH_SIZE
+  low_water: 20                # TOPUP_LOW_WATER, AC-23
+  frame_target: 12             # distinct frame ids per RC; below it the admin gets a linguist to-do
+  active_learner_days: 14
+  recent_head_lemmas: 30       # lemmas of the latest pool items that a new batch avoids
+  topup_enabled: true          # TOPUP_ENABLED
+  mock_fallback: true          # MOCK_FALLBACK=true|false; production overrides to false below (seed bank + Claude only)
+  typo:
+    min_len: 5
+    max_distance: 1
+    max_tokens: 1
+  budget:
+    daily_usd: 0.50            # GENERATION_DAILY_BUDGET_USD, hard cap for generate + verify
+    reaper_after_minutes: 15
+  claude:
+    model: claude-sonnet-5-5   # ANTHROPIC_MODEL; ANTHROPIC_VERIFIER_MODEL defaults to the same model
+    api_url: https://api.anthropic.com/v1/messages
+    anthropic_version: "2023-06-01"
+    max_tokens: 2048
+    verify_max_tokens: 800
+    open_timeout: 5
+    read_timeout: 60
+    retries: 3
+  reports:
+    daily_exclusion_cap: 20    # report-based exclusions per user per day (Europe/Berlin)
+    quarantine_distinct_users: 2
+development:
+  <<: *default
+test:
+  <<: *default
+production:
+  <<: *default
+  mock_fallback: false         # production serves the seed bank and Claude output only; set MOCK_FALLBACK=true to allow the mock

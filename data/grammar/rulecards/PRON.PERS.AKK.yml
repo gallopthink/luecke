@@ -1,0 +1,86 @@
+version: 1
+id: PRON.PERS.AKK
+covers:
+- PRON.PERS.AKK.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Personalpronomen im Akkusativ
+variants:
+- cefr_min: A1
+  rule_de: Wen oder was? Das Pronomen im Akkusativ ist das Objekt. Nur bei ich, du, er, wir und ihr ändert sich das Wort.
+  table:
+    headers:
+    - Nominativ
+    - Akkusativ
+    rows:
+    - - ich
+      - mich
+    - - du
+      - dich
+    - - er
+      - ihn
+    - - sie
+      - sie
+    - - es
+      - es
+    - - wir
+      - uns
+    - - ihr
+      - euch
+    - - sie (Plural)
+      - sie
+    - - Sie
+      - Sie
+  examples:
+  - de: Der Chef ruft **mich** an.
+  - de: Ich sehe **ihn**.
+  mistake_de: 'Fehler: Ich sehe er. Richtig: Ich sehe ihn.'
+  hook_de: mich, dich, ihn, sie, es, uns, euch, sie, Sie.
+- cefr_min: A2
+  rule_de: 'Das Pronomen im Akkusativ ersetzt ein Nomen im Akkusativ: Ich kenne den Kollegen. Ich kenne ihn. Das Genus des Nomens entscheidet: der Drucker → ihn, die Rechnung → sie, das Angebot → es.'
+  examples:
+  - de: Wir brauchen den Drucker. Wir brauchen **ihn**.
+  - de: Ich kenne die neue Kollegin. Ich kenne **sie**.
+  - de: Wir rufen **Sie** morgen an, Frau Weber.
+  mistake_de: 'Fehler: Wir brauchen den Drucker. Wir brauchen es. Richtig: Wir brauchen ihn.'
+  hook_de: den → ihn, die → sie, das → es, die (Plural) → sie.
+error_patterns:
+- id: nom_for_akk
+  when:
+    expected:
+      word_class: pron
+      pron_type: personal
+      case: akk
+    given:
+      word_class: pron
+      case: nom
+  note_de: '„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“.'
+  cause_de: Nominativ statt Akkusativ
+- id: dat_for_akk
+  when:
+    expected:
+      word_class: pron
+      pron_type: personal
+      case: akk
+    given:
+      word_class: pron
+      case: dat
+  note_de: '„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“.'
+  cause_de: Dativ statt Akkusativ
+- id: wrong_form_akk
+  when:
+    expected:
+      word_class: pron
+      pron_type: personal
+      case: akk
+    given:
+      word_class: pron
+      pron_type: personal
+      case: akk
+  note_de: Der Kasus stimmt. Aber das Wort „{lemma}“ braucht hier die Form „{expected}“.
+  cause_de: Falsche Person
+see_also:
+- GOV.VERB.AKK
+- GOV.PREP.AKK
+- GOV.ERKENNEN

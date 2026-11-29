@@ -1,0 +1,86 @@
+# Sperrliste für Anzeigenamen (Bestenlisten, Gruppen). Eine Zeile = ein Begriff, kleingeschrieben.
+# Abgleich: Anzeigename normalisieren (Kleinschreibung, ä->a, ö->o, ü->u, ß->ss, Leerzeichen/Punkte/Unterstriche/Ziffern-Tausch 0->o 1->i 3->e 4->a 5->s 7->t entfernen),
+# dann Teilstring-Treffer. Mit vorangestelltem "=" (z. B. =team) zählt nur ein ganzer Name oder ein ganzes Wort im Namen (vermeidet Fehlalarme wie "Steam", "Marschall"). Pflege: grammar-linguist; Ergänzungen über die Admin-Oberfläche.
+# Kategorien: [b] Beleidigung/Vulgärsprache, [x] Extremismus/Gewaltverherrlichung, [r] reservierte/irreführende Namen, [s] sexuelle Begriffe.
+
+# [b] Beleidigung, Vulgärsprache
+scheisse
+scheiss
+arschloch
+=arsch
+wichser
+wichsen
+fotze
+hurensohn
+=hure
+schlampe
+nutte
+=fick
+ficken
+ficker
+=penner
+spast
+spastiker
+=mongo
+missgeburt
+=depp
+=idiot
+=trottel
+vollidiot
+dummfick
+=kacke
+kacker
+pisser
+schwuchtel
+=tunte
+neger
+kanake
+zigeuner
+untermensch
+=behindert
+# [x] Extremismus, Gewalt
+nazi
+hitler
+heilhitler
+=adolf
+goebbels
+himmler
+holocaust
+auschwitz
+siegheil
+hakenkreuz
+ssmann
+nsdap
+=terror
+terrorist
+=isis
+massaker
+=amok
+vergewaltig
+selbstmord
+suizid
+# [s] sexuelle Begriffe
+porno
+=porn
+=sex
+=sexy
+=nackt
+penis
+vagina
+titten
+schwanz
+pimmel
+orgasmus
+# [r] reservierte / irreführende Namen
+=admin
+administrator
+moderator
+=support
+=claude
+anthropic
+=system
+=staff
+=team
+=luecke
+=lucke
+offiziell

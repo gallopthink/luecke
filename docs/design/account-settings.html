@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konto & Einstellungen - Lücke Wireframe</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="wf-bar"><a href="index.html">&larr; Übersicht</a><span class="sp"></span><span>Wireframe, 360 px zuerst</span><button type="button" data-toggle-theme>Hell / Dunkel</button></div>
+<div class="wf-head"><h1>Konto & Einstellungen</h1><p>Name, Darstellung, Passwort, Abmelden, App installieren, Konto löschen. Route <code>GET /konto</code>.</p></div>
+<div class="frames">
+<section class="frame"><h2>1. Einstellungen (angemeldet)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><h1 class="topbar__title">Konto</h1></header><main class="main" id="main"><h1>Konto</h1>
+<h2>Anzeigename</h2>
+<form action="#" method="get" novalidate><div class="field"><label for="dn">Dein Name</label><input id="dn" name="display_name" type="text" value="Yann" maxlength="20" autocomplete="nickname" aria-describedby="dn-h"><p class="field__hint" id="dn-h">Nimm am besten nicht deinen echten Namen. 2 bis 20 Zeichen.</p></div><button class="btn btn--block" type="submit">Speichern</button></form>
+<h2 style="margin-top:var(--s-5)">Darstellung</h2>
+<fieldset class="choices"><legend class="vh">Darstellung</legend>
+<div class="choice"><input type="radio" id="th1" name="theme" checked><label for="th1">Wie mein Gerät</label></div>
+<div class="choice"><input type="radio" id="th2" name="theme"><label for="th2">Hell</label></div>
+<div class="choice"><input type="radio" id="th3" name="theme"><label for="th3">Dunkel</label></div></fieldset>
+<h2>Konto</h2><p class="muted">Angemeldet als <b>yann@example.org</b></p>
+<div class="stack"><a class="btn btn--block" href="account-password.html">Passwort ändern</a><a class="btn btn--block" href="pwa-install.html">App installieren</a><a class="btn btn--block" href="admin.html">Admin</a><form action="home.html" method="get"><button class="btn btn--block" type="submit">Abmelden</button></form>
+<a class="btn btn--block btn--danger" href="account-delete.html">Konto löschen</a></div></main><footer class="footer-legal"><a href="legal.html#impressum">Impressum</a><a href="legal.html#datenschutz">Datenschutz</a></footer><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html" aria-current="page"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot">Alles auf einer Seite, wenige Optionen, Gefahren-Aktion ganz unten. <b>„App installieren“</b> nur für angemeldete Konten (nicht für Gäste) und nur, wenn installierbar und noch nicht installiert. <b>„Admin“</b> nur für Konten mit Rolle admin (per <code>bin/rails admin:grant</code>); für alle anderen existiert die Zeile nicht. Footer mit Impressum und Datenschutz auf Start und Konto.</p></section>
+<section class="frame"><h2>2. Einstellungen (Gast)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><h1 class="topbar__title">Konto</h1></header><main class="main" id="main"><h1>Konto</h1>
+<div class="banner" role="note"><span class="ico" aria-hidden="true">&#9432;</span><div class="banner__body"><p class="banner__title">Du übst als Gast.</p><p>Speichere deinen Fortschritt mit E-Mail und Passwort.</p><a class="btn btn--primary" href="account-signup.html">Fortschritt speichern</a></div></div>
+<div class="stack" style="margin-top:var(--s-5)"><a class="btn btn--block" href="account-login.html">Anmelden</a><a class="btn btn--block" href="leaderboard.html">Name für die Rangliste wählen</a></div>
+<h2 style="margin-top:var(--s-5)">App installieren</h2><p class="muted">Erst Fortschritt speichern. Dann kannst du die App installieren.</p>
+<h2>Darstellung</h2>
+<fieldset class="choices"><legend class="vh">Darstellung</legend><div class="choice"><input type="radio" id="g1" name="g" checked><label for="g1">Wie mein Gerät</label></div><div class="choice"><input type="radio" id="g2" name="g"><label for="g2">Hell</label></div><div class="choice"><input type="radio" id="g3" name="g"><label for="g3">Dunkel</label></div></fieldset>
+<p style="margin-top:var(--s-4)"><a class="btn btn--block btn--danger" href="account-delete.html#gast">Alle meine Daten löschen</a></p></main><footer class="footer-legal"><a href="legal.html#impressum">Impressum</a><a href="legal.html#datenschutz">Datenschutz</a></footer><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html" aria-current="page"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot">Gäste sehen „Erst Fortschritt speichern“ statt des Install-Buttons (Browser räumen Gast-Daten auf iOS leichter weg). Gäste können ihre Daten ebenfalls löschen (Bestätigung ohne Passwort).</p></section>
+</div>
+<script>
+/* wireframe-only theme switch (the real app follows the OS and settings) */
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('wf-theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toggle-theme]');if(!b)return;
+var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wf-theme',n);}catch(e){}});})();
+</script>
+
+</body>
+</html>

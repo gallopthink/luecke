@@ -1,0 +1,24 @@
+# SQLite in development and test, PostgreSQL in production. One database only:
+# Solid Queue's tables live in the primary DB (no cache/cable/queue databases).
+# Portable schema rules: docs/02-architecture.md ADR-3.
+default: &default
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5).to_i + 3 %>
+  timeout: 5000
+
+development:
+  <<: *default
+  adapter: sqlite3
+  database: storage/development.sqlite3
+
+# The database defined as "test" is erased and re-generated from db/schema.rb.
+test:
+  <<: *default
+  adapter: sqlite3
+  database: storage/test.sqlite3
+
+# DATABASE_URL is required in production (managed Postgres).
+production:
+  <<: *default
+  adapter: postgresql
+  encoding: unicode
+  url: <%= ENV["DATABASE_URL"] %>

@@ -1,0 +1,11 @@
+<% at = Time.current.iso8601; wk = Leaderboards::Period.week_key(Time.current) %>
+<% %w[g1 g2 m1 m2 m3].each do |label| %>
+<%= label %>:
+  user: <%= label.start_with?("g") ? "guest_progress" : "mara" %>
+  attempt: <%= label %>
+  points: 1
+  base_points: 1
+  band: 1
+  week_key: "<%= wk %>"
+  occurred_at: <%= at %>
+<% end %>

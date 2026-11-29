@@ -1,0 +1,64 @@
+version: 1
+id: NOUN.DATPL
+covers:
+- NOUN.DATPL.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Nomen im Dativ Plural
+variants:
+- cefr_min: A1
+  rule_de: 'Im Dativ Plural bekommt das Nomen meistens ein -n: mit den Kindern, bei den Freunden. Hat der Plural schon -n oder -s, dann kommt nichts dazu.'
+  table:
+    headers:
+    - Plural
+    - Dativ Plural
+    rows:
+    - - die Kinder
+      - den Kindern
+    - - die Freunde
+      - den Freunden
+    - - die Lehrer
+      - den Lehrern
+    - - die Kollegen
+      - den Kollegen (schon -n)
+    - - die Lampen
+      - den Lampen (schon -n)
+    - - die Autos
+      - den Autos (-s)
+  mistake_de: 'Fehler: mit den Kinder. Richtig: mit den Kindern.'
+  hook_de: 'den + Nomen + n: den Kindern.'
+- cefr_min: B1
+  rule_de: 'Im Dativ Plural endet das Nomen auf -n. Ausnahme: Der Plural endet schon auf -n oder -s: den Frauen, den Autos. Das gilt auch für Wörter mit unregelmäßigem Plural: den Museen, den Themen.'
+  examples:
+  - de: Wir sprechen mit **den Kollegen**.
+  - de: Die Firma dankt **den Mitarbeiterinnen**.
+  - de: Wir fahren mit **den Bussen** zum Flughafen.
+  mistake_de: 'Fehler: Wir sprechen mit den Kollege. Richtig: Wir sprechen mit den Kollegen.'
+  hook_de: 'Dativ Plural: -n, außer nach -n und -s.'
+error_patterns:
+- id: missing_dat_pl_n
+  when:
+    expected:
+      word_class: noun
+      phenomenon: dat_pl_n
+    given:
+      word_class: noun
+      typed: plural_without_dat_n
+  note_de: 'Im Dativ Plural bekommt das Nomen meistens ein -n: „{expected}“.'
+  cause_de: Dativ-Plural-n vergessen
+- id: singular_dat_pl
+  when:
+    expected:
+      word_class: noun
+      phenomenon: dat_pl_n
+    given:
+      word_class: noun
+      typed: singular
+  note_de: 'Hier steht der Plural: „den“ und das Nomen im Plural mit -n. Richtig: „{expected}“.'
+  cause_de: Singular statt Dativ Plural
+see_also:
+- GOV.VERB.DAT
+- GOV.VERB.DATAKK
+- GOV.PREP.DAT
+- GOV.PREP.WECHSEL

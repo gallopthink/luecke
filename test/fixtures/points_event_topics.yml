@@ -1,0 +1,10 @@
+<% at = Time.current.iso8601; wk = Leaderboards::Period.week_key(Time.current) %>
+<% { "g1" => ["guest_progress", "akkusativ"], "g2" => ["guest_progress", "dativ"], "m1" => ["mara", "dativ"], "m2" => ["mara", "dativ"], "m3" => ["mara", "akkusativ"] }.each do |label, (user, topic)| %>
+<%= label %>:
+  points_event: <%= label %>
+  user: <%= user %>
+  grammar_topic: <%= topic %>
+  week_key: "<%= wk %>"
+  points: 1
+  occurred_at: <%= at %>
+<% end %>

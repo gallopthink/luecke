@@ -1,0 +1,1746 @@
+# Taxonomie: Grammatik-Themen -> Regeln -> Regelkontexte (RC). Von script/grammar/gen_taxonomy.py erzeugt; Aenderungen dort machen.
+version: 1
+
+topics:
+  - id: nominativ
+    title_de: Nominativ
+    position: 10
+    board: true
+  - id: akkusativ
+    title_de: Akkusativ
+    position: 20
+    board: true
+  - id: dativ
+    title_de: Dativ
+    position: 30
+    board: true
+  - id: genitiv
+    title_de: Genitiv
+    position: 40
+    board: true
+  - id: adjektivendungen
+    title_de: Adjektivendungen
+    position: 50
+    board: true
+  - id: pronomen
+    title_de: Pronomen
+    position: 60
+    board: true
+  - id: nomen
+    title_de: "Nomen: Endungen und Plural"
+    position: 70
+    board: true
+  - id: verben
+    title_de: "Verben: werden"
+    position: 80
+    board: true
+
+rules:
+  - id: ART.NOM
+    topic: nominativ
+    title_de: Artikel im Nominativ
+    cefr: A1
+    position: 110
+    rulecard: ART.NOM
+  - id: ART.AKK
+    topic: akkusativ
+    title_de: Artikel im Akkusativ
+    cefr: A1
+    position: 120
+    rulecard: ART.AKK
+  - id: ART.DAT
+    topic: dativ
+    title_de: Artikel im Dativ
+    cefr: A1
+    position: 130
+    rulecard: ART.DAT
+  - id: ART.GEN
+    topic: genitiv
+    title_de: Artikel im Genitiv
+    cefr: B1
+    position: 140
+    rulecard: ART.GEN
+  - id: ADJ.WEAK
+    topic: adjektivendungen
+    title_de: "Adjektivendungen nach der/dieser und nach ein/kein/mein (meist -e/-en)"
+    cefr: A2
+    position: 310
+    rulecard: ADJ.WEAK
+  - id: ADJ.MIXED
+    topic: adjektivendungen
+    title_de: "Adjektivendungen nach ein/kein/mein: -er, -es"
+    cefr: A2
+    position: 320
+    rulecard: ADJ.MIXED
+  - id: ADJ.STRONG
+    topic: adjektivendungen
+    title_de: "Adjektivendungen ohne Artikel (starke Deklination)"
+    cefr: B1
+    position: 330
+    rulecard: ADJ.STRONG
+  - id: PRON.PERS.NOM
+    topic: nominativ
+    title_de: Personalpronomen im Nominativ
+    cefr: A1
+    position: 410
+    rulecard: PRON.PERS.NOM
+  - id: PRON.PERS.AKK
+    topic: akkusativ
+    title_de: Personalpronomen im Akkusativ
+    cefr: A1
+    position: 420
+    rulecard: PRON.PERS.AKK
+  - id: PRON.PERS.DAT
+    topic: dativ
+    title_de: Personalpronomen im Dativ
+    cefr: A1
+    position: 430
+    rulecard: PRON.PERS.DAT
+  - id: PRON.PERS.GEN
+    topic: genitiv
+    title_de: Personalpronomen im Genitiv
+    cefr: C1
+    position: 440
+    rulecard: PRON.PERS.GEN
+  - id: PRON.REFL.AKK
+    topic: pronomen
+    title_de: "Reflexivpronomen im Akkusativ (mich, dich, sich ...)"
+    cefr: A2
+    position: 510
+    rulecard: PRON.REFL.AKK
+  - id: PRON.REFL.DAT
+    topic: pronomen
+    title_de: "Reflexivpronomen im Dativ (mir, dir, sich ...)"
+    cefr: B1
+    position: 520
+    rulecard: PRON.REFL.DAT
+  - id: PRON.REL
+    topic: pronomen
+    title_de: "Relativpronomen (der, die, das, dessen, deren ...)"
+    cefr: B1
+    position: 530
+    rulecard: PRON.REL
+  - id: PRON.POSS
+    topic: pronomen
+    title_de: "Possessivpronomen ohne Nomen (meiner, meine, meins ...)"
+    cefr: B1
+    position: 540
+    rulecard: PRON.POSS
+  - id: PRON.DEM
+    topic: pronomen
+    title_de: "Demonstrativpronomen allein stehend (der, die, das, denen, dessen ...)"
+    cefr: B1
+    position: 550
+    rulecard: PRON.DEM
+  - id: NOUN.PL
+    topic: nomen
+    title_de: Pluralformen der Nomen
+    cefr: A1
+    position: 610
+    rulecard: NOUN.PL
+  - id: NOUN.DATPL
+    topic: nomen
+    title_de: "Nomen im Dativ Plural (-n)"
+    cefr: A2
+    position: 620
+    rulecard: NOUN.DATPL
+  - id: NOUN.GEN
+    topic: nomen
+    title_de: "Nomen im Genitiv Singular (-s / -es)"
+    cefr: B1
+    position: 630
+    rulecard: NOUN.GEN
+  - id: NOUN.NDECL
+    topic: nomen
+    title_de: "n-Deklination (der Kunde, des Kunden)"
+    cefr: B1
+    position: 640
+    rulecard: NOUN.NDECL
+  - id: VERB.WERDEN
+    topic: verben
+    title_de: "werden: wird, wurde, würde, geworden, worden"
+    cefr: A2
+    position: 810
+    rulecard: VERB.WERDEN
+
+rule_contexts:
+  - code: ART.NOM.M.DEF
+    rule: ART.NOM
+    cefr: A1
+    title_de: "Nominativ, maskulin, bestimmter Artikel (der)"
+    difficulty_weight: 1.0
+    parent: ART.NOM
+    prerequisites: []
+    attrs: {word_class: art, det_type: def, case: nom, gn: m}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ART.AKK.M.DEF, ART.DAT.M.DEF, ART.NOM.N.DEF]
+  - code: ART.NOM.F.DEF
+    rule: ART.NOM
+    cefr: A1
+    title_de: "Nominativ, feminin, bestimmter Artikel (die)"
+    difficulty_weight: 1.0
+    parent: ART.NOM
+    prerequisites: []
+    attrs: {word_class: art, det_type: def, case: nom, gn: f}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ART.AKK.F.DEF, ART.DAT.F.DEF, ART.NOM.PL.DEF]
+  - code: ART.NOM.N.DEF
+    rule: ART.NOM
+    cefr: A1
+    title_de: "Nominativ, neutral, bestimmter Artikel (das)"
+    difficulty_weight: 1.0
+    parent: ART.NOM
+    prerequisites: []
+    attrs: {word_class: art, det_type: def, case: nom, gn: "n"}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ART.AKK.N.DEF, ART.DAT.N.DEF, ART.NOM.M.DEF]
+  - code: ART.NOM.PL.DEF
+    rule: ART.NOM
+    cefr: A1
+    title_de: "Nominativ, Plural, bestimmter Artikel (die)"
+    difficulty_weight: 1.05
+    parent: ART.NOM
+    prerequisites: []
+    attrs: {word_class: art, det_type: def, case: nom, gn: pl}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ART.AKK.PL.DEF, ART.DAT.PL.DEF, ART.NOM.F.DEF]
+  - code: ART.AKK.M.DEF
+    rule: ART.AKK
+    cefr: A1
+    title_de: "Akkusativ, maskulin, bestimmter Artikel (den)"
+    difficulty_weight: 1.05
+    parent: ART.AKK
+    prerequisites: [ART.NOM.M.DEF]
+    attrs: {word_class: art, det_type: def, case: akk, gn: m}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ART.DAT.M.DEF, ART.NOM.M.DEF, ART.AKK.N.DEF]
+  - code: ART.AKK.F.DEF
+    rule: ART.AKK
+    cefr: A1
+    title_de: "Akkusativ, feminin, bestimmter Artikel (die)"
+    difficulty_weight: 1.05
+    parent: ART.AKK
+    prerequisites: [ART.NOM.F.DEF]
+    attrs: {word_class: art, det_type: def, case: akk, gn: f}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ART.DAT.F.DEF, ART.NOM.F.DEF, ART.AKK.PL.DEF]
+  - code: ART.AKK.N.DEF
+    rule: ART.AKK
+    cefr: A1
+    title_de: "Akkusativ, neutral, bestimmter Artikel (das)"
+    difficulty_weight: 1.05
+    parent: ART.AKK
+    prerequisites: [ART.NOM.N.DEF]
+    attrs: {word_class: art, det_type: def, case: akk, gn: "n"}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ART.DAT.N.DEF, ART.NOM.N.DEF, ART.AKK.M.DEF]
+  - code: ART.AKK.PL.DEF
+    rule: ART.AKK
+    cefr: A1
+    title_de: "Akkusativ, Plural, bestimmter Artikel (die)"
+    difficulty_weight: 1.1
+    parent: ART.AKK
+    prerequisites: [ART.NOM.PL.DEF]
+    attrs: {word_class: art, det_type: def, case: akk, gn: pl}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ART.DAT.PL.DEF, ART.NOM.PL.DEF, ART.AKK.F.DEF]
+  - code: ART.DAT.M.DEF
+    rule: ART.DAT
+    cefr: A1
+    title_de: "Dativ, maskulin, bestimmter Artikel (dem)"
+    difficulty_weight: 1.15
+    parent: ART.DAT
+    prerequisites: [ART.NOM.M.DEF]
+    attrs: {word_class: art, det_type: def, case: dat, gn: m}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ART.AKK.M.DEF, ART.GEN.M.DEF, ART.DAT.N.DEF]
+  - code: ART.DAT.F.DEF
+    rule: ART.DAT
+    cefr: A1
+    title_de: "Dativ, feminin, bestimmter Artikel (der)"
+    difficulty_weight: 1.15
+    parent: ART.DAT
+    prerequisites: [ART.NOM.F.DEF]
+    attrs: {word_class: art, det_type: def, case: dat, gn: f}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ART.AKK.F.DEF, ART.GEN.F.DEF, ART.DAT.PL.DEF]
+  - code: ART.DAT.N.DEF
+    rule: ART.DAT
+    cefr: A1
+    title_de: "Dativ, neutral, bestimmter Artikel (dem)"
+    difficulty_weight: 1.15
+    parent: ART.DAT
+    prerequisites: [ART.NOM.N.DEF]
+    attrs: {word_class: art, det_type: def, case: dat, gn: "n"}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ART.AKK.N.DEF, ART.GEN.N.DEF, ART.DAT.M.DEF]
+  - code: ART.DAT.PL.DEF
+    rule: ART.DAT
+    cefr: A2
+    title_de: "Dativ, Plural, bestimmter Artikel (den)"
+    difficulty_weight: 1.5
+    parent: ART.DAT
+    prerequisites: [ART.NOM.PL.DEF]
+    attrs: {word_class: art, det_type: def, case: dat, gn: pl}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ART.AKK.PL.DEF, ART.GEN.PL.DEF, ART.DAT.F.DEF]
+  - code: ART.GEN.M.DEF
+    rule: ART.GEN
+    cefr: B1
+    title_de: "Genitiv, maskulin, bestimmter Artikel (des)"
+    difficulty_weight: 1.95
+    parent: ART.GEN
+    prerequisites: [ART.NOM.M.DEF]
+    attrs: {word_class: art, det_type: def, case: gen, gn: m}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ART.DAT.M.DEF, ART.AKK.M.DEF, ART.GEN.N.DEF]
+  - code: ART.GEN.F.DEF
+    rule: ART.GEN
+    cefr: B1
+    title_de: "Genitiv, feminin, bestimmter Artikel (der)"
+    difficulty_weight: 1.95
+    parent: ART.GEN
+    prerequisites: [ART.NOM.F.DEF]
+    attrs: {word_class: art, det_type: def, case: gen, gn: f}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ART.DAT.F.DEF, ART.AKK.F.DEF, ART.GEN.PL.DEF]
+  - code: ART.GEN.N.DEF
+    rule: ART.GEN
+    cefr: B1
+    title_de: "Genitiv, neutral, bestimmter Artikel (des)"
+    difficulty_weight: 1.95
+    parent: ART.GEN
+    prerequisites: [ART.NOM.N.DEF]
+    attrs: {word_class: art, det_type: def, case: gen, gn: "n"}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ART.DAT.N.DEF, ART.AKK.N.DEF, ART.GEN.M.DEF]
+  - code: ART.GEN.PL.DEF
+    rule: ART.GEN
+    cefr: B1
+    title_de: "Genitiv, Plural, bestimmter Artikel (der)"
+    difficulty_weight: 2.0
+    parent: ART.GEN
+    prerequisites: [ART.NOM.PL.DEF]
+    attrs: {word_class: art, det_type: def, case: gen, gn: pl}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ART.DAT.PL.DEF, ART.AKK.PL.DEF, ART.GEN.F.DEF]
+  - code: ART.NOM.M.EIN
+    rule: ART.NOM
+    cefr: A1
+    title_de: "Nominativ, maskulin, ein-Wort (ein, kein, mein ...) (ein/kein)"
+    difficulty_weight: 1.05
+    parent: ART.NOM
+    prerequisites: [ART.NOM.M.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: nom, gn: m}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ART.AKK.M.EIN, ART.DAT.M.EIN, ART.NOM.N.EIN]
+  - code: ART.NOM.F.EIN
+    rule: ART.NOM
+    cefr: A1
+    title_de: "Nominativ, feminin, ein-Wort (ein, kein, mein ...) (eine/keine)"
+    difficulty_weight: 1.05
+    parent: ART.NOM
+    prerequisites: [ART.NOM.F.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: nom, gn: f}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ART.AKK.F.EIN, ART.DAT.F.EIN, ART.NOM.PL.EIN]
+  - code: ART.NOM.N.EIN
+    rule: ART.NOM
+    cefr: A1
+    title_de: "Nominativ, neutral, ein-Wort (ein, kein, mein ...) (ein/kein)"
+    difficulty_weight: 1.05
+    parent: ART.NOM
+    prerequisites: [ART.NOM.N.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: nom, gn: "n"}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ART.AKK.N.EIN, ART.DAT.N.EIN, ART.NOM.M.EIN]
+  - code: ART.NOM.PL.EIN
+    rule: ART.NOM
+    cefr: A2
+    title_de: "Nominativ, Plural, ein-Wort (ein, kein, mein ...) (keine)"
+    difficulty_weight: 1.4
+    parent: ART.NOM
+    prerequisites: [ART.NOM.PL.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: nom, gn: pl}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ART.AKK.PL.EIN, ART.DAT.PL.EIN, ART.NOM.F.EIN]
+  - code: ART.AKK.M.EIN
+    rule: ART.AKK
+    cefr: A1
+    title_de: "Akkusativ, maskulin, ein-Wort (ein, kein, mein ...) (einen/keinen)"
+    difficulty_weight: 1.1
+    parent: ART.AKK
+    prerequisites: [ART.AKK.M.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: akk, gn: m}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ART.DAT.M.EIN, ART.NOM.M.EIN, ART.AKK.N.EIN]
+  - code: ART.AKK.F.EIN
+    rule: ART.AKK
+    cefr: A1
+    title_de: "Akkusativ, feminin, ein-Wort (ein, kein, mein ...) (eine/keine)"
+    difficulty_weight: 1.1
+    parent: ART.AKK
+    prerequisites: [ART.AKK.F.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: akk, gn: f}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ART.DAT.F.EIN, ART.NOM.F.EIN, ART.AKK.PL.EIN]
+  - code: ART.AKK.N.EIN
+    rule: ART.AKK
+    cefr: A1
+    title_de: "Akkusativ, neutral, ein-Wort (ein, kein, mein ...) (ein/kein)"
+    difficulty_weight: 1.1
+    parent: ART.AKK
+    prerequisites: [ART.AKK.N.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: akk, gn: "n"}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ART.DAT.N.EIN, ART.NOM.N.EIN, ART.AKK.M.EIN]
+  - code: ART.AKK.PL.EIN
+    rule: ART.AKK
+    cefr: A2
+    title_de: "Akkusativ, Plural, ein-Wort (ein, kein, mein ...) (keine)"
+    difficulty_weight: 1.45
+    parent: ART.AKK
+    prerequisites: [ART.AKK.PL.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: akk, gn: pl}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ART.DAT.PL.EIN, ART.NOM.PL.EIN, ART.AKK.F.EIN]
+  - code: ART.DAT.M.EIN
+    rule: ART.DAT
+    cefr: A2
+    title_de: "Dativ, maskulin, ein-Wort (ein, kein, mein ...) (einem/keinem)"
+    difficulty_weight: 1.5
+    parent: ART.DAT
+    prerequisites: [ART.DAT.M.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: dat, gn: m}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ART.AKK.M.EIN, ART.GEN.M.EIN, ART.DAT.N.EIN]
+  - code: ART.DAT.F.EIN
+    rule: ART.DAT
+    cefr: A2
+    title_de: "Dativ, feminin, ein-Wort (ein, kein, mein ...) (einer/keiner)"
+    difficulty_weight: 1.5
+    parent: ART.DAT
+    prerequisites: [ART.DAT.F.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: dat, gn: f}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ART.AKK.F.EIN, ART.GEN.F.EIN, ART.DAT.PL.EIN]
+  - code: ART.DAT.N.EIN
+    rule: ART.DAT
+    cefr: A2
+    title_de: "Dativ, neutral, ein-Wort (ein, kein, mein ...) (einem/keinem)"
+    difficulty_weight: 1.5
+    parent: ART.DAT
+    prerequisites: [ART.DAT.N.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: dat, gn: "n"}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ART.AKK.N.EIN, ART.GEN.N.EIN, ART.DAT.M.EIN]
+  - code: ART.DAT.PL.EIN
+    rule: ART.DAT
+    cefr: A2
+    title_de: "Dativ, Plural, ein-Wort (ein, kein, mein ...) (keinen)"
+    difficulty_weight: 1.55
+    parent: ART.DAT
+    prerequisites: [ART.DAT.PL.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: dat, gn: pl}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ART.AKK.PL.EIN, ART.GEN.PL.EIN, ART.DAT.F.EIN]
+  - code: ART.GEN.M.EIN
+    rule: ART.GEN
+    cefr: B1
+    title_de: "Genitiv, maskulin, ein-Wort (ein, kein, mein ...) (eines/keines)"
+    difficulty_weight: 2.0
+    parent: ART.GEN
+    prerequisites: [ART.GEN.M.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: gen, gn: m}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ART.DAT.M.EIN, ART.AKK.M.EIN, ART.GEN.N.EIN]
+  - code: ART.GEN.F.EIN
+    rule: ART.GEN
+    cefr: B1
+    title_de: "Genitiv, feminin, ein-Wort (ein, kein, mein ...) (einer/keiner)"
+    difficulty_weight: 2.0
+    parent: ART.GEN
+    prerequisites: [ART.GEN.F.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: gen, gn: f}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ART.DAT.F.EIN, ART.AKK.F.EIN, ART.GEN.PL.EIN]
+  - code: ART.GEN.N.EIN
+    rule: ART.GEN
+    cefr: B1
+    title_de: "Genitiv, neutral, ein-Wort (ein, kein, mein ...) (eines/keines)"
+    difficulty_weight: 2.0
+    parent: ART.GEN
+    prerequisites: [ART.GEN.N.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: gen, gn: "n"}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ART.DAT.N.EIN, ART.AKK.N.EIN, ART.GEN.M.EIN]
+  - code: ART.GEN.PL.EIN
+    rule: ART.GEN
+    cefr: B1
+    title_de: "Genitiv, Plural, ein-Wort (ein, kein, mein ...) (keiner)"
+    difficulty_weight: 2.05
+    parent: ART.GEN
+    prerequisites: [ART.GEN.PL.DEF]
+    attrs: {word_class: art, det_type: [indef, neg, poss], case: gen, gn: pl}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ART.DAT.PL.EIN, ART.AKK.PL.EIN, ART.GEN.F.EIN]
+  - code: ART.NOM.M.DEM
+    rule: ART.NOM
+    cefr: A2
+    title_de: "Nominativ, maskulin, dieser-Wort (dieser, jeder, welcher ...) (dieser)"
+    difficulty_weight: 1.35
+    parent: ART.NOM
+    prerequisites: [ART.NOM.M.DEF]
+    attrs: {word_class: art, det_type: dem, case: nom, gn: m}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ART.AKK.M.DEM, ART.DAT.M.DEM, ART.NOM.N.DEM]
+  - code: ART.NOM.F.DEM
+    rule: ART.NOM
+    cefr: A2
+    title_de: "Nominativ, feminin, dieser-Wort (dieser, jeder, welcher ...) (diese)"
+    difficulty_weight: 1.35
+    parent: ART.NOM
+    prerequisites: [ART.NOM.F.DEF]
+    attrs: {word_class: art, det_type: dem, case: nom, gn: f}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ART.AKK.F.DEM, ART.DAT.F.DEM, ART.NOM.PL.DEM]
+  - code: ART.NOM.N.DEM
+    rule: ART.NOM
+    cefr: A2
+    title_de: "Nominativ, neutral, dieser-Wort (dieser, jeder, welcher ...) (dieses)"
+    difficulty_weight: 1.35
+    parent: ART.NOM
+    prerequisites: [ART.NOM.N.DEF]
+    attrs: {word_class: art, det_type: dem, case: nom, gn: "n"}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ART.AKK.N.DEM, ART.DAT.N.DEM, ART.NOM.M.DEM]
+  - code: ART.NOM.PL.DEM
+    rule: ART.NOM
+    cefr: A2
+    title_de: "Nominativ, Plural, dieser-Wort (dieser, jeder, welcher ...) (diese)"
+    difficulty_weight: 1.4
+    parent: ART.NOM
+    prerequisites: [ART.NOM.PL.DEF]
+    attrs: {word_class: art, det_type: dem, case: nom, gn: pl}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ART.AKK.PL.DEM, ART.DAT.PL.DEM, ART.NOM.F.DEM]
+  - code: ART.AKK.M.DEM
+    rule: ART.AKK
+    cefr: A2
+    title_de: "Akkusativ, maskulin, dieser-Wort (dieser, jeder, welcher ...) (diesen)"
+    difficulty_weight: 1.4
+    parent: ART.AKK
+    prerequisites: [ART.AKK.M.DEF]
+    attrs: {word_class: art, det_type: dem, case: akk, gn: m}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ART.DAT.M.DEM, ART.NOM.M.DEM, ART.AKK.N.DEM]
+  - code: ART.AKK.F.DEM
+    rule: ART.AKK
+    cefr: A2
+    title_de: "Akkusativ, feminin, dieser-Wort (dieser, jeder, welcher ...) (diese)"
+    difficulty_weight: 1.4
+    parent: ART.AKK
+    prerequisites: [ART.AKK.F.DEF]
+    attrs: {word_class: art, det_type: dem, case: akk, gn: f}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ART.DAT.F.DEM, ART.NOM.F.DEM, ART.AKK.PL.DEM]
+  - code: ART.AKK.N.DEM
+    rule: ART.AKK
+    cefr: A2
+    title_de: "Akkusativ, neutral, dieser-Wort (dieser, jeder, welcher ...) (dieses)"
+    difficulty_weight: 1.4
+    parent: ART.AKK
+    prerequisites: [ART.AKK.N.DEF]
+    attrs: {word_class: art, det_type: dem, case: akk, gn: "n"}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ART.DAT.N.DEM, ART.NOM.N.DEM, ART.AKK.M.DEM]
+  - code: ART.AKK.PL.DEM
+    rule: ART.AKK
+    cefr: A2
+    title_de: "Akkusativ, Plural, dieser-Wort (dieser, jeder, welcher ...) (diese)"
+    difficulty_weight: 1.45
+    parent: ART.AKK
+    prerequisites: [ART.AKK.PL.DEF]
+    attrs: {word_class: art, det_type: dem, case: akk, gn: pl}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ART.DAT.PL.DEM, ART.NOM.PL.DEM, ART.AKK.F.DEM]
+  - code: ART.DAT.M.DEM
+    rule: ART.DAT
+    cefr: B1
+    title_de: "Dativ, maskulin, dieser-Wort (dieser, jeder, welcher ...) (diesem)"
+    difficulty_weight: 1.9
+    parent: ART.DAT
+    prerequisites: [ART.DAT.M.DEF]
+    attrs: {word_class: art, det_type: dem, case: dat, gn: m}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ART.AKK.M.DEM, ART.GEN.M.DEM, ART.DAT.N.DEM]
+  - code: ART.DAT.F.DEM
+    rule: ART.DAT
+    cefr: B1
+    title_de: "Dativ, feminin, dieser-Wort (dieser, jeder, welcher ...) (dieser)"
+    difficulty_weight: 1.9
+    parent: ART.DAT
+    prerequisites: [ART.DAT.F.DEF]
+    attrs: {word_class: art, det_type: dem, case: dat, gn: f}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ART.AKK.F.DEM, ART.GEN.F.DEM, ART.DAT.PL.DEM]
+  - code: ART.DAT.N.DEM
+    rule: ART.DAT
+    cefr: B1
+    title_de: "Dativ, neutral, dieser-Wort (dieser, jeder, welcher ...) (diesem)"
+    difficulty_weight: 1.9
+    parent: ART.DAT
+    prerequisites: [ART.DAT.N.DEF]
+    attrs: {word_class: art, det_type: dem, case: dat, gn: "n"}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ART.AKK.N.DEM, ART.GEN.N.DEM, ART.DAT.M.DEM]
+  - code: ART.DAT.PL.DEM
+    rule: ART.DAT
+    cefr: B1
+    title_de: "Dativ, Plural, dieser-Wort (dieser, jeder, welcher ...) (diesen)"
+    difficulty_weight: 1.95
+    parent: ART.DAT
+    prerequisites: [ART.DAT.PL.DEF]
+    attrs: {word_class: art, det_type: dem, case: dat, gn: pl}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ART.AKK.PL.DEM, ART.GEN.PL.DEM, ART.DAT.F.DEM]
+  - code: ART.GEN.M.DEM
+    rule: ART.GEN
+    cefr: B2
+    title_de: "Genitiv, maskulin, dieser-Wort (dieser, jeder, welcher ...) (dieses)"
+    difficulty_weight: 2.4
+    parent: ART.GEN
+    prerequisites: [ART.GEN.M.DEF]
+    attrs: {word_class: art, det_type: dem, case: gen, gn: m}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ART.DAT.M.DEM, ART.AKK.M.DEM, ART.GEN.N.DEM]
+  - code: ART.GEN.F.DEM
+    rule: ART.GEN
+    cefr: B2
+    title_de: "Genitiv, feminin, dieser-Wort (dieser, jeder, welcher ...) (dieser)"
+    difficulty_weight: 2.4
+    parent: ART.GEN
+    prerequisites: [ART.GEN.F.DEF]
+    attrs: {word_class: art, det_type: dem, case: gen, gn: f}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ART.DAT.F.DEM, ART.AKK.F.DEM, ART.GEN.PL.DEM]
+  - code: ART.GEN.N.DEM
+    rule: ART.GEN
+    cefr: B2
+    title_de: "Genitiv, neutral, dieser-Wort (dieser, jeder, welcher ...) (dieses)"
+    difficulty_weight: 2.4
+    parent: ART.GEN
+    prerequisites: [ART.GEN.N.DEF]
+    attrs: {word_class: art, det_type: dem, case: gen, gn: "n"}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ART.DAT.N.DEM, ART.AKK.N.DEM, ART.GEN.M.DEM]
+  - code: ART.GEN.PL.DEM
+    rule: ART.GEN
+    cefr: B2
+    title_de: "Genitiv, Plural, dieser-Wort (dieser, jeder, welcher ...) (dieser)"
+    difficulty_weight: 2.45
+    parent: ART.GEN
+    prerequisites: [ART.GEN.PL.DEF]
+    attrs: {word_class: art, det_type: dem, case: gen, gn: pl}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ART.DAT.PL.DEM, ART.AKK.PL.DEM, ART.GEN.F.DEM]
+  - code: ADJ.NOM.M.WEAK
+    rule: ADJ.WEAK
+    cefr: A2
+    title_de: "Adjektiv, Nominativ, maskulin, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-e)"
+    difficulty_weight: 1.3
+    parent: ADJ.WEAK
+    prerequisites: [ART.NOM.M.DEF]
+    attrs: {word_class: adj, decl: [weak], case: nom, gn: m}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ADJ.AKK.M.WEAK, ADJ.DAT.M.WEAK]
+  - code: ADJ.NOM.F.WEAK
+    rule: ADJ.WEAK
+    cefr: A2
+    title_de: "Adjektiv, Nominativ, feminin, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-e)"
+    difficulty_weight: 1.3
+    parent: ADJ.WEAK
+    prerequisites: [ART.NOM.F.DEF]
+    attrs: {word_class: adj, decl: [weak, mixed], case: nom, gn: f}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ADJ.AKK.F.WEAK, ADJ.DAT.F.WEAK]
+  - code: ADJ.NOM.N.WEAK
+    rule: ADJ.WEAK
+    cefr: A2
+    title_de: "Adjektiv, Nominativ, neutral, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-e)"
+    difficulty_weight: 1.3
+    parent: ADJ.WEAK
+    prerequisites: [ART.NOM.N.DEF]
+    attrs: {word_class: adj, decl: [weak], case: nom, gn: "n"}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ADJ.AKK.N.WEAK, ADJ.DAT.N.WEAK]
+  - code: ADJ.NOM.PL.WEAK
+    rule: ADJ.WEAK
+    cefr: A2
+    title_de: "Adjektiv, Nominativ, Plural, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-en)"
+    difficulty_weight: 1.3
+    parent: ADJ.WEAK
+    prerequisites: [ART.NOM.PL.DEF]
+    attrs: {word_class: adj, decl: [weak, mixed], case: nom, gn: pl}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ADJ.AKK.PL.WEAK, ADJ.DAT.PL.WEAK]
+  - code: ADJ.AKK.M.WEAK
+    rule: ADJ.WEAK
+    cefr: A2
+    title_de: "Adjektiv, Akkusativ, maskulin, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-en)"
+    difficulty_weight: 1.35
+    parent: ADJ.WEAK
+    prerequisites: [ART.AKK.M.DEF]
+    attrs: {word_class: adj, decl: [weak, mixed], case: akk, gn: m}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ADJ.DAT.M.WEAK, ADJ.NOM.M.WEAK]
+  - code: ADJ.AKK.F.WEAK
+    rule: ADJ.WEAK
+    cefr: A2
+    title_de: "Adjektiv, Akkusativ, feminin, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-e)"
+    difficulty_weight: 1.35
+    parent: ADJ.WEAK
+    prerequisites: [ART.AKK.F.DEF]
+    attrs: {word_class: adj, decl: [weak, mixed], case: akk, gn: f}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ADJ.DAT.F.WEAK, ADJ.NOM.F.WEAK]
+  - code: ADJ.AKK.N.WEAK
+    rule: ADJ.WEAK
+    cefr: A2
+    title_de: "Adjektiv, Akkusativ, neutral, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-e)"
+    difficulty_weight: 1.35
+    parent: ADJ.WEAK
+    prerequisites: [ART.AKK.N.DEF]
+    attrs: {word_class: adj, decl: [weak], case: akk, gn: "n"}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ADJ.DAT.N.WEAK, ADJ.NOM.N.WEAK]
+  - code: ADJ.AKK.PL.WEAK
+    rule: ADJ.WEAK
+    cefr: A2
+    title_de: "Adjektiv, Akkusativ, Plural, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-en)"
+    difficulty_weight: 1.35
+    parent: ADJ.WEAK
+    prerequisites: [ART.AKK.PL.DEF]
+    attrs: {word_class: adj, decl: [weak, mixed], case: akk, gn: pl}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ADJ.DAT.PL.WEAK, ADJ.NOM.PL.WEAK]
+  - code: ADJ.DAT.M.WEAK
+    rule: ADJ.WEAK
+    cefr: B1
+    title_de: "Adjektiv, Dativ, maskulin, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-en)"
+    difficulty_weight: 1.85
+    parent: ADJ.WEAK
+    prerequisites: [ART.DAT.M.DEF]
+    attrs: {word_class: adj, decl: [weak, mixed], case: dat, gn: m}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ADJ.AKK.M.WEAK, ADJ.GEN.M.WEAK]
+  - code: ADJ.DAT.F.WEAK
+    rule: ADJ.WEAK
+    cefr: B1
+    title_de: "Adjektiv, Dativ, feminin, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-en)"
+    difficulty_weight: 1.85
+    parent: ADJ.WEAK
+    prerequisites: [ART.DAT.F.DEF]
+    attrs: {word_class: adj, decl: [weak, mixed], case: dat, gn: f}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ADJ.AKK.F.WEAK, ADJ.GEN.F.WEAK]
+  - code: ADJ.DAT.N.WEAK
+    rule: ADJ.WEAK
+    cefr: B1
+    title_de: "Adjektiv, Dativ, neutral, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-en)"
+    difficulty_weight: 1.85
+    parent: ADJ.WEAK
+    prerequisites: [ART.DAT.N.DEF]
+    attrs: {word_class: adj, decl: [weak, mixed], case: dat, gn: "n"}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ADJ.AKK.N.WEAK, ADJ.GEN.N.WEAK]
+  - code: ADJ.DAT.PL.WEAK
+    rule: ADJ.WEAK
+    cefr: B1
+    title_de: "Adjektiv, Dativ, Plural, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-en)"
+    difficulty_weight: 1.85
+    parent: ADJ.WEAK
+    prerequisites: [ART.DAT.PL.DEF]
+    attrs: {word_class: adj, decl: [weak, mixed], case: dat, gn: pl}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ADJ.AKK.PL.WEAK, ADJ.GEN.PL.WEAK]
+  - code: ADJ.GEN.M.WEAK
+    rule: ADJ.WEAK
+    cefr: B2
+    title_de: "Adjektiv, Genitiv, maskulin, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-en)"
+    difficulty_weight: 2.35
+    parent: ADJ.WEAK
+    prerequisites: [ART.GEN.M.DEF]
+    attrs: {word_class: adj, decl: [weak, mixed], case: gen, gn: m}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ADJ.DAT.M.WEAK, ADJ.AKK.M.WEAK]
+  - code: ADJ.GEN.F.WEAK
+    rule: ADJ.WEAK
+    cefr: B2
+    title_de: "Adjektiv, Genitiv, feminin, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-en)"
+    difficulty_weight: 2.35
+    parent: ADJ.WEAK
+    prerequisites: [ART.GEN.F.DEF]
+    attrs: {word_class: adj, decl: [weak, mixed], case: gen, gn: f}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ADJ.DAT.F.WEAK, ADJ.AKK.F.WEAK]
+  - code: ADJ.GEN.N.WEAK
+    rule: ADJ.WEAK
+    cefr: B2
+    title_de: "Adjektiv, Genitiv, neutral, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-en)"
+    difficulty_weight: 2.35
+    parent: ADJ.WEAK
+    prerequisites: [ART.GEN.N.DEF]
+    attrs: {word_class: adj, decl: [weak, mixed], case: gen, gn: "n"}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ADJ.DAT.N.WEAK, ADJ.AKK.N.WEAK]
+  - code: ADJ.GEN.PL.WEAK
+    rule: ADJ.WEAK
+    cefr: B2
+    title_de: "Adjektiv, Genitiv, Plural, nach der/dieser und (außer Nom. m/n, Akk. n) nach ein/kein/mein (-en)"
+    difficulty_weight: 2.35
+    parent: ADJ.WEAK
+    prerequisites: [ART.GEN.PL.DEF]
+    attrs: {word_class: adj, decl: [weak, mixed], case: gen, gn: pl}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ADJ.DAT.PL.WEAK, ADJ.AKK.PL.WEAK]
+  - code: ADJ.NOM.M.MIXED
+    rule: ADJ.MIXED
+    cefr: A2
+    title_de: "Adjektiv, Nominativ, maskulin, nach ein/kein/mein (-er)"
+    difficulty_weight: 1.4
+    parent: ADJ.MIXED
+    prerequisites: [ART.NOM.M.EIN, ADJ.NOM.M.WEAK]
+    attrs: {word_class: adj, decl: mixed, case: nom, gn: m}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ADJ.AKK.M.WEAK, ADJ.DAT.M.WEAK, ADJ.NOM.M.WEAK]
+  - code: ADJ.NOM.N.MIXED
+    rule: ADJ.MIXED
+    cefr: A2
+    title_de: "Adjektiv, Nominativ, neutral, nach ein/kein/mein (-es)"
+    difficulty_weight: 1.4
+    parent: ADJ.MIXED
+    prerequisites: [ART.NOM.N.EIN, ADJ.NOM.N.WEAK]
+    attrs: {word_class: adj, decl: mixed, case: nom, gn: "n"}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ADJ.AKK.N.MIXED, ADJ.DAT.N.WEAK, ADJ.NOM.N.WEAK]
+  - code: ADJ.AKK.N.MIXED
+    rule: ADJ.MIXED
+    cefr: A2
+    title_de: "Adjektiv, Akkusativ, neutral, nach ein/kein/mein (-es)"
+    difficulty_weight: 1.45
+    parent: ADJ.MIXED
+    prerequisites: [ART.AKK.N.EIN, ADJ.AKK.N.WEAK]
+    attrs: {word_class: adj, decl: mixed, case: akk, gn: "n"}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ADJ.DAT.N.WEAK, ADJ.NOM.N.MIXED, ADJ.AKK.N.WEAK]
+  - code: ADJ.NOM.M.STRONG
+    rule: ADJ.STRONG
+    cefr: B1
+    title_de: "Adjektiv, Nominativ, maskulin, ohne Artikel (-er)"
+    difficulty_weight: 1.85
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.NOM.M.WEAK]
+    attrs: {word_class: adj, decl: strong, case: nom, gn: m}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ADJ.AKK.M.STRONG, ADJ.DAT.M.STRONG, ADJ.NOM.M.WEAK]
+  - code: ADJ.NOM.F.STRONG
+    rule: ADJ.STRONG
+    cefr: B1
+    title_de: "Adjektiv, Nominativ, feminin, ohne Artikel (-e)"
+    difficulty_weight: 1.85
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.NOM.F.WEAK]
+    attrs: {word_class: adj, decl: strong, case: nom, gn: f}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ADJ.AKK.F.STRONG, ADJ.DAT.F.STRONG, ADJ.NOM.F.WEAK]
+  - code: ADJ.NOM.N.STRONG
+    rule: ADJ.STRONG
+    cefr: B1
+    title_de: "Adjektiv, Nominativ, neutral, ohne Artikel (-es)"
+    difficulty_weight: 1.85
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.NOM.N.WEAK]
+    attrs: {word_class: adj, decl: strong, case: nom, gn: "n"}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ADJ.AKK.N.STRONG, ADJ.DAT.N.STRONG, ADJ.NOM.N.WEAK]
+  - code: ADJ.NOM.PL.STRONG
+    rule: ADJ.STRONG
+    cefr: B1
+    title_de: "Adjektiv, Nominativ, Plural, ohne Artikel (-e)"
+    difficulty_weight: 1.85
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.NOM.PL.WEAK]
+    attrs: {word_class: adj, decl: strong, case: nom, gn: pl}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [ADJ.AKK.PL.STRONG, ADJ.DAT.PL.STRONG, ADJ.NOM.PL.WEAK]
+  - code: ADJ.AKK.M.STRONG
+    rule: ADJ.STRONG
+    cefr: B1
+    title_de: "Adjektiv, Akkusativ, maskulin, ohne Artikel (-en)"
+    difficulty_weight: 1.9
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.AKK.M.WEAK]
+    attrs: {word_class: adj, decl: strong, case: akk, gn: m}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ADJ.DAT.M.STRONG, ADJ.NOM.M.STRONG, ADJ.AKK.M.WEAK]
+  - code: ADJ.AKK.F.STRONG
+    rule: ADJ.STRONG
+    cefr: B1
+    title_de: "Adjektiv, Akkusativ, feminin, ohne Artikel (-e)"
+    difficulty_weight: 1.9
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.AKK.F.WEAK]
+    attrs: {word_class: adj, decl: strong, case: akk, gn: f}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ADJ.DAT.F.STRONG, ADJ.NOM.F.STRONG, ADJ.AKK.F.WEAK]
+  - code: ADJ.AKK.N.STRONG
+    rule: ADJ.STRONG
+    cefr: B1
+    title_de: "Adjektiv, Akkusativ, neutral, ohne Artikel (-es)"
+    difficulty_weight: 1.9
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.AKK.N.WEAK]
+    attrs: {word_class: adj, decl: strong, case: akk, gn: "n"}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ADJ.DAT.N.STRONG, ADJ.NOM.N.STRONG, ADJ.AKK.N.WEAK]
+  - code: ADJ.AKK.PL.STRONG
+    rule: ADJ.STRONG
+    cefr: B1
+    title_de: "Adjektiv, Akkusativ, Plural, ohne Artikel (-e)"
+    difficulty_weight: 1.9
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.AKK.PL.WEAK]
+    attrs: {word_class: adj, decl: strong, case: akk, gn: pl}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [ADJ.DAT.PL.STRONG, ADJ.NOM.PL.STRONG, ADJ.AKK.PL.WEAK]
+  - code: ADJ.DAT.M.STRONG
+    rule: ADJ.STRONG
+    cefr: B1
+    title_de: "Adjektiv, Dativ, maskulin, ohne Artikel (-em)"
+    difficulty_weight: 2.0
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.DAT.M.WEAK]
+    attrs: {word_class: adj, decl: strong, case: dat, gn: m}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ADJ.AKK.M.STRONG, ADJ.GEN.M.STRONG, ADJ.DAT.M.WEAK]
+  - code: ADJ.DAT.F.STRONG
+    rule: ADJ.STRONG
+    cefr: B1
+    title_de: "Adjektiv, Dativ, feminin, ohne Artikel (-er)"
+    difficulty_weight: 2.0
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.DAT.F.WEAK]
+    attrs: {word_class: adj, decl: strong, case: dat, gn: f}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ADJ.AKK.F.STRONG, ADJ.GEN.F.STRONG, ADJ.DAT.F.WEAK]
+  - code: ADJ.DAT.N.STRONG
+    rule: ADJ.STRONG
+    cefr: B1
+    title_de: "Adjektiv, Dativ, neutral, ohne Artikel (-em)"
+    difficulty_weight: 2.0
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.DAT.N.WEAK]
+    attrs: {word_class: adj, decl: strong, case: dat, gn: "n"}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ADJ.AKK.N.STRONG, ADJ.GEN.N.STRONG, ADJ.DAT.N.WEAK]
+  - code: ADJ.DAT.PL.STRONG
+    rule: ADJ.STRONG
+    cefr: B1
+    title_de: "Adjektiv, Dativ, Plural, ohne Artikel (-en)"
+    difficulty_weight: 2.0
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.DAT.PL.WEAK]
+    attrs: {word_class: adj, decl: strong, case: dat, gn: pl}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ADJ.AKK.PL.STRONG, ADJ.GEN.PL.STRONG, ADJ.DAT.PL.WEAK]
+  - code: ADJ.GEN.M.STRONG
+    rule: ADJ.STRONG
+    cefr: C1
+    title_de: "Adjektiv, Genitiv, maskulin, ohne Artikel (-en)"
+    difficulty_weight: 3.0
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.GEN.M.WEAK]
+    attrs: {word_class: adj, decl: strong, case: gen, gn: m}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ADJ.DAT.M.STRONG, ADJ.AKK.M.STRONG, ADJ.GEN.M.WEAK]
+  - code: ADJ.GEN.F.STRONG
+    rule: ADJ.STRONG
+    cefr: C1
+    title_de: "Adjektiv, Genitiv, feminin, ohne Artikel (-er)"
+    difficulty_weight: 3.0
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.GEN.F.WEAK]
+    attrs: {word_class: adj, decl: strong, case: gen, gn: f}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ADJ.DAT.F.STRONG, ADJ.AKK.F.STRONG, ADJ.GEN.F.WEAK]
+  - code: ADJ.GEN.N.STRONG
+    rule: ADJ.STRONG
+    cefr: C1
+    title_de: "Adjektiv, Genitiv, neutral, ohne Artikel (-en)"
+    difficulty_weight: 3.0
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.GEN.N.WEAK]
+    attrs: {word_class: adj, decl: strong, case: gen, gn: "n"}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ADJ.DAT.N.STRONG, ADJ.AKK.N.STRONG, ADJ.GEN.N.WEAK]
+  - code: ADJ.GEN.PL.STRONG
+    rule: ADJ.STRONG
+    cefr: C1
+    title_de: "Adjektiv, Genitiv, Plural, ohne Artikel (-er)"
+    difficulty_weight: 3.0
+    parent: ADJ.STRONG
+    prerequisites: [ADJ.GEN.PL.WEAK]
+    attrs: {word_class: adj, decl: strong, case: gen, gn: pl}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ADJ.DAT.PL.STRONG, ADJ.AKK.PL.STRONG, ADJ.GEN.PL.WEAK]
+  - code: PRON.PERS.NOM.SG
+    rule: PRON.PERS.NOM
+    cefr: A1
+    title_de: "Personalpronomen, Nominativ: ich, du, er, sie, es"
+    difficulty_weight: 1.0
+    parent: PRON.PERS.NOM
+    prerequisites: []
+    attrs: {word_class: pron, pron_type: personal, case: nom, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3sg_n"]}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [PRON.PERS.AKK.1SG, PRON.PERS.NOM.PL]
+  - code: PRON.PERS.NOM.PL
+    rule: PRON.PERS.NOM
+    cefr: A1
+    title_de: "Personalpronomen, Nominativ: wir, ihr, sie, Sie"
+    difficulty_weight: 1.0
+    parent: PRON.PERS.NOM
+    prerequisites: []
+    attrs: {word_class: pron, pron_type: personal, case: nom, person: ["1pl", "2pl", "3pl", formal]}
+    triggers: ["construction:subjekt", "verb:sein", "verb:werden", "verb:bleiben"]
+    confusions: [PRON.PERS.NOM.SG, PRON.PERS.AKK.1PL]
+  - code: PRON.PERS.AKK.1SG
+    rule: PRON.PERS.AKK
+    cefr: A1
+    title_de: "Personalpronomen, Akkusativ, ich (mich)"
+    difficulty_weight: 1.05
+    parent: PRON.PERS.AKK
+    prerequisites: [PRON.PERS.NOM.SG]
+    attrs: {word_class: pron, pron_type: personal, case: akk, person: "1sg"}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [PRON.PERS.DAT.1SG, PRON.PERS.NOM.SG]
+  - code: PRON.PERS.DAT.1SG
+    rule: PRON.PERS.DAT
+    cefr: A1
+    title_de: "Personalpronomen, Dativ, ich (mir)"
+    difficulty_weight: 1.15
+    parent: PRON.PERS.DAT
+    prerequisites: [PRON.PERS.AKK.1SG]
+    attrs: {word_class: pron, pron_type: personal, case: dat, person: "1sg"}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [PRON.PERS.AKK.1SG, PRON.PERS.NOM.SG]
+  - code: PRON.PERS.AKK.2SG
+    rule: PRON.PERS.AKK
+    cefr: A1
+    title_de: "Personalpronomen, Akkusativ, du (dich)"
+    difficulty_weight: 1.05
+    parent: PRON.PERS.AKK
+    prerequisites: [PRON.PERS.NOM.SG]
+    attrs: {word_class: pron, pron_type: personal, case: akk, person: "2sg"}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [PRON.PERS.DAT.2SG, PRON.PERS.NOM.SG]
+  - code: PRON.PERS.DAT.2SG
+    rule: PRON.PERS.DAT
+    cefr: A1
+    title_de: "Personalpronomen, Dativ, du (dir)"
+    difficulty_weight: 1.15
+    parent: PRON.PERS.DAT
+    prerequisites: [PRON.PERS.AKK.2SG]
+    attrs: {word_class: pron, pron_type: personal, case: dat, person: "2sg"}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [PRON.PERS.AKK.2SG, PRON.PERS.NOM.SG]
+  - code: PRON.PERS.AKK.3SG_M
+    rule: PRON.PERS.AKK
+    cefr: A1
+    title_de: "Personalpronomen, Akkusativ, er (ihn)"
+    difficulty_weight: 1.05
+    parent: PRON.PERS.AKK
+    prerequisites: [PRON.PERS.NOM.SG]
+    attrs: {word_class: pron, pron_type: personal, case: akk, person: "3sg_m"}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [PRON.PERS.DAT.3SG_M, PRON.PERS.NOM.SG]
+  - code: PRON.PERS.DAT.3SG_M
+    rule: PRON.PERS.DAT
+    cefr: A2
+    title_de: "Personalpronomen, Dativ, er (ihm)"
+    difficulty_weight: 1.45
+    parent: PRON.PERS.DAT
+    prerequisites: [PRON.PERS.AKK.3SG_M]
+    attrs: {word_class: pron, pron_type: personal, case: dat, person: "3sg_m"}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [PRON.PERS.AKK.3SG_M, PRON.PERS.NOM.SG]
+  - code: PRON.PERS.AKK.3SG_F
+    rule: PRON.PERS.AKK
+    cefr: A1
+    title_de: "Personalpronomen, Akkusativ, sie (Singular) (sie)"
+    difficulty_weight: 1.05
+    parent: PRON.PERS.AKK
+    prerequisites: [PRON.PERS.NOM.SG]
+    attrs: {word_class: pron, pron_type: personal, case: akk, person: "3sg_f"}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [PRON.PERS.DAT.3SG_F, PRON.PERS.NOM.SG]
+  - code: PRON.PERS.DAT.3SG_F
+    rule: PRON.PERS.DAT
+    cefr: A2
+    title_de: "Personalpronomen, Dativ, sie (Singular) (ihr)"
+    difficulty_weight: 1.45
+    parent: PRON.PERS.DAT
+    prerequisites: [PRON.PERS.AKK.3SG_F]
+    attrs: {word_class: pron, pron_type: personal, case: dat, person: "3sg_f"}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [PRON.PERS.AKK.3SG_F, PRON.PERS.NOM.SG]
+  - code: PRON.PERS.AKK.3SG_N
+    rule: PRON.PERS.AKK
+    cefr: A1
+    title_de: "Personalpronomen, Akkusativ, es (es)"
+    difficulty_weight: 1.05
+    parent: PRON.PERS.AKK
+    prerequisites: [PRON.PERS.NOM.SG]
+    attrs: {word_class: pron, pron_type: personal, case: akk, person: "3sg_n"}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [PRON.PERS.DAT.3SG_N, PRON.PERS.NOM.SG]
+  - code: PRON.PERS.DAT.3SG_N
+    rule: PRON.PERS.DAT
+    cefr: A2
+    title_de: "Personalpronomen, Dativ, es (ihm)"
+    difficulty_weight: 1.45
+    parent: PRON.PERS.DAT
+    prerequisites: [PRON.PERS.AKK.3SG_N]
+    attrs: {word_class: pron, pron_type: personal, case: dat, person: "3sg_n"}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [PRON.PERS.AKK.3SG_N, PRON.PERS.NOM.SG]
+  - code: PRON.PERS.AKK.1PL
+    rule: PRON.PERS.AKK
+    cefr: A1
+    title_de: "Personalpronomen, Akkusativ, wir (uns)"
+    difficulty_weight: 1.05
+    parent: PRON.PERS.AKK
+    prerequisites: [PRON.PERS.NOM.PL]
+    attrs: {word_class: pron, pron_type: personal, case: akk, person: "1pl"}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [PRON.PERS.DAT.1PL, PRON.PERS.NOM.PL]
+  - code: PRON.PERS.DAT.1PL
+    rule: PRON.PERS.DAT
+    cefr: A2
+    title_de: "Personalpronomen, Dativ, wir (uns)"
+    difficulty_weight: 1.45
+    parent: PRON.PERS.DAT
+    prerequisites: [PRON.PERS.AKK.1PL]
+    attrs: {word_class: pron, pron_type: personal, case: dat, person: "1pl"}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [PRON.PERS.AKK.1PL, PRON.PERS.NOM.PL]
+  - code: PRON.PERS.AKK.2PL
+    rule: PRON.PERS.AKK
+    cefr: A2
+    title_de: "Personalpronomen, Akkusativ, ihr (euch)"
+    difficulty_weight: 1.35
+    parent: PRON.PERS.AKK
+    prerequisites: [PRON.PERS.NOM.PL]
+    attrs: {word_class: pron, pron_type: personal, case: akk, person: "2pl"}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [PRON.PERS.DAT.2PL, PRON.PERS.NOM.PL]
+  - code: PRON.PERS.DAT.2PL
+    rule: PRON.PERS.DAT
+    cefr: A2
+    title_de: "Personalpronomen, Dativ, ihr (euch)"
+    difficulty_weight: 1.45
+    parent: PRON.PERS.DAT
+    prerequisites: [PRON.PERS.AKK.2PL]
+    attrs: {word_class: pron, pron_type: personal, case: dat, person: "2pl"}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [PRON.PERS.AKK.2PL, PRON.PERS.NOM.PL]
+  - code: PRON.PERS.AKK.3PL
+    rule: PRON.PERS.AKK
+    cefr: A2
+    title_de: "Personalpronomen, Akkusativ, sie (Plural) (sie)"
+    difficulty_weight: 1.35
+    parent: PRON.PERS.AKK
+    prerequisites: [PRON.PERS.NOM.PL]
+    attrs: {word_class: pron, pron_type: personal, case: akk, person: "3pl"}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [PRON.PERS.DAT.3PL, PRON.PERS.NOM.PL]
+  - code: PRON.PERS.DAT.3PL
+    rule: PRON.PERS.DAT
+    cefr: A2
+    title_de: "Personalpronomen, Dativ, sie (Plural) (ihnen)"
+    difficulty_weight: 1.45
+    parent: PRON.PERS.DAT
+    prerequisites: [PRON.PERS.AKK.3PL]
+    attrs: {word_class: pron, pron_type: personal, case: dat, person: "3pl"}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [PRON.PERS.AKK.3PL, PRON.PERS.NOM.PL]
+  - code: PRON.PERS.AKK.FORMAL
+    rule: PRON.PERS.AKK
+    cefr: A2
+    title_de: "Personalpronomen, Akkusativ, Sie (höflich) (Sie)"
+    difficulty_weight: 1.35
+    parent: PRON.PERS.AKK
+    prerequisites: [PRON.PERS.NOM.PL]
+    attrs: {word_class: pron, pron_type: personal, case: akk, person: formal}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [PRON.PERS.DAT.FORMAL, PRON.PERS.NOM.PL]
+  - code: PRON.PERS.DAT.FORMAL
+    rule: PRON.PERS.DAT
+    cefr: A2
+    title_de: "Personalpronomen, Dativ, Sie (höflich) (Ihnen)"
+    difficulty_weight: 1.45
+    parent: PRON.PERS.DAT
+    prerequisites: [PRON.PERS.AKK.FORMAL]
+    attrs: {word_class: pron, pron_type: personal, case: dat, person: formal}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [PRON.PERS.AKK.FORMAL, PRON.PERS.NOM.PL]
+  - code: PRON.PERS.GEN.ALL
+    rule: PRON.PERS.GEN
+    cefr: C1
+    title_de: "Personalpronomen, Genitiv: meiner, deiner, seiner, ihrer, unser, euer, Ihrer"
+    difficulty_weight: 2.9
+    parent: PRON.PERS.GEN
+    prerequisites: [PRON.PERS.DAT.3SG_M]
+    attrs: {word_class: pron, pron_type: personal, case: gen}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [PRON.PERS.DAT.3SG_M, PRON.PERS.AKK.3SG_M]
+  - code: PRON.REFL.AKK.1SG
+    rule: PRON.REFL.AKK
+    cefr: A2
+    title_de: "Reflexivpronomen, Akkusativ, ich (mich)"
+    difficulty_weight: 1.35
+    parent: PRON.REFL.AKK
+    prerequisites: [PRON.PERS.AKK.1SG]
+    attrs: {word_class: pron, pron_type: reflexive, case: akk, person: "1sg"}
+    triggers: ["verb:sich_freuen", "verb:sich_beeilen", "verb:sich_treffen", "verb:sich_entscheiden"]
+    confusions: [PRON.REFL.DAT.1SG, PRON.PERS.AKK.1SG]
+  - code: PRON.REFL.DAT.1SG
+    rule: PRON.REFL.DAT
+    cefr: B1
+    title_de: "Reflexivpronomen, Dativ, ich (mir)"
+    difficulty_weight: 1.9
+    parent: PRON.REFL.DAT
+    prerequisites: [PRON.REFL.AKK.1SG, PRON.PERS.DAT.1SG]
+    attrs: {word_class: pron, pron_type: reflexive, case: dat, person: "1sg"}
+    triggers: ["verb:sich_merken", "verb:sich_kaufen", "verb:sich_überlegen", "verb:sich_ansehen"]
+    confusions: [PRON.REFL.AKK.1SG, PRON.PERS.DAT.1SG]
+  - code: PRON.REFL.AKK.2SG
+    rule: PRON.REFL.AKK
+    cefr: A2
+    title_de: "Reflexivpronomen, Akkusativ, du (dich)"
+    difficulty_weight: 1.35
+    parent: PRON.REFL.AKK
+    prerequisites: [PRON.PERS.AKK.2SG]
+    attrs: {word_class: pron, pron_type: reflexive, case: akk, person: "2sg"}
+    triggers: ["verb:sich_freuen", "verb:sich_beeilen", "verb:sich_treffen", "verb:sich_entscheiden"]
+    confusions: [PRON.REFL.DAT.2SG, PRON.PERS.AKK.2SG]
+  - code: PRON.REFL.DAT.2SG
+    rule: PRON.REFL.DAT
+    cefr: B1
+    title_de: "Reflexivpronomen, Dativ, du (dir)"
+    difficulty_weight: 1.9
+    parent: PRON.REFL.DAT
+    prerequisites: [PRON.REFL.AKK.2SG, PRON.PERS.DAT.2SG]
+    attrs: {word_class: pron, pron_type: reflexive, case: dat, person: "2sg"}
+    triggers: ["verb:sich_merken", "verb:sich_kaufen", "verb:sich_überlegen", "verb:sich_ansehen"]
+    confusions: [PRON.REFL.AKK.2SG, PRON.PERS.DAT.2SG]
+  - code: PRON.REFL.AKK.3
+    rule: PRON.REFL.AKK
+    cefr: A2
+    title_de: "Reflexivpronomen, Akkusativ, er/sie/es/sie/Sie (sich)"
+    difficulty_weight: 1.35
+    parent: PRON.REFL.AKK
+    prerequisites: [PRON.PERS.AKK.3SG_M]
+    attrs: {word_class: pron, pron_type: reflexive, case: akk, person: ["3sg_m", "3sg_f", "3sg_n", "3pl", formal]}
+    triggers: ["verb:sich_freuen", "verb:sich_beeilen", "verb:sich_treffen", "verb:sich_entscheiden"]
+    confusions: [PRON.REFL.DAT.3, PRON.PERS.AKK.3SG_M]
+  - code: PRON.REFL.DAT.3
+    rule: PRON.REFL.DAT
+    cefr: B1
+    title_de: "Reflexivpronomen, Dativ, er/sie/es/sie/Sie (sich)"
+    difficulty_weight: 1.9
+    parent: PRON.REFL.DAT
+    prerequisites: [PRON.REFL.AKK.3, PRON.PERS.DAT.3SG_M]
+    attrs: {word_class: pron, pron_type: reflexive, case: dat, person: ["3sg_m", "3sg_f", "3sg_n", "3pl", formal]}
+    triggers: ["verb:sich_merken", "verb:sich_kaufen", "verb:sich_überlegen", "verb:sich_ansehen"]
+    confusions: [PRON.REFL.AKK.3, PRON.PERS.DAT.3SG_M]
+  - code: PRON.REFL.AKK.1PL
+    rule: PRON.REFL.AKK
+    cefr: A2
+    title_de: "Reflexivpronomen, Akkusativ, wir (uns)"
+    difficulty_weight: 1.35
+    parent: PRON.REFL.AKK
+    prerequisites: [PRON.PERS.AKK.1PL]
+    attrs: {word_class: pron, pron_type: reflexive, case: akk, person: "1pl"}
+    triggers: ["verb:sich_freuen", "verb:sich_beeilen", "verb:sich_treffen", "verb:sich_entscheiden"]
+    confusions: [PRON.REFL.DAT.1PL, PRON.PERS.AKK.1PL]
+  - code: PRON.REFL.DAT.1PL
+    rule: PRON.REFL.DAT
+    cefr: B1
+    title_de: "Reflexivpronomen, Dativ, wir (uns)"
+    difficulty_weight: 1.9
+    parent: PRON.REFL.DAT
+    prerequisites: [PRON.REFL.AKK.1PL, PRON.PERS.DAT.1PL]
+    attrs: {word_class: pron, pron_type: reflexive, case: dat, person: "1pl"}
+    triggers: ["verb:sich_merken", "verb:sich_kaufen", "verb:sich_überlegen", "verb:sich_ansehen"]
+    confusions: [PRON.REFL.AKK.1PL, PRON.PERS.DAT.1PL]
+  - code: PRON.REFL.AKK.2PL
+    rule: PRON.REFL.AKK
+    cefr: A2
+    title_de: "Reflexivpronomen, Akkusativ, ihr (euch)"
+    difficulty_weight: 1.35
+    parent: PRON.REFL.AKK
+    prerequisites: [PRON.PERS.AKK.2PL]
+    attrs: {word_class: pron, pron_type: reflexive, case: akk, person: "2pl"}
+    triggers: ["verb:sich_freuen", "verb:sich_beeilen", "verb:sich_treffen", "verb:sich_entscheiden"]
+    confusions: [PRON.REFL.DAT.2PL, PRON.PERS.AKK.2PL]
+  - code: PRON.REFL.DAT.2PL
+    rule: PRON.REFL.DAT
+    cefr: B1
+    title_de: "Reflexivpronomen, Dativ, ihr (euch)"
+    difficulty_weight: 1.9
+    parent: PRON.REFL.DAT
+    prerequisites: [PRON.REFL.AKK.2PL, PRON.PERS.DAT.2PL]
+    attrs: {word_class: pron, pron_type: reflexive, case: dat, person: "2pl"}
+    triggers: ["verb:sich_merken", "verb:sich_kaufen", "verb:sich_überlegen", "verb:sich_ansehen"]
+    confusions: [PRON.REFL.AKK.2PL, PRON.PERS.DAT.2PL]
+  - code: PRON.REL.NOM.M
+    rule: PRON.REL
+    cefr: B1
+    title_de: "Relativpronomen, Nominativ, maskulin (der)"
+    difficulty_weight: 1.8
+    parent: PRON.REL
+    prerequisites: [ART.NOM.M.DEF]
+    attrs: {word_class: pron, pron_type: relative, case: nom, gn: m}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.AKK.M, PRON.REL.DAT.M, PRON.REL.NOM.N]
+  - code: PRON.REL.NOM.F
+    rule: PRON.REL
+    cefr: B1
+    title_de: "Relativpronomen, Nominativ, feminin (die)"
+    difficulty_weight: 1.8
+    parent: PRON.REL
+    prerequisites: [ART.NOM.F.DEF]
+    attrs: {word_class: pron, pron_type: relative, case: nom, gn: f}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.AKK.F, PRON.REL.DAT.F, PRON.REL.NOM.PL]
+  - code: PRON.REL.NOM.N
+    rule: PRON.REL
+    cefr: B1
+    title_de: "Relativpronomen, Nominativ, neutral (das)"
+    difficulty_weight: 1.8
+    parent: PRON.REL
+    prerequisites: [ART.NOM.N.DEF]
+    attrs: {word_class: pron, pron_type: relative, case: nom, gn: "n"}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.AKK.N, PRON.REL.DAT.N, PRON.REL.NOM.M]
+  - code: PRON.REL.NOM.PL
+    rule: PRON.REL
+    cefr: B1
+    title_de: "Relativpronomen, Nominativ, Plural (die)"
+    difficulty_weight: 1.8
+    parent: PRON.REL
+    prerequisites: [ART.NOM.PL.DEF]
+    attrs: {word_class: pron, pron_type: relative, case: nom, gn: pl}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.AKK.PL, PRON.REL.DAT.PL, PRON.REL.NOM.F]
+  - code: PRON.REL.AKK.M
+    rule: PRON.REL
+    cefr: B1
+    title_de: "Relativpronomen, Akkusativ, maskulin (den)"
+    difficulty_weight: 1.85
+    parent: PRON.REL
+    prerequisites: [ART.AKK.M.DEF, PRON.REL.NOM.M]
+    attrs: {word_class: pron, pron_type: relative, case: akk, gn: m}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.DAT.M, PRON.REL.NOM.M, PRON.REL.AKK.N]
+  - code: PRON.REL.AKK.F
+    rule: PRON.REL
+    cefr: B1
+    title_de: "Relativpronomen, Akkusativ, feminin (die)"
+    difficulty_weight: 1.85
+    parent: PRON.REL
+    prerequisites: [ART.AKK.F.DEF, PRON.REL.NOM.F]
+    attrs: {word_class: pron, pron_type: relative, case: akk, gn: f}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.DAT.F, PRON.REL.NOM.F, PRON.REL.AKK.PL]
+  - code: PRON.REL.AKK.N
+    rule: PRON.REL
+    cefr: B1
+    title_de: "Relativpronomen, Akkusativ, neutral (das)"
+    difficulty_weight: 1.85
+    parent: PRON.REL
+    prerequisites: [ART.AKK.N.DEF, PRON.REL.NOM.N]
+    attrs: {word_class: pron, pron_type: relative, case: akk, gn: "n"}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.DAT.N, PRON.REL.NOM.N, PRON.REL.AKK.M]
+  - code: PRON.REL.AKK.PL
+    rule: PRON.REL
+    cefr: B1
+    title_de: "Relativpronomen, Akkusativ, Plural (die)"
+    difficulty_weight: 1.85
+    parent: PRON.REL
+    prerequisites: [ART.AKK.PL.DEF, PRON.REL.NOM.PL]
+    attrs: {word_class: pron, pron_type: relative, case: akk, gn: pl}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.DAT.PL, PRON.REL.NOM.PL, PRON.REL.AKK.F]
+  - code: PRON.REL.DAT.M
+    rule: PRON.REL
+    cefr: B1
+    title_de: "Relativpronomen, Dativ, maskulin (dem)"
+    difficulty_weight: 2.0
+    parent: PRON.REL
+    prerequisites: [ART.DAT.M.DEF, PRON.REL.NOM.M]
+    attrs: {word_class: pron, pron_type: relative, case: dat, gn: m}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.AKK.M, PRON.REL.GEN.M, PRON.REL.DAT.N]
+  - code: PRON.REL.DAT.F
+    rule: PRON.REL
+    cefr: B1
+    title_de: "Relativpronomen, Dativ, feminin (der)"
+    difficulty_weight: 2.0
+    parent: PRON.REL
+    prerequisites: [ART.DAT.F.DEF, PRON.REL.NOM.F]
+    attrs: {word_class: pron, pron_type: relative, case: dat, gn: f}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.AKK.F, PRON.REL.GEN.F, PRON.REL.DAT.PL]
+  - code: PRON.REL.DAT.N
+    rule: PRON.REL
+    cefr: B1
+    title_de: "Relativpronomen, Dativ, neutral (dem)"
+    difficulty_weight: 2.0
+    parent: PRON.REL
+    prerequisites: [ART.DAT.N.DEF, PRON.REL.NOM.N]
+    attrs: {word_class: pron, pron_type: relative, case: dat, gn: "n"}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.AKK.N, PRON.REL.GEN.N, PRON.REL.DAT.M]
+  - code: PRON.REL.DAT.PL
+    rule: PRON.REL
+    cefr: B2
+    title_de: "Relativpronomen, Dativ, Plural (denen)"
+    difficulty_weight: 2.4
+    parent: PRON.REL
+    prerequisites: [ART.DAT.PL.DEF, PRON.REL.NOM.PL]
+    attrs: {word_class: pron, pron_type: relative, case: dat, gn: pl}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.AKK.PL, PRON.REL.GEN.PL, PRON.REL.DAT.F]
+  - code: PRON.REL.GEN.M
+    rule: PRON.REL
+    cefr: B2
+    title_de: "Relativpronomen, Genitiv, maskulin (dessen)"
+    difficulty_weight: 2.55
+    parent: PRON.REL
+    prerequisites: [ART.GEN.M.DEF, PRON.REL.NOM.M]
+    attrs: {word_class: pron, pron_type: relative, case: gen, gn: m}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.DAT.M, PRON.REL.AKK.M, PRON.REL.GEN.N]
+  - code: PRON.REL.GEN.F
+    rule: PRON.REL
+    cefr: B2
+    title_de: "Relativpronomen, Genitiv, feminin (deren)"
+    difficulty_weight: 2.55
+    parent: PRON.REL
+    prerequisites: [ART.GEN.F.DEF, PRON.REL.NOM.F]
+    attrs: {word_class: pron, pron_type: relative, case: gen, gn: f}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.DAT.F, PRON.REL.AKK.F, PRON.REL.GEN.PL]
+  - code: PRON.REL.GEN.N
+    rule: PRON.REL
+    cefr: B2
+    title_de: "Relativpronomen, Genitiv, neutral (dessen)"
+    difficulty_weight: 2.55
+    parent: PRON.REL
+    prerequisites: [ART.GEN.N.DEF, PRON.REL.NOM.N]
+    attrs: {word_class: pron, pron_type: relative, case: gen, gn: "n"}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.DAT.N, PRON.REL.AKK.N, PRON.REL.GEN.M]
+  - code: PRON.REL.GEN.PL
+    rule: PRON.REL
+    cefr: B2
+    title_de: "Relativpronomen, Genitiv, Plural (deren)"
+    difficulty_weight: 2.55
+    parent: PRON.REL
+    prerequisites: [ART.GEN.PL.DEF, PRON.REL.NOM.PL]
+    attrs: {word_class: pron, pron_type: relative, case: gen, gn: pl}
+    triggers: ["construction:relativsatz"]
+    confusions: [PRON.REL.DAT.PL, PRON.REL.AKK.PL, PRON.REL.GEN.F]
+  - code: PRON.POSS.NOM
+    rule: PRON.POSS
+    cefr: B1
+    title_de: "Possessivpronomen allein stehend, Nominativ (z. B. meiner)"
+    difficulty_weight: 1.8
+    parent: PRON.POSS
+    prerequisites: [ART.NOM.M.EIN]
+    attrs: {word_class: pron, pron_type: possessive, case: nom}
+    triggers: ["construction:possessivpronomen"]
+    confusions: [PRON.POSS.AKK, PRON.POSS.DAT]
+  - code: PRON.POSS.AKK
+    rule: PRON.POSS
+    cefr: B1
+    title_de: "Possessivpronomen allein stehend, Akkusativ (z. B. meinen)"
+    difficulty_weight: 1.85
+    parent: PRON.POSS
+    prerequisites: [ART.AKK.M.EIN]
+    attrs: {word_class: pron, pron_type: possessive, case: akk}
+    triggers: ["construction:possessivpronomen"]
+    confusions: [PRON.POSS.DAT, PRON.POSS.NOM]
+  - code: PRON.POSS.DAT
+    rule: PRON.POSS
+    cefr: B2
+    title_de: "Possessivpronomen allein stehend, Dativ (Genitiv ist ungebräuchlich und wird nicht geübt) (z. B. meinem)"
+    difficulty_weight: 2.4
+    parent: PRON.POSS
+    prerequisites: [ART.DAT.M.EIN]
+    attrs: {word_class: pron, pron_type: possessive, case: [dat, gen]}
+    triggers: ["construction:possessivpronomen"]
+    confusions: [PRON.POSS.AKK]
+  - code: PRON.DEM.NOM
+    rule: PRON.DEM
+    cefr: B1
+    title_de: "Demonstrativpronomen allein stehend, Nominativ (z. B. der)"
+    difficulty_weight: 1.8
+    parent: PRON.DEM
+    prerequisites: [ART.NOM.M.DEF]
+    attrs: {word_class: pron, pron_type: demonstrative, case: nom}
+    triggers: ["construction:demonstrativ"]
+    confusions: [PRON.DEM.AKK, PRON.DEM.DAT]
+  - code: PRON.DEM.AKK
+    rule: PRON.DEM
+    cefr: B1
+    title_de: "Demonstrativpronomen allein stehend, Akkusativ (z. B. den)"
+    difficulty_weight: 1.85
+    parent: PRON.DEM
+    prerequisites: [ART.AKK.M.DEF]
+    attrs: {word_class: pron, pron_type: demonstrative, case: akk}
+    triggers: ["construction:demonstrativ"]
+    confusions: [PRON.DEM.DAT, PRON.DEM.NOM]
+  - code: PRON.DEM.DAT
+    rule: PRON.DEM
+    cefr: B2
+    title_de: "Demonstrativpronomen allein stehend, Dativ (z. B. dem)"
+    difficulty_weight: 2.4
+    parent: PRON.DEM
+    prerequisites: [ART.DAT.M.DEF]
+    attrs: {word_class: pron, pron_type: demonstrative, case: dat}
+    triggers: ["construction:demonstrativ"]
+    confusions: [PRON.DEM.AKK, PRON.DEM.GEN]
+  - code: PRON.DEM.GEN
+    rule: PRON.DEM
+    cefr: C1
+    title_de: "Demonstrativpronomen allein stehend, Genitiv (z. B. dessen)"
+    difficulty_weight: 3.0
+    parent: PRON.DEM
+    prerequisites: [ART.GEN.M.DEF]
+    attrs: {word_class: pron, pron_type: demonstrative, case: gen}
+    triggers: ["construction:demonstrativ"]
+    confusions: [PRON.DEM.DAT, PRON.DEM.AKK]
+  - code: NOUN.PL.E
+    rule: NOUN.PL
+    cefr: A1
+    title_de: "Plural auf -e (Tag, Tage)"
+    difficulty_weight: 1.0
+    parent: NOUN.PL
+    prerequisites: []
+    attrs: {word_class: noun, phenomenon: plural_formation, plural_class: e}
+    triggers: [any]
+    confusions: [NOUN.PL.UMLAUT_E, NOUN.PL.EN]
+  - code: NOUN.PL.UMLAUT_E
+    rule: NOUN.PL
+    cefr: A1
+    title_de: "Plural mit Umlaut und -e (Stadt, Städte)"
+    difficulty_weight: 1.1
+    parent: NOUN.PL
+    prerequisites: []
+    attrs: {word_class: noun, phenomenon: plural_formation, plural_class: umlaut_e}
+    triggers: [any]
+    confusions: [NOUN.PL.E, NOUN.PL.UMLAUT_ER]
+  - code: NOUN.PL.ER
+    rule: NOUN.PL
+    cefr: A1
+    title_de: "Plural auf -er (Kind, Kinder)"
+    difficulty_weight: 1.0
+    parent: NOUN.PL
+    prerequisites: []
+    attrs: {word_class: noun, phenomenon: plural_formation, plural_class: er}
+    triggers: [any]
+    confusions: [NOUN.PL.UMLAUT_ER, NOUN.PL.E]
+  - code: NOUN.PL.UMLAUT_ER
+    rule: NOUN.PL
+    cefr: A1
+    title_de: "Plural mit Umlaut und -er (Haus, Häuser)"
+    difficulty_weight: 1.1
+    parent: NOUN.PL
+    prerequisites: []
+    attrs: {word_class: noun, phenomenon: plural_formation, plural_class: umlaut_er}
+    triggers: [any]
+    confusions: [NOUN.PL.ER, NOUN.PL.UMLAUT_E]
+  - code: NOUN.PL.N
+    rule: NOUN.PL
+    cefr: A1
+    title_de: "Plural auf -n (Lampe, Lampen)"
+    difficulty_weight: 1.0
+    parent: NOUN.PL
+    prerequisites: []
+    attrs: {word_class: noun, phenomenon: plural_formation, plural_class: "n"}
+    triggers: [any]
+    confusions: [NOUN.PL.EN, NOUN.PL.NEN]
+  - code: NOUN.PL.EN
+    rule: NOUN.PL
+    cefr: A1
+    title_de: "Plural auf -en (Frau, Frauen)"
+    difficulty_weight: 1.0
+    parent: NOUN.PL
+    prerequisites: []
+    attrs: {word_class: noun, phenomenon: plural_formation, plural_class: en}
+    triggers: [any]
+    confusions: [NOUN.PL.N, NOUN.PL.E]
+  - code: NOUN.PL.NEN
+    rule: NOUN.PL
+    cefr: A1
+    title_de: "Plural auf -nen bei Wörtern auf -in (Kollegin, Kolleginnen)"
+    difficulty_weight: 1.0
+    parent: NOUN.PL
+    prerequisites: []
+    attrs: {word_class: noun, phenomenon: plural_formation, plural_class: nen}
+    triggers: [any]
+    confusions: [NOUN.PL.EN, NOUN.PL.N]
+  - code: NOUN.PL.S
+    rule: NOUN.PL
+    cefr: A1
+    title_de: "Plural auf -s (Auto, Autos)"
+    difficulty_weight: 1.0
+    parent: NOUN.PL
+    prerequisites: []
+    attrs: {word_class: noun, phenomenon: plural_formation, plural_class: s}
+    triggers: [any]
+    confusions: [NOUN.PL.ZERO, NOUN.PL.E]
+  - code: NOUN.PL.ZERO
+    rule: NOUN.PL
+    cefr: A1
+    title_de: "Plural ohne Endung (Lehrer, Lehrer)"
+    difficulty_weight: 1.0
+    parent: NOUN.PL
+    prerequisites: []
+    attrs: {word_class: noun, phenomenon: plural_formation, plural_class: zero}
+    triggers: [any]
+    confusions: [NOUN.PL.UMLAUT, NOUN.PL.N]
+  - code: NOUN.PL.UMLAUT
+    rule: NOUN.PL
+    cefr: A1
+    title_de: "Plural nur mit Umlaut (Mutter, Mütter)"
+    difficulty_weight: 1.1
+    parent: NOUN.PL
+    prerequisites: []
+    attrs: {word_class: noun, phenomenon: plural_formation, plural_class: umlaut}
+    triggers: [any]
+    confusions: [NOUN.PL.ZERO, NOUN.PL.UMLAUT_E]
+  - code: NOUN.PL.IRREGULAR
+    rule: NOUN.PL
+    cefr: A2
+    title_de: "Besondere Pluralformen (Thema, Themen; Museum, Museen)"
+    difficulty_weight: 1.4
+    parent: NOUN.PL
+    prerequisites: []
+    attrs: {word_class: noun, phenomenon: plural_formation, plural_class: irregular}
+    triggers: [any]
+    confusions: [NOUN.PL.EN, NOUN.PL.S]
+  - code: NOUN.DATPL.N
+    rule: NOUN.DATPL
+    cefr: A2
+    title_de: "Dativ Plural: Nomen bekommt -n (mit den Kindern)"
+    difficulty_weight: 1.45
+    parent: NOUN.DATPL
+    prerequisites: [ART.DAT.PL.DEF]
+    attrs: {word_class: noun, phenomenon: dat_pl_n}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [ART.DAT.PL.DEF]
+  - code: NOUN.GEN.SG.S
+    rule: NOUN.GEN
+    cefr: B1
+    title_de: "Genitiv Singular: maskulin und neutral auf -s oder -es (des Tages, des Büros)"
+    difficulty_weight: 1.9
+    parent: NOUN.GEN
+    prerequisites: [ART.GEN.M.DEF]
+    attrs: {word_class: noun, phenomenon: gen_sg_s}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [ART.GEN.M.DEF]
+  - code: NOUN.NDECL.AKK
+    rule: NOUN.NDECL
+    cefr: B1
+    title_de: "n-Deklination, Akkusativ (den Kunden)"
+    difficulty_weight: 1.9
+    parent: NOUN.NDECL
+    prerequisites: [ART.AKK.M.DEF]
+    attrs: {word_class: noun, phenomenon: n_declension, case: akk}
+    triggers: ["verb:haben", "verb:brauchen", "verb:suchen", "prep:für", "prep:ohne", "prep:durch"]
+    confusions: [NOUN.NDECL.DAT, ART.AKK.M.DEF]
+  - code: NOUN.NDECL.DAT
+    rule: NOUN.NDECL
+    cefr: B1
+    title_de: "n-Deklination, Dativ (dem Kunden)"
+    difficulty_weight: 1.95
+    parent: NOUN.NDECL
+    prerequisites: [ART.DAT.M.DEF, NOUN.NDECL.AKK]
+    attrs: {word_class: noun, phenomenon: n_declension, case: dat}
+    triggers: ["verb:helfen", "verb:geben", "verb:danken", "prep:mit", "prep:bei", "prep:nach"]
+    confusions: [NOUN.NDECL.AKK, ART.DAT.M.DEF]
+  - code: NOUN.NDECL.GEN
+    rule: NOUN.NDECL
+    cefr: B2
+    title_de: "n-Deklination, Genitiv (des Kunden)"
+    difficulty_weight: 2.45
+    parent: NOUN.NDECL
+    prerequisites: [ART.GEN.M.DEF, NOUN.NDECL.DAT]
+    attrs: {word_class: noun, phenomenon: n_declension, case: gen}
+    triggers: ["prep:wegen", "prep:trotz", "prep:während", "prep:statt", "verb:gedenken"]
+    confusions: [NOUN.NDECL.DAT, NOUN.GEN.SG.S]
+  - code: VERB.WERDEN.PRAES
+    rule: VERB.WERDEN
+    cefr: A2
+    title_de: "werden im Präsens (ich werde, er wird, wir werden)"
+    difficulty_weight: 1.3
+    parent: VERB.WERDEN
+    prerequisites: []
+    attrs: {word_class: verb, verb_form: praes}
+    triggers: ["construction:werden_praes"]
+    confusions: [VERB.WERDEN.PRAET, VERB.WERDEN.KONJ2]
+  - code: VERB.WERDEN.PRAET
+    rule: VERB.WERDEN
+    cefr: A2
+    title_de: "werden im Präteritum (ich wurde, wir wurden)"
+    difficulty_weight: 1.4
+    parent: VERB.WERDEN
+    prerequisites: [VERB.WERDEN.PRAES]
+    attrs: {word_class: verb, verb_form: praet}
+    triggers: ["construction:werden_praet"]
+    confusions: [VERB.WERDEN.KONJ2, VERB.WERDEN.PRAES]
+  - code: VERB.WERDEN.PART_VOLL
+    rule: VERB.WERDEN
+    cefr: A2
+    title_de: "Partizip „geworden“ (Er ist Arzt geworden)"
+    difficulty_weight: 1.4
+    parent: VERB.WERDEN
+    prerequisites: [VERB.WERDEN.PRAES]
+    attrs: {word_class: verb, verb_form: part_voll}
+    triggers: ["construction:werden_part_voll"]
+    confusions: [VERB.WERDEN.PART_PASSIV, VERB.WERDEN.PRAET]
+  - code: VERB.WERDEN.KONJ2
+    rule: VERB.WERDEN
+    cefr: B1
+    title_de: "werden im Konjunktiv II (ich würde, wir würden)"
+    difficulty_weight: 1.9
+    parent: VERB.WERDEN
+    prerequisites: [VERB.WERDEN.PRAET]
+    attrs: {word_class: verb, verb_form: konj2}
+    triggers: ["construction:werden_konj2"]
+    confusions: [VERB.WERDEN.PRAET, VERB.WERDEN.PRAES]
+  - code: VERB.WERDEN.PART_PASSIV
+    rule: VERB.WERDEN
+    cefr: B1
+    title_de: "Partizip „worden“ im Passiv (Das Haus ist gebaut worden)"
+    difficulty_weight: 1.9
+    parent: VERB.WERDEN
+    prerequisites: [VERB.WERDEN.PART_VOLL]
+    attrs: {word_class: verb, verb_form: part_passiv}
+    triggers: ["construction:werden_part_passiv"]
+    confusions: [VERB.WERDEN.PART_VOLL, VERB.WERDEN.PRAET]

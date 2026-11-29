@@ -1,0 +1,15 @@
+<% now = 2.days.ago %>
+<% { "g1" => ["guest_progress", "gi_1", "akk_1", true, 101], "g2" => ["guest_progress", "gi_2", "dat_1", true, 102], "g3" => ["guest_progress", "gi_3", "dat_2", false, 103],
+     "m1" => ["mara", "mi_1", "dat_1", true, 201], "m2" => ["mara", "mi_2", "dat_2", true, 202], "m3" => ["mara", "mi_3", "akk_1", true, 203], "m4" => ["mara", "mi_4", "dat_1", false, 204] }.each_with_index do |(label, (user, item, ex, ok, n)), i| %>
+<%= label %>:
+  public_id: att_<%= label.upcase.ljust(16, "0") %>
+  user: <%= user %>
+  session_item: <%= item %>
+  exercise: <%= ex %>
+  client_attempt_id: "00000000-0000-4000-8000-<%= n.to_s.rjust(12, "0") %>"
+  raw_answer: antwort
+  normalized_answer: antwort
+  verdict: <%= ok ? "correct" : "incorrect" %>
+  correct: <%= ok %>
+  answered_at: <%= (now + i.minutes).iso8601 %>
+<% end %>

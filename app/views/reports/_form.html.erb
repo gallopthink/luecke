@@ -1,0 +1,32 @@
+<%# The report form (sentence or name). screen: Ui::ReportScreen. %>
+<% s = screen %>
+<%= form_with url: reports_path, method: :post, html: { novalidate: true } do %>
+  <%= hidden_field_tag :kind, s.kind, id: nil %>
+  <%= hidden_field_tag(:item, s.item_id, id: nil) if s.kind == :sentence %>
+  <%= hidden_field_tag(:user_id, s.user_id, id: nil) if s.kind == :name %>
+  <% if s.error %>
+    <%= banner(:bad, role: "alert", id: "report-error", tabindex: -1) { content_tag(:p, s.error) } %>
+    <div class="mb-4"></div>
+  <% end %>
+  <fieldset class="choices">
+    <legend><%= s.kind == :name ? t("ui.report.name_problem") : t("ui.report.what_wrong") %></legend>
+    <% s.categories.each do |category| %>
+      <% label = t(s.kind == :name ? "ui.report.name_categories.#{category}" : "ui.report.categories.#{category}") %>
+      <div class="choice">
+        <input type="radio" id="category-<%= category %>" name="category" value="<%= category %>"<%= " checked" if s.category == category %>>
+        <label for="category-<%= category %>"><%= label %></label>
+      </div>
+    <% end %>
+  </fieldset>
+  <% if s.kind == :sentence %>
+    <div class="field" data-controller="counter" data-counter-max-value="500" data-counter-template-value="<%= t("ui.report.note_left", count: "%{count}") %>">
+      <label for="report-note"><%= t("ui.report.note_label") %> <span class="muted"><%= t("ui.report.note_optional") %></span></label>
+      <textarea id="report-note" name="note" maxlength="500" aria-describedby="report-note-count" data-counter-target="input" data-action="input->counter#update"><%= s.note %></textarea>
+      <p class="field__hint counter" id="report-note-count" data-counter-target="output"><%= t("ui.report.note_left", count: 500 - s.note.to_s.length) %></p>
+    </div>
+  <% end %>
+  <div class="stack">
+    <button class="btn btn--primary btn--block btn--lg" type="submit"><%= t("ui.report.send") %></button>
+    <%= link_to t("ui.report.cancel"), s.cancel_path, class: "btn btn--block", data: { action: "dialog#close" } %>
+  </div>
+<% end %>

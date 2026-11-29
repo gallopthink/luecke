@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regelkarte - Lücke Wireframe</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="wf-bar"><a href="index.html">&larr; Übersicht</a><span class="sp"></span><span>Wireframe, 360 px zuerst</span><button type="button" data-toggle-theme>Hell / Dunkel</button></div>
+<div class="wf-head"><h1>Regelkarte</h1><p>Eigene Seite pro Regelkontext, per URL erreichbar (AC-32), verlinkt aus Rückmeldung, Auswertung und Stärken-Karte. Route <code>GET /regeln/:slug</code>.</p></div>
+<div class="frames">
+<section class="frame"><h2>1. Regelkarte (Vollansicht)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="feedback-wrong.html" aria-label="Zurück">&larr; Zurück</a><h1 class="topbar__title">Regel</h1></header><main class="main" id="main"><p class="rulecard__tag">Dativ &middot; maskulin und neutral &middot; bestimmter Artikel &middot; A1</p>
+<h1>Dativ: maskulin und neutral</h1>
+<p>Der Dativ antwortet auf die Frage <b>Wem?</b></p>
+<p>Maskulin und neutral haben im Dativ den Artikel <b>dem</b>.</p>
+<table class="forms"><caption class="vh">Artikel im Dativ</caption><tr><th></th><th>Nominativ</th><th>Dativ</th></tr><tr><td>maskulin</td><td>der Mann</td><td><b>dem</b> Mann</td></tr><tr><td>neutral</td><td>das Kind</td><td><b>dem</b> Kind</td></tr><tr><td>feminin</td><td>die Frau</td><td><b>der</b> Frau</td></tr><tr><td>Plural</td><td>die Leute</td><td><b>den</b> Leuten</td></tr></table>
+<h2>Beispiele</h2><div class="example">Ich gebe <b>dem</b> Mann ein Buch.</div><div class="example">Wir helfen <b>dem</b> Kind.</div>
+<h2>Merke</h2><p>Nach <b>mit, bei, von, zu, aus, nach</b> steht immer der Dativ.</p>
+<p><a class="btn btn--primary btn--block btn--lg" href="exercise.html">Üben</a></p></main><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html" aria-current="page"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot">Aufbau: Kennzeichen (Regelkontext + Stufe), Titel, Regel in 1–2 Sätzen, Tabelle, ≥ 2 Beispiele, Merke. Alle Karten tragen <code>reviewed = true</code> (AC-32). Der Zurück-Link nutzt den Verlauf.</p></section>
+</div>
+<script>
+/* wireframe-only theme switch (the real app follows the OS and settings) */
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('wf-theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toggle-theme]');if(!b)return;
+var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wf-theme',n);}catch(e){}});})();
+</script>
+
+</body>
+</html>

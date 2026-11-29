@@ -1,0 +1,12 @@
+<% page_title t("ui.language_prompt.title") %>
+<% chrome(topbar: :brand, title: t("ui.language_prompt.title"), tab: :practice) %>
+
+<section class="lang-prompt" aria-labelledby="lang-h">
+  <h1 id="lang-h" tabindex="-1" data-controller="focus" data-autofocus><%= t("ui.language_prompt.title") %></h1>
+  <p class="muted"><%= t("ui.language_prompt.body") %></p>
+  <% Content::Glossary::LANGUAGES.each do |code, name| %>
+    <%= button_to name, rounds_path, params: { translation_language: code }, class: "btn btn--primary btn--block mt-3" %>
+  <% end %>
+  <%= button_to t("ui.language_prompt.none"), rounds_path, params: { translation_language: "no" }, class: "btn btn--block mt-3" %>
+  <p class="small muted mt-3"><%= t("ui.language_prompt.hint") %></p>
+</section>

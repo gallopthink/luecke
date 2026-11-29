@@ -1,0 +1,22 @@
+<%# One grammar topic of the mastery map. locals: topic, s (Ui::MasteryScreen). Practised rule-contexts are listed; never-practised ones sit in their own closed group. %>
+<details class="topic"<%= " open" if topic[:id] == s.open_topic_id %>>
+  <summary><span><%= topic[:title] %></span> <%= meter(topic[:level], topic[:state]) %><%= delta_badge(topic[:delta], 1, s.since&.dig(:days)) %><span class="vh"><%= t("ui.mastery.topic_sr", state: state_label(topic[:state]).downcase) %></span></summary>
+  <div class="topic__body">
+    <ul class="plain">
+      <% s.practised_rcs(topic).each do |rc| %>
+        <%= render "strengths/rc_row", rc: rc, days: s.since&.dig(:days) %>
+      <% end %>
+    </ul>
+    <% unpractised = s.new_rcs(topic) %>
+    <% if unpractised.any? %>
+      <details class="topic__new">
+        <summary class="small muted"><%= t("ui.mastery.unpractised", count: unpractised.size) %></summary>
+        <ul class="plain">
+          <% unpractised.each do |rc| %>
+            <%= render "strengths/rc_row", rc: rc, days: s.since&.dig(:days) %>
+          <% end %>
+        </ul>
+      </details>
+    <% end %>
+  </div>
+</details>

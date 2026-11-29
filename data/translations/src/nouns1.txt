@@ -1,0 +1,260 @@
+Kind|child|enfant
+Text|text|texte
+Arbeit|work|travail
+Team|team|équipe
+Person|person|personne
+Kollege|colleague (m.)|collègue (m.)
+Kollegin|colleague (f.)|collègue (f.)
+Tag|day|jour
+Freund|friend (m.)|ami
+Nachbar|neighbour (m.)|voisin
+Mitarbeiter|employee (m.)|employé
+Projekt|project|projet
+Mitglied|member|membre
+Freundin|friend (f.) / girlfriend|amie / copine
+Kunde|customer (m.)|client
+Nachbarin|neighbour (f.)|voisine
+Praktikant|intern (m.)|stagiaire (m.)
+Mitarbeiterin|employee (f.)|employée
+Lieferant|supplier|fournisseur
+Experte|expert (m.)|expert
+Kundin|customer (f.)|cliente
+Frau|woman / wife|femme
+Student|student (m.)|étudiant
+Assistent|assistant (m.)|assistant
+Kandidat|candidate (m.)|candidat
+Patient|patient (m.)|patient
+Expertin|expert (f.)|experte
+Referent|speaker / specialist (m.)|conférencier / chargé de mission
+Personal|staff|personnel
+Praktikantin|intern (f.)|stagiaire (f.)
+Bewerber|applicant (m.)|candidat (à un poste)
+Familie|family|famille
+Entwickler|developer (m.)|développeur
+Bewerberin|applicant (f.)|candidate (à un poste)
+Studentin|student (f.)|étudiante
+Berater|consultant (m.)|conseiller
+Beraterin|consultant (f.)|conseillère
+Assistentin|assistant (f.)|assistante
+Entwicklerin|developer (f.)|développeuse
+Kandidatin|candidate (f.)|candidate
+Patientin|patient (f.)|patiente
+Referentin|speaker / specialist (f.)|conférencière / chargée de mission
+Morgen|morning|matin
+Meeting|meeting|réunion
+Zeit|time|temps
+Chef|boss (m.)|chef
+Party|party|fête
+Herr|Mr / gentleman|monsieur
+Büro|office|bureau
+Urlaub|holiday / vacation|vacances
+Essen|food / meal|nourriture / repas
+Chefin|boss (f.)|cheffe
+Stadt|city|ville
+Bruder|brother|frère
+Tochter|daughter|fille
+Feedback|feedback|retour (feedback)
+Cousin|cousin (m.)|cousin
+Sohn|son|fils
+Gesundheit|health|santé
+Streit|argument / quarrel|dispute
+Cousine|cousin (f.)|cousine
+Enkel|grandson|petit-fils
+Handy|mobile phone|portable
+Neffe|nephew|neveu
+Auto|car|voiture
+Erfahrung|experience|expérience
+Schwester|sister|sœur
+Nichte|niece|nièce
+Haus|house|maison
+Tisch|table|table
+Firma|company|entreprise
+Recht|right / law|droit
+Teamleiter|team leader (m.)|chef d'équipe
+Homeoffice|working from home|télétravail
+Bildung|education|éducation
+Teamleiterin|team leader (f.)|cheffe d'équipe
+Abend|evening|soir
+Gefallen|favour|service (faveur)
+Gast|guest|invité
+Tante|aunt|tante
+Zug|train|train
+Onkel|uncle|oncle
+Mitbewohner|flatmate (m.)|colocataire (m.)
+Junge|boy|garçon
+Bus|bus|bus
+Weg|way / path|chemin
+Schulfreund|school friend (m.)|ami d'école
+Gesellschaft|society / company|société
+Kaffee|coffee|café
+Schulfreundin|school friend (f.)|amie d'école
+Termin|appointment|rendez-vous
+Mitbewohnerin|flatmate (f.)|colocataire (f.)
+Vater|father|père
+Garten|garden|jardin
+Mutter|mother|mère
+Unternehmen|company / business|entreprise
+Bewerbung|application|candidature
+Angebot|offer|offre
+Buch|book|livre
+Drucker|printer|imprimante
+Teenager|teenager|adolescent
+Sofa|sofa|canapé
+Stress|stress|stress
+Lampe|lamp|lampe
+Mädchen|girl|fille
+Wochenende|weekend|week-end
+Hotel|hotel|hôtel
+Partner|partner (m.)|partenaire
+Langeweile|boredom|ennui
+Idee|idea|idée
+Geburtstag|birthday|anniversaire
+Wasser|water|eau
+Natur|nature|nature
+Laptop|laptop|ordinateur portable
+Besprechung|meeting / discussion|réunion
+Vertrag|contract|contrat
+Treffen|meeting / get-together|rencontre
+Reise|trip / journey|voyage
+Ort|place|lieu
+Lärm|noise|bruit
+Umwelt|environment|environnement
+Telefon|phone|téléphone
+Wetter|weather|météo / temps
+Frühstück|breakfast|petit-déjeuner
+Mama|mum|maman
+Wohnung|flat / apartment|appartement
+Programm|programme / program|programme
+Papa|dad|papa
+Obst|fruit|fruits
+Software|software|logiciel
+Schrank|cupboard / wardrobe|armoire
+Hitze|heat|chaleur
+Richtung|direction|direction
+Regen|rain|pluie
+Problem|problem|problème
+Geld|money|argent
+Bahn|train / railway|train / chemin de fer
+Stuhl|chair|chaise
+Nachhaltigkeit|sustainability|durabilité
+Einkauf|purchase / shopping|achat / courses
+Stunde|hour|heure
+Bericht|report|rapport
+Festival|festival|festival
+Zimmer|room|chambre / pièce
+Plan|plan|plan
+Oma|grandma|mamie
+Milch|milk|lait
+Mensch|human / person|être humain / personne
+Kultur|culture|culture
+Foto|photo|photo
+Woche|week|semaine
+Park|park|parc
+Fahrrad|bicycle|vélo
+Umzug|move (house)|déménagement
+Stelle|job / position|poste
+Kurs|course|cours
+Großvater|grandfather|grand-père
+Verkehr|traffic|circulation
+Schule|school|école
+Opa|grandpa|papi
+Küche|kitchen|cuisine
+Kino|cinema|cinéma
+Jahr|year|année
+Großmutter|grandmother|grand-mère
+Schnee|snow|neige
+Rechnung|invoice / bill|facture
+Pause|break|pause
+Kamera|camera|caméra / appareil photo
+Hilfe|help|aide
+Mieter|tenant (m.)|locataire (m.)
+Kälte|cold|froid
+Konzert|concert|concert
+Feier|celebration|fête
+Schlüssel|key|clé
+Preis|price / prize|prix
+Partnerin|partner (f.)|partenaire (f.)
+Monat|month|mois
+Mann|man / husband|homme / mari
+Käse|cheese|fromage
+Besuch|visit|visite
+Ärztin|doctor (f.)|médecin (f.)
+Fernseher|television|télévision
+Dozent|lecturer (m.)|chargé de cours
+Workshop|workshop|atelier
+Vertrauen|trust|confiance
+Geschäft|shop / business|magasin / affaire
+Film|film|film
+Radio|radio|radio
+Fehler|mistake|erreur
+Brötchen|bread roll|petit pain
+Abteilung|department|service / département
+Strand|beach|plage
+Seminar|seminar|séminaire
+Schulung|training|formation
+Nachricht|message / news|message / nouvelle
+Gemüse|vegetables|légumes
+Eis|ice / ice cream|glace
+Computer|computer|ordinateur
+Brief|letter|lettre
+Arzt|doctor (m.)|médecin (m.)
+Wissen|knowledge|savoir / connaissances
+Vertreter|representative (m.)|représentant
+Teilnehmer|participant (m.)|participant
+Müll|rubbish / waste|déchets / ordures
+Händler|dealer / trader (m.)|commerçant
+Verein|club / association|association
+Suppe|soup|soupe
+Straße|street|rue
+Rucksack|backpack|sac à dos
+Passwort|password|mot de passe
+Panne|breakdown|panne
+Musik|music|musique
+Konferenz|conference|conférence
+Glück|luck / happiness|chance / bonheur
+Frage|question|question
+Fenster|window|fenêtre
+Ergebnis|result|résultat
+Dokument|document|document
+Aufgabe|task|tâche
+Teilnehmerin|participant (f.)|participante
+Technik|technology / technique|technique
+Tasche|bag / pocket|sac / poche
+Straßenbahn|tram|tramway
+Präsentation|presentation|présentation
+Ordner|folder|dossier / classeur
+Koffer|suitcase|valise
+Internet|internet|internet
+Hochzeit|wedding|mariage
+Wand|wall|mur
+Unterstützung|support|soutien
+Stimmung|mood / atmosphere|ambiance / humeur
+Stau|traffic jam|embouteillage
+Spieleabend|games night|soirée jeux
+Server|server|serveur
+Schülerin|pupil (f.)|élève (f.)
+Reis|rice|riz
+Mieterin|tenant (f.)|locataire (f.)
+Lehrer|teacher (m.)|enseignant / professeur
+Jacke|jacket|veste
+Grillabend|barbecue evening|soirée barbecue
+Fete|party|fête
+Bildschirm|screen|écran
+Bild|picture|image
+Baustelle|building site|chantier
+Arbeitsbelastung|workload|charge de travail
+Vorschlag|suggestion|proposition
+Museum|museum|musée
+Kommunikation|communication|communication
+Händlerin|dealer / trader (f.)|commerçante
+Fan|fan|fan
+Familienfeier|family celebration|fête de famille
+Bahnhof|station|gare
+Vertreterin|representative (f.)|représentante
+Verspätung|delay|retard
+Tee|tea|thé
+Taxi|taxi|taxi
+Stammtisch|regulars' table|table d'habitués
+Schreibtisch|desk|bureau (meuble)
+Salat|salad|salade
+Lehrerin|teacher (f.)|enseignante / professeure

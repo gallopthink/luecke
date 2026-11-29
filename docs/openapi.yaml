@@ -1,0 +1,3178 @@
+openapi: 3.1.0
+info:
+  title: Lücke API
+  version: 1.1.0
+  summary: JSON API for the German grammar trainer "Lücke" (versioned under /api/v1).
+  description: 'Hand-written contract, source of truth together with `docs/api-contract.md`.
+
+    The Rails app serves this file at `GET /api/v1/openapi.yaml` and the contract tests validate responses against
+    it (json_schemer, OpenAPI 3.1).
+
+
+    Conventions
+
+    - JSON only, UTF-8, `snake_case`, timestamps ISO 8601 UTC, ids are opaque prefixed strings (`usr_`, `ses_`,
+    `itm_`, `ex_`, `att_`, `grp_`, `rep_`).
+
+    - Auth: `Authorization: Bearer lk_...` (native clients, tests) or the signed `lucke_token` cookie (web). Cookie-authenticated
+    unsafe requests must send `X-CSRF-Token`.
+
+    - All user-facing strings (`message`, notes, titles) are German.
+
+    - Errors always use the `Error` envelope.
+
+    - Additive changes only inside v1; breaking changes ship as /api/v2.
+
+
+
+    Revision 2 (design gate): report policy (hide for reporter, quarantine after 2 distinct reporters or 1 registered
+    reporter, attempts keep counting), re-authenticated account deletion, change password, name reports and admin
+    moderation, group owner tools, invite expiry, admin grant only via rake task.'
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
+servers:
+- url: /api/v1
+  description: Same origin
+tags:
+- name: auth
+- name: me
+- name: sessions
+- name: items
+- name: content
+- name: leaderboards
+- name: groups
+- name: admin
+- name: system
+security:
+- bearerAuth: []
+- cookieAuth: []
+paths:
+  /health:
+    get:
+      tags:
+      - system
+      operationId: getHealth
+      summary: Liveness and dependency check
+      security: []
+      responses:
+        '200':
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '503':
+          description: A dependency is down
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /openapi.yaml:
+    get:
+      tags:
+      - system
+      operationId: getOpenApi
+      summary: This document
+      security: []
+      responses:
+        '200':
+          description: OpenAPI document
+          content:
+            application/yaml:
+              schema:
+                type: string
+  /auth/guest:
+    post:
+      tags:
+      - auth
+      operationId: createGuest
+      summary: Create a guest identity (or return the current one)
+      description: "Idempotent. With a valid token the current user is returned with the same token echoed.\nWithout\
+        \ one, a guest user is created and a new token is issued (the web UI does the same implicitly and sets the\
+        \ cookie).\n The web UI creates the guest lazily at the first POST /runden, never on GET. Throttle: 120\
+        \ per hour per client IP."
+      security: []
+      responses:
+        '201':
+          description: Guest created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResult'
+        '200':
+          description: Existing identity returned
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResult'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /auth/signup:
+    post:
+      tags:
+      - auth
+      operationId: signup
+      summary: Create an account; the current guest (if any) is promoted in place so all progress is kept
+      description: 'If the caller is an authenticated guest, that user row becomes the registered account (progress
+        is kept by construction,
+
+        the guest token is revoked and a new session token is issued). If the caller is anonymous, a fresh registered
+        user is created.
+
+        If the caller is already registered: 409 `already_registered`.
+
+        Password: 10 to 72 bytes. Duplicate and invalid emails produce the same generic `validation_failed` (AC-43).
+
+        '
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignupRequest'
+      responses:
+        '201':
+          description: Account created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResult'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /auth/login:
+    post:
+      tags:
+      - auth
+      operationId: login
+      summary: Log in; a guest identity presented with the request is merged into the account
+      description: 'If the request is authenticated as a guest (Bearer guest token or guest cookie), `merge` decides
+        (see LoginRequest.merge): silent merge,
+
+        `merge_pending` for a confirmation screen, or no merge. The merge itself is idempotent (see architecture,
+        merge algorithm).
+
+        '
+      security:
+      - {}
+      - bearerAuth: []
+      - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Logged in
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResult'
+        '401':
+          $ref: '#/components/responses/InvalidCredentials'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /auth/session:
+    delete:
+      tags:
+      - auth
+      operationId: logout
+      summary: Revoke the current token (log out)
+      responses:
+        '204':
+          description: Logged out
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /auth/merge:
+    post:
+      tags:
+      - auth
+      operationId: mergeGuest
+      summary: Merge a guest identity (proven by its token) into the authenticated account, or decline a pending
+        merge
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - guest_token
+              additionalProperties: false
+              properties:
+                guest_token:
+                  type: string
+                  description: Token of the guest identity to merge (the web UI keeps it in a short-lived signed
+                    cookie instead)
+                confirm:
+                  type: boolean
+                  default: true
+                  description: false = decline the pending merge (no data moves)
+      responses:
+        '200':
+          description: 'Merged (or already merged: idempotent)'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - user
+                - merge
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+                  merge:
+                    $ref: '#/components/schemas/MergeSummary'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /auth/password_reset:
+    post:
+      tags:
+      - auth
+      operationId: requestPasswordReset
+      summary: Request a password reset email (SHOULD, S4)
+      description: Always 202, whether or not the email exists.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - email
+              additionalProperties: false
+              properties:
+                email:
+                  type: string
+                  format: email
+      responses:
+        '202':
+          description: Accepted
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /auth/password_reset/confirm:
+    post:
+      tags:
+      - auth
+      operationId: confirmPasswordReset
+      summary: Set a new password with the emailed token (SHOULD, S4)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - token
+              - password
+              additionalProperties: false
+              properties:
+                token:
+                  type: string
+                password:
+                  type: string
+                  minLength: 10
+                  maxLength: 72
+      responses:
+        '204':
+          description: Password changed; all tokens of the user revoked
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /me:
+    get:
+      tags:
+      - me
+      operationId: getMe
+      summary: Current user
+      responses:
+        '200':
+          description: User
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - user
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+    patch:
+      tags:
+      - me
+      operationId: updateMe
+      summary: Set the display name (required to appear on leaderboards)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                display_name:
+                  type: string
+                  minLength: 2
+                  maxLength: 20
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - user
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+    delete:
+      tags:
+      - me
+      operationId: deleteMe
+      summary: Delete the account and all its data (GDPR erasure), re-authenticated
+      description: 'Registered users send {"password"} in the body; guests (no password) send the header `X-Confirm-Delete:
+        true`. Wrong password: 401 `invalid_credentials`. Irreversible. DSGVO data export is not part of v1 (documented
+        waiver).'
+      parameters:
+      - name: X-Confirm-Delete
+        in: header
+        required: false
+        schema:
+          type: string
+          const: 'true'
+      responses:
+        '204':
+          description: Deleted
+        '401':
+          $ref: '#/components/responses/InvalidCredentials'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                password:
+                  type: string
+                  maxLength: 72
+  /me/progress:
+    get:
+      tags:
+      - me
+      operationId: getProgress
+      summary: Placement level, counters and per-topic summary
+      responses:
+        '200':
+          description: Progress
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Progress'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /me/mastery:
+    get:
+      tags:
+      - me
+      operationId: getMastery
+      summary: Mastery map (per rule-context, grouped by grammar topic)
+      responses:
+        '200':
+          description: Mastery map
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MasteryMap'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /sessions:
+    post:
+      tags:
+      - sessions
+      operationId: startSession
+      summary: Start a session of 10 exercises ("weiter üben") and return its first item
+      description: 'If an in-progress session exists: 409 `session_in_progress` (with `details.session_id`), unless
+        `abandon_current` is true,
+
+        in which case the old session is abandoned (its attempts stay counted) and a new one starts.
+
+        '
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                abandon_current:
+                  type: boolean
+                  default: false
+      responses:
+        '201':
+          description: Session started
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionWithItem'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '503':
+          description: Pool empty for every candidate rule-context (should not happen with seeds loaded)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /sessions/current:
+    get:
+      tags:
+      - sessions
+      operationId: getCurrentSession
+      summary: The in-progress session with its current unanswered item, if any
+      responses:
+        '200':
+          description: Active session
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionWithItem'
+        '204':
+          description: No active session
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /sessions/{session_id}:
+    get:
+      tags:
+      - sessions
+      operationId: getSession
+      summary: Session state
+      parameters:
+      - $ref: '#/components/parameters/SessionId'
+      responses:
+        '200':
+          description: Session
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - session
+                properties:
+                  session:
+                    $ref: '#/components/schemas/Session'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /sessions/{session_id}/next_item:
+    post:
+      tags:
+      - sessions
+      operationId: nextItem
+      summary: Return the current unanswered item, or bind and return the next one
+      description: 'Idempotent: calling it twice without answering returns the same item (same chip order).
+
+        After the 10th answer: 409 `session_completed`.
+
+        Binding picks the exercise server-side (selector); latency target p95 < 300 ms.
+
+        '
+      parameters:
+      - $ref: '#/components/parameters/SessionId'
+      responses:
+        '200':
+          description: Item
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionWithItem'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '503':
+          description: Pool empty for every candidate rule-context (should not happen with seeds loaded)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /sessions/{session_id}/recap:
+    get:
+      tags:
+      - sessions
+      operationId: getRecap
+      summary: Recap of a completed (or abandoned) session
+      parameters:
+      - $ref: '#/components/parameters/SessionId'
+      responses:
+        '200':
+          description: Recap
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recap'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /items/{item_id}/answer:
+    post:
+      tags:
+      - items
+      operationId: submitAnswer
+      summary: Submit the typed gap content and receive feedback
+      description: 'Idempotent per `client_attempt_id`: a repeat returns the stored feedback and awards no points
+        twice (AC-49).
+
+        A different `client_attempt_id` for an already answered item: 409 `already_answered` with the stored feedback
+        in `details.feedback`.
+
+        Empty or whitespace-only `answer`: 422 `empty_answer` ("Bitte schreib eine Antwort."), nothing is recorded
+        (AC-9).
+
+        '
+      parameters:
+      - $ref: '#/components/parameters/ItemId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnswerRequest'
+      responses:
+        '200':
+          description: Graded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Feedback'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /items/{item_id}/report:
+    post:
+      tags:
+      - items
+      operationId: reportItem
+      summary: 'Fehler melden: flag the sentence of this item'
+      description: 'Policy (design gate decision 2): the exercise is hidden for the reporter immediately (an
+        unanswered item is replaced by one of the same rule-context; for an answered current item the next slot becomes a same-rule-context replacement, AC-60). It is quarantined for everyone (status flagged)
+        after reports from 2 distinct users or 1 report from a registered (non-guest) user whose account is older than 24 hours. Reporting NEVER erases
+        misses: the reporter''s attempt keeps counting for mastery and points. At most 20 report-based exclusions
+        per user per day; further reports are stored with counted=false and do not hide or quarantine. A repeat
+        by the same user is merged (200). 20 reports per hour, then 429.'
+      parameters:
+      - $ref: '#/components/parameters/ItemId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportRequest'
+      responses:
+        '201':
+          description: Reported
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportResult'
+        '200':
+          description: Merged into an existing report
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /topics:
+    get:
+      tags:
+      - content
+      operationId: listTopics
+      summary: Grammar topics (leaderboard topics) with their rules
+      security: []
+      responses:
+        '200':
+          description: Topics
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - topics
+                properties:
+                  topics:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Topic'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /rule_cards:
+    get:
+      tags:
+      - content
+      operationId: listRuleCards
+      summary: List rule cards, optionally those covering one rule-context
+      security: []
+      parameters:
+      - name: rc_code
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: level
+        in: query
+        required: false
+        description: 'CEFR level used to pick the card variant (default: the caller''s level, else A1)'
+        schema:
+          $ref: '#/components/schemas/Cefr'
+      responses:
+        '200':
+          description: Cards
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - rule_cards
+                properties:
+                  rule_cards:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/RuleCard'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /rule_cards/{card_id}:
+    get:
+      tags:
+      - content
+      operationId: getRuleCard
+      summary: One reviewed rule card (a rule-context code is also accepted as id)
+      security: []
+      parameters:
+      - name: card_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: level
+        in: query
+        required: false
+        schema:
+          $ref: '#/components/schemas/Cefr'
+      responses:
+        '200':
+          description: Card
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - rule_card
+                properties:
+                  rule_card:
+                    $ref: '#/components/schemas/RuleCard'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /leaderboards:
+    get:
+      tags:
+      - leaderboards
+      operationId: getLeaderboard
+      summary: Global, per-topic or group leaderboard, weekly or all-time
+      description: 'Top `limit` (default 50, max 100) plus the caller''s own row in `me` even if outside the top.
+
+        Users without a display name never appear; for such callers `me` is null and `needs_display_name` is true.
+
+        Ranking: competition ranking (1,2,2,4); ties are ordered by earlier `achieved_at`, then id.
+
+        Group boards: 404 for non-members (no existence leak).
+
+        '
+      parameters:
+      - name: scope
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - global
+          - topic
+          - group
+          default: global
+      - name: period
+        in: query
+        required: false
+        schema:
+          type: string
+          enum:
+          - week
+          - all
+          default: week
+      - name: topic
+        in: query
+        required: false
+        description: Required when scope=topic (grammar topic id)
+        schema:
+          type: string
+      - name: group_id
+        in: query
+        required: false
+        description: Required when scope=group
+        schema:
+          type: string
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+      responses:
+        '200':
+          description: Board
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Leaderboard'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /groups:
+    get:
+      tags:
+      - groups
+      operationId: listGroups
+      summary: Groups the caller belongs to
+      responses:
+        '200':
+          description: Groups
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - groups
+                properties:
+                  groups:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Group'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+    post:
+      tags:
+      - groups
+      operationId: createGroup
+      summary: Create a friends group (requires a display name)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - name
+              additionalProperties: false
+              properties:
+                name:
+                  type: string
+                  minLength: 2
+                  maxLength: 40
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - group
+                properties:
+                  group:
+                    $ref: '#/components/schemas/Group'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /groups/join:
+    post:
+      tags:
+      - groups
+      operationId: joinGroup
+      summary: Join a group by invite code (requires a display name)
+      description: 'Invalid code: 404 `invalid_invite_code` (German message) and nothing changes. Already a member:
+        200 with the group.'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - invite_code
+              additionalProperties: false
+              properties:
+                invite_code:
+                  type: string
+                  minLength: 4
+                  maxLength: 12
+      responses:
+        '200':
+          description: Joined
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - group
+                properties:
+                  group:
+                    $ref: '#/components/schemas/Group'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /groups/preview:
+    get:
+      tags:
+      - groups
+      operationId: previewGroup
+      summary: Preview a group by invite code (name and size only, no member names) for the invite landing page
+      description: 'Same throttle as join. Invalid code: 404 `invalid_invite_code`.'
+      parameters:
+      - name: code
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 4
+          maxLength: 12
+      responses:
+        '200':
+          description: Preview
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - group
+                properties:
+                  group:
+                    type: object
+                    required:
+                    - name
+                    - member_count
+                    properties:
+                      name:
+                        type: string
+                      member_count:
+                        type: integer
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /groups/{group_id}:
+    get:
+      tags:
+      - groups
+      operationId: getGroup
+      summary: Group details (members only; 404 for everyone else)
+      parameters:
+      - $ref: '#/components/parameters/GroupId'
+      responses:
+        '200':
+          description: Group
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - group
+                properties:
+                  group:
+                    $ref: '#/components/schemas/Group'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /groups/{group_id}/membership:
+    delete:
+      tags:
+      - groups
+      operationId: leaveGroup
+      summary: Leave the group (points stay on global and topic boards)
+      description: If the owner leaves, ownership passes to the longest-standing member; the last member leaving
+        archives the group.
+      parameters:
+      - $ref: '#/components/parameters/GroupId'
+      responses:
+        '204':
+          description: Left
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /admin/reports:
+    get:
+      tags:
+      - admin
+      operationId: adminListReports
+      summary: Review queue (exercises with open reports), oldest first
+      parameters:
+      - name: kind
+        in: query
+        schema:
+          type: string
+          enum:
+          - sentence
+          - name
+          default: sentence
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - open
+          - resolved
+          default: open
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Queue page
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - entries
+                - next_cursor
+                properties:
+                  entries:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ReviewEntry'
+                  next_cursor:
+                    type:
+                    - string
+                    - 'null'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /admin/exercises/{exercise_id}:
+    get:
+      tags:
+      - admin
+      operationId: adminGetExercise
+      summary: Full exercise including answer key, tags, validator results and spec
+      parameters:
+      - $ref: '#/components/parameters/ExerciseId'
+      responses:
+        '200':
+          description: Exercise
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - exercise
+                properties:
+                  exercise:
+                    $ref: '#/components/schemas/AdminExercise'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /admin/exercises/{exercise_id}/approve:
+    post:
+      tags:
+      - admin
+      operationId: adminApproveExercise
+      summary: Re-activate a flagged exercise (the sentence is fine)
+      parameters:
+      - $ref: '#/components/parameters/ExerciseId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                review_note:
+                  type: string
+                  maxLength: 500
+      responses:
+        '200':
+          description: Re-activated
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - exercise
+                properties:
+                  exercise:
+                    $ref: '#/components/schemas/AdminExercise'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /admin/exercises/{exercise_id}/reject:
+    post:
+      tags:
+      - admin
+      operationId: adminRejectExercise
+      summary: Permanently remove an exercise from serving
+      description: Sets status `retired`; attempts on it stop counting for mastery and affected users' masteries
+        are rebuilt by a background job.
+      parameters:
+      - $ref: '#/components/parameters/ExerciseId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                review_note:
+                  type: string
+                  maxLength: 500
+      responses:
+        '200':
+          description: Retired
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - exercise
+                properties:
+                  exercise:
+                    $ref: '#/components/schemas/AdminExercise'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /admin/topup:
+    post:
+      tags:
+      - admin
+      operationId: adminTopUp
+      summary: Enqueue a pool top-up for one rule-context (or the automatic plan)
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                rc_code:
+                  type: string
+                count:
+                  type: integer
+                  minimum: 1
+                  maximum: 40
+                  default: 8
+                provider:
+                  type: string
+                  enum:
+                  - auto
+                  - claude
+                  - mock
+                  default: auto
+      responses:
+        '202':
+          description: Enqueued
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - enqueued
+                properties:
+                  enqueued:
+                    type: integer
+                  budget:
+                    $ref: '#/components/schemas/Budget'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /admin/pool:
+    get:
+      tags:
+      - admin
+      operationId: adminPoolStats
+      summary: Pool size per rule-context and status, plus today's generation budget
+      responses:
+        '200':
+          description: Stats
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - rule_contexts
+                - budget
+                properties:
+                  rule_contexts:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                      - rc_code
+                      - active
+                      - flagged
+                      - retired
+                      properties:
+                        rc_code:
+                          type: string
+                        active:
+                          type: integer
+                        flagged:
+                          type: integer
+                        retired:
+                          type: integer
+                  budget:
+                    $ref: '#/components/schemas/Budget'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /admin/generation_runs:
+    get:
+      tags:
+      - admin
+      operationId: adminListGenerationRuns
+      summary: Generation runs with cost
+      parameters:
+      - $ref: '#/components/parameters/Cursor'
+      - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: Runs
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - runs
+                - next_cursor
+                properties:
+                  runs:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/GenerationRun'
+                  next_cursor:
+                    type:
+                    - string
+                    - 'null'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+  /me/password:
+    patch:
+      tags:
+      - me
+      operationId: changePassword
+      summary: Change password (registered users)
+      responses:
+        '204':
+          description: Changed; all other tokens of the user are revoked
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - current_password
+              - new_password
+              additionalProperties: false
+              properties:
+                current_password:
+                  type: string
+                  maxLength: 72
+                new_password:
+                  type: string
+                  minLength: 10
+                  maxLength: 72
+  /users/{user_id}/report:
+    post:
+      tags:
+      - leaderboards
+      operationId: reportName
+      summary: Report a display name
+      responses:
+        '201':
+          description: Reported
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - message
+                properties:
+                  message:
+                    type: string
+        '200':
+          description: Already reported by you (merged)
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - message
+                properties:
+                  message:
+                    type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^usr_
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - category
+              additionalProperties: false
+              properties:
+                category:
+                  type: string
+                  enum:
+                  - inappropriate
+                  - impersonation
+                  - other
+                note:
+                  type: string
+                  maxLength: 500
+  /groups/{group_id}/members/{user_id}:
+    delete:
+      tags:
+      - groups
+      operationId: kickMember
+      summary: Kick a member (group owner only)
+      responses:
+        '204':
+          description: Removed (their points stay on other boards)
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+      parameters:
+      - $ref: '#/components/parameters/GroupId'
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^usr_
+  /groups/{group_id}/invite/rotate:
+    post:
+      tags:
+      - groups
+      operationId: rotateInvite
+      summary: Rotate the invite code (owner only); also refreshes the 30-day expiry
+      responses:
+        '200':
+          description: New code
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - group
+                properties:
+                  group:
+                    $ref: '#/components/schemas/Group'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+      parameters:
+      - $ref: '#/components/parameters/GroupId'
+  /admin/users/{user_id}:
+    patch:
+      tags:
+      - admin
+      operationId: adminUpdateUser
+      summary: Rename or lock a display name (moderation)
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - user
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/ValidationFailed'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+      parameters:
+      - name: user_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^usr_
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                display_name:
+                  type:
+                  - string
+                  - 'null'
+                  minLength: 2
+                  maxLength: 20
+                name_locked:
+                  type: boolean
+  /admin/rule_cards:
+    get:
+      tags:
+      - admin
+      operationId: adminListRuleCards
+      summary: Rule cards with their reviewed flag (unreviewed cards are flagged)
+      responses:
+        '200':
+          description: Cards
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                - rule_cards
+                - unreviewed_count
+                properties:
+                  unreviewed_count:
+                    type: integer
+                  rule_cards:
+                    type: array
+                    items:
+                      type: object
+                      required:
+                      - id
+                      - title
+                      - reviewed
+                      properties:
+                        id:
+                          type: string
+                        title:
+                          type: string
+                        reviewed:
+                          type: boolean
+                        reviewed_by:
+                          type:
+                          - string
+                          - 'null'
+                        reviewed_at:
+                          type:
+                          - string
+                          - 'null'
+                        rc_codes:
+                          type: array
+                          items:
+                            type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Token from /auth/guest, /auth/signup or /auth/login (prefix lk_).
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: lucke_token
+      description: Signed permanent HttpOnly cookie set by the web UI. Unsafe methods also need the X-CSRF-Token
+        header.
+  parameters:
+    SessionId:
+      name: session_id
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^ses_[A-Za-z0-9]{12,32}$
+    ItemId:
+      name: item_id
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^itm_[A-Za-z0-9]{12,32}$
+    GroupId:
+      name: group_id
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^grp_[A-Za-z0-9]{12,32}$
+    ExerciseId:
+      name: exercise_id
+      in: path
+      required: true
+      schema:
+        type: string
+        pattern: ^ex_[A-Za-z0-9]{12,32}$
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      schema:
+        type: string
+    Limit:
+      name: limit
+      in: query
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 25
+  responses:
+    Unauthorized:
+      description: Missing, invalid or expired token (`unauthenticated`, `invalid_token`)
+      headers:
+        WWW-Authenticate:
+          schema:
+            type: string
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    InvalidCredentials:
+      description: Wrong email or password (`invalid_credentials`, generic)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Forbidden:
+      description: Not allowed (`forbidden`, `csrf_failed`, `display_name_required`, `name_locked`)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Unknown or not visible to the caller (`not_found`, `invalid_invite_code`)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Conflict:
+      description: State conflict (`session_in_progress`, `session_completed`, `already_answered`, `already_registered`,
+        `session_not_completed`, `not_flagged`)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    ValidationFailed:
+      description: Invalid input (`validation_failed`, `empty_answer`)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    RateLimited:
+      description: Too many requests (`rate_limited`)
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    Cefr:
+      type: string
+      enum:
+      - A1
+      - A2
+      - B1
+      - B2
+      - C1
+    Error:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: object
+          required:
+          - code
+          - message
+          properties:
+            code:
+              type: string
+              description: Stable machine code (English snake_case)
+            message:
+              type: string
+              description: German, user-presentable
+            details:
+              type: object
+              additionalProperties: true
+              description: 'e.g. {fields: {email: [..]}} for validation_failed, {session_id} for session_in_progress'
+            request_id:
+              type: string
+    Health:
+      type: object
+      required:
+      - status
+      - version
+      - checks
+      properties:
+        status:
+          type: string
+          enum:
+          - ok
+          - degraded
+          - down
+        version:
+          type: string
+        time:
+          type: string
+          format: date-time
+        checks:
+          type: object
+          required:
+          - database
+          - queue
+          - pool
+          properties:
+            database:
+              type: string
+              enum:
+              - ok
+              - down
+            queue:
+              type: string
+              enum:
+              - ok
+              - down
+              - disabled
+            pool:
+              type: string
+              enum:
+              - ok
+              - empty
+    User:
+      type: object
+      required:
+      - id
+      - kind
+      - role
+      - display_name
+      - level_estimate
+      - placement_done
+      - points_total
+      - leaderboard_eligible
+      - created_at
+      properties:
+        id:
+          type: string
+          pattern: ^usr_
+        kind:
+          type: string
+          enum:
+          - guest
+          - registered
+        role:
+          type: string
+          enum:
+          - user
+          - admin
+        email:
+          type:
+          - string
+          - 'null'
+          description: Only for registered users
+        display_name:
+          type:
+          - string
+          - 'null'
+        level_estimate:
+          oneOf:
+          - $ref: '#/components/schemas/Cefr'
+          - type: 'null'
+          description: null until placement is reliable (placement_done, after 20 attempts, AC-12); the UI then
+            shows 'Wir finden dein Niveau beim Üben.'
+        placement_done:
+          type: boolean
+        points_total:
+          type: integer
+          minimum: 0
+        leaderboard_eligible:
+          type: boolean
+          description: true iff display_name is set
+        created_at:
+          type: string
+          format: date-time
+        name_locked:
+          type: boolean
+    AuthResult:
+      type: object
+      required:
+      - user
+      - token
+      - token_type
+      - expires_at
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        token:
+          type: string
+          description: Opaque bearer token (lk_...). Shown only here.
+        token_type:
+          type: string
+          const: Bearer
+        expires_at:
+          type: string
+          format: date-time
+        merged:
+          oneOf:
+          - $ref: '#/components/schemas/MergeSummary'
+          - type: 'null'
+        merge_pending:
+          oneOf:
+          - $ref: '#/components/schemas/MergePending'
+          - type: 'null'
+          description: Set when both the guest and the account have progress and the client did not choose (login
+            only).
+    MergePending:
+      type: object
+      required:
+      - guest_points
+      - account_points
+      - guest_attempts
+      - account_attempts
+      properties:
+        guest_points:
+          type: integer
+        account_points:
+          type: integer
+        guest_attempts:
+          type: integer
+        account_attempts:
+          type: integer
+    SignupRequest:
+      type: object
+      required:
+      - email
+      - password
+      additionalProperties: false
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          minLength: 10
+          maxLength: 72
+        display_name:
+          type: string
+          minLength: 2
+          maxLength: 20
+    LoginRequest:
+      type: object
+      required:
+      - email
+      - password
+      additionalProperties: false
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          maxLength: 72
+        merge:
+          type:
+          - boolean
+          - 'null'
+          description: 'Tri-state. Absent/null = "ask only if needed": nothing happens if the guest has no progress,
+            a silent merge if the account has no progress yet,
+
+            otherwise the response carries `merge_pending` and the client shows a confirmation (POST /auth/merge
+            with confirm true or false).
+
+            true = merge now. false = log in without merging (guest progress stays on the retired guest row until
+            purged).
+
+            '
+    MergeSummary:
+      type: object
+      required:
+      - merged
+      - attempts
+      - points
+      - sessions
+      properties:
+        merged:
+          type: boolean
+          description: false when there was nothing to merge or it was already merged
+        attempts:
+          type: integer
+        points:
+          type: integer
+        sessions:
+          type: integer
+        rule_contexts_rebuilt:
+          type: integer
+    Progress:
+      type: object
+      required:
+      - level_estimate
+      - placement_done
+      - placement_target
+      - attempts_count
+      - correct_count
+      - points_total
+      - sessions_completed
+      - topics
+      properties:
+        level_estimate:
+          oneOf:
+          - $ref: '#/components/schemas/Cefr'
+          - type: 'null'
+        placement_done:
+          type: boolean
+        placement_target:
+          type: integer
+          const: 20
+        attempts_count:
+          type: integer
+        correct_count:
+          type: integer
+        points_total:
+          type: integer
+        points_week:
+          type: integer
+        sessions_completed:
+          type: integer
+        distinct_rules_seen:
+          type: integer
+        cefr_levels_seen:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cefr'
+        topics:
+          type: array
+          items:
+            type: object
+            required:
+            - id
+            - title
+            - mastery
+            - attempts
+            properties:
+              id:
+                type: string
+              title:
+                type: string
+              mastery:
+                type:
+                - number
+                - 'null'
+                minimum: 0
+                maximum: 1
+              attempts:
+                type: integer
+    MasteryMap:
+      type: object
+      required:
+      - topics
+      - generated_at
+      properties:
+        generated_at:
+          type: string
+          format: date-time
+        topics:
+          type: array
+          items:
+            type: object
+            required:
+            - id
+            - title
+            - state
+            - level
+            - rule_contexts
+            properties:
+              id:
+                type: string
+              title:
+                type: string
+              rule_contexts:
+                type: array
+                items:
+                  type: object
+                  required:
+                  - code
+                  - title
+                  - cefr
+                  - state
+                  - level
+                  - attempts
+                  - correct
+                  - due
+                  properties:
+                    code:
+                      type: string
+                    title:
+                      type: string
+                    cefr:
+                      $ref: '#/components/schemas/Cefr'
+                    state:
+                      type: string
+                      enum:
+                      - new
+                      - weak
+                      - mid
+                      - good
+                      - secure
+                      description: 'German labels Neu, Schwach, Mittel, Gut, Sicher. Thresholds on effective mastery:
+                        weak <= 0.35 < mid < 0.55 <= good < 0.75 <= secure; new = never practised.'
+                    level:
+                      type: integer
+                      minimum: 0
+                      maximum: 4
+                      description: 'Filled segments in the meter: new 0, weak 1, mid 2, good 3, secure 4. The UI
+                        never shows raw numbers.'
+                    mastery:
+                      type:
+                      - number
+                      - 'null'
+                      minimum: 0
+                      maximum: 1
+                      description: Effective mastery incl. time decay (for native clients that want it); null if
+                        new
+                    attempts:
+                      type: integer
+                    correct:
+                      type: integer
+                    due:
+                      type: boolean
+                      description: spaced-repetition due
+                    due_at:
+                      type:
+                      - string
+                      - 'null'
+                      format: date-time
+              state:
+                type: string
+                enum:
+                - new
+                - weak
+                - mid
+                - good
+                - secure
+              level:
+                type: integer
+                minimum: 0
+                maximum: 4
+    Session:
+      type: object
+      required:
+      - id
+      - status
+      - size
+      - answered
+      - correct
+      - points_earned
+      - started_at
+      properties:
+        id:
+          type: string
+          pattern: ^ses_
+        status:
+          type: string
+          enum:
+          - in_progress
+          - completed
+          - abandoned
+        size:
+          type: integer
+          const: 10
+        answered:
+          type: integer
+          minimum: 0
+          maximum: 10
+        correct:
+          type: integer
+          minimum: 0
+          maximum: 10
+        points_earned:
+          type: integer
+          minimum: 0
+        placement:
+          type: boolean
+          description: true while the learner is still in the in-flow placement phase
+        started_at:
+          type: string
+          format: date-time
+        completed_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+    Exercise:
+      type: object
+      description: Never contains the answer key, rule-context codes or case hints.
+      required:
+      - id
+      - sentence_before
+      - sentence_after
+      - gap_marker
+      - chips
+      - cefr
+      - tier
+      properties:
+        id:
+          type: string
+          pattern: ^ex_
+        sentence_before:
+          type: string
+        sentence_after:
+          type: string
+        gap_marker:
+          type: string
+          const: ___
+        chips:
+          type: array
+          description: Base forms, scrambled (stable per item). Never in answer order when there are 2+ chips.
+          minItems: 1
+          maxItems: 6
+          items:
+            type: string
+        cefr:
+          $ref: '#/components/schemas/Cefr'
+        tier:
+          type: integer
+          minimum: 1
+          maximum: 5
+        has_umlaut:
+          type: boolean
+          description: true if any accepted answer contains ä, ö, ü or ß (UI shows the transliteration tip, AC-5)
+        domain:
+          type:
+          - string
+          - 'null'
+        register:
+          type:
+          - string
+          - 'null'
+          enum:
+          - informal
+          - neutral
+          - formal
+          - null
+    Item:
+      type: object
+      required:
+      - id
+      - position
+      - of
+      - exercise
+      - status
+      properties:
+        id:
+          type: string
+          pattern: ^itm_
+        position:
+          type: integer
+          minimum: 1
+          maximum: 10
+        of:
+          type: integer
+          const: 10
+        status:
+          type: string
+          enum:
+          - served
+          - answered
+        exercise:
+          $ref: '#/components/schemas/Exercise'
+    SessionWithItem:
+      type: object
+      required:
+      - session
+      - item
+      properties:
+        session:
+          $ref: '#/components/schemas/Session'
+        item:
+          oneOf:
+          - $ref: '#/components/schemas/Item'
+          - type: 'null'
+    AnswerRequest:
+      type: object
+      required:
+      - answer
+      - client_attempt_id
+      additionalProperties: false
+      properties:
+        answer:
+          type: string
+          maxLength: 200
+          description: The text typed into the gap. Not trimmed server-side beyond normalisation; empty after trimming
+            gives 422 empty_answer.
+        client_attempt_id:
+          type: string
+          format: uuid
+          description: Client-generated idempotency key
+        time_ms:
+          type: integer
+          minimum: 0
+          maximum: 3600000
+    RuleCardRef:
+      type: object
+      required:
+      - rc_code
+      - card_id
+      - slug
+      - title
+      - summary
+      - url
+      properties:
+        rc_code:
+          type: string
+        card_id:
+          type: string
+        slug:
+          type: string
+          description: Equals card_id; used in /regeln/{slug}
+        title:
+          type: string
+        summary:
+          type: string
+          description: First sentence of the rule for the learner's level
+        url:
+          type: string
+          description: HTML page path, e.g. /regeln/ART.DAT
+        api_url:
+          type: string
+    GovernmentCardRef:
+      type: object
+      description: Reference to a case-government card ("Warum dieser Kasus?"); it has no rule-context code
+      required:
+      - card_id
+      - slug
+      - title
+      - summary
+      - url
+      properties:
+        card_id:
+          type: string
+        slug:
+          type: string
+        title:
+          type: string
+        summary:
+          type: string
+        reviewed:
+          type: boolean
+        url:
+          type: string
+        api_url:
+          type: string
+    TokenDiff:
+      type: object
+      required:
+      - index
+      - given
+      - expected
+      - status
+      - ok
+      properties:
+        index:
+          type: integer
+          minimum: 0
+        given:
+          type:
+          - string
+          - 'null'
+        expected:
+          type:
+          - string
+          - 'null'
+        status:
+          type: string
+          enum:
+          - ok
+          - typo_forgiven
+          - wrong
+          - missing
+          - extra
+          - misplaced
+          description: misplaced = right word at the wrong position (order error)
+        ok:
+          type: boolean
+          description: status is ok or typo_forgiven
+        ending_diff:
+          type:
+          - object
+          - 'null'
+          description: 'For wrong tokens with a shared stem: the differing tail, so clients can underline the ending'
+          properties:
+            common:
+              type: string
+            given_tail:
+              type: string
+            expected_tail:
+              type: string
+    Feedback:
+      type: object
+      required:
+      - attempt_id
+      - verdict
+      - correct
+      - answer
+      - diff
+      - note
+      - hint
+      - show_rule_cards
+      - rule_cards
+      - points
+      - progress
+      - session_complete
+      - spelling_note
+      - points_breakdown
+      properties:
+        attempt_id:
+          type: string
+          pattern: ^att_
+        verdict:
+          type: string
+          enum:
+          - correct
+          - correct_typo
+          - correct_transliterated
+          - incorrect
+          description: correct_transliterated = ss typed for an expected ß (counts as correct for mastery; normal
+            points, no ß bonus)
+        correct:
+          type: boolean
+        answer:
+          type: object
+          required:
+          - given
+          - expected
+          - accepted_variants
+          - full_sentence
+          properties:
+            given:
+              type: string
+            expected:
+              type: string
+              description: Preferred variant
+            accepted_variants:
+              type: array
+              items:
+                type: string
+            full_sentence:
+              type: string
+              description: Sentence with the expected answer filled in
+        diff:
+          type: array
+          items:
+            $ref: '#/components/schemas/TokenDiff'
+        hint:
+          type:
+          - object
+          - 'null'
+          description: Typo or capitalisation hint on an accepted answer
+          properties:
+            kind:
+              type: string
+              enum:
+              - typo
+              - capitalization
+              - umlaut
+            text:
+              type: string
+              description: 'German, e.g. Fast richtig: Freundin'
+        note:
+          type:
+          - object
+          - 'null'
+          description: Sentence-specific note; null for correct answers
+          required:
+          - text
+          - source
+          properties:
+            text:
+              type: string
+            source:
+              type: string
+              enum:
+              - template
+              - llm
+            error_pattern:
+              type:
+              - string
+              - 'null'
+        explanations:
+          type: array
+          description: 'Additive. One concrete German explanation per wrong word (what was written, what this position needs and why,
+            the ending rule), in sentence order (same order as `diff`). Empty for correct answers and for word-count/order errors.
+            `note` stays for compatibility.'
+          items:
+            type: object
+            required:
+            - slot
+            - given
+            - expected
+            - text
+            properties:
+              slot:
+                type: integer
+                description: index of the wrong word in `diff`
+              given:
+                type: string
+              expected:
+                type: string
+              text:
+                type: string
+                description: 'German, short, e.g. „rot“ hat keine Endung. Nach „kein“ hat der Artikel hier keine Endung (Nominativ maskulin). Dann zeigt das Adjektiv sie: -er, wie bei „der“. Richtig: „roter“.'
+        show_rule_cards:
+          type: boolean
+          description: true for incorrect answers; for correct answers the cards are only offered via 'Regel ansehen'
+        rule_cards:
+          type: array
+          items:
+            $ref: '#/components/schemas/RuleCardRef'
+        trigger:
+          type:
+          - object
+          - 'null'
+          description: 'Failed answers only: the exercise''s own trigger sentence ("Bei helfen steht die Person im Dativ."), the first line of
+            "Warum dieser Kasus?". null for correct answers and for exercises without a trigger text.'
+          required:
+          - kind
+          - id
+          - text
+          properties:
+            kind:
+              type: string
+              enum:
+              - verb
+              - prep
+              - construction
+            id:
+              type: string
+            text:
+              type: string
+        government_card:
+          oneOf:
+          - $ref: '#/components/schemas/GovernmentCardRef'
+          - type: 'null'
+          description: 'Failed answers only: the case-government card chosen from the trigger (data/grammar/government.yaml)'
+        mastery:
+          type: array
+          description: Rule-contexts updated by this attempt
+          items:
+            type: object
+            required:
+            - rc_code
+            - mastery
+            - delta
+            - correct
+            properties:
+              rc_code:
+                type: string
+              mastery:
+                type: number
+                minimum: 0
+                maximum: 1
+              delta:
+                type: number
+              correct:
+                type: boolean
+        points:
+          type: object
+          required:
+          - awarded
+          - session
+          - total
+          properties:
+            awarded:
+              type: integer
+              minimum: 0
+            session:
+              type: integer
+              minimum: 0
+              description: points earned in this session so far
+            total:
+              type: integer
+              minimum: 0
+        progress:
+          type: object
+          required:
+          - answered
+          - of
+          - correct
+          properties:
+            answered:
+              type: integer
+            of:
+              type: integer
+              const: 10
+            correct:
+              type: integer
+        session_complete:
+          type: boolean
+        recap_url:
+          type:
+          - string
+          - 'null'
+        replayed:
+          type: boolean
+          description: true if this response is a replay of an earlier identical submission
+        spelling_note:
+          type:
+          - object
+          - 'null'
+          description: Set only for correct_transliterated
+          required:
+          - typed
+          - expected
+          properties:
+            typed:
+              type: string
+            expected:
+              type: string
+            text:
+              type: string
+              description: 'German note, e.g. Richtig! Mit ß: Straßen.'
+        points_breakdown:
+          type: object
+          required:
+          - base
+          - bonus
+          - awarded
+          - reason
+          properties:
+            base:
+              type: integer
+              minimum: 0
+            bonus:
+              type: integer
+              minimum: 0
+              description: ß bonus (config points.eszett_bonus, default 1) when ß was typed and expected
+            awarded:
+              type: integer
+              minimum: 0
+            reason:
+              type:
+              - string
+              - 'null'
+              enum:
+              - eszett_typed
+              - null
+    ReportRequest:
+      type: object
+      required:
+      - category
+      additionalProperties: false
+      properties:
+        category:
+          type: string
+          enum:
+          - wrong_answer
+          - unnatural
+          - ambiguous
+          - other
+          description: Antwort falsch / Satz unnatürlich / Mehrdeutig / Sonstiges
+        note:
+          type: string
+          maxLength: 500
+    ReportResult:
+      type: object
+      required:
+      - report
+      - message
+      - hidden_for_you
+      - quarantined
+      properties:
+        report:
+          type: object
+          required:
+          - id
+          - category
+          - status
+          - times_reported
+          properties:
+            id:
+              type: string
+              pattern: ^rep_
+            category:
+              type: string
+            status:
+              type: string
+              enum:
+              - open
+              - resolved
+            times_reported:
+              type: integer
+        message:
+          type: string
+          description: German confirmation
+        replacement:
+          oneOf:
+          - $ref: '#/components/schemas/SessionWithItem'
+          - type: 'null'
+        hidden_for_you:
+          type: boolean
+        quarantined:
+          type: boolean
+    Recap:
+      type: object
+      required:
+      - session
+      - correct
+      - of
+      - points_earned
+      - perfect
+      - placement
+      - mistakes
+      - rule_cards
+      - message
+      - continue
+      properties:
+        session:
+          $ref: '#/components/schemas/Session'
+        perfect:
+          type: boolean
+          description: 10 of 10 correct (AC-38)
+        placement:
+          type: object
+          required:
+          - level
+          - reliable
+          properties:
+            level:
+              oneOf:
+              - $ref: '#/components/schemas/Cefr'
+              - type: 'null'
+            reliable:
+              type: boolean
+        correct:
+          type: integer
+        of:
+          type: integer
+          const: 10
+        points_earned:
+          type: integer
+        message:
+          type: string
+          description: German; positive message when there are no mistakes (AC-38)
+        mistakes:
+          type: array
+          items:
+            type: object
+            required:
+            - item_id
+            - position
+            - sentence_before
+            - sentence_after
+            - full_sentence
+            - given
+            - expected
+            - rc_codes
+            properties:
+              item_id:
+                type: string
+              position:
+                type: integer
+              sentence_before:
+                type: string
+              sentence_after:
+                type: string
+              full_sentence:
+                type: string
+              given:
+                type: string
+              expected:
+                type: string
+              rc_codes:
+                type: array
+                items:
+                  type: string
+              note:
+                type:
+                - string
+                - 'null'
+        rule_cards:
+          type: array
+          description: One per distinct rule-context missed
+          items:
+            $ref: '#/components/schemas/RuleCardRef'
+        improved:
+          type: array
+          items:
+            type: string
+        weakened:
+          type: array
+          items:
+            type: string
+        continue:
+          type: object
+          required:
+          - method
+          - path
+          properties:
+            method:
+              type: string
+              const: POST
+            path:
+              type: string
+              const: /api/v1/sessions
+    Topic:
+      type: object
+      required:
+      - id
+      - title
+      - board
+      - rules
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        board:
+          type: boolean
+        rules:
+          type: array
+          items:
+            type: object
+            required:
+            - id
+            - title
+            - cefr
+            properties:
+              id:
+                type: string
+              title:
+                type: string
+              cefr:
+                $ref: '#/components/schemas/Cefr'
+    RuleCard:
+      type: object
+      required:
+      - id
+      - title
+      - rc_codes
+      - reviewed
+      - variant
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        reviewed:
+          type: boolean
+        rc_codes:
+          type: array
+          items:
+            type: string
+        url:
+          type: string
+        kind:
+          type: string
+          enum:
+          - rule_context
+          - government
+          description: government = explains which case a verb or preposition requires; covers no rule-context (rc_codes is empty)
+        see_also:
+          type: array
+          description: 'Related cards: "Warum dieser Kasus?" for a rule-context card, "Siehe auch" for a government card'
+          items:
+            type: object
+            required:
+            - id
+            - title
+            - url
+            properties:
+              id:
+                type: string
+              title:
+                type: string
+              url:
+                type: string
+        variant:
+          type: object
+          required:
+          - cefr_min
+          - rule
+          properties:
+            cefr_min:
+              $ref: '#/components/schemas/Cefr'
+            rule:
+              type: string
+            table:
+              type:
+              - object
+              - 'null'
+              properties:
+                headers:
+                  type: array
+                  items:
+                    type: string
+                rows:
+                  type: array
+                  items:
+                    type: array
+                    items:
+                      type: string
+            examples:
+              type: array
+              items:
+                type: string
+                description: Sentence with **bold** markers
+            mistake:
+              type:
+              - string
+              - 'null'
+            hook:
+              type:
+              - string
+              - 'null'
+    Leaderboard:
+      type: object
+      required:
+      - scope
+      - period
+      - week_key
+      - period_start
+      - period_end
+      - total_participants
+      - entries
+      - me
+      - needs_display_name
+      - generated_at
+      properties:
+        scope:
+          type: string
+          enum:
+          - global
+          - topic
+          - group
+        period:
+          type: string
+          enum:
+          - week
+          - all
+        topic:
+          type:
+          - string
+          - 'null'
+        group_id:
+          type:
+          - string
+          - 'null'
+        week_key:
+          type:
+          - string
+          - 'null'
+          description: ISO week in Europe/Berlin, e.g. 2026-W42; null for period=all
+        period_start:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: Monday 00:00 Europe/Berlin of the week (UTC instant); null for period=all
+        period_end:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          description: start of the next ISO week; null for period=all
+        total_participants:
+          type: integer
+          description: named users with points in this scope and period (the 'von 940' in 'Platz 132 von 940')
+        needs_display_name:
+          type: boolean
+        generated_at:
+          type: string
+          format: date-time
+        entries:
+          type: array
+          items:
+            $ref: '#/components/schemas/LeaderboardEntry'
+        me:
+          oneOf:
+          - $ref: '#/components/schemas/LeaderboardEntry'
+          - type: 'null'
+    LeaderboardEntry:
+      type: object
+      required:
+      - rank
+      - user_id
+      - display_name
+      - points
+      - is_me
+      properties:
+        rank:
+          type: integer
+          minimum: 1
+        display_name:
+          type: string
+        points:
+          type: integer
+          minimum: 1
+        is_me:
+          type: boolean
+        achieved_at:
+          type: string
+          format: date-time
+        user_id:
+          type: string
+          pattern: ^usr_
+          description: Public id (for name reports)
+    Group:
+      type: object
+      required:
+      - id
+      - name
+      - member_count
+      - role
+      - created_at
+      properties:
+        id:
+          type: string
+          pattern: ^grp_
+        name:
+          type: string
+        member_count:
+          type: integer
+        role:
+          type: string
+          enum:
+          - owner
+          - member
+        invite_code:
+          type: string
+          description: Visible to members only
+        invite_url:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        invite_expires_at:
+          type: string
+          format: date-time
+          description: Members only; codes expire 30 days after creation or rotation
+    ReviewEntry:
+      type: object
+      required:
+      - kind
+      - reports
+      properties:
+        exercise:
+          oneOf:
+          - $ref: '#/components/schemas/AdminExercise'
+          - type: 'null'
+          description: For sentence reports
+        reports:
+          type: array
+          items:
+            type: object
+            required:
+            - id
+            - category
+            - reporter_id
+            - created_at
+            properties:
+              id:
+                type: string
+              category:
+                type: string
+              note:
+                type:
+                - string
+                - 'null'
+              reporter_id:
+                type: string
+              times_reported:
+                type: integer
+              created_at:
+                type: string
+                format: date-time
+        kind:
+          type: string
+          enum:
+          - sentence
+          - name
+        user:
+          oneOf:
+          - $ref: '#/components/schemas/User'
+          - type: 'null'
+          description: For name reports
+        quarantined:
+          type: boolean
+    AdminExercise:
+      type: object
+      required:
+      - id
+      - status
+      - sentence_before
+      - sentence_after
+      - chips
+      - answers
+      - rc_codes
+      - cefr
+      - tier
+      - source
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+          enum:
+          - candidate
+          - active
+          - flagged
+          - retired
+          - rejected
+        source:
+          type: string
+          enum:
+          - seed
+          - mock
+          - claude
+          - manual
+        sentence_before:
+          type: string
+        sentence_after:
+          type: string
+        chips:
+          type: array
+          items:
+            type: string
+        answers:
+          type: array
+          items:
+            type: string
+        rc_codes:
+          type: array
+          items:
+            type: string
+        primary_rc_code:
+          type: string
+        cefr:
+          $ref: '#/components/schemas/Cefr'
+        tier:
+          type: integer
+        domain:
+          type:
+          - string
+          - 'null'
+        register:
+          type:
+          - string
+          - 'null'
+        frame_id:
+          type: string
+        unverified:
+          type: boolean
+        validator_results:
+          type: object
+          additionalProperties: true
+        spec:
+          type: object
+          additionalProperties: true
+        stats:
+          type: object
+          properties:
+            served:
+              type: integer
+            answered:
+              type: integer
+            correct:
+              type: integer
+            reports:
+              type: integer
+    GenerationRun:
+      type: object
+      required:
+      - id
+      - provider
+      - status
+      - requested
+      - accepted
+      - rejected
+      - cost_usd
+      - started_at
+      properties:
+        id:
+          type: string
+        provider:
+          type: string
+          enum:
+          - claude
+          - mock
+        model:
+          type:
+          - string
+          - 'null'
+        rc_code:
+          type:
+          - string
+          - 'null'
+        status:
+          type: string
+          enum:
+          - running
+          - succeeded
+          - failed
+          - skipped_budget
+        requested:
+          type: integer
+        accepted:
+          type: integer
+        rejected:
+          type: integer
+        rejection_reasons:
+          type: object
+          additionalProperties:
+            type: integer
+        input_tokens:
+          type: integer
+        output_tokens:
+          type: integer
+        cost_usd:
+          type: number
+        started_at:
+          type: string
+          format: date-time
+        finished_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        kind:
+          type: string
+          enum:
+          - topup
+          - manual
+          - generate
+          - verify
+          - seed_fill
+    Budget:
+      type: object
+      required:
+      - day
+      - limit_usd
+      - spent_usd
+      - remaining_usd
+      properties:
+        day:
+          type: string
+          format: date
+        limit_usd:
+          type: number
+        spent_usd:
+          type: number
+        remaining_usd:
+          type: number
+      description: Daily cap (default 0.50 USD). spent_usd includes reservations of running and failed calls (kept
+        until the reaper settles them).

@@ -1,0 +1,276 @@
+neu|new|nouveau
+nett|nice|gentil
+teuer|expensive|cher
+schön|beautiful / nice|beau
+nützlich|useful|utile
+lustig|funny|drôle
+müde|tired|fatigué
+traurig|sad|triste
+sauer|angry / sour|fâché / acide
+laut|loud|bruyant
+groß|big / tall|grand
+wichtig|important|important
+kaputt|broken|cassé
+alt|old|vieux
+lang|long|long
+praktisch|practical|pratique
+spannend|exciting|passionnant
+lecker|tasty|délicieux
+schnell|fast|rapide
+schlecht|bad|mauvais
+krank|ill|malade
+klein|small|petit
+weit|far / wide|loin / large
+frisch|fresh|frais
+voll|full|plein
+direkt|direct|direct
+stark|strong|fort
+spät|late|tard
+schlimm|bad / terrible|grave
+ständig|constant|constant
+gestresst|stressed|stressé
+gesund|healthy|en bonne santé
+anstrengend|exhausting|fatigant
+langweilig|boring|ennuyeux
+kalt|cold|froid
+hoch|high|haut
+pünktlich|on time|ponctuel
+nervig|annoying|agaçant
+warm|warm|chaud
+sicher|safe / sure|sûr
+ruhig|quiet|calme
+gesperrt|closed / blocked|fermé / bloqué
+frei|free|libre
+aktuell|current|actuel
+kurz|short|court
+echt|real|vrai
+witzig|funny|drôle
+günstig|cheap / favourable|avantageux
+freundlich|friendly|aimable
+einfach|simple / easy|simple
+richtig|right / correct|correct
+leer|empty|vide
+herzlich|warm / cordial|chaleureux
+entspannt|relaxed|détendu
+riesig|huge|énorme
+modern|modern|moderne
+leicht|light / easy|léger / facile
+verspätet|late / delayed|en retard
+schwer|heavy / difficult|lourd / difficile
+motiviert|motivated|motivé
+jung|young|jeune
+früh|early|tôt
+bekannt|well-known|connu
+rot|red|rouge
+persönlich|personal|personnel
+niedrig|low|bas
+nah|near|proche
+kostenlos|free of charge|gratuit
+heiß|hot|très chaud
+falsch|wrong|faux
+bequem|comfortable|confortable
+zuverlässig|reliable|fiable
+interessant|interesting|intéressant
+genervt|annoyed|agacé
+überrascht|surprised|surpris
+technisch|technical|technique
+stur|stubborn|têtu
+peinlich|embarrassing|gênant
+nachhaltig|sustainable|durable
+langsam|slow|lent
+kurzfristig|at short notice|à court terme
+knapp|tight / scarce|juste / serré
+grün|green|vert
+engagiert|committed|engagé
+beliebt|popular|apprécié
+schwierig|difficult|difficile
+schriftlich|written|écrit
+lieb|dear / kind|cher / gentil
+enttäuscht|disappointed|déçu
+ehrlich|honest|honnête
+dunkel|dark|sombre
+dringend|urgent|urgent
+bunt|colourful|coloré
+billig|cheap|bon marché
+übersichtlich|clear / well laid out|clair
+zusätzlich|additional|supplémentaire
+weiß|white|blanc
+täglich|daily|quotidien
+süß|sweet / cute|doux / mignon
+schwarz|black|noir
+sauber|clean|propre
+rechtzeitig|in time|à temps
+qualifiziert|qualified|qualifié
+offiziell|official|officiel
+lokal|local|local
+kritisch|critical|critique
+kreativ|creative|créatif
+international|international|international
+hell|bright / light|clair / lumineux
+gründlich|thorough|minutieux
+gerecht|fair|juste
+gemütlich|cosy|confortable / cosy
+geduldig|patient|patient
+fleißig|hard-working|travailleur
+erschöpft|exhausted|épuisé
+erneuerbar|renewable|renouvelable
+effizient|efficient|efficace
+breit|wide|large
+besorgt|worried|inquiet
+befristet|fixed-term|à durée déterminée
+ausgebucht|fully booked|complet
+aufmerksam|attentive|attentif
+konstruktiv|constructive|constructif
+komplett|complete|complet
+hilfsbereit|helpful|serviable
+überfüllt|overcrowded|bondé
+ökologisch|ecological|écologique
+öffentlich|public|public
+ätzend|nasty / awful|pénible / infect
+ärgerlich|annoying|contrariant
+ängstlich|anxious|craintif
+zentral|central|central
+wütend|furious|furieux
+wöchentlich|weekly|hebdomadaire
+wissenschaftlich|scientific|scientifique
+wirtschaftlich|economic|économique
+wirksam|effective|efficace
+vorläufig|provisional|provisoire
+verärgert|annoyed|irrité
+vertraulich|confidential|confidentiel
+verständlich|understandable|compréhensible
+verrückt|crazy|fou
+verkatert|hung over|ayant la gueule de bois
+verbindlich|binding|ferme / contraignant
+verantwortungsvoll|responsible|responsable
+veraltet|outdated|dépassé
+unnötig|unnecessary|inutile
+unhöflich|rude|impoli
+ungesund|unhealthy|malsain
+haben|to have|avoir
+helfen|to help|aider
+brauchen|to need|avoir besoin de
+besuchen|to visit|rendre visite à
+kaufen|to buy|acheter
+suchen|to look for|chercher
+zeigen|to show|montrer
+sehen|to see|voir
+schicken|to send|envoyer
+gefallen|to please / to like|plaire
+schenken|to give (a present)|offrir
+nehmen|to take|prendre
+danken|to thank|remercier
+lesen|to read|lire
+einladen|to invite|inviter
+sein|to be|être
+bestellen|to order|commander
+fehlen|to be missing|manquer
+informieren|to inform|informer
+anrufen|to call|appeler
+trinken|to drink|boire
+antworten|to answer|répondre
+schreiben|to write|écrire
+gratulieren|to congratulate|féliciter
+kennen|to know (a person/place)|connaître
+geben|to give|donner
+vermissen|to miss|manquer à / regretter
+bleiben|to stay|rester
+vertrauen|to trust|faire confiance
+gedenken|to commemorate|commémorer
+folgen|to follow|suivre
+feiern|to celebrate|fêter
+erklären|to explain|expliquer
+begegnen|to meet / encounter|rencontrer
+prüfen|to check / examine|vérifier
+leiten|to lead|diriger
+gehören|to belong|appartenir
+finden|to find|trouver
+zuhören|to listen|écouter
+widersprechen|to contradict|contredire
+mögen|to like|aimer
+empfehlen|to recommend|recommander
+einstellen|to hire / to adjust|embaucher / régler
+begleiten|to accompany|accompagner
+schmecken|to taste|avoir bon goût
+nerven|to get on someone's nerves|énerver
+hören|to hear|entendre
+leihen|to lend / borrow|prêter / emprunter
+absagen|to cancel|annuler / décommander
+liefern|to deliver|livrer
+langweilen|to bore|ennuyer
+überzeugen|to convince|convaincre
+versprechen|to promise|promettre
+passen|to fit / suit|aller / convenir
+imponieren|to impress|impressionner
+bringen|to bring|apporter
+bearbeiten|to process / edit|traiter / éditer
+ärgern|to annoy|agacer
+vermeiden|to avoid|éviter
+raten|to advise / guess|conseiller / deviner
+verzeihen|to forgive|pardonner
+packen|to pack|emballer / faire ses valises
+buchen|to book|réserver
+zustimmen|to agree|approuver
+werden|to become|devenir
+nutzen|to use|utiliser
+überraschen|to surprise|surprendre
+unterschreiben|to sign|signer
+planen|to plan|planifier
+anbieten|to offer|proposer
+öffnen|to open|ouvrir
+vorwerfen|to accuse / reproach|reprocher
+überweisen|to transfer (money)|virer
+verkaufen|to sell|vendre
+trösten|to comfort|consoler
+glauben|to believe|croire
+erstellen|to create / draw up|établir / créer
+erlauben|to allow|permettre
+bewerten|to rate / evaluate|évaluer
+bedürfen|to require|nécessiter
+verpassen|to miss (a train)|rater
+vorschlagen|to suggest|proposer
+umarmen|to hug|serrer dans ses bras
+organisieren|to organise|organiser
+mitteilen|to inform / tell|communiquer
+erzählen|to tell|raconter
+enttäuschen|to disappoint|décevoir
+verbieten|to forbid|interdire
+stören|to disturb|déranger
+vorbereiten|to prepare|préparer
+schützen|to protect|protéger
+vergleichen|to compare|comparer
+schaden|to harm|nuire
+entwickeln|to develop|développer
+beantragen|to apply for|demander (officiellement)
+ausfüllen|to fill in|remplir
+auffallen|to stand out|se remarquer
+lösen|to solve|résoudre
+überprüfen|to check|contrôler
+verlängern|to extend|prolonger
+verdächtigen|to suspect|soupçonner
+nützen|to be of use|servir
+gelingen|to succeed|réussir
+erledigen|to get done|s'occuper de
+entsprechen|to correspond to|correspondre à
+beschuldigen|to accuse|accuser
+beneiden|to envy|envier
+anklagen|to charge / accuse|accuser (en justice)
+angesichts|in view of|face à
+anlässlich|on the occasion of|à l'occasion de
+aufgrund|because of|en raison de
+außerhalb|outside of|en dehors de
+bezüglich|regarding|concernant
+binnen|within|dans un délai de
+hinsichtlich|with regard to|en ce qui concerne
+infolge|as a result of|à la suite de
+innerhalb|within|à l'intérieur de / dans un délai de
+mithilfe|with the help of|à l'aide de
+mittels|by means of|au moyen de
+statt|instead of|au lieu de
+trotz|despite|malgré
+zugunsten|in favour of|en faveur de
+zwischen|between|entre
+gegenüber|opposite / towards|en face de / envers
+entlang|along|le long de
+außer|except|sauf
+bis|until / up to|jusqu'à

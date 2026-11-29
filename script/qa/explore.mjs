@@ -1,0 +1,13 @@
+import { launch, BASE, itemId, answersForItem, shot } from './lib.mjs';
+const b = await launch(); const ctx = await b.newContext({ viewport:{width:1280,height:800}}); const page = await ctx.newPage();
+await page.goto(BASE+'/'); console.log(await page.locator('main').innerText());
+console.log((await ctx.cookies()).map(c=>c.name));
+await page.getByRole('button',{name:/Üben/i}).first().click();
+await page.waitForURL(/uebung/);
+console.log((await ctx.cookies()).map(c=>[c.name,c.httpOnly,c.sameSite,c.secure].join(':')));
+const itm = await itemId(page); const info = answersForItem(itm); console.log(info);
+await page.fill('#answer','zzz'); await page.keyboard.press('Enter');
+await page.waitForSelector('#feedback *:not(.vh)', {timeout:5000});
+await page.waitForTimeout(500);
+console.log(await page.locator('main').innerHTML());
+await b.close();

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title><%= page_title %></title>
+    <meta name="application-name" content="<%= t("ui.app_name") %>">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="<%= t("ui.app_name") %>">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#1C4EA6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1D2126" media="(prefers-color-scheme: dark)">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+
+    <%# Applies a stored Hell/Dunkel choice before the first paint (no flash). localStorage may be blocked: try/catch. %>
+    <%= javascript_tag nonce: true do %>
+      (function(){try{var t=localStorage.getItem('lucke-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();
+    <% end %>
+    <%= stylesheet_link_tag "tokens", "components", "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <% settings = chrome_settings %>
+  <% native = native_app? %>
+  <body<%= raw ' class="is-native"' if native %>>
+    <div class="app">
+      <a class="skip" href="#main"><%= t("ui.layout.skip") %></a>
+      <div class="offline-strip" role="status" hidden data-controller="offline"><%= t("ui.layout.offline_strip") %></div>
+
+      <% unless native || settings[:topbar] == :none %>
+        <%= render "shared/topbar", settings: settings %>
+      <% end %>
+
+      <main id="main" class="main" tabindex="-1">
+        <%= render "shared/flash" %>
+        <%= yield %>
+      </main>
+
+      <% if settings[:footer] && !native %>
+        <footer class="footer-legal">
+          <%= link_to t("ui.layout.imprint"), imprint_path %>
+          <%= link_to t("ui.layout.privacy"), privacy_path %>
+        </footer>
+      <% end %>
+
+      <% if settings[:tabs] && !native && settings[:topbar] != :session %>
+        <%= render "shared/tabbar", current: settings[:tab] %>
+      <% end %>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,181 @@
+version: 1
+id: GOV.VERB.DAT
+covers: []
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Verben mit Dativ
+variants:
+- cefr_min: A1
+  rule_de: 'Einige Verben brauchen den Dativ. Frage: Wem? Ein Beispiel ist „helfen“. Wem helfe ich? Der Person: Ich helfe dem Mann. Ich helfe der Frau. Ich helfe den Kindern.'
+  table:
+    headers:
+    - ''
+    - Nominativ
+    - Dativ
+    rows:
+    - - maskulin
+      - der Mann
+      - dem Mann
+    - - feminin
+      - die Frau
+      - der Frau
+    - - neutral
+      - das Kind
+      - dem Kind
+    - - Plural
+      - die Kinder
+      - den Kindern
+  mistake_de: 'Fehler: Ich helfe den Mann. Richtig: Ich helfe dem Mann.'
+  hook_de: Wem helfe ich? helfen + Dativ.
+- cefr_min: A2
+  rule_de: 'Diese Verben haben kein Akkusativobjekt, sondern ein Dativobjekt (Wem?): helfen, danken, gehören, gefallen, antworten, folgen, gratulieren, zuhören, passen, schmecken, fehlen. Bei „gefallen“, „schmecken“, „passen“ und „fehlen“ ist das Subjekt die Sache, und der Dativ ist die Person.'
+  table:
+    headers:
+    - Verb
+    - Beispiel
+    rows:
+    - - helfen
+      - Ich helfe **dem Kollegen**.
+    - - danken
+      - Wir danken **dem Team** für die Hilfe.
+    - - gehören
+      - Das Handy gehört **meiner Kollegin**.
+    - - gefallen
+      - Die Wohnung gefällt **meinem Mann**.
+    - - antworten
+      - Ich antworte **dem Kunden** heute.
+    - - folgen
+      - Das Kind folgt **der Mutter**.
+    - - gratulieren
+      - Wir gratulieren **dem Kollegen** zum Geburtstag.
+    - - zuhören
+      - Ich höre **der Lehrerin** zu.
+    - - passen
+      - Der Termin passt **dem Chef**.
+    - - schmecken
+      - Die Suppe schmeckt **den Kindern**.
+    - - fehlen
+      - '**Dem Team** fehlt ein Plan.'
+  mistake_de: 'Fehler: Ich danke den Chef. Richtig: Ich danke dem Chef.'
+  hook_de: 'helfen, danken, gehören, gefallen: Wem? Dativ.'
+- cefr_min: B1
+  rule_de: 'Auch diese Verben haben den Dativ: glauben, vertrauen, begegnen, zustimmen, raten, absagen. Bei „glauben“ steht die Person im Dativ („Ich glaube dir“), eine Sache im Akkusativ („Ich glaube das nicht“). Bei „raten“ und „absagen“ steht die Person im Dativ. Merke: „anrufen“, „besuchen“, „fragen“ und „begleiten“ haben dagegen den Akkusativ.'
+  examples:
+  - de: Wir vertrauen **dem Anbieter**.
+  - de: Sie stimmt **dem Vorschlag** zu.
+  - de: Ich glaube **dem Kollegen**.
+  - de: Wir begegnen **dem Chef** im Flur.
+  mistake_de: 'Fehler: Wir stimmen den Vorschlag zu. Richtig: Wir stimmen dem Vorschlag zu.'
+  hook_de: 'Person betroffen, kein „Wen?“: Dativ.'
+- cefr_min: B2
+  rule_de: 'Weitere Verben mit Dativ: widersprechen, nützen, schaden, gelingen, auffallen, entsprechen. Sie stehen oft in Texten über Arbeit und Gesellschaft. Das Subjekt ist meistens eine Sache, die Person oder Sache im Dativ ist betroffen.'
+  examples:
+  - de: Er widerspricht **dem Chef** nur selten.
+  - de: Das Training nützt **dem Team**.
+  - de: Rauchen schadet **der Gesundheit**.
+  - de: Der Fehler fällt **dem Kollegen** sofort auf.
+  - de: '**Dem Team** gelingt der Test.'
+  - de: Das Angebot entspricht **den Wünschen** des Kunden.
+  mistake_de: 'Fehler: Das Angebot entspricht die Wünsche des Kunden. Richtig: Das Angebot entspricht den Wünschen des Kunden.'
+  hook_de: 'Dativverben: ein Satz ohne „Wen?“, aber mit „Wem?“.'
+- cefr_min: C1
+  rule_de: Auch gehobene Verben können den Dativ verlangen, zum Beispiel imponieren. Der Dativ bezeichnet hier die Person, auf die etwas Eindruck macht.
+  examples:
+  - de: Das Ergebnis imponiert **dem Vorstand**.
+  - de: Die Präsentation imponiert **den Investoren**.
+  mistake_de: 'Fehler: Das Ergebnis imponiert den Vorstand. Richtig: Das Ergebnis imponiert dem Vorstand.'
+  hook_de: Neues Verb? Im Wörterbuch auf „jmdm.“ (jemandem) achten.
+error_patterns:
+- id: akk_for_dat_art
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Frage: Wem? Richtig ist: „{expected}“.'
+  cause_de: Akkusativ statt Dativ
+- id: nom_for_dat_art
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Dativ
+- id: gen_for_dat_art
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: gen
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Genitiv statt Dativ
+- id: akk_for_dat_pron
+  when:
+    expected:
+      word_class: pron
+      case: dat
+    given:
+      word_class: pron
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Frage: Wem? Richtig ist: „{expected}“.'
+  cause_de: Akkusativ statt Dativ
+- id: nom_for_dat_pron
+  when:
+    expected:
+      word_class: pron
+      case: dat
+    given:
+      word_class: pron
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Dativ
+- id: gen_for_dat_pron
+  when:
+    expected:
+      word_class: pron
+      case: dat
+    given:
+      word_class: pron
+      case: gen
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Genitiv statt Dativ
+kind: government
+lex:
+  case: dat
+  verbs:
+  - helfen
+  - danken
+  - gehören
+  - gefallen
+  - antworten
+  - folgen
+  - gratulieren
+  - zuhören
+  - passen
+  - schmecken
+  - glauben
+  - vertrauen
+  - widersprechen
+  - begegnen
+  - fehlen
+  - nützen
+  - schaden
+  - zustimmen
+  - gelingen
+  - auffallen
+  - raten
+  - imponieren
+  - entsprechen
+  - absagen
+  - verzeihen
+see_also:
+- GOV.VERB.DATAKK
+- GOV.VERB.AKK

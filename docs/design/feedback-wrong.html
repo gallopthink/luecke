@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rückmeldung: falsch - Lücke Wireframe</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="wf-bar"><a href="index.html">&larr; Übersicht</a><span class="sp"></span><span>Wireframe, 360 px zuerst</span><button type="button" data-toggle-theme>Hell / Dunkel</button></div>
+<div class="wf-head"><h1>Rückmeldung: falsch</h1><p>Was du geschrieben hast, was richtig ist (Wort für Wort), kurze Notiz zum Satz, Regelkarte(n), „Weiter“.</p></div>
+<div class="frames">
+<section class="frame"><h2>1. Falscher Artikel</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 3 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="3"><span style="width:30%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p>
+<p class="sentence">Ich gebe <span class="gap gap--filled gap--bad">den kleinen Mann</span> ein Buch.</p><div id="feedback" role="status" aria-live="polite"><div class="panel panel--bad">
+<p class="panel__title"><span class="ico" aria-hidden="true">&#10007;</span> Nicht ganz.</p>
+<div class="diff" role="group" aria-label="Vergleich">
+<div class="diff__row"><span class="diff__label">Du hast geschrieben</span><p class="diff__words"><span class="tok tok--bad">den<span class="vh"> (falsch)</span></span><span class="tok">kleinen</span><span class="tok">Mann</span></p></div>
+<div class="diff__row"><span class="diff__label">Richtig ist</span><p class="diff__words"><span class="tok tok--good">dem<span class="vh"> (richtig)</span></span><span class="tok">kleinen</span><span class="tok">Mann</span></p></div></div>
+<div class="note"><p class="note__title">Warum?</p>
+<p>„<b>geben</b>“ braucht den <b>Dativ</b>: <i>Wem</i> gebe ich das Buch? „Mann“ ist <b>maskulin</b>. Dativ maskulin heißt <b>dem</b>. Du hast <b>den</b> geschrieben. Das ist Akkusativ.</p></div>
+<details class="rulecard"><summary>Regel ansehen: Dativ: maskulin und neutral</summary><div class="rulecard__body"><p class="rulecard__tag">Dativ &middot; maskulin &middot; bestimmter Artikel</p><p><b>Dativ, maskulin:</b> der Mann wird <b>dem Mann</b>.</p>
+<table class="forms"><caption class="vh">Artikel im Dativ</caption><tr><th></th><th>Nominativ</th><th>Dativ</th></tr>
+<tr><td>maskulin</td><td>der</td><td><b>dem</b></td></tr><tr><td>neutral</td><td>das</td><td><b>dem</b></td></tr><tr><td>feminin</td><td>die</td><td><b>der</b></td></tr></table><p><a href="rulecard.html">Ganze Regel öffnen</a></p></div></details>
+</div>
+<form action="exercise.html" method="get" class="weiter"><button class="btn btn--primary btn--block btn--lg" type="submit" data-autofocus>Weiter</button></form></div><div class="report-link"><a class="link-btn" href="report.html">Fehler melden</a></div></main></div></div><p class="annot"><b>Inhalt (AC-28):</b> (a) was du geschrieben hast, (b) richtig ist, Wort für Wort, (c) Satz-Notiz mit Wort, Auslöser (Verb/Präposition), Fall und Genus, (d) Regelkarte je Regelkontext als <code>&lt;details&gt;</code> (funktioniert ohne JS). <b>Fokus auf „Weiter“</b>, Reihenfolge im DOM: Ergebnis, Vergleich, Notiz, Regelkarte, Weiter, Fehler melden. Weil der Fokus auf „Weiter“ springt, scrollt der Browser den Button ins Bild (<code>scroll-margin</code> setzen, damit die Notiz nicht verdeckt wird). Im Wireframe ist <code>autofocus</code> als <code>data-autofocus</code> markiert, damit die Seite beim Öffnen nicht springt. Fehler nicht nur rot: durchgestrichene Lücke, ✗, Wort „(falsch)“ für Screenreader.</p></section>
+<section class="frame"><h2>2. Falsche Endung (Tippfehler wird nie verziehen, AC-3), zwei Regelkarten</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 3 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="3"><span style="width:30%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p>
+<p class="sentence">Ich gebe <span class="gap gap--filled gap--bad">dem kleine Mann</span> ein Buch.</p><div id="feedback" role="status" aria-live="polite"><div class="panel panel--bad">
+<p class="panel__title"><span class="ico" aria-hidden="true">&#10007;</span> Nicht ganz.</p>
+<div class="diff" role="group" aria-label="Vergleich">
+<div class="diff__row"><span class="diff__label">Du hast geschrieben</span><p class="diff__words"><span class="tok">dem</span><span class="tok tok--bad">klein<u>e</u><span class="vh"> (falsch)</span></span><span class="tok">Mann</span></p></div>
+<div class="diff__row"><span class="diff__label">Richtig ist</span><p class="diff__words"><span class="tok">dem</span><span class="tok tok--good">klein<u>en</u><span class="vh"> (richtig)</span></span><span class="tok">Mann</span></p></div></div>
+<div class="note"><p class="note__title">Warum?</p>
+<p>Vor „<b>Mann</b>“ steht „<b>dem</b>“ (Dativ, maskulin). Dann endet das Adjektiv auf <b>-en</b>: <b>kleinen</b>. Du hast <b>kleine</b> geschrieben. Das ist zu kurz.</p></div>
+<details class="rulecard" open><summary>Regel ansehen: Adjektiv nach „der/dem/den“</summary><div class="rulecard__body"><p class="rulecard__tag">Adjektivendung &middot; Dativ &middot; bestimmter Artikel</p><p>Nach <b>dem</b>, <b>der</b> (Dativ) und im Plural: oft <b>-en</b>.</p><div class="example">mit dem klein<b>en</b> Mann</div><div class="example">mit der klein<b>en</b> Frau</div><p><a href="rulecard.html">Ganze Regel öffnen</a></p></div></details>
+<details class="rulecard"><summary>Regel ansehen: Dativ: maskulin und neutral</summary><div class="rulecard__body"><p class="rulecard__tag">Dativ &middot; maskulin &middot; bestimmter Artikel</p><p><b>Dativ, maskulin:</b> der Mann wird <b>dem Mann</b>.</p>
+<table class="forms"><caption class="vh">Artikel im Dativ</caption><tr><th></th><th>Nominativ</th><th>Dativ</th></tr>
+<tr><td>maskulin</td><td>der</td><td><b>dem</b></td></tr><tr><td>neutral</td><td>das</td><td><b>dem</b></td></tr><tr><td>feminin</td><td>die</td><td><b>der</b></td></tr></table><p><a href="rulecard.html">Ganze Regel öffnen</a></p></div></details>
+</div>
+<form action="exercise.html" method="get" class="weiter"><button class="btn btn--primary btn--block btn--lg" type="submit" data-autofocus>Weiter</button></form></div><div class="report-link"><a class="link-btn" href="report.html">Fehler melden</a></div></main></div></div><p class="annot">Unterschiedliche Buchstaben im Wort sind unterstrichen und fett (zusätzlich zu Farbe). Eine Karte pro getaggtem Regelkontext; die zum Fehler passende ist vorgeöffnet, die anderen zu. Alle sind per Tastatur bedienbar (Enter/Leertaste auf der Summary).</p></section>
+<section class="frame"><h2>3. Wort fehlt</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 3 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="3"><span style="width:30%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p>
+<p class="sentence">Ich gebe <span class="gap gap--filled gap--bad">dem Mann</span> ein Buch.</p><div id="feedback" role="status" aria-live="polite"><div class="panel panel--bad">
+<p class="panel__title"><span class="ico" aria-hidden="true">&#10007;</span> Nicht ganz.</p>
+<div class="diff" role="group" aria-label="Vergleich">
+<div class="diff__row"><span class="diff__label">Du hast geschrieben</span><p class="diff__words"><span class="tok">dem</span><span class="tok">Mann</span></p></div>
+<div class="diff__row"><span class="diff__label">Richtig ist</span><p class="diff__words"><span class="tok">dem</span><span class="tok tok--missing">kleinen<span class="vh"> (fehlt)</span></span><span class="tok">Mann</span></p></div></div>
+<div class="note"><p class="note__title">Warum?</p><p>Es fehlt ein Wort: <b>kleinen</b>. Schreibe alle Wörter in die Lücke.</p></div>
+</div>
+<form action="exercise.html" method="get" class="weiter"><button class="btn btn--primary btn--block btn--lg" type="submit" data-autofocus>Weiter</button></form></div><div class="report-link"><a class="link-btn" href="report.html">Fehler melden</a></div></main></div></div><p class="annot">Fehlendes Wort: gestrichelter Rahmen + Text „(fehlt)“. Hier keine Regelkarte (kein Grammatikfehler im Wort).</p></section>
+<section class="frame"><h2>4. A1: sehr einfaches Deutsch</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 2 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="2"><span style="width:20%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p><p class="sentence">Ich sehe <span class="gap gap--filled gap--bad">der Frau</span>.</p><div id="feedback" role="status" aria-live="polite"><div class="panel panel--bad">
+<p class="panel__title"><span class="ico" aria-hidden="true">&#10007;</span> Nicht ganz.</p>
+<div class="diff" role="group" aria-label="Vergleich">
+<div class="diff__row"><span class="diff__label">Du hast geschrieben</span><p class="diff__words"><span class="tok tok--bad">der<span class="vh"> (falsch)</span></span><span class="tok">Frau</span></p></div>
+<div class="diff__row"><span class="diff__label">Richtig ist</span><p class="diff__words"><span class="tok tok--good">die<span class="vh"> (richtig)</span></span><span class="tok">Frau</span></p></div></div>
+<div class="note"><p class="note__title">Warum?</p><p>„Frau“ ist <b>feminin</b>. Nach „Ich sehe“ steht der <b>Akkusativ</b>. Feminin im Akkusativ: <b>die</b> Frau.</p></div>
+<details class="rulecard"><summary>Regel ansehen: Akkusativ: feminin</summary><div class="rulecard__body"><p class="rulecard__tag">Akkusativ &middot; feminin &middot; bestimmter Artikel</p><p>Feminin ändert sich im Akkusativ nicht: <b>die Frau</b>.</p><p><a href="rulecard.html">Ganze Regel öffnen</a></p></div></details>
+</div><form action="exercise.html" method="get" class="weiter"><button class="btn btn--primary btn--block btn--lg" type="submit" data-autofocus>Weiter</button></form></div><div class="report-link"><a class="link-btn" href="report.html">Fehler melden</a></div></main></div></div><p class="annot">A1-Notizen: höchstens 15 Wörter pro Satz, nur Wörter aus der A1-Liste + Glossar (AC-30). Die Notiz kommt als Vorlage sofort; ist eine LLM-Notiz langsam, erscheint die Vorlage (AC-31, 500 ms).</p></section>
+</div>
+<script>
+/* wireframe-only theme switch (the real app follows the OS and settings) */
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('wf-theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toggle-theme]');if(!b)return;
+var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wf-theme',n);}catch(e){}});})();
+</script>
+
+</body>
+</html>

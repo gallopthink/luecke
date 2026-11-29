@@ -1,0 +1,151 @@
+# One example sentence per verb and preposition of the case drills (Learning::CaseWords.example): it must use THAT word with the case it takes.
+# Every word of the lexicon the drill covers needs one (test/lib/learning/case_drill_builder_test.rb).
+version: 1
+verb:
+  haben: Ich habe einen Hund.
+  brauchen: Ich brauche einen neuen Laptop.
+  kaufen: Sie kauft ein Brot.
+  sehen: Ich sehe den Mann.
+  suchen: Er sucht seinen Schlüssel.
+  finden: Ich finde die Idee gut.
+  nehmen: Ich nehme den Bus.
+  bestellen: Wir bestellen eine Pizza.
+  lesen: Sie liest ein Buch.
+  öffnen: Er öffnet das Fenster.
+  planen: Wir planen eine Reise.
+  kennen: Ich kenne deinen Bruder.
+  besuchen: Am Sonntag besuche ich meine Oma.
+  einladen: Ich lade meine Freunde ein.
+  informieren: Sie informiert den Chef.
+  bearbeiten: Er bearbeitet die Anträge.
+  prüfen: Der Lehrer prüft den Text.
+  erstellen: Ich erstelle einen Plan.
+  vorbereiten: Wir bereiten das Essen vor.
+  unterschreiben: Sie unterschreibt den Vertrag.
+  überprüfen: Er überprüft die Rechnung.
+  entwickeln: Die Firma entwickelt eine neue App.
+  vermeiden: Ich vermeide den Stau.
+  erledigen: Ich erledige die Hausaufgaben.
+  beantragen: Er beantragt ein Visum.
+  verlängern: Sie verlängert den Vertrag.
+  ausfüllen: Ich fülle das Formular aus.
+  vergleichen: Wir vergleichen die Preise.
+  überzeugen: Er überzeugt den Kunden.
+  begleiten: Ich begleite meinen Freund zum Bahnhof.
+  lösen: Sie löst das Problem.
+  organisieren: Wir organisieren ein Fest.
+  leiten: Sie leitet das Team.
+  bewerten: Der Lehrer bewertet den Aufsatz.
+  einstellen: Die Firma stellt einen neuen Mitarbeiter ein.
+  schützen: Der Helm schützt den Kopf.
+  nutzen: Ich nutze den Bus jeden Tag.
+  anrufen: Ich rufe meinen Vater an.
+  mögen: Ich mag diesen Film.
+  trinken: Er trinkt einen Tee.
+  hören: Wir hören die Musik.
+  vermissen: Ich vermisse meine Familie.
+  nerven: Der Lärm nervt den Nachbarn.
+  stören: Das Handy stört den Unterricht.
+  ärgern: Der Fehler ärgert den Chef.
+  enttäuschen: Das Ergebnis enttäuscht den Trainer.
+  langweilen: Der Film langweilt die Kinder.
+  überraschen: Ich überrasche meine Mutter.
+  trösten: Sie tröstet das Kind.
+  umarmen: Er umarmt seine Tochter.
+  beneiden: Ich beneide meinen Bruder.
+  feiern: Wir feiern den Geburtstag.
+  buchen: Sie bucht einen Flug.
+  verpassen: Ich verpasse den Zug.
+  packen: Er packt den Koffer.
+  helfen: Ich helfe dem Mann.
+  danken: Ich danke meiner Lehrerin.
+  gehören: Das Auto gehört meinem Vater.
+  gefallen: Der Film gefällt dem Kind.
+  antworten: Sie antwortet dem Chef.
+  folgen: Der Hund folgt dem Kind.
+  gratulieren: Wir gratulieren der Gewinnerin.
+  zuhören: Er hört dem Lehrer zu.
+  passen: Die Jacke passt meinem Bruder.
+  schmecken: Die Suppe schmeckt den Kindern.
+  glauben: Ich glaube dem Zeugen.
+  vertrauen: Ich vertraue meiner Freundin.
+  widersprechen: Er widerspricht dem Chef.
+  begegnen: Ich begegne dem Nachbarn auf der Straße.
+  fehlen: Dem Kind fehlt sein Teddy.
+  nützen: Das Wörterbuch nützt den Schülern.
+  schaden: Rauchen schadet der Gesundheit.
+  zustimmen: Ich stimme dem Plan zu.
+  gelingen: Dem Team gelingt der Start.
+  auffallen: Der Fehler fällt dem Lehrer auf.
+  raten: Ich rate dem Freund zu einer Pause.
+  imponieren: Der Mut imponiert dem Trainer.
+  entsprechen: Das Ergebnis entspricht den Erwartungen.
+  absagen: Sie sagt der Einladung ab.
+  verzeihen: Sie verzeiht ihrem Bruder.
+  geben: Ich gebe dem Kind einen Apfel.
+  schicken: Sie schickt ihrer Mutter einen Brief.
+  zeigen: Er zeigt dem Gast das Zimmer.
+  erklären: Der Lehrer erklärt den Schülern die Regel.
+  schenken: Ich schenke meiner Schwester ein Buch.
+  empfehlen: Sie empfiehlt dem Kunden ein Restaurant.
+  anbieten: Der Kellner bietet dem Gast einen Tee an.
+  mitteilen: Ich teile dem Chef das Ergebnis mit.
+  erlauben: Die Eltern erlauben dem Kind einen Film.
+  leihen: Ich leihe meinem Freund mein Fahrrad.
+  bringen: Der Kellner bringt dem Gast die Rechnung.
+  verkaufen: Er verkauft dem Nachbarn sein Auto.
+  schreiben: Ich schreibe meiner Oma eine Karte.
+  erzählen: Der Opa erzählt den Kindern eine Geschichte.
+  liefern: Die Firma liefert dem Kunden das Paket.
+  vorschlagen: Ich schlage dem Team einen Termin vor.
+  versprechen: Er verspricht seiner Frau einen Urlaub.
+  verbieten: Sie verbietet dem Kind das Handy.
+  überweisen: Ich überweise dem Vermieter die Miete.
+  vorwerfen: Er wirft dem Kollegen einen Fehler vor.
+  gedenken: Wir gedenken der Opfer.
+  bedürfen: Das Projekt bedarf der Zustimmung des Chefs.
+prep:
+  durch: Wir gehen durch den Park.
+  für: Das Geschenk ist für meinen Bruder.
+  gegen: Das Auto fährt gegen die Mauer.
+  ohne: Er geht ohne seinen Hund spazieren.
+  um: Wir sitzen um den Tisch.
+  bis: Bis nächsten Montag bleibe ich hier.
+  entlang: Wir gehen den Fluss entlang.
+  aus: Er kommt aus der Schule.
+  außer: Außer dem Chef ist niemand da.
+  bei: Ich wohne bei meinen Eltern.
+  mit: Ich fahre mit dem Bus.
+  nach: Nach dem Essen gehen wir spazieren.
+  seit: Ich lerne Deutsch seit einem Jahr.
+  von: Das Buch ist von meiner Schwester.
+  zu: Ich gehe zu meiner Freundin.
+  gegenüber: Die Bank liegt gegenüber dem Bahnhof.
+  ab: Ab dem nächsten Monat arbeite ich weniger.
+  entgegen: Entgegen meinem Rat kaufte er das Auto.
+  gemäß: Gemäß dem Vertrag zahlen wir monatlich.
+  an: Ich hänge das Bild an die Wand (wohin? Akkusativ). Das Bild hängt an der Wand (wo? Dativ).
+  auf: Ich lege das Buch auf den Tisch (wohin? Akkusativ). Das Buch liegt auf dem Tisch (wo? Dativ).
+  hinter: Ich stelle das Fahrrad hinter das Haus (wohin? Akkusativ). Das Fahrrad steht hinter dem Haus (wo? Dativ).
+  in: Ich gehe in den Park (wohin? Akkusativ). Ich bin in dem Park (wo? Dativ).
+  neben: Ich setze mich neben den Mann (wohin? Akkusativ). Ich sitze neben dem Mann (wo? Dativ).
+  über: Ich hänge die Lampe über den Tisch (wohin? Akkusativ). Die Lampe hängt über dem Tisch (wo? Dativ).
+  unter: Die Katze läuft unter das Bett (wohin? Akkusativ). Die Katze liegt unter dem Bett (wo? Dativ).
+  vor: Ich stelle das Auto vor die Garage (wohin? Akkusativ). Das Auto steht vor der Garage (wo? Dativ).
+  zwischen: Ich stelle den Stuhl zwischen die Tür und den Schrank (wohin? Akkusativ). Der Stuhl steht zwischen der Tür und dem Schrank (wo? Dativ).
+  wegen: Wegen des Regens bleiben wir zu Hause.
+  trotz: Trotz des Staus kommen wir pünktlich an.
+  während: Während des Films hat er geschlafen.
+  statt: Statt des Autos nehme ich den Bus.
+  aufgrund: Aufgrund des Wetters fällt das Fest aus.
+  innerhalb: Innerhalb der Stadt gilt Tempo 30.
+  außerhalb: Außerhalb des Dorfes gibt es einen See.
+  angesichts: Angesichts der hohen Preise kaufe ich nichts.
+  mithilfe: Mithilfe eines Freundes habe ich die Wohnung gefunden.
+  anlässlich: Anlässlich des Geburtstags gibt es eine Feier.
+  infolge: Infolge des Unfalls war die Straße gesperrt.
+  mittels: Mittels eines Schlüssels öffnet man die Tür.
+  binnen: Binnen eines Monats muss man zahlen.
+  zugunsten: Er verzichtet zugunsten seiner Schwester auf das Erbe.
+  hinsichtlich: Hinsichtlich des Preises sind wir uns einig.
+  bezüglich: Bezüglich Ihrer Anfrage melde ich mich morgen.

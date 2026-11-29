@@ -1,0 +1,87 @@
+version: 1
+id: PRON.PERS.DAT
+covers:
+- PRON.PERS.DAT.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Personalpronomen im Dativ
+variants:
+- cefr_min: A1
+  rule_de: Wem gebe ich etwas? Wem helfe ich? Die Person steht im Dativ.
+  table:
+    headers:
+    - Nominativ
+    - Dativ
+    rows:
+    - - ich
+      - mir
+    - - du
+      - dir
+    - - er
+      - ihm
+    - - sie
+      - ihr
+    - - es
+      - ihm
+    - - wir
+      - uns
+    - - ihr
+      - euch
+    - - sie (Plural)
+      - ihnen
+    - - Sie
+      - Ihnen
+  examples:
+  - de: Kannst du **mir** helfen?
+  - de: Ich gebe **ihm** das Buch.
+  mistake_de: 'Fehler: Ich helfe ihn. Richtig: Ich helfe ihm.'
+  hook_de: mir, dir, ihm, ihr, ihm, uns, euch, ihnen, Ihnen.
+- cefr_min: A2
+  rule_de: Der Dativ steht nach Verben wie helfen, danken, gehören, gefallen, schmecken, passen, antworten und gratulieren. Auch bei geben, schicken und zeigen steht die Person im Dativ. „Uns“ und „euch“ sind im Akkusativ und im Dativ gleich.
+  examples:
+  - de: Die Jacke gehört **ihr**.
+  - de: Das Essen schmeckt **uns** gut.
+  - de: Wir danken **Ihnen** für die Hilfe.
+  mistake_de: 'Fehler: Das Essen schmeckt mich gut. Richtig: Das Essen schmeckt mir gut.'
+  hook_de: 'Bei helfen, danken, gehören, gefallen, schmecken: immer Dativ.'
+error_patterns:
+- id: nom_for_dat
+  when:
+    expected:
+      word_class: pron
+      pron_type: personal
+      case: dat
+    given:
+      word_class: pron
+      case: nom
+  note_de: '„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“.'
+  cause_de: Nominativ statt Dativ
+- id: akk_for_dat
+  when:
+    expected:
+      word_class: pron
+      pron_type: personal
+      case: dat
+    given:
+      word_class: pron
+      case: akk
+  note_de: '„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“.'
+  cause_de: Akkusativ statt Dativ
+- id: wrong_form_dat
+  when:
+    expected:
+      word_class: pron
+      pron_type: personal
+      case: dat
+    given:
+      word_class: pron
+      pron_type: personal
+      case: dat
+  note_de: Der Kasus stimmt. Aber das Wort „{lemma}“ braucht hier die Form „{expected}“.
+  cause_de: Falsche Person
+see_also:
+- GOV.VERB.DAT
+- GOV.VERB.DATAKK
+- GOV.PREP.DAT
+- GOV.PREP.WECHSEL

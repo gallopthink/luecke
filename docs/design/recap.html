@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auswertung (Recap) - Lücke Wireframe</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="wf-bar"><a href="index.html">&larr; Übersicht</a><span class="sp"></span><span>Wireframe, 360 px zuerst</span><button type="button" data-toggle-theme>Hell / Dunkel</button></div>
+<div class="wf-head"><h1>Auswertung (Recap)</h1><p>Nach 10 Sätzen: Punkte, richtig/10, Fehler mit Regelkarten, „Weiter üben“. Route <code>GET /runden/:id/auswertung</code>.</p></div>
+<div class="frames">
+<section class="frame"><h2>1. Auswertung mit Fehlern (AC-35)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><h1 class="topbar__title">Auswertung</h1></header><main class="main" id="main"><h1 id="recap-h" tabindex="-1">Geschafft!</h1>
+<div class="stats"><div class="stat"><span class="stat__num">8 von 10</span><span class="stat__label">richtig</span></div>
+<div class="stat"><span class="stat__num">+14</span><span class="stat__label">Punkte</span></div></div>
+<h2>Das war nicht richtig</h2>
+<article class="mistake"><p>Ich gebe ___ ein Buch.</p>
+<p>Du: <span class="tok tok--bad">den kleinen Mann<span class="vh"> (falsch)</span></span><br>Richtig: <span class="tok tok--good">dem kleinen Mann<span class="vh"> (richtig)</span></span></p>
+<details class="rulecard"><summary>Regel ansehen: Dativ: maskulin und neutral</summary><div class="rulecard__body"><p class="rulecard__tag">Dativ &middot; maskulin</p><p><b>Dativ, maskulin:</b> der Mann wird <b>dem Mann</b>.</p>
+<table class="forms"><caption class="vh">Artikel im Dativ</caption><tr><th></th><th>Nominativ</th><th>Dativ</th></tr>
+<tr><td>maskulin</td><td>der</td><td><b>dem</b></td></tr><tr><td>neutral</td><td>das</td><td><b>dem</b></td></tr><tr><td>feminin</td><td>die</td><td><b>der</b></td></tr></table><p><a href="rulecard.html">Ganze Regel öffnen</a></p></div></details></article><article class="mistake"><p>Sie wohnt bei ___.</p>
+<p>Du: <span class="tok tok--bad">ihr Eltern<span class="vh"> (falsch)</span></span><br>Richtig: <span class="tok tok--good">ihren Eltern<span class="vh"> (richtig)</span></span></p>
+<details class="rulecard"><summary>Regel ansehen: Possessivartikel im Dativ Plural</summary><div class="rulecard__body"><p class="rulecard__tag">Dativ &middot; Plural &middot; Possessiv</p><p>Dativ Plural: <b>-en</b> am Artikel und <b>-n</b> am Nomen.</p><p><a href="rulecard.html">Ganze Regel öffnen</a></p></div></details></article>
+<div class="stack"><a class="btn btn--primary btn--block btn--lg" href="exercise.html">Weiter üben</a>
+<a class="btn btn--block" href="home.html">Fertig für heute</a></div></main></div></div><p class="annot"><b>Fokus:</b> auf die Überschrift (<code>tabindex="-1"</code>), Screenreader liest „Geschafft! 8 von 10 richtig, +14 Punkte“. Danach Tab zu den Regelkarten. „Weiter üben“ ist der primäre Button und startet sofort Runde N+1 (AC-36). Eine Regelkarte pro <u>verschiedenem</u> verfehltem Regelkontext. Kein Streak, keine Rekordmeldung.</p></section>
+<section class="frame"><h2>2. Null Fehler (AC-38)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><h1 class="topbar__title">Auswertung</h1></header><main class="main" id="main"><h1 id="recap-h" tabindex="-1">Alles richtig!</h1>
+<p>Sehr gut. 10 von 10 Sätzen sind richtig.</p>
+<div class="stats"><div class="stat"><span class="stat__num">10 von 10</span><span class="stat__label">richtig</span></div>
+<div class="stat"><span class="stat__num">+23</span><span class="stat__label">Punkte</span></div></div>
+<div class="stack"><a class="btn btn--primary btn--block btn--lg" href="exercise.html">Weiter üben</a>
+<a class="btn btn--block" href="home.html">Fertig für heute</a></div></main></div></div><p class="annot">Kein Fehlerblock; eine positive Zeile. Kein Konfetti, keine Animation (ruhig, <code>prefers-reduced-motion</code> ohnehin respektiert).</p></section>
+<section class="frame"><h2>3. Nach 2 Runden: Niveau + Speichern-Hinweis (AC-12)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><h1 class="topbar__title">Auswertung</h1></header><main class="main" id="main"><h1 id="recap-h" tabindex="-1">Geschafft!</h1>
+<div class="stats"><div class="stat"><span class="stat__num">9 von 10</span><span class="stat__label">richtig</span></div>
+<div class="stat"><span class="stat__num">+17</span><span class="stat__label">Punkte</span></div></div>
+<div class="banner ok banner--ok" role="note"><span class="ico" aria-hidden="true">&#10003;</span><div class="banner__body"><p class="banner__title">Dein Niveau: A2</p><p>Das haben wir beim Üben gesehen. Es wird mit jeder Runde genauer.</p><a class="btn" href="mastery.html">Meine Stärken &amp; Schwächen</a></div></div>
+<h2 style="margin-top:var(--s-5)">Das war nicht richtig</h2>
+<article class="mistake"><p>Wir treffen ___ morgen.</p>
+<p>Du: <span class="tok tok--bad">der Kunde<span class="vh"> (falsch)</span></span><br>Richtig: <span class="tok tok--good">den Kunden<span class="vh"> (richtig)</span></span></p>
+<details class="rulecard"><summary>Regel ansehen: n-Deklination</summary><div class="rulecard__body"><p class="rulecard__tag">Akkusativ &middot; maskulin &middot; n-Deklination</p><p>Einige maskuline Nomen enden außer im Nominativ auf <b>-n/-en</b>: der Kunde, <b>den Kunden</b>.</p><p><a href="rulecard.html">Ganze Regel öffnen</a></p></div></details></article>
+<div class="banner" role="note" style="margin:var(--s-4) 0"><span class="ico" aria-hidden="true">&#9432;</span><div class="banner__body"><p class="banner__title">Fortschritt speichern</p><p>Dann kannst du auch auf einem anderen Gerät weiterüben.</p><a class="btn" href="account-signup.html">Konto erstellen</a></div></div>
+<div class="stack"><a class="btn btn--primary btn--block btn--lg" href="exercise.html">Weiter üben</a><a class="btn btn--block" href="home.html">Fertig für heute</a></div></main></div></div><p class="annot">Das Niveau (Platzierung) erscheint nach ~20 Sätzen als ruhiger Hinweis, nicht als Test. Das Konto-Banner kommt hier, am natürlichen Ende einer Runde, nie mitten in der Übung. Der PWA-Hinweis (<a href="pwa-install.html">PWA</a>) erscheint nur bei angemeldeten Konten und nie zusammen mit diesem Banner.</p></section>
+</div>
+<script>
+/* wireframe-only theme switch (the real app follows the OS and settings) */
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('wf-theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toggle-theme]');if(!b)return;
+var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wf-theme',n);}catch(e){}});})();
+</script>
+
+</body>
+</html>

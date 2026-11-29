@@ -1,0 +1,266 @@
+version: 1
+id: GOV.ERKENNEN
+covers: []
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: 'Kasus erkennen: Subjekt, Objekt, Prädikativ'
+variants:
+- cefr_min: A1
+  rule_de: 'Das Verb ist wichtig. Frage: Wer oder was macht etwas? Das ist das Subjekt. Es steht im Nominativ. Frage: Wen oder was? Das ist das Objekt. Es steht im Akkusativ. Nach „sein“ steht auch der Nominativ.'
+  table:
+    headers:
+    - Frage
+    - Kasus
+    - Beispiel
+    rows:
+    - - Wer oder was macht etwas?
+      - Nominativ (Subjekt)
+      - '**Der Mann** liest.'
+    - - Wen oder was?
+      - Akkusativ (Objekt)
+      - Ich sehe **den Mann**.
+    - - Wem?
+      - Dativ (Objekt)
+      - Ich helfe **dem Mann**.
+    - - Nach „sein“
+      - Nominativ
+      - Das ist **der Mann**.
+  mistake_de: 'Fehler: Ich sehe der Mann. Richtig: Ich sehe den Mann. (Wen sehe ich? Das ist das Objekt.)'
+  hook_de: 'Das Verb ist wichtig. Dann: Wer? Wen? Wem?'
+- cefr_min: A2
+  rule_de: 'Das Verb entscheidet über den Kasus. So gehst du vor: 1. Such das Verb. 2. Wer oder was macht etwas? Das ist das Subjekt (Nominativ). 3. Braucht das Verb noch ein Objekt? Dann gilt: „Wen oder was?“ ist der Akkusativ, „Wem?“ ist der Dativ. Nach „sein“, „werden“ und „bleiben“ steht kein Objekt, sondern ein Prädikativ. Es steht im Nominativ, wie das Subjekt.'
+  table:
+    headers:
+    - Satzteil
+    - Frage
+    - Kasus
+    - Beispiel
+    rows:
+    - - Subjekt
+      - Wer oder was?
+      - Nominativ
+      - '**Die Chefin** liest den Bericht.'
+    - - Akkusativobjekt
+      - Wen oder was?
+      - Akkusativ
+      - Die Chefin liest **den Bericht**.
+    - - Dativobjekt
+      - Wem?
+      - Dativ
+      - Die Chefin hilft **dem Kollegen**.
+    - - Prädikativ
+      - Nach sein, werden, bleiben
+      - Nominativ
+      - Sie wird **eine gute Chefin**.
+  mistake_de: 'Fehler: Er ist einen guten Chef. Richtig: Er ist ein guter Chef. (Nach „sein“ steht der Nominativ.)'
+  hook_de: 'sein, werden, bleiben: zweimal Nominativ.'
+- cefr_min: B1
+  rule_de: Prädikativ und Objekt sehen oft gleich aus, aber sie haben einen anderen Kasus. Nach „sein“, „werden“ und „bleiben“ sagt das zweite Nomen, was das Subjekt ist. Dann steht es im Nominativ. Bei den meisten anderen Verben ist das zweite Nomen ein Objekt. Das Genitivattribut gehört zu einem Nomen und antwortet auf „Wessen?“. Es steht im Genitiv.
+  table:
+    headers:
+    - Satz
+    - Kasus
+    - Warum?
+    rows:
+    - - Das ist **ein Fehler**.
+      - Nominativ
+      - Prädikativ nach „sein“
+    - - Ich mache **einen Fehler**.
+      - Akkusativ
+      - Objekt von „machen“ (Wen oder was?)
+    - - Er bleibt **der Chef** des Teams.
+      - Nominativ
+      - Prädikativ nach „bleiben“
+    - - Das Büro **meines Chefs** ist groß.
+      - Genitiv
+      - Genitivattribut (Wessen Büro?)
+  mistake_de: 'Fehler: Das ist einen Fehler. Richtig: Das ist ein Fehler. (Aber: Ich mache einen Fehler. Hier ist „einen Fehler“ das Objekt.)'
+  hook_de: sein = gleich (Nominativ). Andere Verben = Objekt (meist Akkusativ).
+- cefr_min: B2
+  rule_de: 'Das Relativpronomen richtet sich in Genus und Numerus nach dem Bezugswort. Den Kasus bestimmt seine Rolle im Relativsatz: Ist es Subjekt, steht der Nominativ. Ist es Objekt, entscheidet das Verb im Relativsatz zwischen Akkusativ und Dativ. Auch Demonstrativ- und Possessivpronomen übernehmen den Kasus der Rolle, die sie im Satz haben.'
+  table:
+    headers:
+    - Relativsatz
+    - Kasus
+    - Warum?
+    rows:
+    - - Der Kunde, **der** anruft, ...
+      - Nominativ
+      - Subjekt von „anrufen“
+    - - Der Kunde, **den** ich anrufe, ...
+      - Akkusativ
+      - Objekt von „anrufen“
+    - - Der Kunde, **dem** ich helfe, ...
+      - Dativ
+      - „helfen“ verlangt den Dativ
+    - - Der Kunde, **dessen** Vertrag endet, ...
+      - Genitiv
+      - gehört zu „Vertrag“ (Wessen?)
+  mistake_de: 'Fehler: Der Kunde, dem ich anrufe, ... Richtig: Der Kunde, den ich anrufe, ... („anrufen“ verlangt den Akkusativ.)'
+  hook_de: 'Relativsatz: Genus vom Bezugswort, Kasus vom Verb im Relativsatz.'
+error_patterns:
+- id: akk_for_nom_art
+  when:
+    expected:
+      word_class: art
+      case: nom
+    given:
+      word_class: art
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier ist es das Subjekt (oder es steht nach „sein“). Dann braucht man den Nominativ: „{expected}“.'
+  cause_de: Akkusativ statt Nominativ
+- id: dat_for_nom_art
+  when:
+    expected:
+      word_class: art
+      case: nom
+    given:
+      word_class: art
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier braucht man den Nominativ: „{expected}“.'
+  cause_de: Dativ statt Nominativ
+- id: gen_for_nom_art
+  when:
+    expected:
+      word_class: art
+      case: nom
+    given:
+      word_class: art
+      case: gen
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier braucht man den Nominativ: „{expected}“.'
+  cause_de: Genitiv statt Nominativ
+- id: nom_for_akk_art
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier ist es das Objekt: Wen oder was? Das ist der Akkusativ: „{expected}“.'
+  cause_de: Nominativ statt Akkusativ
+- id: dat_for_akk_art
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier ist es das Objekt: Wen oder was? Das ist der Akkusativ: „{expected}“.'
+  cause_de: Dativ statt Akkusativ
+- id: akk_for_dat_art
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier ist die Frage: Wem? Das ist der Dativ: „{expected}“.'
+  cause_de: Akkusativ statt Dativ
+- id: nom_for_gen_art
+  when:
+    expected:
+      word_class: art
+      case: gen
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier braucht man den Genitiv: „{expected}“.'
+  cause_de: Nominativ statt Genitiv
+- id: dat_for_gen_art
+  when:
+    expected:
+      word_class: art
+      case: gen
+    given:
+      word_class: art
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier braucht man den Genitiv: „{expected}“.'
+  cause_de: Dativ statt Genitiv
+- id: akk_for_nom_pron
+  when:
+    expected:
+      word_class: pron
+      case: nom
+    given:
+      word_class: pron
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier ist es das Subjekt (oder es steht nach „sein“). Dann braucht man den Nominativ: „{expected}“.'
+  cause_de: Akkusativ statt Nominativ
+- id: dat_for_nom_pron
+  when:
+    expected:
+      word_class: pron
+      case: nom
+    given:
+      word_class: pron
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier braucht man den Nominativ: „{expected}“.'
+  cause_de: Dativ statt Nominativ
+- id: gen_for_nom_pron
+  when:
+    expected:
+      word_class: pron
+      case: nom
+    given:
+      word_class: pron
+      case: gen
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier braucht man den Nominativ: „{expected}“.'
+  cause_de: Genitiv statt Nominativ
+- id: nom_for_akk_pron
+  when:
+    expected:
+      word_class: pron
+      case: akk
+    given:
+      word_class: pron
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier ist es das Objekt: Wen oder was? Das ist der Akkusativ: „{expected}“.'
+  cause_de: Nominativ statt Akkusativ
+- id: dat_for_akk_pron
+  when:
+    expected:
+      word_class: pron
+      case: akk
+    given:
+      word_class: pron
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier ist es das Objekt: Wen oder was? Das ist der Akkusativ: „{expected}“.'
+  cause_de: Dativ statt Akkusativ
+- id: akk_for_dat_pron
+  when:
+    expected:
+      word_class: pron
+      case: dat
+    given:
+      word_class: pron
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier ist die Frage: Wem? Das ist der Dativ: „{expected}“.'
+  cause_de: Akkusativ statt Dativ
+- id: nom_for_gen_pron
+  when:
+    expected:
+      word_class: pron
+      case: gen
+    given:
+      word_class: pron
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier braucht man den Genitiv: „{expected}“.'
+  cause_de: Nominativ statt Genitiv
+- id: dat_for_gen_pron
+  when:
+    expected:
+      word_class: pron
+      case: gen
+    given:
+      word_class: pron
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Hier braucht man den Genitiv: „{expected}“.'
+  cause_de: Dativ statt Genitiv
+kind: government
+see_also:
+- GOV.VERB.AKK
+- GOV.VERB.DAT

@@ -1,0 +1,16 @@
+{
+  "id": "msg_fixture_verify",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-sonnet-5-5",
+  "stop_reason": "tool_use",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_ver",
+      "name": "submit_verdict",
+      "input": {"grammatical": true, "natural": true, "unambiguous": true, "other_valid_answers": [], "level_ok": true, "issues": []}
+    }
+  ],
+  "usage": {"input_tokens": 300, "output_tokens": 60}
+}

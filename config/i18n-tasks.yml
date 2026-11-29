@@ -1,0 +1,63 @@
+base_locale: de
+locales: [de]
+
+data:
+  read:
+    - config/locales/de/*.yml
+  write:
+    - config/locales/de/ui.yml
+
+search:
+  paths:
+    - app/
+  relative_roots:
+    - app/controllers
+    - app/helpers
+    - app/mailers
+    - app/views
+
+ignore_unused:
+  - "api.messages.*"        # returned by the shared report services
+  - "errors.api.*"           # looked up dynamically from AppError codes
+  - "errors.display_name.*"  # dynamic: codes from Accounts::DisplayName
+  - "errors.merge.*"
+  - "errors.delete.*"
+  - "errors.password.*"
+  - "errors.token.*"
+  - "errors.email.*"
+  - "activerecord.*"
+  - "grammar_terms.*"        # skeleton for later steps
+  - "notes.*"                # skeleton for later steps
+  - "explain.*"              # templates for Content::WordExplainer, looked up by computed key
+  - "ui.fields.*"
+  - "ui.merges.*"
+  - "ui.logins.signed_*"
+  - "ui.accounts.*"
+  - "ui.password_resets.*"
+  - "ui.registrations.*"
+  - "password_reset_mailer.*"
+  # Frontend texts that the controllers pick at integration time (error branches) or that are looked up dynamically.
+  - "ui.auth.*"
+  - "ui.leaderboard.name_errors.*"
+  - "ui.leaderboard.empty_*"
+  - "ui.groups.too_many_tries"
+  - "ui.report.choose"
+  - "ui.report.name_categories.*"
+  - "ui.report.categories.*"
+  - "ui.settings.delete_no_check"
+  - "ui.states.error_*"
+  - "ui.states.loading"
+  - "ui.mastery.states.*"
+  - "ui.mastery.legend_items.*"
+  - "ui.legal.purposes.*"
+  - "ui.legal.durations.*"
+  - "ui.admin.run_*"
+  - "ui.admin.sources.*"
+  - "ui.admin.daily_cap"
+  - "ui.admin.reporter_*"
+  - "ui.nav.*"
+
+ignore_missing:
+  - "errors.messages.*"      # provided by rails-i18n
+  - "correct.*"              # FeedbackNote#t prefixes "notes." at runtime
+  - "generic.*"

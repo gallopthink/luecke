@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übung (Exercise) - Lücke Wireframe</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="wf-bar"><a href="index.html">&larr; Übersicht</a><span class="sp"></span><span>Wireframe, 360 px zuerst</span><button type="button" data-toggle-theme>Hell / Dunkel</button></div>
+<div class="wf-head"><h1>Übung (Exercise)</h1><p>Satz mit Lücke, Chips in Grundform und gemischter Reihenfolge, EIN Eingabefeld, EIN Button. Tastatur zuerst. Route <code>GET /ueben</code> (Turbo Frame <code>exercise</code>).</p></div>
+<div class="frames">
+<section class="frame"><h2>1. Übung, bereit (probiere: „dem kleinen Mann“ + Enter)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 3 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="3"><span style="width:30%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p>
+<p class="sentence" id="sentence">Ich gebe <span class="gap" role="img" aria-label="Lücke"></span> ein Buch.</p>
+<ul class="chips" aria-label="Diese Wörter gehören in die Lücke"><li class="chip" lang="de">klein</li><li class="chip" lang="de">Mann</li><li class="chip" lang="de">der</li></ul>
+<form id="answer-form" action="feedback-wrong.html" method="get" novalidate>
+<div class="field"><label for="answer">Deine Antwort</label>
+<input id="answer" name="answer" type="text" value="" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="answer-hint"><p class="field__hint" id="answer-hint">Schreibe alle Wörter: richtig geschrieben, in der richtigen Reihenfolge.</p></div>
+<button class="btn btn--primary btn--block btn--lg" type="submit">Prüfen</button>
+</form>
+<div id="feedback" role="status" aria-live="polite"></div>
+<div class="report-link"><a class="link-btn" href="report.html">Fehler melden</a></div></main></div></div><p class="annot"><b>Fokus:</b> beim Laden im Eingabefeld (<code>autofocus</code>). <b>Tab-Reihenfolge:</b> Beenden, Antwortfeld, Prüfen, Fehler melden. <b>Enter</b> im Feld sendet. Chips sind <u>kein</u> Bedienelement (Liste, nicht fokussierbar), nur Hinweise. <code>#feedback</code> ist die dauerhafte Live-Region (<code>role="status"</code>), Turbo ersetzt nur ihren Inhalt. Dieses Wireframe ist klickbar: richtige Antwort → grün, alles andere → rot.</p></section>
+<section class="frame"><h2>2. Leere Eingabe (AC-9)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 3 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="3"><span style="width:30%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p>
+<p class="sentence">Ich gebe <span class="gap" role="img" aria-label="Lücke"></span> ein Buch.</p>
+<ul class="chips" aria-label="Diese Wörter gehören in die Lücke"><li class="chip" lang="de">klein</li><li class="chip" lang="de">Mann</li><li class="chip" lang="de">der</li></ul>
+<form action="#" onsubmit="return false" novalidate>
+<div class="field field--invalid"><label for="answer">Deine Antwort</label>
+<input id="answer" name="answer" type="text" value="" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-invalid="true" aria-describedby="answer-hint answer-error"><p class="field__hint" id="answer-hint">Schreibe alle Wörter: richtig geschrieben, in der richtigen Reihenfolge.</p><p class="field__error" id="answer-error" role="alert">Bitte schreib eine Antwort.</p></div>
+<button class="btn btn--primary btn--block btn--lg" type="submit">Prüfen</button></form>
+<div id="feedback" role="status" aria-live="polite"></div><div class="report-link"><a class="link-btn" href="report.html">Fehler melden</a></div></main></div></div><p class="annot">Nichts wird bewertet, kein Versuch gespeichert (kein Request nötig; serverseitig 422 mit demselben Text als Fallback). Der Fehlertext steht per <code>aria-describedby</code> am Feld und hat <code>role="alert"</code>; Fokus bleibt im Feld. Nicht nur Farbe: Rahmen + Symbol + Text.</p></section>
+<section class="frame"><h2>3. Wird geprüft (nur sichtbar bei langsamer Verbindung > 300 ms)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 5 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="5"><span style="width:50%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p>
+<p class="sentence">Wir besprechen <span class="gap" role="img" aria-label="Lücke"></span> im Meeting.</p>
+<ul class="chips" aria-label="Diese Wörter gehören in die Lücke"><li class="chip" lang="de">Projekt</li><li class="chip" lang="de">neu</li><li class="chip" lang="de">das</li></ul>
+<form action="#" onsubmit="return false" novalidate>
+<div class="field"><label for="answer">Deine Antwort</label>
+<input id="answer" name="answer" type="text" value="das neue Projeckt" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="answer-hint"><p class="field__hint" id="answer-hint">Schreibe alle Wörter: richtig geschrieben, in der richtigen Reihenfolge.</p></div>
+<button class="btn btn--primary btn--block btn--lg" type="submit" aria-busy="true" disabled>Wird geprüft …</button></form>
+<div id="feedback" role="status" aria-live="polite"><span class="vh">Antwort wird geprüft.</span></div><div class="report-link"><a class="link-btn" href="report.html">Fehler melden</a></div></main></div></div><p class="annot">Button wird gesperrt (verhindert Doppelsenden, AC-49; die Attempt-ID ist ohnehin idempotent). Das Feld bleibt sichtbar, Eingabe geht nicht verloren. Kein Spinner-Screen.</p></section>
+<section class="frame"><h2>4. Nächster Satz lädt</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 4 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="4"><span style="width:40%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p>
+<div class="skeleton" style="height:2.5rem;width:90%"></div><div class="skeleton" style="height:2.5rem;width:60%;margin-bottom:var(--s-5)"></div>
+<div class="row" style="margin-bottom:var(--s-5)"><div class="skeleton" style="height:2.75rem;width:5.5rem;border-radius:999px"></div><div class="skeleton" style="height:2.75rem;width:6.5rem;border-radius:999px"></div><div class="skeleton" style="height:2.75rem;width:4rem;border-radius:999px"></div></div>
+<div class="skeleton" style="height:3.5rem"></div><div class="skeleton" style="height:3.5rem"></div>
+<p class="muted center" role="status">Nächster Satz wird geladen …</p></main></div></div><p class="annot">Der Pool liefert unter 300 ms (AC-24); der Skeleton erscheint erst nach 200 ms Verzögerung, damit er nicht flackert. Fokus wandert nach dem Laden ins Feld.</p></section>
+<section class="frame"><h2>5. Längere Übung (C1/B2: vier Chips, lange Wörter)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 8 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="8"><span style="width:80%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p>
+<p class="sentence">Die Kundin schickt <span class="gap" role="img" aria-label="Lücke"></span> eine Rechnung.</p>
+<ul class="chips" aria-label="Diese Wörter gehören in die Lücke"><li class="chip" lang="de">Kollege</li><li class="chip" lang="de">unser</li><li class="chip" lang="de">neu</li><li class="chip" lang="de">der</li></ul>
+<form action="#" onsubmit="return false" novalidate>
+<div class="field"><label for="answer">Deine Antwort</label>
+<input id="answer" name="answer" type="text" value="unserem neuen Kollegen" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="answer-hint"></div>
+<button class="btn btn--primary btn--block btn--lg" type="submit">Prüfen</button></form>
+<div id="feedback" role="status" aria-live="polite"></div><div class="report-link"><a class="link-btn" href="report.html">Fehler melden</a></div></main></div></div><p class="annot">Bei 360 px brechen Chips um (Flex-Wrap), Sätze umbrechen mit <code>overflow-wrap:anywhere</code>. Bei 200 % Text (AC-67) wächst alles nach unten, nichts wird abgeschnitten; Seite scrollt nur vertikal.</p></section>
+</div>
+<script>
+/* wireframe-only theme switch (the real app follows the OS and settings) */
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('wf-theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toggle-theme]');if(!b)return;
+var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wf-theme',n);}catch(e){}});})();
+</script>
+<script>
+/* wireframe-only demo of the server-side check */
+document.getElementById('answer-form').addEventListener('submit',function(e){
+ e.preventDefault();var v=document.getElementById('answer').value.trim().toLowerCase();
+ if(!v){var f=document.querySelector('.field');f.classList.add('field--invalid');
+  if(!document.getElementById('answer-error')){var p=document.createElement('p');p.id='answer-error';p.className='field__error';p.setAttribute('role','alert');p.textContent='Bitte schreib eine Antwort.';f.appendChild(p);}
+  document.getElementById('answer').focus();return;}
+ location.href=(v==='dem kleinen mann')?'feedback-correct.html':'feedback-wrong.html';});
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<%# Level progress over a week or a month, inside a turbo frame so switching the period does not scroll the page. locals: s (Ui::MasteryScreen) %>
+<turbo-frame id="trend" class="trend mt-3" data-turbo-action="replace">
+  <nav class="trend__tabs" aria-label="<%= t("ui.mastery.path.range_label") %>">
+    <%= link_to t("ui.mastery.path.range_week"), strengths_path(zeitraum: "woche"), class: "trend__tab", "aria-current": (s.range == "woche" ? "page" : nil) %>
+    <%= link_to t("ui.mastery.path.range_month"), strengths_path(zeitraum: "monat"), class: "trend__tab", "aria-current": (s.range == "monat" ? "page" : nil) %>
+  </nav>
+  <% if s.since %>
+    <% delta = s.since[:score_delta] %>
+    <p class="small">
+      <span class="delta delta--<%= delta >= 0.05 ? "up" : (delta <= -0.05 ? "down" : "same") %>">
+        <%= t("ui.mastery.path.since_move", count: s.since[:days], from: s.position_text(s.since[:from]), to: s.position_text(s.since[:to])) %>
+      </span>
+    </p>
+  <% end %>
+  <% if s.chart? %>
+    <% c = s.chart %>
+    <svg class="trendchart" viewBox="0 0 300 120" role="img" aria-label="<%= t("ui.mastery.path.trend_label") %>">
+      <% c[:lines].each do |y, name, major| %>
+        <line class="trendchart__grid<%= " trendchart__grid--major" if major %>" x1="40" x2="290" y1="<%= y %>" y2="<%= y %>"/>
+        <text class="trendchart__label" x="36" y="<%= y + 3 %>" text-anchor="end"><%= name %></text>
+      <% end %>
+      <polyline class="trendchart__line" points="<%= c[:points].map { |x, y| "#{x},#{y}" }.join(" ") %>"/>
+      <% c[:points].each do |x, y| %><circle class="trendchart__dot" cx="<%= x %>" cy="<%= y %>" r="3"/><% end %>
+      <text class="trendchart__label" x="40" y="114" text-anchor="start"><%= l(c[:from], format: "%d.%m.") %></text>
+      <text class="trendchart__label" x="290" y="114" text-anchor="end"><%= l(c[:to], format: "%d.%m.") %></text>
+    </svg>
+  <% else %>
+    <p class="small muted"><%= t("ui.mastery.path.trend_empty") %></p>
+  <% end %>
+</turbo-frame>

@@ -1,0 +1,62 @@
+---
+de:
+  activerecord:
+    errors:
+      models:
+        group_membership:
+          attributes:
+            base:
+              group_full: Die Gruppe ist voll.
+              too_many_groups: Du bist schon in zu vielen Gruppen.
+        user:
+          attributes:
+            role:
+              admin_requires_registered: ist nur für registrierte Konten möglich
+  errors:
+    answer:
+      invalid_chars: enthält Zeichen, die nicht erlaubt sind
+    api:
+      already_answered: Diese Aufgabe hast du schon beantwortet.
+      already_member: Du bist schon Mitglied.
+      already_registered: Du bist schon angemeldet.
+      bad_request: Die Anfrage war nicht lesbar.
+      csrf_failed: Sicherheitsprüfung fehlgeschlagen. Bitte lade die Seite neu.
+      display_name_required: Wähle zuerst einen Namen.
+      empty_answer: Bitte schreib eine Antwort.
+      forbidden: Dafür fehlt dir die Berechtigung.
+      internal_error: Etwas ist schiefgelaufen.
+      invalid_credentials: E-Mail oder Passwort stimmt nicht.
+      invalid_invite_code: Dieser Einladungscode ist ungültig.
+      invalid_token: Deine Sitzung ist abgelaufen.
+      name_locked: Dein Name wurde gesperrt.
+      not_flagged: Der Satz ist nicht gemeldet.
+      not_found: Nicht gefunden.
+      payload_too_large: Die Anfrage ist zu groß.
+      pool_empty: Gerade gibt es keine Aufgabe. Bitte später noch einmal.
+      rate_limited: Zu viele Anfragen. Versuche es gleich noch einmal.
+      service_unavailable: Der Dienst ist gerade nicht erreichbar.
+      session_completed: Diese Runde ist schon beendet.
+      session_in_progress: Du hast noch eine offene Runde.
+      session_not_completed: Die Runde läuft noch.
+      unauthenticated: Bitte starte zuerst.
+      unsupported_media_type: Bitte sende die Anfrage als JSON.
+      validation_failed: Bitte prüfe deine Eingaben.
+    delete:
+      confirm_required: Bitte bestätige, dass du alles löschen möchtest
+    display_name:
+      length: muss 2 bis 20 Zeichen lang sein
+      not_allowed: ist nicht erlaubt
+      taken: ist schon vergeben
+    email:
+      invalid_or_taken: ist ungültig oder bereits vergeben
+    merge:
+      not_mergeable: gehört zu keinem Gast, der zusammengeführt werden kann
+    password:
+      required: muss angegeben werden
+      too_long: ist zu lang (höchstens %{count} Zeichen)
+      too_short: ist zu kurz (mindestens %{count} Zeichen)
+      wrong: stimmt nicht
+    report:
+      self: Du kannst dich nicht selbst melden.
+    token:
+      invalid: ist ungültig oder abgelaufen

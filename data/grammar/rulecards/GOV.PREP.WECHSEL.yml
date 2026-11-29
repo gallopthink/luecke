@@ -1,0 +1,159 @@
+version: 1
+id: GOV.PREP.WECHSEL
+covers: []
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: 'Wechselpräpositionen: Wo? oder Wohin?'
+variants:
+- cefr_min: A1
+  rule_de: Bei an, auf, in und vor kommt der Kasus von der Frage. Wo ist etwas? Dann steht der Dativ. Wohin geht etwas? Dann steht der Akkusativ.
+  table:
+    headers:
+    - Frage
+    - Kasus
+    - Beispiel
+    rows:
+    - - Wo?
+      - Dativ
+      - Das Buch liegt **auf dem Tisch**.
+    - - Wo?
+      - Dativ
+      - Ich bin **in der Küche**.
+    - - Wohin?
+      - Akkusativ
+      - Er geht **in die Küche**.
+    - - Wohin?
+      - Akkusativ
+      - Ich fahre **in den Park**.
+  mistake_de: 'Fehler: Das Buch liegt auf den Tisch. Richtig: Das Buch liegt auf dem Tisch. (Wo? Dativ)'
+  hook_de: Wo? Dativ. Wohin? Akkusativ.
+- cefr_min: A2
+  rule_de: 'Diese neun Präpositionen sind Wechselpräpositionen: an, auf, hinter, in, neben, über, unter, vor, zwischen. Die Regel gilt für alle neun: „Wohin?“ (Bewegung, Richtung) = Akkusativ: Ich lege das Buch auf den Tisch. „Wo?“ (Ort, Position) = Dativ: Das Buch liegt auf dem Tisch. Viele Verben bilden ein Paar: Das eine Verb sagt, wo etwas ist, das andere sagt, wohin man etwas bringt. Kurzformen: im (in dem), ins (in das), am (an dem), ans (an das), aufs (auf das).'
+  table:
+    headers:
+    - Wo? (Dativ)
+    - Wohin? (Akkusativ)
+    rows:
+    - - Die Lampe **steht** **neben dem Sofa**.
+      - Ich **stelle** die Lampe **neben das Sofa**.
+    - - Der Ordner **liegt** **auf dem Regal**.
+      - Ich **lege** den Ordner **auf das Regal**.
+    - - Das Bild **hängt** **an der Wand**.
+      - Ich **hänge** das Bild **an die Wand**.
+    - - Sie **sitzt** **auf dem Stuhl**.
+      - Sie **setzt** sich **auf den Stuhl**.
+  mistake_de: 'Fehler: Ich lege das Buch auf dem Tisch. Richtig: Ich lege das Buch auf den Tisch. (Wohin? Akkusativ)'
+  hook_de: Wo? = Dativ (ruhig). Wohin? = Akkusativ (Bewegung).
+- cefr_min: B1
+  rule_de: 'Wichtig ist die Frage, nicht das Verb. Mit „Wo?“ steht der Dativ, auch bei einer Bewegung im Raum: Er läuft **im Park** (er bleibt im Park). Mit „Wohin?“ steht der Akkusativ: Er läuft **in den Park** (er geht dorthin). Bei Zeitangaben stehen „an“, „in“, „vor“ und „zwischen“ meistens mit dem Dativ: am Montag, im Mai, vor dem Meeting, zwischen zwei Terminen.'
+  examples:
+  - de: Der Drucker steht **neben dem Schrank**.
+  - de: Wir stellen den Drucker **neben den Schrank**.
+  - de: Das Meeting beginnt **vor dem Mittagessen**.
+  mistake_de: 'Fehler: Das Meeting beginnt vor das Mittagessen. Richtig: Das Meeting beginnt vor dem Mittagessen. (Bei Zeitangaben mit „vor“ steht der Dativ.)'
+  hook_de: 'Zeit mit vor, an, in: Dativ (vor dem, am, im).'
+- cefr_min: B2
+  rule_de: 'Bei festen Verbindungen aus Verb und Präposition bestimmt das Verb den Kasus, nicht die Frage „Wo?“ oder „Wohin?“: sich freuen auf + Akkusativ, sich beschweren über + Akkusativ, sprechen über + Akkusativ. Das gilt auch, wenn die Präposition sonst eine Wechselpräposition ist. Prüfe deshalb zuerst, ob das Verb eine feste Präposition hat. Wenn nicht, entscheidet die Frage: Wo? Dativ. Wohin? Akkusativ.'
+  examples:
+  - de: Wir sprechen **über den Plan**.
+  - de: Sie freut sich **auf die Reise**.
+  - de: Der Bericht liegt **unter dem Ordner**.
+  mistake_de: 'Fehler: Wir sprechen über dem Plan. Richtig: Wir sprechen über den Plan. („sprechen über“ hat immer den Akkusativ.)'
+  hook_de: 'Erst: Feste Verbindung? Dann: Wo? oder Wohin?'
+error_patterns:
+- id: akk_for_dat_art
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: akk
+  note_de: '„{given}“ ist {case_given_de} (Wohin?). {trigger_de} Richtig: „{expected}“.'
+  cause_de: Akkusativ statt Dativ (Wo?)
+- id: dat_for_akk_art
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: dat
+  note_de: '„{given}“ ist {case_given_de} (Wo?). {trigger_de} Richtig: „{expected}“.'
+  cause_de: Dativ statt Akkusativ (Wohin?)
+- id: nom_for_dat_art
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Dativ
+- id: nom_for_akk_art
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Akkusativ
+- id: akk_for_dat_pron
+  when:
+    expected:
+      word_class: pron
+      case: dat
+    given:
+      word_class: pron
+      case: akk
+  note_de: '„{given}“ ist {case_given_de} (Wohin?). {trigger_de} Richtig: „{expected}“.'
+  cause_de: Akkusativ statt Dativ (Wo?)
+- id: dat_for_akk_pron
+  when:
+    expected:
+      word_class: pron
+      case: akk
+    given:
+      word_class: pron
+      case: dat
+  note_de: '„{given}“ ist {case_given_de} (Wo?). {trigger_de} Richtig: „{expected}“.'
+  cause_de: Dativ statt Akkusativ (Wohin?)
+- id: nom_for_dat_pron
+  when:
+    expected:
+      word_class: pron
+      case: dat
+    given:
+      word_class: pron
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Dativ
+- id: nom_for_akk_pron
+  when:
+    expected:
+      word_class: pron
+      case: akk
+    given:
+      word_class: pron
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Akkusativ
+kind: government
+lex:
+  preps:
+  - an
+  - auf
+  - hinter
+  - in
+  - neben
+  - über
+  - unter
+  - vor
+  - zwischen
+see_also:
+- GOV.PREP.AKK
+- GOV.PREP.DAT

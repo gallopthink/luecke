@@ -1,0 +1,70 @@
+version: 1
+id: PRON.POSS
+covers:
+- PRON.POSS.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Possessivpronomen ohne Nomen
+variants:
+- cefr_min: A1
+  rule_de: 'Manchmal steht das Wort ohne Nomen: Ist das dein Schlüssel? Nein, meiner. Dann hat das Wort die Endung vom Artikel: meiner, meine, meins.'
+  table:
+    headers:
+    - ''
+    - maskulin
+    - feminin
+    - neutral
+    - Plural
+    rows:
+    - - Nominativ
+      - meiner
+      - meine
+      - meins
+      - meine
+    - - Akkusativ
+      - meinen
+      - meine
+      - meins
+      - meine
+    - - Dativ
+      - meinem
+      - meiner
+      - meinem
+      - meinen
+  mistake_de: 'Fehler: Nein, mein liegt im Büro. Richtig: Nein, meiner liegt im Büro.'
+  hook_de: 'Ohne Nomen: meiner, meine, meins.'
+- cefr_min: B1
+  rule_de: 'Das Possessivpronomen steht allein und ersetzt Possessivartikel und Nomen. Es hat die Endungen des bestimmten Artikels: im Nominativ maskulin -er (mein Laptop, meiner) und im Nominativ und Akkusativ neutral -(e)s (mein Handy, meins oder meines). Dasselbe gilt für dein, sein, ihr, unser, euer, Ihr.'
+  examples:
+  - de: Ist das dein Schlüssel? – Nein, **meiner** liegt im Büro.
+  - de: Mein Handy ist leer. Kann ich **deins** nehmen?
+  - de: Du arbeitest mit deinem Laptop, ich arbeite mit **meinem**.
+  mistake_de: 'Fehler: Mein Laptop ist kaputt. Darf ich deine benutzen? Richtig: Darf ich deinen benutzen? (der Laptop: maskulin, Akkusativ).'
+  hook_de: Das Bezugswort bestimmt das Genus. Der Satz bestimmt den Kasus.
+error_patterns:
+- id: case_poss
+  when:
+    expected:
+      word_class: pron
+      pron_type: possessive
+    given:
+      word_class: pron
+      pron_type: possessive
+  note_de: 'Das Wort steht für ein Nomen. Hier ist es {gn_de} im {case_expected_de}. Richtig: „{expected}“.'
+  cause_de: Falsche Endung
+- id: poss_article_for_pron
+  when:
+    expected:
+      word_class: pron
+      pron_type: possessive
+    given:
+      word_class: art
+      det_type: poss
+  note_de: 'Das Nomen steht nicht im Satz. Dann braucht das Wort die Endung des Artikels: „{expected}“.'
+  cause_de: Possessivartikel statt Possessivpronomen
+see_also:
+- GOV.ERKENNEN
+- GOV.VERB.AKK
+- GOV.VERB.DAT
+- GOV.PREP.WECHSEL

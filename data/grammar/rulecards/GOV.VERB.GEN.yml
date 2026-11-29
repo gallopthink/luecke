@@ -1,0 +1,118 @@
+version: 1
+id: GOV.VERB.GEN
+covers: []
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Verben mit Genitiv
+variants:
+- cefr_min: A1
+  rule_de: 'Der Genitiv zeigt: Etwas gehört einer Person. Einige Verben brauchen auch den Genitiv. Das kommt später.'
+  examples:
+  - de: Das ist das Auto **des Mannes**.
+  - de: Das ist die Tasche **der Frau**.
+  mistake_de: 'Fehler: das Auto der Mann. Richtig: das Auto des Mannes.'
+  hook_de: 'Genitiv bei Verben: später.'
+- cefr_min: C1
+  rule_de: 'Einige formelle Verben verlangen ein Objekt im Genitiv: gedenken, bedürfen, sich bedienen, sich vergewissern, sich enthalten, sich erfreuen. Bei beschuldigen, anklagen, verdächtigen steht die Person im Akkusativ und der Vorwurf im Genitiv. Diese Verben stehen vor allem in gehobenen Texten, in Recht und Verwaltung. Im Alltag sagt man oft etwas anderes, zum Beispiel „sich erinnern an“ statt „gedenken“.'
+  table:
+    headers:
+    - Verb
+    - Beispiel
+    rows:
+    - - gedenken
+      - Wir gedenken **der Opfer**.
+    - - bedürfen
+      - Das Projekt bedarf **einer Genehmigung**.
+    - - sich bedienen
+      - Er bedient sich **eines Tricks**.
+    - - sich vergewissern
+      - Sie vergewissert sich **der Richtigkeit** der Zahlen.
+    - - sich enthalten
+      - Der Abgeordnete enthält sich **der Stimme**.
+    - - sich erfreuen
+      - Sie erfreut sich **bester Gesundheit**.
+    - - beschuldigen
+      - Man beschuldigt ihn **des Betrugs**.
+    - - anklagen
+      - Die Staatsanwaltschaft klagt ihn **des Diebstahls** an.
+    - - verdächtigen
+      - Man verdächtigt sie **der Steuerhinterziehung**.
+  mistake_de: 'Fehler: Wir gedenken die Opfer. Richtig: Wir gedenken der Opfer.'
+  hook_de: 'Selten, formell, Genitiv: gedenken, bedürfen, sich bedienen.'
+error_patterns:
+- id: akk_for_gen_art
+  when:
+    expected:
+      word_class: art
+      case: gen
+    given:
+      word_class: art
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Akkusativ statt Genitiv
+- id: dat_for_gen_art
+  when:
+    expected:
+      word_class: art
+      case: gen
+    given:
+      word_class: art
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Dativ statt Genitiv
+- id: nom_for_gen_art
+  when:
+    expected:
+      word_class: art
+      case: gen
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Genitiv
+- id: akk_for_gen_pron
+  when:
+    expected:
+      word_class: pron
+      case: gen
+    given:
+      word_class: pron
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Akkusativ statt Genitiv
+- id: dat_for_gen_pron
+  when:
+    expected:
+      word_class: pron
+      case: gen
+    given:
+      word_class: pron
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Dativ statt Genitiv
+- id: nom_for_gen_pron
+  when:
+    expected:
+      word_class: pron
+      case: gen
+    given:
+      word_class: pron
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Genitiv
+kind: government
+lex:
+  case: gen
+  verbs:
+  - gedenken
+  - bedürfen
+  - sich_bedienen
+  - sich_vergewissern
+  - sich_enthalten
+  - sich_erfreuen
+  - beschuldigen
+  - anklagen
+  - verdächtigen
+see_also:
+- GOV.PREP.GEN

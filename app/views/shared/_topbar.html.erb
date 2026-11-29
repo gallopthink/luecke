@@ -1,0 +1,26 @@
+<% case settings[:topbar] %>
+<% when :session %>
+  <% progress = settings[:progress] %>
+  <header class="topbar">
+    <%= link_to raw("&times;"), root_path, class: "btn btn--ghost topbar__close", "aria-label": t("ui.layout.end_session"), title: t("ui.layout.end_session") %>
+    <% if progress %>
+      <div class="progress">
+        <span class="progress__text"><%= t("ui.exercise.position", position: progress[:position], of: progress[:of]) %></span>
+        <div class="progress__bar" role="progressbar" aria-label="<%= t("ui.layout.progress") %>" aria-valuemin="1" aria-valuemax="<%= progress[:of] %>"
+             aria-valuenow="<%= progress[:position] %>" aria-valuetext="<%= t("ui.exercise.position", position: progress[:position], of: progress[:of]) %>">
+          <span class="<%= pct_class(progress[:position], progress[:of]) %>"></span>
+        </div>
+      </div>
+    <% end %>
+  </header>
+<% when :back %>
+  <header class="topbar">
+    <%= link_to safe_join([ raw("&larr; "), t("ui.layout.back") ]), settings[:back_path] || root_path, class: "btn btn--ghost", "aria-label": t("ui.layout.back_aria") %>
+    <% if settings[:title] %><p class="topbar__title"><%= settings[:title] %></p><% end %>
+  </header>
+<% else %>
+  <header class="topbar">
+    <%= link_to t("ui.app_name"), root_path, class: "brand" %>
+    <% if settings[:title] %><p class="topbar__title"><%= settings[:title] %></p><% else %><span class="topbar__spacer"></span><% end %>
+  </header>
+<% end %>

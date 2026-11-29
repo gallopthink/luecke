@@ -1,0 +1,30 @@
+---
+de:
+  notes:
+    correct:
+      plain: Richtig!
+      transliterated: 'Richtig! Mit ß: „%{expected}“.'
+      typo: 'Richtig. So ist es gut: „%{expected}“.'
+    det_type:
+      def: bestimmter Artikel
+      dem: Demonstrativartikel
+      indef: unbestimmter Artikel
+      neg: Negativartikel
+      none: ohne Artikel
+      poss: Possessivartikel
+    generic:
+      also_wrong: Auch bei „%{given}“ stimmt die Endung nicht.
+      case_and_gn_differs: 'Hier passt „%{given}“ nicht. Du brauchst den %{case_expected_de}
+        und %{gn_expected_de}. Richtig: „%{expected}“.'
+      case_differs: Hier brauchst du den %{case_expected_de}. Du hast den %{case_given_de}
+        geschrieben.
+      ending_differs: 'Die Endung stimmt nicht. Richtig: „%{expected}“.'
+      fallback: 'Das ist nicht richtig. Richtig: „%{expected}“.'
+      gn_differs: 'Der Fall ist richtig. Aber das Wort „%{word}“ ist %{gn_expected_de}.
+        Richtig: „%{expected}“.'
+      plural_form: 'Bei diesem Nomen stimmt die Form nicht. Richtig: „%{expected}“.'
+      same_form: 'Nicht ganz richtig. Die Form ist: „%{expected}“.'
+      unknown_form: 'Diese Form gibt es nicht. Richtig: „%{expected}“.'
+      word_count: 'Die Zahl der Wörter ist nicht richtig. Richtig: „%{expected}“.'
+      word_order: 'Die Wörter stehen nicht richtig. Richtig: „%{expected}“.'
+      wrong_word: 'Das Wort ist falsch. Richtig: „%{expected}“.'

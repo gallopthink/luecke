@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start (Home) - Lücke Wireframe</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="wf-bar"><a href="index.html">&larr; Übersicht</a><span class="sp"></span><span>Wireframe, 360 px zuerst</span><button type="button" data-toggle-theme>Hell / Dunkel</button></div>
+<div class="wf-head"><h1>Start (Home)</h1><p>Gast-zuerst. Ein großer Button „Üben“, ein winziger Fortschrittshinweis. Route <code>GET /</code>.</p></div>
+<div class="frames">
+<section class="frame"><h2>1. Neuer Gast (erster Besuch)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><span style="flex:1"></span></header><main class="main" id="main"><div class="hero"><h1>Deutsch üben, Satz für Satz.</h1>
+<p class="muted">Ohne Anmeldung. Dauert 5 Minuten.</p>
+<a class="btn btn--primary btn--block" href="exercise.html">Üben</a>
+<p class="small muted" style="margin-top:var(--s-4)">Los geht’s mit leichten Sätzen.</p></div></main><footer class="footer-legal"><a href="legal.html#impressum">Impressum</a><a href="legal.html#datenschutz">Datenschutz</a></footer><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html" aria-current="page"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot"><b>Ein Klick bis zur Übung (AC-39).</b> Kein Login, kein Onboarding. <b>Beim Öffnen wird nichts angelegt und kein Cookie gesetzt.</b> Der Gast und sein Cookie entstehen erst beim ersten Druck auf „Üben“ (erstes <code>POST /runden</code>). Ein einziger primärer Button; Fokus beim Laden auf „Üben“ (<code>autofocus</code>).</p></section>
+<section class="frame"><h2>2. Zurückkehrender Gast, Niveau schon bekannt</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><span style="flex:1"></span></header><main class="main" id="main"><div class="hero"><h1>Willkommen zurück!</h1>
+<a class="btn btn--primary btn--block" href="exercise.html">Üben</a>
+<p class="small muted" style="margin-top:var(--s-4)">Niveau A2 &middot; 124 Punkte</p></div>
+<div class="banner" role="note"><span class="ico" aria-hidden="true">&#9432;</span><div class="banner__body"><p class="banner__title">Fortschritt speichern</p><p>Mit E-Mail und Passwort geht nichts verloren.</p><a class="btn" href="account-signup.html">Konto erstellen</a></div></div></main><footer class="footer-legal"><a href="legal.html#impressum">Impressum</a><a href="legal.html#datenschutz">Datenschutz</a></footer><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html" aria-current="page"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot"><b>Winziger Fortschrittshinweis</b> als Text unter dem Button (Niveau erst nach ca. 20 Sätzen, AC-12; vorher: „Wir finden dein Niveau beim Üben.“). Das „Fortschritt speichern“-Banner erscheint erst nach der ersten abgeschlossenen Runde und ist nicht modal.</p></section>
+<section class="frame"><h2>3. Unterbrochene Runde (AC-37, 7 Tage fortsetzbar)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><span style="flex:1"></span></header><main class="main" id="main"><div class="hero"><h1>Du warst mitten in einer Runde.</h1>
+<p class="muted">6 von 10 Sätzen sind fertig.</p>
+<a class="btn btn--primary btn--block" href="exercise.html">Weiter üben</a>
+<p style="margin-top:var(--s-4)"><a class="btn btn--block" href="exercise.html">Neue Runde starten</a></p>
+<p class="small muted">Deine 6 Antworten sind gespeichert.</p></div></main><footer class="footer-legal"><a href="legal.html#impressum">Impressum</a><a href="legal.html#datenschutz">Datenschutz</a></footer><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html" aria-current="page"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot"><b>Fortsetzen oder neu starten.</b> Eine begonnene Runde bleibt <b>7 Tage</b> fortsetzbar. Primär = fortsetzen. Die 6 Versuche zählen schon (Punkte, Stärken). Der Button „Üben“ wird in diesem Zustand durch diese zwei ersetzt, die Seite bleibt trotzdem einfach.</p></section>
+<section class="frame"><h2>4. Niveau wird noch gesucht (unter 20 Sätzen)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><span style="flex:1"></span></header><main class="main" id="main"><div class="hero"><h1>Gut gemacht!</h1>
+<a class="btn btn--primary btn--block" href="exercise.html">Üben</a>
+<p class="small muted" style="margin-top:var(--s-4)">Wir finden dein Niveau beim Üben. &middot; 38 Punkte</p></div></main><footer class="footer-legal"><a href="legal.html#impressum">Impressum</a><a href="legal.html#datenschutz">Datenschutz</a></footer><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html" aria-current="page"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot">Kein Testscreen (AC-12). Nur ein Satz Text. Nach 20 Sätzen wird im Recap „Dein Niveau: A2“ gezeigt.</p></section>
+</div>
+<script>
+/* wireframe-only theme switch (the real app follows the OS and settings) */
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('wf-theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toggle-theme]');if(!b)return;
+var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wf-theme',n);}catch(e){}});})();
+</script>
+
+</body>
+</html>

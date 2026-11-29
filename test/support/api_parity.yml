@@ -1,0 +1,68 @@
+# ADR-2 / AC-45: the Hotwire UI talks HTML, the same capability must exist in /api/v1.
+# Every non-API route (controller#action) maps to the operationId(s) of docs/openapi.yaml that offer the same
+# capability, or is `exempt` with a reason (pure presentation, no data capability).
+# `api_only` lists operations that have no HTML route, with the reason.
+# Checked by test/integration/api_parity_test.rb in both directions.
+html_routes:
+  dev/previews#index: { exempt: "development/test-only screen previews from sample data, no capability" }
+  dev/previews#show: { exempt: "development/test-only screen previews from sample data, no capability" }
+  home#show: getCurrentSession
+  rounds#create: startSession
+  rounds#exercise: getSession
+  rounds#advance: nextItem
+  answers#create: submitAnswer
+  recaps#show: getRecap
+  reports#new: { exempt: "form sheet for reportItem/reportName, no data of its own" }
+  reports#create: [reportItem, reportName]
+  level_ups#show: { exempt: "celebration screen; the level itself is in getProgress" }
+  strengths#show: [getMastery, getProgress]
+  rule_cards#index: listRuleCards
+  rule_cards#show: getRuleCard
+  leaderboards#show: getLeaderboard
+  leaderboards#topics: listTopics
+  leaderboards#topic: getLeaderboard
+  groups#index: listGroups
+  groups#create: createGroup
+  groups#show: getGroup
+  group_invites#show: previewGroup
+  group_invites#rotate: rotateInvite
+  group_memberships#create: joinGroup
+  group_memberships#destroy: leaveGroup
+  group_members#destroy: kickMember
+  registrations#new: { exempt: "sign-up form" }
+  registrations#create: signup
+  logins#new: { exempt: "login form" }
+  logins#create: login
+  logins#destroy: logout
+  merges#show: { exempt: "confirmation screen; its numbers come from login's merge_pending" }
+  merges#create: mergeGuest
+  accounts#show: getMe
+  accounts#destroy: deleteMe
+  accounts#update_name: updateMe
+  accounts#update_password: changePassword
+  password_resets#new: { exempt: "form" }
+  password_resets#create: requestPasswordReset
+  password_resets#edit: { exempt: "form behind the emailed link" }
+  password_resets#update: confirmPasswordReset
+  pages#imprint: { exempt: "static legal page" }
+  pages#privacy: { exempt: "static legal page" }
+  pages#offline: { exempt: "static offline fallback of the service worker" }
+  errors#not_found: { exempt: "error page" }
+  errors#internal_error: { exempt: "error page" }
+  configurations#show: { exempt: "Hotwire Native path configuration (static JSON)" }
+  admin/reports#index: adminListReports
+  admin/exercises#show: adminGetExercise
+  admin/exercises#approve: adminApproveExercise
+  admin/exercises#reject: adminRejectExercise
+  admin/pool#show: adminPoolStats
+  admin/generation_runs#index: adminListGenerationRuns
+  admin/users#update: adminUpdateUser
+  admin/rule_cards#index: adminListRuleCards
+  rails/health#show: getHealth
+  rails/pwa#manifest: { exempt: "PWA manifest" }
+  rails/pwa#service_worker: { exempt: "PWA service worker" }
+
+api_only:
+  getOpenApi: "the contract file itself"
+  createGuest: "the web UI creates the guest implicitly at the first POST /runden"
+  adminTopUp: "operator tool, no HTML twin in v1"

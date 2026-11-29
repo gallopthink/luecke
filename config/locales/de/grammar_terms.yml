@@ -1,0 +1,21 @@
+---
+de:
+  grammar_terms:
+    case:
+      akk: Akkusativ
+      dat: Dativ
+      gen: Genitiv
+      nom: Nominativ
+    verb_form:
+      konj2: Konjunktiv II
+      part_passiv: das Partizip im Passiv
+      part_voll: das Partizip von „werden“ als Vollverb
+      praes: Präsens
+      praet: Präteritum
+    gender:
+      f: feminin
+      m: maskulin
+      "n": neutral
+    number:
+      pl: Plural
+      sg: Singular

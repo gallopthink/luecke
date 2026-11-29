@@ -1,0 +1,20 @@
+# Recurring tasks run by the Solid Queue scheduler (docs/02-architecture.md Appendix B).
+# Entries for jobs that land in later build steps stay commented until the job class exists.
+production: &recurring
+  topup_scan:      { class: Content::TopUpScanJob,           schedule: every 30 minutes }
+  reap_runs:       { class: Maintenance::ReapGenerationRunsJob, schedule: every 10 minutes }
+  # Maintenance::ExpireSessionsJob (step 3):
+  # expire_sessions: { class: Maintenance::ExpireSessionsJob,  schedule: every hour }
+  purge_rejected:  { class: Maintenance::PurgeRejectedCandidatesJob, schedule: every day at 3:40am }
+  purge_guests:
+    class: Maintenance::PurgeGuestsJob
+    schedule: every day at 3am
+  purge_tokens:
+    class: Maintenance::PurgeTokensJob
+    schedule: every day at 3:20am
+  clear_finished:
+    command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
+    schedule: every hour at minute 12
+
+development:
+  <<: *recurring

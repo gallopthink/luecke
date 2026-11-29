@@ -1,0 +1,19 @@
+<% page_title t("ui.registrations.title") %>
+<% chrome(topbar: :back, title: t("ui.settings.title"), back_path: root_path, tabs: false) %>
+<% carried = current_user&.guest? ? current_user.points_total.to_i : 0 %>
+
+<%= render "shared/errors", messages: @errors %>
+<h1><%= t("ui.registrations.title") %></h1>
+<p><%= t("ui.auth.signup_lead") %></p>
+<% if carried.positive? %>
+  <%= banner(:ok) { content_tag(:p, t("ui.auth.carries_over", points: points_text(carried))) } %>
+  <div class="mb-4"></div>
+<% end %>
+<%= form_with url: signup_path, method: :post, html: { novalidate: true } do %>
+  <%= form_field :email, id: "email", type: :email, label: t("ui.forms.email"), value: params[:email], autocomplete: "email", inputmode: "email", autofocus: true,
+                 error: inline_error("email", t("ui.forms.email")) %>
+  <%= form_field :password, id: "password", type: :password, label: t("ui.forms.password"), hint: t("ui.registrations.password_hint"), autocomplete: "new-password", maxlength: 72,
+                 error: inline_error("password", t("ui.forms.password")) %>
+  <button class="btn btn--primary btn--block btn--lg" type="submit"><%= t("ui.registrations.submit") %></button>
+<% end %>
+<p class="center mt-4"><%= t("ui.auth.have_account") %> <%= link_to t("ui.auth.login_link"), login_path %></p>

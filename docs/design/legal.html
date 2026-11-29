@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum und Datenschutz - Lücke Wireframe</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="wf-bar"><a href="index.html">&larr; Übersicht</a><span class="sp"></span><span>Wireframe, 360 px zuerst</span><button type="button" data-toggle-theme>Hell / Dunkel</button></div>
+<div class="wf-head"><h1>Impressum und Datenschutz</h1><p>Zwei Pflichtseiten mit klar markiertem Platzhaltertext. Footer-Links stehen auf Start, Konto, Registrieren und Anmelden.</p></div>
+<div class="frames">
+<section class="frame"><h2>1. Impressum</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html" aria-label="Zurück">&larr; Zurück</a><h1 class="topbar__title">Impressum</h1></header><main class="main" id="main"><div class="placeholder" role="note"><b>Platzhalter.</b> Der Betreiber muss diesen Text vor dem Start durch den echten Text ersetzen.</div><h1 id="impressum">Impressum</h1>
+<h2>Angaben nach § 5 DDG</h2><dl class="kv"><dt>Name</dt><dd>[Name des Betreibers]</dd><dt>Anschrift</dt><dd>[Straße, PLZ Ort]</dd><dt>E-Mail</dt><dd>[Adresse]</dd></dl>
+<p class="muted small">Lücke ist kostenlos und ohne Werbung.</p></main><footer class="footer-legal"><a href="legal.html#impressum">Impressum</a><a href="legal.html#datenschutz">Datenschutz</a></footer></div></div><p class="annot"><code>GET /impressum</code>. Reine Textseite, <code>&lt;h1&gt;</code> + Zwischenüberschriften, kein Tab-Menü nötig (Zurück-Link). Platzhalterblock ist deutlich markiert (gestrichelt, Wort „Platzhalter“) und muss vor dem Livegang ersetzt werden. Die Pflichtangaben und die rechtliche Prüfung liegen beim Betreiber; dieses Layout liefert nur Struktur.</p></section>
+<section class="frame"><h2>2. Datenschutz</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html" aria-label="Zurück">&larr; Zurück</a><h1 class="topbar__title">Datenschutz</h1></header><main class="main" id="main"><div class="placeholder" role="note"><b>Platzhalter.</b> Der Betreiber muss diesen Text vor dem Start durch den echten Text ersetzen.</div><h1 id="datenschutz">Datenschutz</h1>
+<h2>Was wir speichern</h2><p>Deine Antworten, deine Punkte und, wenn du ein Konto hast, deine E-Mail.</p>
+<h2>Cookies</h2><p>Wir nutzen nur nötige Cookies. Kein Tracking, keine Werbung.</p>
+<table class="forms"><caption class="vh">Cookies</caption><tr><th>Name</th><th>Wofür</th><th>Dauer</th></tr>
+<tr><td>_lucke_session</td><td>Sitzung und Schutz vor Fälschung</td><td>Sitzung</td></tr>
+<tr><td>lucke_token</td><td>Dich erkennen (Gast oder Konto)</td><td>[Dauer]</td></tr>
+<tr><td>lucke_pending_merge</td><td>Zusammenführen merken</td><td>30 Minuten</td></tr></table>
+<p class="muted small">Die Darstellung (Hell/Dunkel) merkt sich dein Gerät selbst, ohne Cookie.</p>
+<h2>Deine Rechte</h2><p>Du kannst dein Konto im Menü „Konto“ selbst löschen. [Weitere Angaben des Betreibers]</p></main><footer class="footer-legal"><a href="legal.html#impressum">Impressum</a><a href="legal.html#datenschutz">Datenschutz</a></footer></div></div><p class="annot"><code>GET /datenschutz</code>. Cookie-Liste ehrlich und vollständig (nur funktionale Cookies, daher kein Cookie-Banner nötig; sobald ein Analytics- oder Drittanbieter-Cookie dazukommt, ändert sich das). Tabelle mit <code>&lt;th&gt;</code>, bricht bei 360 px nicht aus. Auskunft/Export ist in v1 nicht als Funktion vorhanden (dokumentierter Verzicht).</p></section>
+</div>
+<script>
+/* wireframe-only theme switch (the real app follows the OS and settings) */
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('wf-theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toggle-theme]');if(!b)return;
+var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wf-theme',n);}catch(e){}});})();
+</script>
+
+</body>
+</html>

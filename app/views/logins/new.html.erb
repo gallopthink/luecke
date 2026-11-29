@@ -1,0 +1,11 @@
+<% page_title t("ui.logins.title") %>
+<% chrome(topbar: :back, title: t("ui.settings.title"), back_path: root_path, tabs: false) %>
+<h1><%= t("ui.logins.title") %></h1>
+<%= render "shared/errors", messages: @errors %>
+<%= form_with url: login_path, method: :post, html: { novalidate: true } do %>
+  <%= form_field :email, id: "email", type: :email, label: t("ui.forms.email"), value: params[:email], autocomplete: "email", inputmode: "email", autofocus: true %>
+  <%= form_field :password, id: "password", type: :password, label: t("ui.forms.password"), autocomplete: "current-password", maxlength: 72 %>
+  <button class="btn btn--primary btn--block btn--lg" type="submit"><%= t("ui.logins.submit") %></button>
+<% end %>
+<p class="center mt-4"><%= link_to t("ui.logins.forgot"), new_password_reset_path %></p>
+<p class="center"><%= link_to t("ui.logins.no_account"), signup_path %></p>

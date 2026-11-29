@@ -1,0 +1,92 @@
+module Learning
+  # Writes the per-word memory (WordStat rows, rules in WordMemory). Called for every typed answer (head word of the sentence) and for every
+  # card of a word drill, so "always trips on this one word" is known whatever the rule.
+  module WordTracker
+    module_function
+
+    def record!(user, lemma, correct, at: Time.current, kind: "word")
+      lemma = lemma.to_s.strip.first(80)
+      return if lemma.empty?
+
+      tries = 0
+      begin
+        tries += 1
+        # a savepoint, so a race on the unique (user, lemma) row can never abort the caller's transaction
+        WordStat.transaction(requires_new: true) do
+          stat = WordStat.find_or_initialize_by(user_id: user.id, lemma: lemma, kind: kind)
+          stat.assign_attributes(WordMemory.update(stat.persisted? ? stat : nil, correct: correct, on: at.to_date, at: at))
+          stat.save!
+        end
+      rescue ActiveRecord::RecordNotUnique
+        retry if tries < 2
+      end
+    end
+
+    # The gender memory from the attempts made before it existed (once per learner, only while they have none): every typed answer on a noun
+    # phrase whose article shows the gender counts, a right answer as right, an article of another gender as wrong (Learning::GenderCheck).
+    def backfill_gender!(user, paradigms: Grammar::Registry.current.paradigms)
+      return if WordStat.where(user_id: user.id, kind: "gender").exists?
+
+      rows = Attempt.where(user_id: user.id, counts_for_mastery: true).joins(:exercise)
+                    .order(:answered_at, :id).pluck("exercises.head_lemma", "exercises.token_info", :raw_answer, :correct, :answered_at)
+      states = {}
+      rows.each do |lemma, token_info, raw, correct, at|
+        next if lemma.blank?
+
+        verdict = GenderCheck.verdict(token_info: token_info, raw_answer: raw, correct: correct, paradigms: paradigms) or next
+        stat = (states[lemma] ||= WordStat.new(user_id: user.id, lemma: lemma.first(80), kind: "gender"))
+        stat.assign_attributes(WordMemory.update(stat, correct: verdict == :ok, on: at.to_date, at: at))
+      end
+      states.each_value(&:save!)
+    rescue ActiveRecord::RecordNotUnique
+      nil
+    end
+
+    # The verb / preposition memory from the attempts made before it existed (once per learner and kind, only while there is none): every
+    # answer on an exercise triggered by that word ("verb:helfen", "prep:mit") counts, the word being what the case depends on.
+    def backfill_case!(user, kind)
+      return if WordStat.where(user_id: user.id, kind: kind).exists?
+
+      rows = Attempt.where(user_id: user.id, counts_for_mastery: true).joins(:exercise)
+                    .where("exercises.trigger_key LIKE ?", "#{kind}:%")
+                    .order(:answered_at, :id).pluck("exercises.trigger_key", :correct, :answered_at)
+      states = {}
+      rows.each do |key, correct, at|
+        lemma = key.to_s.split(":", 2).last
+        next if lemma.blank? || CaseWords.find(kind, lemma).nil?
+
+        stat = (states[lemma] ||= WordStat.new(user_id: user.id, lemma: lemma.first(80), kind: kind))
+        stat.assign_attributes(WordMemory.update(stat, correct: correct, on: at.to_date, at: at))
+      end
+      states.each_value(&:save!)
+    rescue ActiveRecord::RecordNotUnique
+      nil
+    end
+
+    # The plural memory from the attempts made before it existed (once per learner, only while there is none): every answer tagged with a
+    # plural rule-context (NOUN.PL.*) counts for its head noun, judged by that rule-context alone.
+    def backfill_plural!(user)
+      return if WordStat.where(user_id: user.id, kind: "plural").exists?
+
+      rows = AttemptRuleContext.joins(:rule_context, attempt: :exercise)
+                               .where(attempts: { user_id: user.id, counts_for_mastery: true })
+                               .where("rule_contexts.code LIKE 'NOUN.PL.%'")
+                               .order("attempts.answered_at", "attempts.id")
+                               .pluck("exercises.head_lemma", "attempt_rule_contexts.correct", "attempts.answered_at")
+      states = {}
+      rows.each do |lemma, correct, at|
+        next if lemma.blank?
+
+        stat = (states[lemma] ||= WordStat.new(user_id: user.id, lemma: lemma.first(80), kind: "plural"))
+        stat.assign_attributes(WordMemory.update(stat, correct: correct, on: at.to_date, at: at))
+      end
+      states.each_value(&:save!)
+    rescue ActiveRecord::RecordNotUnique
+      nil
+    end
+
+    def stats_for(user, kind: "word") = WordStat.where(user_id: user.id, kind: kind).index_by(&:lemma)
+
+    def learned_count(stats, words = NDeclWords.all) = words.count { |w| WordMemory.learned?(stats[w.lemma]) }
+  end
+end

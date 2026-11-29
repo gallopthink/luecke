@@ -1,0 +1,175 @@
+version: 1
+id: GOV.VERB.DATAKK
+covers: []
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Verben mit Dativ und Akkusativ
+variants:
+- cefr_min: A1
+  rule_de: 'Einige Verben haben zwei Objekte. Die Person steht im Dativ (Wem?). Etwas steht im Akkusativ (Was?). Zum Beispiel: geben, schicken, zeigen, schenken, bringen.'
+  table:
+    headers:
+    - Verb
+    - Wem? (Dativ)
+    - Was? (Akkusativ)
+    rows:
+    - - geben
+      - Ich gebe **dem Mann**
+      - ein Buch.
+    - - zeigen
+      - Sie zeigt **dem Kind**
+      - das Bild.
+  mistake_de: 'Fehler: Ich gebe den Mann ein Buch. Richtig: Ich gebe dem Mann ein Buch.'
+  hook_de: Wem? Dativ. Was? Akkusativ.
+- cefr_min: A2
+  rule_de: 'Bei diesen Verben steht die Person im Dativ (Wem?) und die Sache im Akkusativ (Was?). Mehr Verben: erklären, anbieten, erzählen, verkaufen, schreiben. Mit Namen oder Nomen steht meistens zuerst der Dativ, dann der Akkusativ. Mit Pronomen steht der Akkusativ zuerst: Ich gebe es ihm.'
+  table:
+    headers:
+    - Verb
+    - Beispiel
+    rows:
+    - - erklären
+      - Ich erkläre **dem Kunden** **den Preis**.
+    - - anbieten
+      - Wir bieten **der Kundin** **einen Rabatt** an.
+    - - erzählen
+      - Er erzählt **den Kindern** **eine Geschichte**.
+    - - verkaufen
+      - Sie verkauft **dem Nachbarn** **das Auto**.
+    - - schreiben
+      - Ich schreibe **dem Chef** **eine E-Mail**.
+  mistake_de: 'Fehler: Wir erklären den Kunden das Produkt. Richtig: Wir erklären dem Kunden das Produkt.'
+  hook_de: Person = Dativ, Sache = Akkusativ.
+- cefr_min: B1
+  rule_de: 'Weitere Verben mit Dativ (Person) und Akkusativ (Sache): empfehlen, mitteilen, leihen, liefern, vorschlagen, versprechen, überweisen, erlauben. Bei „erlauben“ steht die Person im Dativ: Wir erlauben **den Mitarbeitern** **das Homeoffice**. Auch Reflexivpronomen können im Dativ stehen, wenn es schon ein Akkusativobjekt gibt: sich merken, sich leisten, sich gönnen, sich notieren, sich überlegen. Beispiel: Ich kaufe **mir** **einen Laptop**. Ohne Akkusativobjekt steht das Pronomen im Akkusativ: Ich freue **mich**.'
+  examples:
+  - de: Wir schicken **dem Kunden** **das Angebot**.
+  - de: Sie empfiehlt **der Kollegin** **einen Kurs**.
+  - de: Ich merke **mir** **den Termin**.
+  mistake_de: 'Fehler: Ich merke mich die Nummer. Richtig: Ich merke mir die Nummer. (Es gibt schon ein Akkusativobjekt: die Nummer.)'
+  hook_de: 'Schon ein Akkusativobjekt da? Dann ist „sich“ im Dativ: mir, dir, sich.'
+- cefr_min: B2
+  rule_de: 'Auch „verbieten“ hat zwei Objekte: Die Person steht im Dativ, die Sache im Akkusativ. Bei den Verben mit „Dativ und Akkusativ“ kann das Passiv eine Rolle spielen: Aus dem Akkusativobjekt wird das Subjekt (Nominativ), der Dativ bleibt. Aktiv: Man schickt **dem Kunden** **das Angebot**. Passiv: **Das Angebot** wird **dem Kunden** geschickt.'
+  examples:
+  - de: Der Chef verbietet **den Mitarbeitern** **private Anrufe**.
+  - de: '**Das Angebot** wird **dem Kunden** geschickt.'
+  mistake_de: 'Fehler: Der Chef verbietet die Mitarbeiter private Anrufe. Richtig: Der Chef verbietet den Mitarbeitern private Anrufe. (Person: Dativ. Sache: Akkusativ.)'
+  hook_de: Dativ bleibt Dativ, auch im Passiv.
+error_patterns:
+- id: akk_for_dat_art
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Das ist die Person. Frage: Wem? Das ist der Dativ: „{expected}“.'
+  cause_de: Akkusativ statt Dativ
+- id: nom_for_dat_art
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Das ist die Person. Frage: Wem? Das ist der Dativ: „{expected}“.'
+  cause_de: Nominativ statt Dativ
+- id: dat_for_akk_art
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Das ist etwas: Was? Das ist der Akkusativ: „{expected}“.'
+  cause_de: Dativ statt Akkusativ
+- id: nom_for_akk_art
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Das ist etwas: Was? Das ist der Akkusativ: „{expected}“.'
+  cause_de: Nominativ statt Akkusativ
+- id: akk_for_dat_pron
+  when:
+    expected:
+      word_class: pron
+      case: dat
+    given:
+      word_class: pron
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Das ist die Person. Frage: Wem? Das ist der Dativ: „{expected}“.'
+  cause_de: Akkusativ statt Dativ
+- id: nom_for_dat_pron
+  when:
+    expected:
+      word_class: pron
+      case: dat
+    given:
+      word_class: pron
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Das ist die Person. Frage: Wem? Das ist der Dativ: „{expected}“.'
+  cause_de: Nominativ statt Dativ
+- id: dat_for_akk_pron
+  when:
+    expected:
+      word_class: pron
+      case: akk
+    given:
+      word_class: pron
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Das ist etwas: Was? Das ist der Akkusativ: „{expected}“.'
+  cause_de: Dativ statt Akkusativ
+- id: nom_for_akk_pron
+  when:
+    expected:
+      word_class: pron
+      case: akk
+    given:
+      word_class: pron
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Das ist etwas: Was? Das ist der Akkusativ: „{expected}“.'
+  cause_de: Nominativ statt Akkusativ
+kind: government
+lex:
+  case: dat
+  verbs:
+  - geben
+  - schicken
+  - zeigen
+  - erklären
+  - schenken
+  - empfehlen
+  - anbieten
+  - mitteilen
+  - erlauben
+  - leihen
+  - bringen
+  - verkaufen
+  - schreiben
+  - erzählen
+  - liefern
+  - vorschlagen
+  - versprechen
+  - verbieten
+  - überweisen
+  - vorwerfen
+  - sich_merken
+  - sich_leisten
+  - sich_gönnen
+  - sich_notieren
+  - sich_überlegen
+  - sich_ansehen
+  - sich_vorstellen
+  - sich_wünschen
+  - sich_kaufen
+see_also:
+- GOV.VERB.DAT
+- GOV.VERB.AKK

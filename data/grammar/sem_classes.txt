@@ -1,0 +1,47 @@
+# Geschlossene Liste der semantischen Klassen (sem, sem_fit, noun_sem). Eine Klasse pro Zeile.
+person
+role
+organisation
+object
+device
+software
+document
+message
+event
+place
+vehicle
+food
+body
+nature
+money
+time
+abstract
+service
+process
+animal
+feeling
+conflict
+
+# Bedeutung der Klassen:
+# person: konkrete Person (Mann, Freund, Kollegin)
+# role: Rolle/Funktion (Chef, Kunde, Berater): oft mit person kombiniert
+# organisation: Firma, Team, Behoerde, Verein
+# object: Gegenstand (Tisch, Tasche, Schluessel)
+# device: Geraet/Hardware (Laptop-aehnlich: Drucker, Handy, Server)
+# software: Programm, App, Dienst, Datenbank
+# document: Dokument, Vertrag, Bericht, Formular, Buch
+# message: Nachricht, E-Mail, Brief, Anfrage
+# event: Ereignis/Veranstaltung (Besprechung, Konzert, Termin)
+# place: Ort/Raum/Gebaeude (Buero, Wohnung, Park)
+# vehicle: Fahrzeug (Auto, Zug, Fahrrad)
+# food: Essen und Trinken
+# body: Koerperteil
+# nature: Natur, Wetter, Landschaft, Energie
+# money: Geld, Betrag, Gehalt, Rechnung als Betrag
+# time: Zeitabschnitt/-punkt (Woche, Frist, Pause)
+# abstract: Abstraktum (Idee, Problem, Ziel, Erfahrung)
+# service: Dienstleistung (Lieferung, Beratung, Abo)
+# process: Vorgang/Verfahren (Planung, Prozess, Studium)
+# animal: Tier
+# feeling: Gefuehl, Stimmung, Koerperzustand (Wut, Angst, Laune, Hunger, Kater)
+# conflict: Streit, Aerger, Panne, Missgeschick, Stoerung des Alltags (Zoff, Panne, Zugausfall)

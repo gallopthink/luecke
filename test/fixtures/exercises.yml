@@ -1,0 +1,60 @@
+<% digest = ->(text) { Digest::SHA256.hexdigest(text) } %>
+dat_1:
+  public_id: ex_FIXTUREDAT000001
+  status: active
+  source: seed
+  source_ref: seed.fixture.0001
+  frame_id: fx.geben.dat
+  sentence_before: "Ich gebe"
+  sentence_after: "ein Buch."
+  chips: ["klein", "der", "Mann"]
+  gap: { type: np, case: dat, number: sg }
+  answers: ["dem kleinen Mann"]
+  token_info: [{ role: art, lemma: der }, { role: adj, lemma: klein }, { role: noun, lemma: Mann }]
+  head_lemma: Mann
+  cefr: A2
+  tier: 2
+  primary_rule_context: art_dat_m_def
+  points_band: 1
+  normalized_digest: <%= digest.call("fixture dat 1") %>
+  activated_at: <%= Time.current.iso8601 %>
+
+dat_2:
+  public_id: ex_FIXTUREDAT000002
+  status: active
+  source: seed
+  source_ref: seed.fixture.0002
+  frame_id: fx.helfen.dat
+  sentence_before: "Sie hilft"
+  sentence_after: "beim Umzug."
+  chips: ["der", "Nachbar"]
+  gap: { type: np, case: dat, number: sg }
+  answers: ["dem Nachbarn"]
+  token_info: [{ role: art, lemma: der }, { role: noun, lemma: Nachbar }]
+  head_lemma: Nachbar
+  cefr: A2
+  tier: 1
+  primary_rule_context: art_dat_m_def
+  points_band: 1
+  normalized_digest: <%= digest.call("fixture dat 2") %>
+  activated_at: <%= Time.current.iso8601 %>
+
+akk_1:
+  public_id: ex_FIXTUREAKK000001
+  status: active
+  source: seed
+  source_ref: seed.fixture.0003
+  frame_id: fx.sehen.akk
+  sentence_before: "Ich sehe"
+  sentence_after: "im Park."
+  chips: ["der", "Hund"]
+  gap: { type: np, case: akk, number: sg }
+  answers: ["den Hund"]
+  token_info: [{ role: art, lemma: der }, { role: noun, lemma: Hund }]
+  head_lemma: Hund
+  cefr: A1
+  tier: 1
+  primary_rule_context: art_akk_m_def
+  points_band: 1
+  normalized_digest: <%= digest.call("fixture akk 1") %>
+  activated_at: <%= Time.current.iso8601 %>

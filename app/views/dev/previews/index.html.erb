@@ -1,0 +1,5 @@
+<% chrome(topbar: :brand, title: "Vorschau", tabs: false, footer: false) %>
+<h1>Vorschau</h1>
+<ul class="preview-index">
+  <% @names.each do |name| %><li><%= link_to name, dev_preview_path(name) %></li><% end %>
+</ul>

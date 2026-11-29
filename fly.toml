@@ -1,0 +1,50 @@
+# Fly.io. UNVERIFIED: not deployed from the build environment (no flyctl, no Docker daemon there).
+# Setup: fly launch --no-deploy --copy-config   (keep this file), then see README.md "Deploy to Fly.io".
+app = "lucke"
+primary_region = "fra"
+
+[build]
+
+[deploy]
+  # Runs once per deploy in a temporary machine before traffic switches. Idempotent.
+  release_command = "bin/rails db:prepare grammar:sync grammar:seed"
+
+[env]
+  RAILS_ENV = "production"
+  SOLID_QUEUE_IN_PUMA = "1"          # job queue and recurring tasks run inside the web process
+  RAILS_MAX_THREADS = "5"
+  WEB_CONCURRENCY = "0"              # one Puma process: rate-limit counters and the leaderboard cache are in-process
+  RUN_PREPARE_ON_BOOT = "0"          # release_command does it
+  HTTP_PORT = "8080"
+  # Fly terminates TLS and sets Fly-Client-IP. The app is reachable only through Fly's proxy, so trusting the header is safe here.
+  TRUSTED_PROXY = "1"
+  CLIENT_IP_HEADER = "Fly-Client-IP"
+  GENERATION_DAILY_BUDGET_USD = "0.50"
+  MOCK_FALLBACK = "false"            # "true" only for a demo deployment
+  # Secrets (never in this file): fly secrets set SECRET_KEY_BASE=... DATABASE_URL=... APP_HOST=... [ANTHROPIC_API_KEY=... LLM_PRICES=...]
+  # APP_HOST is required (the public host, e.g. lucke.example.org or lucke.fly.dev); it can also be set here in [env].
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"         # jobs and recurring tasks must keep running
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 100
+    hard_limit = 150
+
+  [[http_service.checks]]
+    grace_period = "30s"
+    interval = "30s"
+    method = "GET"
+    path = "/up"
+    timeout = "5s"
+
+[[vm]]
+  memory = "1gb"
+  cpu_kind = "shared"
+  cpus = 1

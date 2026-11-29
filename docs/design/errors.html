@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 und 500 - Lücke Wireframe</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="wf-bar"><a href="index.html">&larr; Übersicht</a><span class="sp"></span><span>Wireframe, 360 px zuerst</span><button type="button" data-toggle-theme>Hell / Dunkel</button></div>
+<div class="wf-head"><h1>404 und 500</h1><p>Fehlerseiten in ruhigem A1-Deutsch.</p></div>
+<div class="frames">
+<section class="frame"><h2>404</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><span style="flex:1"></span></header><main class="main" id="main"><div class="empty"><span class="ico" aria-hidden="true">?</span><h1>Seite nicht gefunden.</h1><p class="muted">Den Link gibt es nicht mehr.</p><a class="btn btn--primary btn--block" href="home.html">Zur Startseite</a></div></main><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html" aria-current="page"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot">Auch für Gruppen, die es nicht gibt oder in denen man nicht Mitglied ist (AC-54, keine Unterscheidung).</p></section>
+<section class="frame"><h2>500</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><span style="flex:1"></span></header><main class="main" id="main"><div class="empty"><span class="ico" aria-hidden="true">&#9888;</span><h1>Hier ist etwas schiefgegangen.</h1><p class="muted">Das ist nicht deine Schuld. Bitte versuche es gleich noch einmal.</p><a class="btn btn--primary btn--block" href="home.html">Zur Startseite</a></div></main></div></div><p class="annot">Statische Seite ohne Datenbank-Abhängigkeit (<code>public/500.html</code>), nutzt dieselben Tokens.</p></section>
+</div>
+<script>
+/* wireframe-only theme switch (the real app follows the OS and settings) */
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('wf-theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toggle-theme]');if(!b)return;
+var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wf-theme',n);}catch(e){}});})();
+</script>
+
+</body>
+</html>

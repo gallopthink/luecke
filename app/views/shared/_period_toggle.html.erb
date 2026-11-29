@@ -1,0 +1,6 @@
+<%# locals: base (path), period ("week"|"all"), extra (hash of further query params) %>
+<nav class="seg" aria-label="<%= t("ui.leaderboard.period_aria") %>">
+  <% [ [ "week", "woche", t("ui.leaderboard.week") ], [ "all", "gesamt", t("ui.leaderboard.all_time") ] ].each do |value, param, label| %>
+    <%= link_to label, "#{base}#{base.include?("?") ? "&" : "?"}zeitraum=#{param}", "aria-current": (period == value ? "true" : nil) %>
+  <% end %>
+</nav>

@@ -1,0 +1,22 @@
+<% require Rails.root.join("test/support/fixture_tokens") %>
+<% digest = BCrypt::Password.create(FixtureTokens::PASSWORD, cost: BCrypt::Engine::MIN_COST) %>
+mara:
+  user: mara
+  provider: password
+  uid: mara@example.org
+  email: Mara@Example.org
+  password_digest: <%= digest %>
+
+tom:
+  user: tom
+  provider: password
+  uid: tom@example.org
+  email: tom@example.org
+  password_digest: <%= digest %>
+
+admin_user:
+  user: admin_user
+  provider: password
+  uid: admin@example.org
+  email: admin@example.org
+  password_digest: <%= digest %>

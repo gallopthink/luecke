@@ -1,0 +1,5 @@
+# Plural-Hinweise fuer Nomen mit plural_affinity: low (erzeugt von script/grammar/gen_plural_cues.py).
+# Nur Zahlwort / Quantor im Satz AUSSERHALB der Luecke zaehlt; Verbkongruenz, Pronomen und Nebensaetze ("sie haben viel Erfahrung") zaehlen nicht.
+version: 1
+numerals: [zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn, elf, zwölf, zwanzig, dreißig, vierzig, fünfzig, hundert, tausend, dutzend]
+quantifiers: [viele, vielen, mehrere, mehreren, einige, einigen, alle, allen, beide, beiden, manche, manchen, zahlreiche, zahlreichen, etliche, etlichen, sämtliche, sämtlichen, wenige, wenigen, unzählige, unzähligen, diverse, diversen, paar, meisten]

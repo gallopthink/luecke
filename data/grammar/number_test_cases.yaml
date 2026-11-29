@@ -1,0 +1,249 @@
+# Gemeinsame Testfälle für die Zahl-Prüfung (docs/data-formats.md Abschnitt 10.6). Erzeugt von script/grammar/gen_number_tests.py.
+# admitted = Zahlen, die nach den Hinweisen außerhalb der Lücke zulässig sind; valid = der Eintrag besteht die Prüfung für die deklarierte Zahl.
+version: 1
+cases:
+  - sentence: Die Teamleiterin dankt ___ für die schnelle Hilfe.
+    case: dat
+    number: pl
+    gender: null
+    admitted: [pl, sg]
+    valid: false
+    note: "ursprüngliches seed.0005: Singular und Plural passen, also mehrdeutig"
+  - sentence: "Die Teamleiterin dankt ___ , die letzte Woche so viel geholfen haben."
+    case: dat
+    number: pl
+    gender: pl
+    admitted: [pl]
+    valid: true
+    note: Folgesatz mit Relativpronomen und Plural-Verb
+  - sentence: "Die Teamleiterin dankt ___ , die letzte Woche so viel geholfen hat."
+    case: dat
+    number: sg
+    gender: f
+    admitted: [sg]
+    valid: false
+    note: "gleiches Genus wie das Subjekt: konkurrierendes Bezugswort"
+  - sentence: Wir haben zwei ___ eingeladen.
+    case: akk
+    number: pl
+    gender: pl
+    admitted: [pl]
+    valid: true
+    note: Zahlwort direkt vor der Lücke
+  - sentence: Wir haben ein ___ eingeladen.
+    case: akk
+    number: sg
+    gender: "n"
+    admitted: [sg]
+    valid: true
+    note: ein direkt vor der Lücke
+  - sentence: Wir haben ein paar ___ eingeladen.
+    case: akk
+    number: pl
+    gender: pl
+    admitted: [pl]
+    valid: true
+    note: ein paar
+  - sentence: Wir haben mehreren ___ geholfen.
+    case: dat
+    number: pl
+    gender: pl
+    admitted: [pl]
+    valid: true
+    note: Mengenwort direkt vor der Lücke
+  - sentence: Wir danken beiden ___ .
+    case: dat
+    number: pl
+    gender: pl
+    admitted: [pl]
+    valid: true
+    note: beide
+  - sentence: Jeder ___ kommt heute.
+    case: nom
+    number: sg
+    gender: m
+    admitted: [sg]
+    valid: true
+    note: "jeder + Verb im Singular"
+  - sentence: Viele ___ kommen heute.
+    case: nom
+    number: pl
+    gender: null
+    admitted: [pl]
+    valid: true
+    note: Mengenwort und Plural-Verb
+  - sentence: Zwei ___ kommt heute.
+    case: nom
+    number: pl
+    gender: null
+    admitted: []
+    valid: false
+    note: "widersprüchliche Hinweise: gar keine Lesart"
+  - sentence: Heute beginnt ___ um zehn Uhr.
+    case: nom
+    number: sg
+    gender: null
+    admitted: [sg]
+    valid: true
+    note: "Subjekt-Lücke: Verb im Singular"
+  - sentence: Heute beginnen ___ um zehn Uhr.
+    case: nom
+    number: pl
+    gender: null
+    admitted: [pl]
+    valid: true
+    note: "Subjekt-Lücke: Verb im Plural"
+  - sentence: Er ist ___ in unserer Firma.
+    case: nom
+    number: sg
+    gender: null
+    admitted: [sg]
+    valid: true
+    note: "Prädikatsnomen nach „ist“"
+  - sentence: Wir brauchen ___ .
+    case: akk
+    number: sg
+    gender: null
+    admitted: [pl, sg]
+    valid: false
+    note: kein Hinweis außerhalb der Lücke
+  - sentence: Ich kenne ___ nicht.
+    case: akk
+    number: sg
+    gender: null
+    admitted: [pl, sg]
+    valid: false
+    note: kein Hinweis außerhalb der Lücke
+  - sentence: "Wir brauchen ___ , denn er ist sehr wichtig."
+    case: akk
+    number: sg
+    gender: m
+    admitted: [sg]
+    valid: true
+    note: "Anapher „denn er ist“ (maskulin, Singular)"
+  - sentence: "Wir brauchen ___ , denn sie ist sehr wichtig."
+    case: akk
+    number: sg
+    gender: f
+    admitted: [sg]
+    valid: true
+    note: "Anapher „denn sie ist“ (feminin, Singular)"
+  - sentence: "Wir brauchen ___ , denn sie sind sehr wichtig."
+    case: akk
+    number: pl
+    gender: pl
+    admitted: [pl]
+    valid: true
+    note: "Anapher „denn sie sind“ (Plural)"
+  - sentence: "Wir brauchen ___ , denn es ist sehr wichtig."
+    case: akk
+    number: sg
+    gender: m
+    admitted: [pl, sg]
+    valid: false
+    note: "Pronomen „es“ passt nicht zu einem maskulinen Nomen"
+  - sentence: "Wir suchen ___ , der sehr wichtig ist, für das Projekt."
+    case: akk
+    number: sg
+    gender: m
+    admitted: [sg]
+    valid: true
+    note: eingeschobener Relativsatz direkt nach der Lücke
+  - sentence: "Wir suchen ___ , die sehr wichtig sind, für das Projekt."
+    case: akk
+    number: pl
+    gender: pl
+    admitted: [pl]
+    valid: true
+    note: eingeschobener Relativsatz im Plural
+  - sentence: "Wir suchen ___ für den Plan, der sehr wichtig ist."
+    case: akk
+    number: sg
+    gender: m
+    admitted: [sg]
+    valid: false
+    note: "Nomen zwischen Lücke und Relativsatz: Bezug unklar"
+  - sentence: "Der Chef dankt ___ , denn er ist sehr nett."
+    case: dat
+    number: sg
+    gender: m
+    admitted: [sg]
+    valid: false
+    note: "konkurrierendes Bezugswort „Chef“ (maskulin, Singular)"
+  - sentence: "Mit ___ arbeite ich gern zusammen, denn sie sind sehr nett."
+    case: dat
+    number: pl
+    gender: pl
+    admitted: [pl]
+    valid: true
+    note: "Präposition am Satzanfang, Anapher im Plural"
+  - sentence: "Wegen ___ bleibt das Büro geschlossen, die sehr wichtig ist."
+    case: gen
+    number: sg
+    gender: f
+    admitted: [sg]
+    valid: false
+    note: Nomen nach der Lücke vor dem Relativsatz
+  - sentence: Ich nehme ___ mit. Er ist groß.
+    case: akk
+    number: sg
+    gender: m
+    admitted: [sg]
+    valid: true
+    note: "folgender Satz beginnt mit „Er“ + Singular-Verb: Anapher"
+  - sentence: Wir bestellen ___ heute. Sie kommen morgen.
+    case: akk
+    number: pl
+    gender: pl
+    admitted: [pl]
+    valid: true
+    note: "folgender Satz beginnt mit „Sie“ + Plural-Verb"
+  - sentence: Ich nehme ___ mit. Sie ist groß.
+    case: akk
+    number: sg
+    gender: m
+    admitted: [pl, sg]
+    valid: false
+    note: "Genus passt nicht: „sie“ + Singular verlangt ein feminines Nomen"
+  - sentence: Wir kennen ___ alle.
+    case: akk
+    number: pl
+    gender: pl
+    admitted: [pl]
+    valid: true
+    note: "„alle“ direkt nach der Akkusativ-Lücke"
+  - sentence: "Ich lade ___ ein, obwohl sie wenig Zeit haben."
+    case: akk
+    number: pl
+    gender: pl
+    admitted: [pl]
+    valid: true
+    note: "obwohl + sie + Plural-Verb (Verb am Ende)"
+  - sentence: Der Chef ruft ___ an. Er ist krank.
+    case: akk
+    number: sg
+    gender: m
+    admitted: [sg]
+    valid: false
+    note: "konkurrierendes Bezugswort „Chef“ im Satz"
+  - sentence: Wir haben keine ___ eingeladen.
+    case: akk
+    number: pl
+    gender: pl
+    admitted: [pl, sg]
+    valid: false
+    note: "keine ist mehrdeutig (keine Frau / keine Frauen): Plural-Lücke abgelehnt"
+  - sentence: Wir haben keine ___ eingeladen.
+    case: akk
+    number: sg
+    gender: f
+    admitted: [pl, sg]
+    valid: false
+    note: "keine ist mehrdeutig: feminine Singular-Lücke abgelehnt"
+  - sentence: Wir haben kein ___ eingeladen.
+    case: akk
+    number: sg
+    gender: "n"
+    admitted: [pl, sg]
+    valid: false
+    note: "kein ist mehrdeutig (kein Kind / kein Wasser): kein Zahlhinweis"

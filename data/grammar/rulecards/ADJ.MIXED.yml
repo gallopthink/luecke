@@ -1,0 +1,75 @@
+version: 1
+id: ADJ.MIXED
+covers:
+- ADJ.*.MIXED
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Adjektivendungen nach ein, kein, mein
+variants:
+- cefr_min: A1
+  rule_de: 'Nach „ein“ hat der Artikel im Maskulin und Neutral keine Endung: ein Mann, ein Kind. Dann zeigt das Adjektiv die Endung: ein kleiner Mann, ein kleines Kind.'
+  table:
+    headers:
+    - ''
+    - Nominativ
+    - Akkusativ
+    rows:
+    - - maskulin
+      - ein kleiner Mann
+      - einen kleinen Mann
+    - - feminin
+      - eine kleine Frau
+      - eine kleine Frau
+    - - neutral
+      - ein kleines Kind
+      - ein kleines Kind
+  examples:
+  - de: Das ist **ein neuer** Computer.
+  - de: Wir kaufen **ein neues** Auto.
+  mistake_de: 'Fehler: ein neue Auto. Richtig: ein neues Auto.'
+  hook_de: 'ein + m: -er. ein + n: -es.'
+- cefr_min: B1
+  rule_de: 'Das gilt auch für „kein“ und für „mein, dein, sein, ihr, unser, euer, Ihr“. Nur im Nominativ maskulin (-er) und im Nominativ und Akkusativ neutral (-es) zeigt das Adjektiv die Endung. Sonst gelten dieselben Endungen wie nach „der, die, das“: -e oder -en.'
+  examples:
+  - de: Das ist **kein guter** Vorschlag.
+  - de: Dort steht **unser altes** Büro.
+  - de: Ich habe **meinen alten** Laptop dabei.
+  mistake_de: 'Fehler: Das ist mein neu Laptop. Richtig: Das ist mein neuer Laptop.'
+  hook_de: 'Kein Ende am Artikel? Dann zeigt das Adjektiv: -er, -es.'
+error_patterns:
+- id: weak_for_mixed
+  when:
+    expected:
+      word_class: adj
+      decl: mixed
+    given:
+      word_class: adj
+      decl: weak
+  note_de: 'Nach „ein“, „kein“ oder „mein“ hat der Artikel hier keine Endung. Dann zeigt das Adjektiv sie: „{expected}“.'
+  cause_de: -e statt -er/-es
+- id: bare_adj_mixed
+  when:
+    expected:
+      word_class: adj
+      decl: mixed
+    given:
+      word_class: adj
+      typed: bare_adjective
+  note_de: 'Das Adjektiv braucht eine Endung. Richtig: „{expected}“ ({case_expected_de}, {gn_de}).'
+  cause_de: Endung fehlt
+- id: strong_for_mixed
+  when:
+    expected:
+      word_class: adj
+      decl: mixed
+    given:
+      word_class: adj
+      decl: strong
+  note_de: '„{given}“ passt zu einem Adjektiv ohne Artikel. Hier steht ein Artikel vor dem Adjektiv. Richtig: „{expected}“.'
+  cause_de: Falsche Endung
+see_also:
+- GOV.ERKENNEN
+- GOV.VERB.AKK
+- GOV.VERB.DAT
+- GOV.PREP.WECHSEL

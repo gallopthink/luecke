@@ -1,0 +1,19 @@
+#!/bin/bash -e
+
+# Use jemalloc when the image has it (path differs between amd64 and arm64).
+if [ -z "${LD_PRELOAD+x}" ]; then
+  LD_PRELOAD=$(find /usr/lib -name libjemalloc.so.2 -print -quit)
+  export LD_PRELOAD
+fi
+
+# RUN_PREPARE_ON_BOOT=1: create/migrate the database and load the grammar data before the server starts (docker compose).
+# On Fly.io and Render leave it at 0: the release step (release_command / preDeployCommand) does the same once per deploy.
+# MOCK_POOL_PER_RC=n (optional, demo only): also fill the pool with offline mock sentences up to n per rule-context.
+if [ "${RUN_PREPARE_ON_BOOT:-0}" = "1" ] && { [ "${@: -2:1}" = "./bin/rails" ] && [ "${@: -1}" = "server" ]; }; then
+  ./bin/rails db:prepare grammar:sync grammar:seed
+  if [ -n "${MOCK_POOL_PER_RC:-}" ]; then
+    PER_RC="${MOCK_POOL_PER_RC}" ./bin/rails pool:fill_mock
+  fi
+fi
+
+exec "${@}"

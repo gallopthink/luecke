@@ -1,0 +1,118 @@
+version: 1
+id: ART.GEN
+covers:
+- ART.GEN.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: 'Der Genitiv: Artikel'
+variants:
+- cefr_min: A1
+  rule_de: 'Wem gehört etwas? Das zeigt der Genitiv. Der Artikel ändert sich: der wird des, die wird der, das wird des. Im Plural steht auch der.'
+  table:
+    headers:
+    - ''
+    - Nominativ
+    - Genitiv
+    rows:
+    - - maskulin
+      - der Mann
+      - des Mannes
+    - - feminin
+      - die Frau
+      - der Frau
+    - - neutral
+      - das Kind
+      - des Kindes
+    - - Plural
+      - die Kinder
+      - der Kinder
+  examples:
+  - de: Das ist das Auto **des Chefs**.
+  - de: Die Tasche **der Frau** ist rot.
+  mistake_de: 'Fehler: das Auto der Chef. Richtig: das Auto des Chefs.'
+  hook_de: Wem gehört das? des (m, n), der (f, Plural).
+- cefr_min: B1
+  rule_de: 'Der Genitiv zeigt Besitz oder Zugehörigkeit: die Farbe des Autos. Er steht auch nach den Präpositionen wegen, trotz, während und statt. In der gesprochenen Sprache hört man nach wegen und trotz oft den Dativ (wegen dem Wetter); in geschriebenen und formalen Texten gilt der Genitiv. Der Artikel ist des (maskulin, neutral) und der (feminin, Plural). Maskuline und neutrale Nomen bekommen meistens -s oder -es.'
+  table:
+    headers:
+    - ''
+    - bestimmt
+    - unbestimmt
+    - dieser-Wort
+    rows:
+    - - maskulin
+      - des Chefs
+      - eines Chefs
+      - dieses Chefs
+    - - feminin
+      - der Chefin
+      - einer Chefin
+      - dieser Chefin
+    - - neutral
+      - des Teams
+      - eines Teams
+      - dieses Teams
+    - - Plural
+      - der Chefs
+      - keiner Chefs
+      - dieser Chefs
+  examples:
+  - de: Die Farbe **des Autos** gefällt mir nicht.
+  - de: Wegen **der Verspätung** beginnt die Besprechung später.
+  - de: Trotz **des Regens** gehen wir spazieren.
+  mistake_de: 'Fehler: Wegen dem Wetter bleiben wir zu Hause. Richtig: Wegen des Wetters bleiben wir zu Hause.'
+  hook_de: des (m, n) und der (f, Plural), dazu oft -s am Nomen.
+- cefr_min: B2
+  rule_de: 'Weitere Präpositionen mit Genitiv: aufgrund, innerhalb, außerhalb, angesichts, anlässlich, infolge, mithilfe, mittels, zugunsten, hinsichtlich, bezüglich, binnen. In der gesprochenen Sprache hört man nach „wegen“ und „trotz“ oft den Dativ. In geschriebenen und formalen Texten gilt der Genitiv.'
+  examples:
+  - de: '**Innerhalb der Frist** muss der Antrag eingehen.'
+  - de: '**Angesichts der hohen Nachfrage** steigen die Preise.'
+  - de: Bezüglich **des Datenschutzes** bitten wir um Ihre Einwilligung.
+  mistake_de: 'Fehler: Aufgrund dem Stau kommen wir später. Richtig: Aufgrund des Staus kommen wir später.'
+  hook_de: Formale Präposition? Dann meistens Genitiv.
+error_patterns:
+- id: nom_for_gen
+  when:
+    expected:
+      word_class: art
+      case: gen
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“ ({gn_de}).'
+  cause_de: Nominativ statt Genitiv
+- id: akk_for_gen
+  when:
+    expected:
+      word_class: art
+      case: gen
+    given:
+      word_class: art
+      case: akk
+  note_de: '„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“ ({gn_de}).'
+  cause_de: Akkusativ statt Genitiv
+- id: dat_for_gen
+  when:
+    expected:
+      word_class: art
+      case: gen
+    given:
+      word_class: art
+      case: dat
+  note_de: 'Du hast „{given}“ geschrieben. Das ist Dativ. {trigger_de} Viele sagen hier den Dativ, aber der Genitiv ist richtig: „{expected}“ ({gn_de}).'
+  cause_de: Dativ statt Genitiv (gesprochene Sprache)
+- id: wrong_gender_gen
+  when:
+    expected:
+      word_class: art
+      case: gen
+    given:
+      word_class: art
+      case: gen
+  note_de: 'Der Kasus stimmt: Genitiv. Aber das Wort „{word}“ ist {gn_de}. Dann ist es „{expected}“.'
+  cause_de: Genus verwechselt
+see_also:
+- GOV.PREP.GEN
+- GOV.VERB.GEN
+- GOV.ERKENNEN

@@ -1,0 +1,19 @@
+<% page_title t("ui.merges.title") %>
+<% chrome(topbar: :brand, title: t("ui.settings.title"), tabs: false) %>
+<% guest_points = @guest.points_total.to_i %>
+<% account_points = current_user.points_total.to_i %>
+<h1 tabindex="-1" data-controller="focus" data-autofocus><%= t("ui.merges.title") %></h1>
+<p><%= t("ui.merges.intro") %></p>
+<div class="stats">
+  <div class="stat"><span class="stat__num"><%= guest_points %></span><span class="stat__label"><%= t("ui.auth.merge_guest_points") %></span></div>
+  <div class="stat"><span class="stat__num"><%= account_points %></span><span class="stat__label"><%= t("ui.auth.merge_account_points") %></span></div>
+</div>
+<div class="panel">
+  <p class="mb-0"><strong><%= t("ui.merges.sum", guest: guest_points, account: account_points, total: guest_points + account_points) %></strong></p>
+  <p class="muted small mb-0"><%= t("ui.auth.merge_carry") %></p>
+</div>
+<div class="stack">
+  <%= button_to t("ui.auth.merge_yes"), account_merge_path, params: { confirm: 1 }, class: "btn btn--primary btn--block btn--lg" %>
+  <%= button_to t("ui.auth.merge_no"), account_merge_path, params: { confirm: 0 }, class: "btn btn--block" %>
+</div>
+<p class="small muted mt-4"><%= t("ui.auth.merge_no_hint") %></p>

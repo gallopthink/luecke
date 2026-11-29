@@ -1,0 +1,49 @@
+<%# Progress card: where the learner stands on the way to the next level. locals: s (Ui::MasteryScreen) %>
+<% path = s.path %>
+<% if path.present? && path[:next_level] || path&.dig(:done) %>
+  <section class="pathcard" aria-labelledby="path-title">
+    <% if path[:done] %>
+      <h2 id="path-title"><%= t("ui.mastery.path.done") %></h2>
+    <% else %>
+      <h2 id="path-title"><%= t("ui.mastery.path.title", next: path[:next_level]) %></h2>
+      <div class="pathcard__row">
+        <span><%= t("ui.mastery.path.progress_label", next: path[:next_level]) %></span>
+        <b><%= t("ui.mastery.pct", value: s.path_percent) %></b>
+      </div>
+      <progress class="pbar" max="100" value="<%= s.path_percent %>" aria-label="<%= t("ui.mastery.path.progress_label", next: path[:next_level]) %>"><%= s.path_percent %> %</progress>
+      <p class="mt-3"><b><%= t("ui.mastery.path.position", where: s.position_text(path[:score])) %></b></p>
+      <p>
+        <% if path[:attempts_needed].to_i.positive? %>
+          <%= t("ui.mastery.path.effort", count: path[:attempts_needed], next: path[:next_level], accuracy: t("ui.mastery.path.accuracy", accuracy: (path[:accuracy].to_f * 100).round)) %>
+        <% else %>
+          <%= t("ui.mastery.path.effort_none", next: path[:next_level]) %>
+        <% end %>
+      </p>
+      <p class="small muted"><%= t("ui.mastery.path.rules", next: path[:next_level], solid: path[:rcs_solid], started: path[:rcs_started], total: path[:rcs_total]) %></p>
+
+      <% if path[:blockers].present? %>
+        <h3 class="mt-3"><%= t("ui.mastery.path.blockers_title") %></h3>
+        <ul class="plain">
+          <% path[:blockers].each do |b| %>
+            <li class="small"><%= t("ui.mastery.path.blockers_note", level: b[:level], mean: (b[:mean] * 100).round, need: 60) %> <%= b[:rcs].map { |r| r[:title] }.join(" · ") %></li>
+          <% end %>
+        </ul>
+      <% end %>
+
+      <% if path[:focus].present? %>
+        <h3 class="mt-3"><%= t("ui.mastery.path.focus_title") %></h3>
+        <ul class="plain">
+          <% path[:focus].each do |rc| %>
+            <li class="mrow">
+              <span class="mrow__name"><%= rc[:title] %></span>
+              <span class="mrow__label"><%= rc[:mastery] ? t("ui.mastery.pct", value: (rc[:mastery] * 100).round) : t("ui.mastery.path.focus_new") %></span>
+              <% if rc[:mastery] %><progress class="pbar pbar--small" max="100" value="<%= (rc[:mastery] * 100).round %>" aria-hidden="true"></progress><% end %>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    <% end %>
+
+    <%= render "strengths/trend", s: s %>
+  </section>
+<% end %>

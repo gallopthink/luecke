@@ -1,0 +1,28 @@
+art_akk_m_def:
+  code: ART.AKK.M.DEF
+  rule_code: ART.AKK
+  grammar_topic: akkusativ
+  cefr: A1
+  points_band: 1
+  title_de: "Akkusativ: maskuliner bestimmter Artikel"
+  position: 1
+
+art_dat_m_def:
+  code: ART.DAT.M.DEF
+  rule_code: ART.DAT
+  grammar_topic: dativ
+  cefr: A2
+  points_band: 1
+  title_de: "Dativ: maskuliner bestimmter Artikel"
+  position: 2
+
+adj_dat_m_weak:
+  code: ADJ.DAT.M.WEAK
+  rule_code: ADJ.DAT
+  grammar_topic: dativ
+  cefr: B1
+  points_band: 2
+  title_de: "Dativ: Adjektivendung nach dem"
+  parent_code: ADJ.DAT
+  prerequisites: ["ART.DAT.M.DEF"]
+  position: 3

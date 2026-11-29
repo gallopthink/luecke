@@ -1,0 +1,128 @@
+version: 1
+id: ADJ.WEAK
+covers:
+- ADJ.*.WEAK
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Adjektivendungen nach der, die, das
+variants:
+- cefr_min: A1
+  rule_de: Das Adjektiv steht zwischen Artikel und Nomen. Es bekommt eine Endung. Nach „der, die, das“ ist die Endung -e oder -en.
+  table:
+    headers:
+    - ''
+    - Nominativ
+    - Akkusativ
+    - Dativ
+    rows:
+    - - maskulin
+      - der kleine Mann
+      - den kleinen Mann
+      - dem kleinen Mann
+    - - feminin
+      - die kleine Frau
+      - die kleine Frau
+      - der kleinen Frau
+    - - neutral
+      - das kleine Kind
+      - das kleine Kind
+      - dem kleinen Kind
+    - - Plural
+      - die kleinen Kinder
+      - die kleinen Kinder
+      - den kleinen Kindern
+  examples:
+  - de: Der **kleine** Mann arbeitet hier.
+  - de: Ich sehe den **kleinen** Mann.
+  mistake_de: 'Fehler: der klein Mann. Richtig: der kleine Mann.'
+  hook_de: 'Nach der, die, das: -e oder -en.'
+- cefr_min: A2
+  rule_de: Nach dem bestimmten Artikel (der, die, das, dieser, jeder, welcher) steht -e im Nominativ Singular und im Akkusativ feminin und neutral. Alle anderen Formen haben -en. Das sind nur fünf Stellen mit -e.
+  table:
+    headers:
+    - ''
+    - maskulin
+    - feminin
+    - neutral
+    - Plural
+    rows:
+    - - Nominativ
+      - der neue Drucker
+      - die neue Software
+      - das neue Handy
+      - die neuen Geräte
+    - - Akkusativ
+      - den neuen Drucker
+      - die neue Software
+      - das neue Handy
+      - die neuen Geräte
+    - - Dativ
+      - dem neuen Drucker
+      - der neuen Software
+      - dem neuen Handy
+      - den neuen Geräten
+    - - Genitiv
+      - des neuen Druckers
+      - der neuen Software
+      - des neuen Handys
+      - der neuen Geräte
+  examples:
+  - de: Wir testen **die neue** Software.
+  - de: Sie arbeitet mit **dem neuen** Programm.
+  - de: Das ist der Plan **des jungen** Teams.
+  mistake_de: 'Fehler: Wir kaufen den neue Drucker. Richtig: Wir kaufen den neuen Drucker.'
+  hook_de: 'Nur fünf Stellen mit -e: Nominativ (m, f, n), Akkusativ (f, n). Sonst -en.'
+- cefr_min: B1
+  rule_de: 'Nach Possessivartikeln (mein, dein, sein ...) und nach „kein“ im Plural gilt dieselbe Regel wie nach „die“: meine neuen Kollegen, keine guten Ideen. Mehrere Adjektive hintereinander bekommen dieselbe Endung: der neue, große Bildschirm.'
+  examples:
+  - de: Ich helfe **meinen neuen** Kollegen.
+  - de: Wir besuchen **den neuen, großen** Standort.
+  - de: Sie freut sich über **keine schlechten** Nachrichten.
+  mistake_de: 'Fehler: mit meinen neue Kollegen. Richtig: mit meinen neuen Kollegen.'
+  hook_de: 'Mehrere Adjektive: alle mit derselben Endung.'
+error_patterns:
+- id: strong_for_weak
+  when:
+    expected:
+      word_class: adj
+      decl: weak
+    given:
+      word_class: adj
+      decl: strong
+  note_de: '„{given}“ hat die Endung für ein Adjektiv ohne Artikel. Hier steht aber ein Artikel vor dem Adjektiv. Richtig: „{expected}“.'
+  cause_de: Starke statt schwache Endung
+- id: e_for_en
+  when:
+    expected:
+      word_class: adj
+      ending: en
+    given:
+      word_class: adj
+      ending: e
+  note_de: 'Du hast die Endung -e geschrieben. -e steht nur im Nominativ Singular und im Akkusativ feminin/neutral. Hier ({case_expected_de}, {gn_de}) braucht das Adjektiv -en: „{expected}“.'
+  cause_de: -e statt -en
+- id: en_for_e
+  when:
+    expected:
+      word_class: adj
+      ending: e
+    given:
+      word_class: adj
+      ending: en
+  note_de: 'Du hast die Endung -en geschrieben. Im Nominativ Singular und im Akkusativ feminin/neutral steht immer -e. Hier ({case_expected_de}, {gn_de}): „{expected}“.'
+  cause_de: -en statt -e
+- id: bare_adj
+  when:
+    expected:
+      word_class: adj
+    given:
+      word_class: adj
+      typed: bare_adjective
+  note_de: 'Das Adjektiv braucht eine Endung. Richtig: „{expected}“ ({case_expected_de}, {gn_de}).'
+  cause_de: Endung fehlt
+see_also:
+- GOV.ERKENNEN
+- GOV.VERB.AKK
+- GOV.VERB.DAT
+- GOV.PREP.WECHSEL

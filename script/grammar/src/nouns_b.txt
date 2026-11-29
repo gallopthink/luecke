@@ -1,0 +1,480 @@
+## d=mobilitaet r=inf
+Auto n Autos A1 veh gen=Autos d=mobilitaet,alltag
+Elektroauto n Elektroautos B1 veh gen=Elektroautos d=mobilitaet,umwelt
+Zug m Züge A1 veh gen=Zuges|Zugs d=mobilitaet,reisen
+Bus m Busse A1 veh gen=Busses d=mobilitaet,stadt
+Straßenbahn f Straßenbahnen A2 veh d=mobilitaet,stadt
+U-Bahn f U-Bahnen A1 veh d=mobilitaet,stadt
+Bahn f Bahnen A2 veh,org
+Haltestelle f Haltestellen A1 plc d=mobilitaet,stadt
+Fahrkarte f Fahrkarten A1 doc d=mobilitaet,reisen
+Ticket n Tickets A2 doc gen=Tickets d=mobilitaet,reisen,kultur
+Deutschlandticket n Deutschlandtickets B1 doc gen=Deutschlandtickets
+Verspätung f Verspätungen A2 abs,evt d=mobilitaet,reisen,arbeit_meeting
+Flug m Flüge A2 evt,veh gen=Fluges|Flugs d=reisen,mobilitaet
+Flughafen m Flughäfen A2 plc gen=Flughafens d=reisen,mobilitaet
+Koffer m Koffer A1 obj d=reisen
+Gleis n Gleise A2 plc gen=Gleises d=mobilitaet
+Verbindung f Verbindungen A2 abs,srv d=mobilitaet,reisen,tech
+Stau m Staus A2 evt gen=Staus d=mobilitaet
+Ampel f Ampeln A2 obj d=mobilitaet,stadt
+Parkplatz m Parkplätze A2 plc gen=Parkplatzes d=mobilitaet,stadt
+E-Bike n E-Bikes B1 veh gen=E-Bikes
+Roller m Roller B1 veh gen=Rollers
+Fahrrad n Fahrräder A1 veh gen=Fahrrads|Fahrrades d=mobilitaet,freizeit,umwelt
+Carsharing n - B2 srv gen=Carsharings
+Pendler m Pendler B1 per,rol d=mobilitaet,arbeit_homeoffice
+Pendlerin f Pendlerinnen B1 per,rol d=mobilitaet,arbeit_homeoffice
+Fahrer m Fahrer A2 per,rol
+Fahrerin f Fahrerinnen A2 per,rol
+Führerschein m Führerscheine A2 doc gen=Führerscheins|Führerscheines d=mobilitaet,behoerde
+Tankstelle f Tankstellen A2 plc
+Ladekabel n Ladekabel B2 obj gen=Ladekabels d=mobilitaet,tech
+Radweg m Radwege B1 plc gen=Radwegs|Radweges d=mobilitaet,stadt
+## d=reisen r=inf
+Reise f Reisen A1 evt
+Hotel n Hotels A1 plc gen=Hotels
+Reservierung f Reservierungen B1 doc,evt d=reisen,essen
+Buchung f Buchungen B1 doc,evt d=reisen,tech
+Ferienwohnung f Ferienwohnungen A2 plc d=reisen,wohnen
+Gepäck n - A2 obj gen=Gepäcks|Gepäckes
+Reisepass m Reisepässe A2 doc gen=Reisepasses d=reisen,behoerde
+Strand m Strände A1 nat,plc gen=Strandes|Strands d=reisen,natur
+Berg m Berge A1 nat gen=Berges|Bergs d=reisen,natur,freizeit
+Rundreise f Rundreisen B1 evt
+Sehenswürdigkeit f Sehenswürdigkeiten B1 plc d=reisen,stadt,kultur
+Reiseführer m Reiseführer B1 doc,per d=reisen
+Urlaubsziel n Urlaubsziele B1 plc gen=Urlaubsziels|Urlaubszieles
+Unterkunft f Unterkünfte B1 plc
+Stadtführung f Stadtführungen B2 evt,srv d=reisen,stadt,kultur
+## d=wohnen r=inf
+Wohnung f Wohnungen A1 plc
+Zimmer n Zimmer A1 plc gen=Zimmers
+Küche f Küchen A1 plc d=wohnen,essen
+Bad n Bäder A1 plc gen=Bades|Bads
+Balkon m Balkone A2 plc gen=Balkons
+Nachbar m Nachbarn A2 per N d=wohnen,stadt
+Nachbarin f Nachbarinnen A2 per d=wohnen,stadt
+Mieter m Mieter A2 per,rol
+Mieterin f Mieterinnen A2 per,rol
+Vermieter m Vermieter A2 per,rol
+Vermieterin f Vermieterinnen A2 per,rol
+Miete f Mieten A2 mon d=wohnen,geld
+Hausverwaltung f Hausverwaltungen B2 org
+Mietvertrag m Mietverträge B1 doc gen=Mietvertrags|Mietvertrages d=wohnen,behoerde
+Sofa n Sofas A1 obj gen=Sofas
+Tisch m Tische A1 obj gen=Tisches|Tischs
+Stuhl m Stühle A1 obj gen=Stuhls|Stuhles
+Schrank m Schränke A1 obj gen=Schranks|Schrankes
+Bett n Betten A1 obj gen=Bettes|Betts
+Lampe f Lampen A1 obj
+Regal n Regale A2 obj gen=Regals
+Fenster n Fenster A1 obj gen=Fensters
+Tür f Türen A1 obj
+Wand f Wände A1 obj d=wohnen,arbeit_buero
+Schlüssel m Schlüssel A1 obj gen=Schlüssels
+Waschmaschine f Waschmaschinen A2 dev
+Kühlschrank m Kühlschränke A2 dev gen=Kühlschranks|Kühlschrankes
+Heizung f Heizungen B1 dev d=wohnen,umwelt
+Haus n Häuser A1 plc,obj gen=Hauses
+Garten m Gärten A1 plc,nat gen=Gartens d=wohnen,natur
+Umzug m Umzüge A2 evt gen=Umzugs|Umzuges
+Wohngemeinschaft f Wohngemeinschaften B1 org,plc
+Hausmeister m Hausmeister B1 per,rol gen=Hausmeisters
+## d=stadt r=inf
+Straße f Straßen A1 plc d=stadt,mobilitaet
+Platz m Plätze A1 plc gen=Platzes d=stadt
+Park m Parks A1 plc,nat gen=Parks d=stadt,freizeit
+Gebäude n Gebäude A2 plc gen=Gebäudes
+Viertel n Viertel B1 plc gen=Viertels
+Innenstadt f Innenstädte B1 plc
+Baustelle f Baustellen B1 plc d=stadt,mobilitaet
+Spielplatz m Spielplätze A2 plc gen=Spielplatzes d=stadt,familie
+Bibliothek f Bibliotheken A2 plc,org d=stadt,bildung
+Café n Cafés A1 plc gen=Cafés d=stadt,essen,freizeit
+Restaurant n Restaurants A1 plc gen=Restaurants d=essen,stadt
+Rathaus n Rathäuser B1 plc,org gen=Rathauses d=stadt,behoerde
+Brücke f Brücken A2 plc d=stadt,natur
+Stadtteil m Stadtteile B1 plc gen=Stadtteils|Stadtteiles
+## d=einkauf r=inf
+Supermarkt m Supermärkte A1 plc,org gen=Supermarkts|Supermarktes d=einkauf,essen
+Einkauf m Einkäufe A1 evt,obj gen=Einkaufs|Einkaufes
+Einkaufsliste f Einkaufslisten A2 doc
+Tasche f Taschen A1 obj
+Rucksack m Rucksäcke A1 obj gen=Rucksacks|Rucksackes d=alltag,reisen
+Geldbeutel m Geldbeutel A2 obj gen=Geldbeutels
+Karte f Karten A1 obj,doc d=einkauf,geld,reisen
+Bargeld n - A2 mon gen=Bargelds|Bargeldes d=geld,einkauf
+Jacke f Jacken A1 obj d=einkauf,alltag
+Mantel m Mäntel A1 obj gen=Mantels
+Schuh m Schuhe A1 obj gen=Schuhs|Schuhes
+Hemd n Hemden A1 obj gen=Hemds|Hemdes
+Hose f Hosen A1 obj
+Brille f Brillen A1 obj d=alltag,gesundheit
+Flasche f Flaschen A1 obj d=essen,einkauf
+Paket n Pakete A1 obj gen=Pakets|Paketes d=einkauf,alltag
+Online-Shop m Online-Shops B1 org,sw gen=Online-Shops d=einkauf,tech
+Rückgabe f - B1 prc d=einkauf,handel
+## d=essen r=inf
+Brot n Brote A1 food gen=Brotes|Brots
+Brötchen n Brötchen A1 food gen=Brötchens
+Käse m - A1 food gen=Käses
+Gemüse n - A1 food gen=Gemüses
+Obst n - A1 food gen=Obsts|Obstes
+Milch f - A1 food
+Wasser n - A1 food,nat gen=Wassers
+Kaffee m - A1 food gen=Kaffees d=essen,arbeit_buero
+Tee m Tees A1 food gen=Tees
+Saft m Säfte A2 food gen=Safts|Saftes
+Reis m - A2 food gen=Reises
+Suppe f Suppen A1 food
+Salat m Salate A1 food gen=Salats|Salates
+Kuchen m Kuchen A1 food gen=Kuchens
+Frühstück n - A1 food gen=Frühstücks
+Mittagessen n Mittagessen A1 food gen=Mittagessens d=essen,arbeit_team
+Abendessen n Abendessen A1 food gen=Abendessens
+Rezept n Rezepte A2 doc gen=Rezepts|Rezeptes d=essen
+Zutat f Zutaten B1 food
+Lieferdienst m Lieferdienste B1 srv,org gen=Lieferdienstes d=essen,einkauf
+Mahlzeit f Mahlzeiten B1 food,evt
+Ernährung f - B1 abs d=essen,gesundheit
+Lebensmittel n Lebensmittel A2 food gen=Lebensmittels d=essen,einkauf
+Wein m Weine A2 food gen=Weins|Weines
+Bier n Biere A1 food gen=Biers|Bieres
+Getränk n Getränke A2 food gen=Getränks|Getränkes
+Eis n - A1 food gen=Eises
+## d=familie r=inf
+Freund m Freunde A1 per gen=Freundes|Freunds
+Freundin f Freundinnen A1 per
+Familie f Familien A1 org,per
+Mutter f Mütter A1 per
+Vater m Väter A1 per gen=Vaters
+Bruder m Brüder A1 per gen=Bruders
+Schwester f Schwestern A1 per
+Sohn m Söhne A1 per gen=Sohnes|Sohns
+Tochter f Töchter A1 per
+Kind n Kinder A1 per gen=Kindes|Kinds
+Mann m Männer A1 per gen=Mannes|Manns d=familie,alltag
+Frau f Frauen A1 per d=familie,alltag
+Schwiegermutter f Schwiegermütter B1 per
+Enkel m Enkel B1 per gen=Enkels
+Cousin m Cousins A2 per gen=Cousins
+Cousine f Cousinen A2 per
+Baby n Babys A1 per gen=Babys
+Geburtstag m Geburtstage A1 tim,evt gen=Geburtstages|Geburtstags
+Hochzeit f Hochzeiten A2 evt
+Feier f Feiern A2 evt d=familie,freizeit
+Geschenk n Geschenke A1 obj gen=Geschenks|Geschenkes
+Besuch m Besuche A1 evt,per gen=Besuchs|Besuches
+Treffen n Treffen A2 evt gen=Treffens d=familie,freizeit,arbeit_meeting
+Verein m Vereine A2 org gen=Vereins|Vereines d=freizeit,gesellschaft
+Hobby n Hobbys A1 abs gen=Hobbys d=freizeit
+Mensch m Menschen A1 per N d=familie,gesellschaft,alltag
+Person f Personen A1 per d=alltag,familie
+Junge m Jungen A1 per N
+Mädchen n Mädchen A1 per gen=Mädchens
+Gruppe f Gruppen A2 org d=familie,freizeit,gesellschaft
+Gesellschaft f Gesellschaften B1 org,abs d=gesellschaft
+Kita f Kitas A2 org,plc d=familie,bildung
+Kinderbetreuung f - B1 srv d=familie,arbeit_team
+## d=freizeit r=inf
+Sport m - A1 abs gen=Sports|Sportes
+Training n Trainings A2 evt gen=Trainings
+Fitnessstudio n Fitnessstudios A2 plc gen=Fitnessstudios d=freizeit,gesundheit
+Spiel n Spiele A1 evt,obj gen=Spiels|Spieles
+Mannschaft f Mannschaften A2 org
+Film m Filme A1 evt,doc gen=Films|Filmes d=kultur,freizeit,medien
+Serie f Serien A2 doc d=kultur,medien
+Buch n Bücher A1 doc gen=Buches|Buchs d=kultur,freizeit,bildung
+Roman m Romane B1 doc gen=Romans d=kultur
+Zeitung f Zeitungen A1 doc,org d=medien,alltag
+Zeitschrift f Zeitschriften B1 doc,org d=medien,kultur
+Konzert n Konzerte A1 evt gen=Konzerts|Konzertes d=kultur,freizeit
+Ausstellung f Ausstellungen A2 evt d=kultur
+Museum n Museen A2 plc,org gen=Museums d=kultur,stadt
+Theater n Theater A2 plc,org gen=Theaters d=kultur,stadt
+Podcast m Podcasts A2 doc gen=Podcasts d=medien,freizeit
+Wanderung f Wanderungen A2 evt d=freizeit,natur
+Radtour f Radtouren A2 evt d=freizeit,natur
+Fest n Feste B1 evt gen=Festes|Fests d=kultur,gesellschaft
+Festival n Festivals B1 evt gen=Festivals d=kultur,freizeit
+Kino n Kinos A1 plc gen=Kinos d=kultur,freizeit
+Lied n Lieder A1 doc gen=Liedes|Lieds d=kultur,freizeit
+Musik f - A1 abs d=kultur,freizeit
+Foto n Fotos A1 doc gen=Fotos d=freizeit,medien
+## d=natur r=inf
+Pflanze f Pflanzen A2 nat d=natur,wohnen
+Blume f Blumen A1 nat
+Baum m Bäume A1 nat gen=Baumes|Baums
+Wald m Wälder A1 nat gen=Waldes|Walds
+See m Seen A1 nat gen=Sees
+Fluss m Flüsse A1 nat gen=Flusses
+Wiese f Wiesen A2 nat
+Vogel m Vögel A1 ani gen=Vogels
+Tier n Tiere A1 ani gen=Tieres|Tiers
+Insekt n Insekten B1 ani gen=Insekts|Insektes d=natur,umwelt
+Landschaft f Landschaften B1 nat d=natur,reisen
+## d=gesundheit r=nf
+Arzt m Ärzte A1 per,rol gen=Arztes|Arzts
+Ärztin f Ärztinnen A1 per,rol
+Patient m Patienten A2 per N d=gesundheit,arbeit_gesundheit
+Patientin f Patientinnen A2 per d=gesundheit,arbeit_gesundheit
+Krankenhaus n Krankenhäuser A2 plc,org gen=Krankenhauses
+Praxis f Praxen A2 plc,org
+Apotheke f Apotheken A2 plc,org
+Medikament n Medikamente B1 obj gen=Medikaments|Medikamentes
+Krankheit f Krankheiten A2 abs
+Schmerz m Schmerzen A2 body,abs gen=Schmerzes
+Kopf m Köpfe A1 body gen=Kopfes|Kopfs
+Rücken m Rücken A2 body gen=Rückens
+Hand f Hände A1 body
+Fuß m Füße A1 body gen=Fußes
+Arm m Arme A1 body gen=Arms|Armes
+Bein n Beine A1 body gen=Beins|Beines
+Auge n Augen A1 body gen=Auges
+Ohr n Ohren A1 body gen=Ohrs|Ohres
+Zahn m Zähne A1 body gen=Zahns|Zahnes
+Grippe f - A2 abs
+Erkältung f Erkältungen A2 abs
+Fieber n - A2 abs gen=Fiebers
+Impfung f Impfungen B1 evt
+Therapie f Therapien B2 srv
+Behandlung f Behandlungen B1 srv
+Untersuchung f Untersuchungen B1 evt
+Krankenkasse f Krankenkassen B1 org
+Krankmeldung f Krankmeldungen B1 doc d=gesundheit,arbeit_gesundheit
+Gesundheit f - A2 abs d=gesundheit,arbeit_gesundheit
+Stress m - B1 abs gen=Stresses d=gesundheit,arbeit_gesundheit
+Erholung f - B1 abs d=gesundheit,arbeit_gesundheit
+Schlaf m - A2 abs gen=Schlafs|Schlafes
+Burnout n - C1 abs gen=Burnouts d=arbeit_gesundheit
+Psychologe m Psychologen B2 per,rol N
+Psychologin f Psychologinnen B2 per,rol
+Pflege f - B2 srv d=gesundheit,gesellschaft
+Pfleger m Pfleger B1 per,rol d=gesundheit,gesellschaft
+Pflegerin f Pflegerinnen B1 per,rol d=gesundheit,gesellschaft
+Hausarzt m Hausärzte B1 per,rol gen=Hausarztes|Hausarzts
+Betriebsarzt m Betriebsärzte B2 per,rol gen=Betriebsarztes|Betriebsarzts d=arbeit_gesundheit
+Arbeitsunfall m Arbeitsunfälle C1 evt gen=Arbeitsunfalls|Arbeitsunfalles d=arbeit_gesundheit,arbeit_recht
+Ergonomie f - C1 abs d=arbeit_gesundheit
+## d=behoerde r=nf
+Amt n Ämter A2 org,plc gen=Amtes|Amts
+Behörde f Behörden B1 org
+Antrag m Anträge B1 doc gen=Antrags|Antrages
+Formular n Formulare A2 doc gen=Formulars
+Bescheid m Bescheide B2 doc gen=Bescheids|Bescheides
+Ausweis m Ausweise A2 doc gen=Ausweises
+Anmeldung f Anmeldungen A2 prc,doc d=behoerde,bildung,wohnen
+Sachbearbeiter m Sachbearbeiter B2 per,rol
+Sachbearbeiterin f Sachbearbeiterinnen B2 per,rol
+Bürger m Bürger B1 per gen=Bürgers d=behoerde,gesellschaft
+Bürgerin f Bürgerinnen B1 per d=behoerde,gesellschaft
+Bürgeramt n Bürgerämter B1 org gen=Bürgeramtes|Bürgeramts
+Aufenthaltstitel m Aufenthaltstitel B2 doc gen=Aufenthaltstitels
+Steuererklärung f Steuererklärungen B2 doc d=behoerde,geld
+Nachweis m Nachweise B2 doc gen=Nachweises
+Bescheinigung f Bescheinigungen B2 doc
+Wohnsitz m Wohnsitze B2 plc,abs gen=Wohnsitzes
+Gebühr f Gebühren B1 mon
+Verwaltung f Verwaltungen B2 org d=behoerde,stadt
+Bürgermeister m Bürgermeister B1 per,rol gen=Bürgermeisters d=behoerde,stadt
+Gemeinde f Gemeinden B2 org d=behoerde,stadt,gesellschaft
+Unterlage f Unterlagen B1 doc d=behoerde,arbeit_buero
+Brief m Briefe A1 msg,doc gen=Briefes|Briefs d=behoerde,alltag
+Post f - A1 org,msg d=behoerde,alltag
+Adresse f Adressen A1 abs d=behoerde,alltag
+Telefonnummer f Telefonnummern A1 abs d=behoerde,alltag
+## d=geld r=inf
+Geld n - A1 mon gen=Geldes|Gelds d=geld,alltag
+Konto n Konten A2 mon,doc gen=Kontos
+Bank f Banken A1 org,plc
+Sparkasse f Sparkassen A2 org
+Überweisung f Überweisungen A2 mon
+Kreditkarte f Kreditkarten A2 mon,doc
+Geldautomat m Geldautomaten A2 dev N
+Kauf m Käufe A2 evt gen=Kaufs|Kaufes
+Kaufvertrag m Kaufverträge B2 doc gen=Kaufvertrags|Kaufvertrages d=geld,arbeit_recht
+Geldanlage f Geldanlagen B2 mon
+Lohn m Löhne B1 mon gen=Lohns|Lohnes d=geld,arbeit_finanzen
+Mindestlohn m Mindestlöhne B2 mon gen=Mindestlohns|Mindestlohnes d=geld,gesellschaft,arbeit_finanzen
+Rente f Renten B1 mon d=geld,gesellschaft
+## d=bildung r=nf
+Schule f Schulen A1 org,plc d=bildung,familie
+Lehrer m Lehrer A1 per,rol gen=Lehrers
+Lehrerin f Lehrerinnen A1 per,rol
+Schüler m Schüler A1 per gen=Schülers
+Schülerin f Schülerinnen A1 per
+Student m Studenten A1 per,rol N
+Studentin f Studentinnen A1 per,rol
+Universität f Universitäten A2 org,plc d=bildung,wissenschaft
+Studium n Studien A2 prc gen=Studiums
+Prüfung f Prüfungen A2 evt
+Note f Noten A2 abs d=bildung,kultur
+Unterricht m - A2 evt gen=Unterrichts|Unterrichtes
+Klasse f Klassen A1 org
+Hausaufgabe f Hausaufgaben A2 doc d=bildung,familie
+Abschluss m Abschlüsse B1 abs,doc gen=Abschlusses
+Ausbildung f Ausbildungen A2 prc d=bildung,arbeit_bewerbung
+Stipendium n Stipendien B2 mon gen=Stipendiums
+Dozent m Dozenten B2 per,rol N
+Dozentin f Dozentinnen B2 per,rol
+Professor m Professoren B1 per,rol gen=Professors d=bildung,wissenschaft
+Professorin f Professorinnen B1 per,rol d=bildung,wissenschaft
+Vorlesung f Vorlesungen B1 evt
+Referat n Referate B1 doc,evt gen=Referats|Referates
+Thema n Themen A2 abs gen=Themas d=bildung,medien,arbeit_meeting
+Sprache f Sprachen A1 abs d=bildung,kultur
+Sprachkurs m Sprachkurse A2 evt gen=Sprachkurses
+Übung f Übungen A1 doc,evt
+Test m Tests A2 evt,doc gen=Tests
+## d=wissenschaft r=f
+Forschung f - B2 prc
+Wissenschaftler m Wissenschaftler B2 per,rol gen=Wissenschaftlers
+Wissenschaftlerin f Wissenschaftlerinnen B2 per,rol
+Studie f Studien B1 doc
+Experiment n Experimente B2 evt gen=Experiments|Experimentes
+Theorie f Theorien B2 abs
+Methode f Methoden B1 prc d=wissenschaft,arbeit_projekt
+Hypothese f Hypothesen C1 abs
+Erkenntnis f Erkenntnisse C1 abs
+Wissen n - B1 abs gen=Wissens d=wissenschaft,bildung
+Bildung f - B1 abs d=bildung,gesellschaft
+Quelle f Quellen B2 doc,abs d=wissenschaft,medien
+Messung f Messungen C1 prc
+## d=medien r=nf
+Artikel m Artikel B1 doc gen=Artikels
+Beitrag m Beiträge B1 doc,abs gen=Beitrags|Beitrages d=medien,gesellschaft
+Kommentar m Kommentare B1 msg gen=Kommentars|Kommentares
+Video n Videos A2 doc gen=Videos d=medien,freizeit
+Influencer m Influencer B2 per,rol gen=Influencers
+Influencerin f Influencerinnen B2 per,rol
+Follower m Follower B2 per gen=Followers
+Journalist m Journalisten B2 per,rol N
+Journalistin f Journalistinnen B2 per,rol
+Reporter m Reporter B2 per,rol gen=Reporters
+Interview n Interviews B1 evt,doc gen=Interviews
+Sendung f Sendungen B1 doc
+Dokumentation f Dokumentationen B2 doc
+Redaktion f Redaktionen C1 org
+Nutzer m Nutzer B1 per gen=Nutzers d=medien,tech
+Nutzerin f Nutzerinnen B1 per d=medien,tech
+## d=gesellschaft r=nf
+Meinung f Meinungen A2 abs d=gesellschaft,medien
+Diskussion f Diskussionen B1 evt d=gesellschaft,arbeit_meeting
+Debatte f Debatten B2 evt
+Politik f - B1 abs
+Politiker m Politiker B1 per,rol gen=Politikers
+Politikerin f Politikerinnen B1 per,rol
+Regierung f Regierungen B1 org
+Partei f Parteien B1 org
+Demonstration f Demonstrationen B2 evt
+Initiative f Initiativen B2 org,abs
+Engagement n - C1 abs gen=Engagements
+Ehrenamt n Ehrenämter C1 abs gen=Ehrenamtes|Ehrenamts
+Integration f - B2 prc
+Gleichberechtigung f - C1 abs
+Ungleichheit f Ungleichheiten C1 abs
+Armut f - B2 abs
+Chance f Chancen B1 abs d=gesellschaft,bildung,arbeit_bewerbung
+Herausforderung f Herausforderungen B2 abs d=gesellschaft,arbeit_projekt
+Entwicklung f Entwicklungen B1 abs,prc d=gesellschaft,arbeit_projekt,wissenschaft
+Trend m Trends B1 abs gen=Trends d=gesellschaft,arbeit_finanzen,medien
+Veränderung f Veränderungen B1 abs d=gesellschaft,arbeit_projekt
+Zukunft f - A2 tim,abs
+Vergangenheit f - B2 tim
+Tradition f Traditionen B2 abs d=gesellschaft,kultur
+Kultur f Kulturen B1 abs d=kultur,gesellschaft
+Autor m Autoren B1 per,rol gen=Autors d=kultur,medien
+Autorin f Autorinnen B1 per,rol d=kultur,medien
+Künstler m Künstler B1 per,rol gen=Künstlers d=kultur
+Künstlerin f Künstlerinnen B1 per,rol d=kultur
+Gemälde n Gemälde B2 doc gen=Gemäldes d=kultur
+Skulptur f Skulpturen C1 obj d=kultur
+Geschichte f Geschichten A2 doc,abs d=kultur,medien
+Wahl f Wahlen B1 evt d=gesellschaft,behoerde
+## d=tech r=inf
+Smartphone n Smartphones A2 dev gen=Smartphones
+Tablet n Tablets A2 dev gen=Tablets
+Fernseher m Fernseher A1 dev gen=Fernsehers d=tech,wohnen
+Kopfhörer m Kopfhörer A2 dev gen=Kopfhörers
+Akku m Akkus A2 dev gen=Akkus
+Ladegerät n Ladegeräte B1 dev gen=Ladegeräts|Ladegerätes
+Kabel n Kabel A2 obj gen=Kabels
+Steckdose f Steckdosen A2 obj d=tech,wohnen,arbeit_buero
+Drohne f Drohnen B2 dev
+Roboter m Roboter B2 dev gen=Roboters
+Sensor m Sensoren C1 dev gen=Sensors
+Gerät n Geräte A2 dev gen=Geräts|Gerätes
+Maschine f Maschinen A2 dev d=tech,arbeit_projekt
+Technik f - B1 abs
+Technologie f Technologien B2 abs d=tech,wissenschaft,arbeit_it
+Erfindung f Erfindungen B2 abs d=tech,wissenschaft
+Netz n Netze B1 abs,dev gen=Netzes d=tech,arbeit_it
+Signal n Signale B1 abs gen=Signals
+Empfang m - B1 abs gen=Empfangs|Empfanges
+## d=alltag r=inf
+Tag m Tage A1 tim gen=Tages|Tags
+Woche f Wochen A1 tim
+Monat m Monate A1 tim gen=Monats|Monates
+Jahr n Jahre A1 tim gen=Jahres
+Stunde f Stunden A1 tim
+Minute f Minuten A1 tim
+Moment m Momente A2 tim gen=Moments
+Wochenende n Wochenenden A1 tim gen=Wochenendes|Wochenends
+Morgen m Morgen A1 tim gen=Morgens
+Abend m Abende A1 tim gen=Abends
+Nacht f Nächte A1 tim
+Zeit f Zeiten A1 tim,abs d=alltag,arbeit_projekt
+Uhr f Uhren A1 obj,tim
+Sommer m Sommer A1 tim gen=Sommers
+Winter m Winter A1 tim gen=Winters
+Wetter n - A1 nat gen=Wetters d=alltag,natur,reisen
+Regen m - A1 nat gen=Regens d=alltag,natur
+Schnee m - A1 nat gen=Schnees d=alltag,natur
+Sonne f - A1 nat d=alltag,natur
+Wind m Winde A2 nat gen=Windes|Winds d=natur
+Gewitter n Gewitter B1 nat gen=Gewitters d=natur
+Hitze f - B1 nat d=natur,umwelt
+Kälte f - B1 nat d=natur,alltag
+Stift m Stifte A1 obj gen=Stifts|Stiftes d=arbeit_buero,bildung
+Papier n Papiere A1 obj gen=Papiers d=arbeit_buero,bildung
+Blatt n Blätter A2 obj gen=Blatts|Blattes
+Plan m Pläne A2 doc,abs gen=Plans|Planes d=alltag,arbeit_projekt
+Bild n Bilder A1 doc,obj gen=Bildes|Bilds
+Zettel m Zettel A2 doc gen=Zettels
+Notiz f Notizen A2 doc d=alltag,arbeit_buero
+Heft n Hefte A1 doc gen=Heftes|Hefts d=bildung
+Teller m Teller A1 obj gen=Tellers d=essen,wohnen
+Tasse f Tassen A1 obj d=essen,wohnen
+Glas n Gläser A1 obj gen=Glases d=essen,wohnen
+Messer n Messer A1 obj gen=Messers d=essen,wohnen
+Löffel m Löffel A1 obj gen=Löffels d=essen,wohnen
+Gabel f Gabeln A1 obj d=essen,wohnen
+Schirm m Schirme A2 obj gen=Schirms|Schirmes
+Werkzeug n Werkzeuge B1 obj gen=Werkzeugs|Werkzeuges d=wohnen,arbeit_projekt
+## d=arbeit_team r=nf
+Mitglied n Mitglieder B1 per gen=Mitglieds|Mitgliedes d=arbeit_team,freizeit,gesellschaft
+Vertreter m Vertreter B2 per,rol gen=Vertreters d=arbeit_kunden,arbeit_team
+Vertreterin f Vertreterinnen B2 per,rol d=arbeit_kunden,arbeit_team
+Nachfolger m Nachfolger B2 per,rol gen=Nachfolgers
+Nachfolgerin f Nachfolgerinnen B2 per,rol
+Experte m Experten B1 per,rol N d=arbeit_projekt,wissenschaft
+Expertin f Expertinnen B1 per,rol d=arbeit_projekt,wissenschaft
+Berater m Berater B1 per,rol gen=Beraters d=arbeit_kunden,arbeit_finanzen
+Beraterin f Beraterinnen B1 per,rol d=arbeit_kunden,arbeit_finanzen
+Spezialist m Spezialisten B2 per,rol N
+Assistent m Assistenten B1 per,rol N d=arbeit_team,arbeit_buero
+Assistentin f Assistentinnen B1 per,rol d=arbeit_team,arbeit_buero
+Direktor m Direktoren B2 per,rol gen=Direktors
+Direktorin f Direktorinnen B2 per,rol
+Präsident m Präsidenten B2 per,rol N d=arbeit_team,gesellschaft
+Präsidentin f Präsidentinnen B2 per,rol d=arbeit_team,gesellschaft
+Leiter m Leiter B1 per,rol gen=Leiters
+Leiterin f Leiterinnen B1 per,rol
+Kandidat m Kandidaten B1 per N d=arbeit_bewerbung,gesellschaft
+Kandidatin f Kandidatinnen B1 per d=arbeit_bewerbung,gesellschaft
+Veranstaltung f Veranstaltungen B1 evt d=arbeit_meeting,kultur
+Referent m Referenten B2 per,rol N d=arbeit_meeting,bildung
+Referentin f Referentinnen B2 per,rol d=arbeit_meeting,bildung
+Herr m Herren A1 per N d=arbeit_kunden,alltag
+Name m Namen A1 abs N d=alltag,behoerde

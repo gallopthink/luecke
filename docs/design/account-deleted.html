@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konto gelöscht - Lücke Wireframe</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="wf-bar"><a href="index.html">&larr; Übersicht</a><span class="sp"></span><span>Wireframe, 360 px zuerst</span><button type="button" data-toggle-theme>Hell / Dunkel</button></div>
+<div class="wf-head"><h1>Konto gelöscht</h1><p>Bestätigungsseite nach dem Löschen. Cookie und Tokens sind widerrufen; ein neuer Besuch beginnt als neuer Gast.</p></div>
+<div class="frames">
+<section class="frame"><h2>1. Gelöscht</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><span style="flex:1"></span></header><main class="main" id="main"><div class="empty"><span class="ico" aria-hidden="true">&#10003;</span><h1>Dein Konto ist gelöscht.</h1><p class="muted">Alle Daten sind weg. Danke, dass du geübt hast.</p><a class="btn btn--primary btn--block" href="home.html">Zur Startseite</a></div></main></div></div><p class="annot">Kein Tab-Menü (es gibt keine Identität mehr). Fokus auf Überschrift.</p></section>
+</div>
+<script>
+/* wireframe-only theme switch (the real app follows the OS and settings) */
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('wf-theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toggle-theme]');if(!b)return;
+var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wf-theme',n);}catch(e){}});})();
+</script>
+
+</body>
+</html>

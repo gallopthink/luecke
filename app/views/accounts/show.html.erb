@@ -1,0 +1,122 @@
+<% screen = @screen || account_screen %>
+<% page_title t("ui.settings.title") %>
+<% chrome(topbar: :brand, title: t("ui.settings.title"), tab: :account) %>
+<% name_errors = account_form_errors(:name) %>
+<% password_errors = account_form_errors(:password) %>
+<% delete_errors = account_form_errors(:delete) %>
+
+<h1><%= t("ui.settings.title") %></h1>
+
+<% unless screen.registered? %>
+  <%= banner(:info, title: t("ui.settings.guest_title")) do %>
+    <p><%= t("ui.settings.guest_body") %></p>
+    <%= link_to t("ui.settings.guest_save"), signup_path, class: "btn btn--primary" %>
+  <% end %>
+  <div class="stack mt-5">
+    <%= link_to t("ui.settings.login"), login_path, class: "btn btn--block" %>
+  </div>
+<% end %>
+
+<h2 class="mt-5"><%= t("ui.settings.display_name") %></h2>
+<%= render "shared/errors", messages: name_errors %>
+<%= form_with url: account_name_path, method: :patch, html: { novalidate: true } do %>
+  <%= form_field :display_name, id: "display-name", label: t("ui.settings.display_name_label"), value: (params[:display_name] || screen.display_name),
+                 hint: t("ui.fields.display_name_hint"), error: (name_errors.any? ? inline_error("display_name", t("ui.settings.display_name_label")) : nil),
+                 maxlength: 20, autocomplete: "nickname", disabled: screen.name_locked %>
+  <button class="btn btn--block" type="submit"<%= " disabled" if screen.name_locked %>><%= t("ui.settings.save") %></button>
+<% end %>
+
+<h2 class="mt-5"><%= t("ui.settings.translation") %></h2>
+<%= form_with url: account_translation_language_path, method: :patch do %>
+  <fieldset class="choices">
+    <legend class="vh"><%= t("ui.settings.translation") %></legend>
+    <% [ [ "no", t("ui.settings.translation_off") ] ].concat(Content::Glossary::LANGUAGES.map { |code, name| [ code, name ] }).each do |code, label| %>
+      <div class="choice">
+        <input type="radio" id="lang-<%= code %>" name="translation_language" value="<%= code %>"<%= " checked" if current_user&.translation_language.to_s == code %>>
+        <label for="lang-<%= code %>"><%= label %></label>
+      </div>
+    <% end %>
+  </fieldset>
+  <p class="small muted"><%= t("ui.settings.translation_hint") %></p>
+  <button class="btn btn--block" type="submit"><%= t("ui.settings.save") %></button>
+<% end %>
+
+<h2 class="mt-5"><%= t("ui.settings.appearance") %></h2>
+<fieldset class="choices" data-controller="theme">
+  <legend class="vh"><%= t("ui.settings.appearance") %></legend>
+  <% [ [ "system", t("ui.settings.theme_system") ], [ "light", t("ui.settings.theme_light") ], [ "dark", t("ui.settings.theme_dark") ] ].each do |value, label| %>
+    <div class="choice">
+      <input type="radio" id="theme-<%= value %>" name="theme" value="<%= value %>"<%= " checked" if value == "system" %> data-theme-target="option" data-action="theme#change">
+      <label for="theme-<%= value %>"><%= label %></label>
+    </div>
+  <% end %>
+</fieldset>
+
+<% if screen.registered? %>
+  <h2><%= t("ui.settings.title") %></h2>
+  <p class="muted"><%= t("ui.settings.signed_in_as", email: screen.email) %></p>
+<% end %>
+
+<h2 class="mt-5"><%= t("ui.settings.install_heading") %></h2>
+<% if screen.registered? %>
+  <div data-controller="install">
+    <div data-install-target="installed" hidden><%= banner(:ok, role: "note") { content_tag(:p, t("ui.pwa.installed")) } %></div>
+    <div data-install-target="ios" hidden><p class="muted"><%= t("ui.pwa.ios_body") %></p></div>
+    <button class="btn btn--block" type="button" hidden data-install-target="button" data-action="install#install"><%= t("ui.settings.install_heading") %></button>
+  </div>
+<% else %>
+  <p class="muted"><%= t("ui.pwa.install_guest") %></p>
+<% end %>
+
+<div class="stack mt-5">
+  <% if screen.registered? %>
+    <details class="rulecard"<%= " open" if password_errors.any? %>>
+      <summary><%= t("ui.settings.change_password") %></summary>
+      <div class="rulecard__body">
+        <%= render "shared/errors", messages: password_errors %>
+        <%= form_with url: account_password_path, method: :patch, html: { novalidate: true } do %>
+          <%= form_field :current_password, id: "current-password", type: :password, label: t("ui.settings.old_password"), autocomplete: "current-password", maxlength: 72,
+                         error: (password_errors.any? ? inline_error("current_password", t("ui.settings.old_password")) : nil) %>
+          <%= form_field :new_password, id: "new-password", type: :password, label: t("ui.settings.new_password"), hint: t("ui.settings.password_hint"), autocomplete: "new-password", maxlength: 72,
+                         error: (password_errors.any? ? inline_error("new_password", t("ui.settings.new_password")) : nil) %>
+          <button class="btn btn--primary btn--block btn--lg" type="submit"><%= t("ui.settings.change_password") %></button>
+          <p class="small muted mt-4"><%= t("ui.settings.other_devices") %></p>
+        <% end %>
+      </div>
+    </details>
+  <% end %>
+  <% if screen.admin %><%= link_to t("ui.settings.admin"), admin_reports_path, class: "btn btn--block" %><% end %>
+  <% if screen.registered? %>
+    <%= button_to t("ui.settings.logout"), logout_path, method: :delete, class: "btn btn--block" %>
+  <% end %>
+  <details class="rulecard"<%= " open" if delete_errors.any? %>>
+    <summary class="h-md"><%= screen.registered? ? t("ui.settings.delete_summary") : t("ui.settings.delete_guest_summary") %></summary>
+    <div class="rulecard__body">
+      <%= banner(:warn, title: t("ui.settings.delete_irreversible")) do %>
+        <% if screen.registered? %>
+          <p><%= t("ui.settings.delete_intro") %></p>
+          <ul><li><%= t("ui.settings.delete_item_answers") %></li><li><%= t("ui.settings.delete_item_points") %></li><li><%= t("ui.settings.delete_item_groups") %></li></ul>
+        <% else %>
+          <p><%= t("ui.settings.delete_guest_body") %></p>
+        <% end %>
+      <% end %>
+      <div class="mt-4"></div>
+      <%= render "shared/errors", messages: delete_errors %>
+      <%= form_with url: account_path, method: :delete, html: { novalidate: true } do %>
+        <% if screen.registered? %>
+          <%= form_field :password, id: "delete-password", type: :password, label: t("ui.settings.delete_password_label"), hint: t("ui.settings.delete_password_hint"),
+                         autocomplete: "current-password", maxlength: 72, error: (delete_errors.any? ? t("ui.settings.delete_wrong_password") : nil) %>
+          <button class="btn btn--block btn--lg btn--danger" type="submit"><%= t("ui.settings.delete_confirm_registered") %></button>
+        <% else %>
+          <div class="check">
+            <%= hidden_field_tag :confirm, "0", id: nil %>
+            <input type="checkbox" id="delete-confirm" name="confirm" value="1" aria-describedby="delete-confirm-hint">
+            <label for="delete-confirm"><%= t("ui.settings.delete_check") %></label>
+          </div>
+          <p class="small muted" id="delete-confirm-hint"><%= t("ui.settings.delete_check_hint") %></p>
+          <button class="btn btn--block btn--lg btn--danger" type="submit"><%= t("ui.settings.delete_confirm_guest") %></button>
+        <% end %>
+      <% end %>
+    </div>
+  </details>
+</div>

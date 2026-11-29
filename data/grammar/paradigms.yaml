@@ -1,0 +1,157 @@
+# Flektionstabellen (Quelle der Wahrheit fuer die Antwortschluessel).
+# Alle Zellen gegen Duden-Grammatik / Wiktionary-Flexionstabellen abgeglichen (siehe docs/04-grammar-notes.md).
+version: 1
+
+articles:
+  def:
+    lemma: der
+    forms:
+      nom: {m: der,  f: die,  n: das,  pl: die}
+      akk: {m: den,  f: die,  n: das,  pl: die}
+      dat: {m: dem,  f: der,  n: dem,  pl: den}
+      gen: {m: des,  f: der,  n: des,  pl: der}
+  indef:
+    lemma: ein
+    forms:
+      nom: {m: ein,   f: eine,  n: ein,   pl: null}
+      akk: {m: einen, f: eine,  n: ein,   pl: null}
+      dat: {m: einem, f: einer, n: einem, pl: null}
+      gen: {m: eines, f: einer, n: eines, pl: null}
+  neg:
+    lemma: kein
+    forms:
+      nom: {m: kein,   f: keine,  n: kein,   pl: keine}
+      akk: {m: keinen, f: keine,  n: kein,   pl: keine}
+      dat: {m: keinem, f: keiner, n: keinem, pl: keinen}
+      gen: {m: keines, f: keiner, n: keines, pl: keiner}
+
+possessives:
+  lemmas:
+    - {lemma: mein,  pronoun: ich}
+    - {lemma: dein,  pronoun: du}
+    - {lemma: sein,  pronoun: [er, es]}
+    - {lemma: ihr,   pronoun: [sie_sg, sie_pl]}
+    - {lemma: unser, pronoun: wir}
+    - {lemma: euer,  pronoun: ihr_pl}
+    - {lemma: Ihr,   pronoun: Sie}
+  endings:
+    nom: {m: "",  f: e,  n: "",  pl: e}
+    akk: {m: en, f: e,  n: "",  pl: e}
+    dat: {m: em, f: er, n: em,  pl: en}
+    gen: {m: es, f: er, n: es,  pl: er}
+  stem_changes:
+    euer: eur
+
+demonstratives:
+  lemmas: [dieser, jener, jeder, welcher]   # mancher/solcher bewusst ausgelassen: Adjektivendung danach schwankt (manche neuen/neue Kollegen)
+  no_plural: [jeder]
+  endings:
+    nom: {m: er, f: e,  n: es, pl: e}
+    akk: {m: en, f: e,  n: es, pl: e}
+    dat: {m: em, f: er, n: em, pl: en}
+    gen: {m: es, f: er, n: es, pl: er}
+  extra: {alle: {pl_only: true}}
+
+adjective:
+  declensions:
+    weak:
+      nom: {m: e,  f: e,  n: e,  pl: en}
+      akk: {m: en, f: e,  n: e,  pl: en}
+      dat: {m: en, f: en, n: en, pl: en}
+      gen: {m: en, f: en, n: en, pl: en}
+    strong:
+      nom: {m: er, f: e,  n: es, pl: e}
+      akk: {m: en, f: e,  n: es, pl: e}
+      dat: {m: em, f: er, n: em, pl: en}
+      gen: {m: en, f: er, n: en, pl: er}
+    mixed:
+      nom: {m: er, f: e,  n: es, pl: en}
+      akk: {m: en, f: e,  n: es, pl: en}
+      dat: {m: en, f: en, n: en, pl: en}
+      gen: {m: en, f: en, n: en, pl: en}
+  after:
+    def: weak
+    dem: weak
+    indef: mixed
+    neg: mixed
+    poss: mixed
+    none: strong
+  multiple_adjectives: parallel
+
+pronouns:
+  personal:
+    1sg:    {nom: ich,  akk: mich, dat: mir,   gen: meiner}
+    2sg:    {nom: du,   akk: dich, dat: dir,   gen: deiner}
+    3sg_m:  {nom: er,   akk: ihn,  dat: ihm,   gen: seiner}
+    3sg_f:  {nom: sie,  akk: sie,  dat: ihr,   gen: ihrer}
+    3sg_n:  {nom: es,   akk: es,   dat: ihm,   gen: seiner}
+    1pl:    {nom: wir,  akk: uns,  dat: uns,   gen: unser}
+    2pl:    {nom: ihr,  akk: euch, dat: euch,  gen: euer}
+    3pl:    {nom: sie,  akk: sie,  dat: ihnen, gen: ihrer}
+    formal: {nom: Sie,  akk: Sie,  dat: Ihnen, gen: Ihrer}
+  reflexive:
+    1sg:    {akk: mich, dat: mir}
+    2sg:    {akk: dich, dat: dir}
+    3sg_m:  {akk: sich, dat: sich}
+    3sg_f:  {akk: sich, dat: sich}
+    3sg_n:  {akk: sich, dat: sich}
+    1pl:    {akk: uns,  dat: uns}
+    2pl:    {akk: euch, dat: euch}
+    3pl:    {akk: sich, dat: sich}
+    formal: {akk: sich, dat: sich}
+  relative:
+    m:  {nom: der, akk: den, dat: dem,  gen: dessen}
+    f:  {nom: die, akk: die, dat: der,  gen: deren}
+    n:  {nom: das, akk: das, dat: dem,  gen: dessen}
+    pl: {nom: die, akk: die, dat: denen, gen: deren}
+  possessive:
+    mein:
+      nom: {m: meiner, f: meine, n: [meins, meines], pl: meine}
+      akk: {m: meinen, f: meine, n: [meins, meines], pl: meine}
+      dat: {m: meinem, f: meiner, n: meinem, pl: meinen}
+      gen: {m: meines, f: meiner, n: meines, pl: meiner}
+    dein:
+      nom: {m: deiner, f: deine, n: [deins, deines], pl: deine}
+      akk: {m: deinen, f: deine, n: [deins, deines], pl: deine}
+      dat: {m: deinem, f: deiner, n: deinem, pl: deinen}
+      gen: {m: deines, f: deiner, n: deines, pl: deiner}
+    sein:
+      nom: {m: seiner, f: seine, n: [seins, seines], pl: seine}
+      akk: {m: seinen, f: seine, n: [seins, seines], pl: seine}
+      dat: {m: seinem, f: seiner, n: seinem, pl: seinen}
+      gen: {m: seines, f: seiner, n: seines, pl: seiner}
+    ihr:
+      nom: {m: ihrer, f: ihre, n: [ihrs, ihres], pl: ihre}
+      akk: {m: ihren, f: ihre, n: [ihrs, ihres], pl: ihre}
+      dat: {m: ihrem, f: ihrer, n: ihrem, pl: ihren}
+      gen: {m: ihres, f: ihrer, n: ihres, pl: ihrer}
+    unser:
+      nom: {m: unserer, f: unsere, n: [unsers, unseres], pl: unsere}
+      akk: {m: unseren, f: unsere, n: [unsers, unseres], pl: unsere}
+      dat: {m: unserem, f: unserer, n: unserem, pl: unseren}
+      gen: {m: unseres, f: unserer, n: unseres, pl: unserer}
+    euer:
+      nom: {m: eurer, f: eure, n: [eurs, eures], pl: eure}
+      akk: {m: euren, f: eure, n: [eurs, eures], pl: eure}
+      dat: {m: eurem, f: eurer, n: eurem, pl: euren}
+      gen: {m: eures, f: eurer, n: eures, pl: eurer}
+    Ihr:
+      nom: {m: Ihrer, f: Ihre, n: [Ihrs, Ihres], pl: Ihre}
+      akk: {m: Ihren, f: Ihre, n: [Ihrs, Ihres], pl: Ihre}
+      dat: {m: Ihrem, f: Ihrer, n: Ihrem, pl: Ihren}
+      gen: {m: Ihres, f: Ihrer, n: Ihres, pl: Ihrer}
+  demonstrative:
+    m:  {nom: der, akk: den, dat: dem,  gen: [dessen]}
+    f:  {nom: die, akk: die, dat: der,  gen: [deren]}
+    n:  {nom: das, akk: das, dat: dem,  gen: [dessen]}
+    pl: {nom: die, akk: die, dat: denen, gen: [deren, derer]}
+
+nouns:
+  dat_pl_n:
+    add: n
+    except_endings: [n, s]
+  n_declension:
+    suffix_after_e: n
+    suffix_otherwise: en
+    genitive_extra: {Name: Namens, Buchstabe: Buchstabens, Herz: Herzens}
+  plural_classes: [e, umlaut_e, er, umlaut_er, n, en, nen, s, zero, umlaut, irregular]

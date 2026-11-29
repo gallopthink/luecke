@@ -1,0 +1,32 @@
+guest_dat:
+  user: guest_progress
+  rule_context: art_dat_m_def
+  evidence_succ: 1.0
+  evidence_fail: 1.0
+  n_attempts: 2
+  n_correct: 1
+  recent_results: "10"
+  last_seen_at: <%= 2.days.ago.iso8601 %>
+  due_at: <%= 1.day.from_now.iso8601 %>
+
+mara_dat:
+  user: mara
+  rule_context: art_dat_m_def
+  evidence_succ: 2.0
+  evidence_fail: 1.0
+  n_attempts: 3
+  n_correct: 2
+  recent_results: "110"
+  last_seen_at: <%= 3.days.ago.iso8601 %>
+  due_at: <%= 1.day.from_now.iso8601 %>
+
+mara_akk:
+  user: mara
+  rule_context: art_akk_m_def
+  evidence_succ: 1.0
+  evidence_fail: 0.0
+  n_attempts: 1
+  n_correct: 1
+  recent_results: "1"
+  last_seen_at: <%= 3.days.ago.iso8601 %>
+  due_at: <%= 2.days.from_now.iso8601 %>

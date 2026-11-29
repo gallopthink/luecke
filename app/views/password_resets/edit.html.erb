@@ -1,0 +1,11 @@
+<% page_title t("ui.password_resets.edit_title") %>
+<% chrome(topbar: :brand, title: t("ui.password_resets.title"), tabs: false) %>
+<% content_for :head do %><meta name="referrer" content="no-referrer"><% end %>
+<%= render "shared/errors", messages: @errors %>
+<h1><%= t("ui.auth.new_password") %></h1>
+<%= form_with url: password_reset_path, method: :patch, html: { novalidate: true } do %>
+  <%= hidden_field_tag :token, @token, id: nil %>
+  <%= form_field :password, id: "password", type: :password, label: t("ui.auth.new_password"), hint: t("ui.registrations.password_hint"), autocomplete: "new-password", maxlength: 72, autofocus: true,
+                 error: inline_error("password", t("ui.forms.password")) %>
+  <button class="btn btn--primary btn--block btn--lg" type="submit"><%= t("ui.password_resets.save") %></button>
+<% end %>

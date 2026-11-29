@@ -1,0 +1,130 @@
+# Adaptive-engine parameters (docs/02-architecture.md section 6, docs/07-adaptive-engine.md).
+# Every number the engine uses is here; Learning::Params::DEFAULTS mirrors this file so the pure lib works without Rails.
+default: &default
+  # --- mastery (6.2) ---
+  gamma: 0.92              # forgetting of old evidence per attempt
+  k_prior: 2               # pseudo-counts of the prior in p_hat
+  lambda: 0.6              # floor of the retention factor: effective = p_hat * (lambda + (1 - lambda) * R)
+  theta: 0.85              # retrievability at which an RC becomes due
+  stability:
+    initial: 1.0
+    correct_x: 2.0
+    streak_after: 3      # from the 3rd correct answer in a row the interval grows faster: a rule you keep getting right comes back less often
+    streak_x: 3.5
+    wrong_x: 0.5
+    min: 0.5
+    max: 180
+  # A correct answer right after a miss on the same rule-context ("retest": you can tell the rule from the repetition itself) counts less
+  # and does not lengthen the interval. A correct answer later than `minutes` after the miss counts fully.
+  cold:
+    minutes: 10
+    weight: 0.4
+  thresholds:
+    weak: 0.35
+    mid: 0.55
+    mastered: 0.75
+    prereq: 0.6
+  prior:
+    at_or_below_level: 0.6   # level prior for RCs at or below the current level estimate
+    above_level: 0.4         # ... and above it
+    backoff_min_evidence: 3.0  # sibling pseudo-observations needed before they replace the level prior
+    sibling_k: 2.0           # shrinkage of the pooled sibling mean towards the level prior
+    tier_prior: 0.6          # fixed prior used by the tier ladder (keeps the fold replay-safe)
+    neutral: 0.5             # level-independent prior used when estimating the level itself
+  tier:
+    window: 5
+    up_accuracy: 0.8
+    min_since_change: 2
+    down_misses: 3
+    max: 5
+  # --- plan (6.3) ---
+  plan:
+    drill: 6
+    frontier: 3
+    review: 1
+  # --- verbs and prepositions (they decide the case or the form; every one has to be learned by heart) ---
+  # A few of them are "in focus" at a time and come back several times per round until they sit; then the next ones follow.
+  trigger:
+    slots: 5                    # of 10 round slots, taken from the drill slots (0 = off)
+    focus_size: 3               # verbs / prepositions learned at the same time
+    learn_attempts: 4           # a trigger is learned after this many attempts ...
+    learn_streak: 3             # ... when its last answers are right this many times in a row
+    give_up_attempts: 12        # a trigger that still is not learned after this many attempts steps aside for now
+    sticky_days: 2              # a word worked on within this many days stays in focus until it is learned; free places go to the weakest words
+    refresh_days: 14            # a learned trigger comes back into focus when it was not seen for this long (one slot)
+    min_pool: 4                 # a trigger needs at least this many exercises at the learner's level to be in focus
+    spacing_window: 3           # the same exercise frame / head word does not repeat inside these last items of the round
+  # A rule-context you meet for the first time or just missed comes back `repeats` more times in the same round, at least `min_gap` other items
+  # later (burst, then space): the same thing within a short time span is what makes a form stick; the spaced schedule takes over afterwards.
+  burst:
+    repeats: 2
+    min_gap: 3
+    window_minutes: 45          # only while the first / missed answer is this recent
+  placement_target: 20
+  session:
+    size: 10
+    resume_days: 7
+    max_review: 2               # at most this many review slots per session
+  # --- challenge: the sweet spot of difficulty (Learning::Challenge, docs/07-adaptive-engine.md "Challenge") ---
+  # A round has `hard` slots (new rule-contexts, weak ones, verbs / prepositions being learned); the rest consolidates what the learner half knows,
+  # due first. The number of hard slots follows the learner's accuracy over the last `window` answers: `hard_base` at the target, one more / fewer
+  # per `step` above / below it. Research: about 85 % right is where learning is fastest (Wilson et al. 2019); FSRS reviews at 90 % recall.
+  challenge:
+    enabled: true
+    target: 0.85
+    window: 20
+    min_history: 10             # fewer answers than this: hard_base
+    step: 0.05
+    hard_base: 2
+    hard_min: 1
+    hard_max: 6
+    hard_below: 0.6             # effective mastery under this = hard (drill); at or above = consolidate
+  # --- selector (6.3) ---
+  selector:
+    guarantee_numerator: 5      # ceil(5/6 * drill slots) picks go to the weakest focus RC; the rest is interleaved from other topics (blind-case practice)
+    guarantee_denominator: 6
+    contrast_after: 2           # after this many items of one topic in a row, the next item comes from another topic (0 = off); stops "I know it is genitive because only genitive is offered"
+    focus_size: 3               # weak-at-session-start RCs that share the guaranteed picks
+    drill_weights: [0.7, 0.2, 0.1]
+    top_k: 5                    # soft score: weighted draw among the best k exercises
+    work_share_target: 0.3
+    level_cap: 1                # frontier RCs may be at most this many CEFR levels above the estimate
+    frontier_max_attempts: 3    # an RC stays "frontier" until it has this many attempts
+    overdue_cap: 3.0
+    history_limit: 300          # served items loaded per request
+    improved_delta: 0.05        # recap: change of effective mastery that counts as improved/weakened
+  placement:
+    cover_min: 0.25             # share of a level's rule-contexts that must be started before the shown level can rise to it (so 3 answers on 6 of 51 rules are not "B1")
+    hold_margin: 0.35           # the shown level only drops once the level score is this far below the level's entry (stops A2 <-> A1 flipping)
+    ramp_streak: 2              # consecutive correct answers before the level goes up
+    down_window: 3
+    down_misses: 2
+    min_attempts: 3             # attempts at a level before it can qualify in the estimate
+    pass: 0.65                  # mean effective mastery for the highest level
+    lower_pass: 0.6             # ... and for every lower level that has data
+    weight_cap: 3               # an RC weighs min(attempts, weight_cap) in the level mean (drilling cannot swamp it)
+  variety:
+    no_repeat_window: 50
+    frame_window: 15
+    lemma_window: 10
+    session_lemma_window: 5
+    recent_floor: 10            # never repeat an exercise inside this many served items
+    replenish: true             # before a hard window gives way, ask the pool for a fresh item (only a mock-capable pool answers; off in tests)
+  low_water: 20
+  points:
+    eszett_bonus: 1
+  leaderboards:
+    top_n: 50
+    cache_ttl_seconds: 30
+    hide_locked_names: false    # locked names (admin moderation) are shown as is, see docs/07-adaptive-engine.md
+  groups:
+    invite_ttl_days: 30
+
+development:
+  <<: *default
+test:
+  <<: *default
+  variety:
+    replenish: false          # tests that need it switch it on with Params#with
+production:
+  <<: *default

@@ -1,0 +1,12 @@
+<%# One rule-context row. locals: rc, days (age of the comparison snapshot, optional) %>
+<li class="mrow">
+  <span class="mrow__name"><%= rc[:title] %></span>
+  <span class="mrow__state">
+    <%= meter(rc[:level], rc[:state]) %>
+    <span><span aria-hidden="true"><%= state_symbol(rc[:state]) %></span> <%= state_label(rc[:state]) %><span class="vh">, <%= t("ui.mastery.step_sr", level: rc[:level]) %></span></span>
+    <% if rc[:pct] %><b class="small"><%= t("ui.mastery.pct", value: rc[:pct]) %></b><% end %>
+    <%= delta_badge(rc[:delta], rc[:attempts], local_assigns[:days]) %>
+  </span>
+  <span class="mrow__label"><%= rc[:attempts].to_i.positive? ? t("ui.mastery.tally", correct: rc[:correct], attempts: rc[:attempts]) : t("ui.mastery.never") %></span>
+  <% if rc[:pct] %><progress class="pbar pbar--small" max="100" value="<%= rc[:pct] %>" aria-hidden="true"></progress><% end %>
+</li>

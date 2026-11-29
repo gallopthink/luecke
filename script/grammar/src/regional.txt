@@ -1,0 +1,31 @@
+# Regional vocabulary used in frames, seeds and the Claude prompt (owner decision 2026-10: real-life language incl. regional expressions, but ALWAYS in standard Hochdeutsch spelling).
+# word | region | meaning_de | register (informal | neutral)
+# A word belongs here when it is typical for a region or a city and not understood everywhere in the same way. No dialect spellings (see the deny-list in validate_all.py).
+Kiez | Berlin | Stadtviertel, in dem man sich kennt | informal
+Späti | Berlin | kleiner Laden, der bis spät in die Nacht geöffnet hat | informal
+Schrippe | Berlin | Brötchen | informal
+Boulette | Berlin | gebratener Fleischkloß | informal
+Stulle | Berlin, Norddeutschland | belegtes Brot | informal
+Currywurst | Berlin | Bratwurst mit Currysoße | neutral
+Schnauze | Berlin | Mund; die „Berliner Schnauze“ ist eine direkte, derbe Art zu sprechen | informal
+Kiezkneipe | Berlin | Kneipe im Viertel, in der man die Gäste kennt | informal
+Veedel | Köln | Stadtviertel | informal
+Büdchen | Köln, Ruhrgebiet | kleiner Kiosk | informal
+Kölsch | Köln | Biersorte aus Köln und der Kölner Dialekt | neutral
+Brauhaus | Köln | Gaststätte mit eigener Brauerei | neutral
+Karneval | Köln, Rheinland | Fastnachtszeit mit Umzügen und Kostümen | neutral
+Rosenmontag | Rheinland | Höhepunkt des Karnevals mit dem großen Umzug | neutral
+Karnevalsverein | Köln, Rheinland | Verein, der den Karneval organisiert | neutral
+Zeche | Ruhrgebiet | Bergwerk | neutral
+Ruhrgebiet | Nordrhein-Westfalen | Region mit vielen Städten, früher mit Kohle und Stahl | neutral
+Kumpel | Ruhrgebiet | guter Freund; früher Bergarbeiter | informal
+Moin | Norddeutschland | Gruß zu jeder Tageszeit | informal
+Fischbrötchen | Küste | Brötchen mit Fisch | neutral
+Brotzeit | Bayern | kleine herzhafte Mahlzeit | neutral
+Weißwurst | Bayern | helle Kalbswurst, typisch zum Frühstück | neutral
+Brezel | Süddeutschland | Laugengebäck | neutral
+Servus | Bayern, Österreich | Gruß zur Begrüßung und zum Abschied | informal
+Oktoberfest | München | großes Volksfest | neutral
+Biergarten | Bayern | Gartenlokal unter Bäumen | neutral
+Bemme | Sachsen | belegtes Brot | informal
+Mundart | überall | regionale Sprachform, Dialekt | neutral

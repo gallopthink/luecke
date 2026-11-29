@@ -1,0 +1,158 @@
+version: 1
+id: GOV.PREP.GEN
+covers: []
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Präpositionen mit Genitiv
+variants:
+- cefr_min: A1
+  rule_de: 'Der Genitiv zeigt: Etwas gehört einer Person. Auch nach „wegen“ steht der Genitiv. Das kommt später.'
+  examples:
+  - de: Das ist das Auto **des Mannes**.
+  - de: Das ist die Tasche **der Frau**.
+  mistake_de: 'Fehler: das Auto der Mann. Richtig: das Auto des Mannes.'
+  hook_de: 'Genitiv bei Präpositionen: später.'
+- cefr_min: B1
+  rule_de: 'Diese Präpositionen haben den Genitiv: wegen, trotz, während, statt. Maskulin und neutral bekommen den Artikel „des“ und das Nomen meistens -(e)s. Feminin und Plural haben „der“. In der gesprochenen Sprache hört man oft den Dativ („wegen dem Wetter“). In der Schule und im Beruf schreibt man den Genitiv.'
+  table:
+    headers:
+    - Präposition
+    - Beispiel
+    rows:
+    - - wegen
+      - '**Wegen des Staus** komme ich später.'
+    - - trotz
+      - '**Trotz des Regens** wandern wir.'
+    - - während
+      - '**Während der Besprechung** bleibt das Handy aus.'
+    - - statt
+      - '**Statt des Zuges** nehmen wir das Auto.'
+  mistake_de: 'Fehler: Wegen dem Stau komme ich später. Richtig: Wegen des Staus komme ich später.'
+  hook_de: 'wegen, trotz, während, statt: Genitiv (des/der + -s).'
+- cefr_min: B2
+  rule_de: 'Weitere Präpositionen mit Genitiv, vor allem in der Schrift: aufgrund, innerhalb, außerhalb. Sie stehen oft in Mails, Verträgen und Berichten.'
+  table:
+    headers:
+    - Präposition
+    - Beispiel
+    rows:
+    - - aufgrund
+      - '**Aufgrund der Verspätung** fällt das Meeting aus.'
+    - - innerhalb
+      - '**Innerhalb der Frist** müssen Sie zahlen.'
+    - - außerhalb
+      - '**Außerhalb der Geschäftszeiten** ist das Büro geschlossen.'
+  mistake_de: 'Fehler: Innerhalb die Frist müssen Sie zahlen. Richtig: Innerhalb der Frist müssen Sie zahlen.'
+  hook_de: 'Schrift und Beruf: Genitiv.'
+- cefr_min: C1
+  rule_de: 'Sehr formelle Präpositionen mit Genitiv: angesichts, anlässlich, infolge, mittels, mithilfe, binnen, zugunsten, hinsichtlich, bezüglich. Man findet sie in Briefen, Gesetzen und Nachrichten. Bei „binnen“ ist daneben auch der Dativ möglich.'
+  table:
+    headers:
+    - Präposition
+    - Beispiel
+    rows:
+    - - angesichts
+      - '**Angesichts der Lage** warten wir ab.'
+    - - anlässlich
+      - '**Anlässlich des Jubiläums** feiert die Firma.'
+    - - infolge
+      - '**Infolge des Streiks** fallen Züge aus.'
+    - - mittels
+      - '**Mittels eines Formulars** kann man sich anmelden.'
+    - - mithilfe
+      - '**Mithilfe des Programms** geht es schneller.'
+    - - binnen
+      - Sie antworten **binnen einer Woche**.
+    - - zugunsten
+      - '**Zugunsten der Umwelt** sparen wir Papier.'
+    - - hinsichtlich
+      - '**Hinsichtlich der Kosten** gibt es Fragen.'
+    - - bezüglich
+      - '**Bezüglich Ihrer Anfrage** melden wir uns.'
+  mistake_de: 'Fehler: Bezüglich Ihre Anfrage ... Richtig: Bezüglich Ihrer Anfrage ...'
+  hook_de: 'Formelle Texte: viele kleine Genitiv-Präpositionen.'
+error_patterns:
+- id: akk_for_gen_art
+  when:
+    expected:
+      word_class: art
+      case: gen
+    given:
+      word_class: art
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Akkusativ statt Genitiv
+- id: dat_for_gen_art
+  when:
+    expected:
+      word_class: art
+      case: gen
+    given:
+      word_class: art
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Dativ statt Genitiv
+- id: nom_for_gen_art
+  when:
+    expected:
+      word_class: art
+      case: gen
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Genitiv
+- id: akk_for_gen_pron
+  when:
+    expected:
+      word_class: pron
+      case: gen
+    given:
+      word_class: pron
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Akkusativ statt Genitiv
+- id: dat_for_gen_pron
+  when:
+    expected:
+      word_class: pron
+      case: gen
+    given:
+      word_class: pron
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Dativ statt Genitiv
+- id: nom_for_gen_pron
+  when:
+    expected:
+      word_class: pron
+      case: gen
+    given:
+      word_class: pron
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Genitiv
+kind: government
+lex:
+  case: gen
+  preps:
+  - wegen
+  - trotz
+  - während
+  - statt
+  - aufgrund
+  - innerhalb
+  - außerhalb
+  - angesichts
+  - anlässlich
+  - infolge
+  - mittels
+  - mithilfe
+  - binnen
+  - zugunsten
+  - hinsichtlich
+  - bezüglich
+see_also:
+- GOV.VERB.GEN
+- GOV.PREP.DAT

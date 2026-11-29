@@ -1,0 +1,102 @@
+version: 1
+id: NOUN.PL
+covers:
+- NOUN.PL.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Pluralformen der Nomen
+variants:
+- cefr_min: A1
+  rule_de: 'Die meisten Nomen haben im Plural eine Endung: -e, -n, -en, -er oder -s. Einige haben kein Ende. Oft kommt ein Umlaut dazu: ä, ö oder ü. Lerne das Nomen immer mit dem Plural.'
+  table:
+    headers:
+    - Endung
+    - Singular
+    - Plural
+    rows:
+    - - -e
+      - der Tag
+      - die Tage
+    - - Umlaut + -e
+      - der Stuhl
+      - die Stühle
+    - - -er
+      - das Kind
+      - die Kinder
+    - - Umlaut + -er
+      - das Buch
+      - die Bücher
+    - - -n
+      - die Lampe
+      - die Lampen
+    - - -en
+      - der Student
+      - die Studenten
+    - - -nen
+      - die Kollegin
+      - die Kolleginnen
+    - - -s
+      - das Auto
+      - die Autos
+    - - kein Ende
+      - der Lehrer
+      - die Lehrer
+    - - nur Umlaut
+      - der Bruder
+      - die Brüder
+    - - Sonderform
+      - das Museum
+      - die Museen
+  mistake_de: 'Fehler: die Kinders. Richtig: die Kinder.'
+  hook_de: 'Nomen und Plural zusammen lernen: der Tag, die Tage.'
+- cefr_min: A2
+  rule_de: 'Faustregeln: Feminine Nomen auf -e haben -n (die Lampe, die Lampen). Feminine Nomen auf -in haben -nen (die Kollegin, die Kolleginnen). Maskuline Nomen auf -er, -el, -en haben meistens kein Ende (der Lehrer, die Lehrer). Viele Wörter aus anderen Sprachen haben -s (das Handy, die Handys). Nomen auf -ung, -heit, -keit und -schaft haben immer -en.'
+  examples:
+  - de: Im Büro stehen **die Drucker**.
+  - de: Wir haben **zwei Besprechungen** heute.
+  - de: Alle **Kolleginnen** sind da.
+  mistake_de: 'Fehler: die Lampe, die Lampes. Richtig: die Lampe, die Lampen.'
+  hook_de: Feminin auf -e → -n. Feminin auf -in → -nen. -ung, -heit, -keit → -en.
+- cefr_min: B1
+  rule_de: 'Sonderformen: Nomen auf -um oder -a bilden oft den Plural auf -en (das Museum, die Museen; das Thema, die Themen; die Firma, die Firmen). Nomen auf -nis haben -nisse (das Ergebnis, die Ergebnisse). Auch das Konto (die Konten), die Praxis (die Praxen) und das Datum (die Daten) sind Ausnahmen.'
+  examples:
+  - de: Wir besuchen **die Museen** der Stadt.
+  - de: Heute besprechen wir **die Themen** der nächsten Woche.
+  - de: Wir prüfen **die Konten** der Firma.
+  mistake_de: 'Fehler: die Themas. Richtig: die Themen.'
+  hook_de: -um, -a → -en. -nis → -nisse.
+- cefr_min: B2
+  rule_de: Manche Nomen gibt es nur im Singular (das Obst, das Wissen, der Datenschutz). Andere gibt es nur im Plural (die Eltern, die Leute). Bei einigen Nomen ist der Plural nicht üblich oder hat eine andere Bedeutung (das Geld, die Gelder; die Bank, die Banken oder die Bänke).
+  examples:
+  - de: Wir kaufen **viel Obst**.
+  - de: '**Die Eltern** kommen am Sonntag.'
+  - de: '**Die Banken** öffnen um neun Uhr.'
+  mistake_de: 'Fehler: die Obste. Richtig: das Obst (kein Plural im Alltag).'
+  hook_de: Mengenwörter haben meistens keinen Plural.
+error_patterns:
+- id: singular_for_plural
+  when:
+    expected:
+      word_class: noun
+      phenomenon: plural_formation
+    given:
+      word_class: noun
+      typed: singular
+  note_de: 'Du hast „{given}“ geschrieben. Das ist der Singular. Hier braucht man den Plural: „{expected}“.'
+  cause_de: Singular statt Plural
+- id: no_umlaut
+  when:
+    expected:
+      word_class: noun
+      phenomenon: plural_formation
+    given:
+      word_class: noun
+      typed: plural_without_umlaut
+  note_de: 'Beim Plural von „{lemma}“ kommt ein Umlaut dazu: „{expected}“.'
+  cause_de: Umlaut vergessen
+see_also:
+- GOV.ERKENNEN
+- GOV.VERB.AKK
+- GOV.VERB.DAT
+- GOV.PREP.WECHSEL

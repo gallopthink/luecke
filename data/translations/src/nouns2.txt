@@ -1,0 +1,260 @@
+Lautsprecher|loudspeaker|haut-parleur
+Kuchen|cake|gâteau
+Konzept|concept|concept
+Imbiss|snack bar|snack
+Haltestelle|stop (bus/tram)|arrêt
+Gebäude|building|bâtiment
+Azubi|apprentice|apprenti
+Wohnmobil|camper van|camping-car
+Sport|sport|sport
+Sitzung|session / meeting|séance / réunion
+Kölner|person from Cologne|habitant de Cologne
+Kneipe|pub|bistrot
+Berlinerin|woman from Berlin|Berlinoise
+Berliner|man from Berlin|Berlinois
+Zusammenarbeit|cooperation|collaboration
+Zeitung|newspaper|journal
+Whiteboard|whiteboard|tableau blanc
+Vermieter|landlord|propriétaire (bailleur)
+Streik|strike|grève
+Regal|shelf|étagère
+Plastik|plastic|plastique
+Nachfrage|demand|demande
+Musikanlage|stereo system|chaîne hi-fi
+Laden|shop|magasin
+Kölnerin|woman from Cologne|habitante de Cologne
+Kopfhörer|headphones|casque
+Kantine|canteen|cantine
+Gastgeber|host|hôte
+Fest|festival / celebration|fête
+Datenschutz|data protection|protection des données
+Beamer|projector|vidéoprojecteur
+Bank|bench / bank|banc / banque
+Ausflug|excursion|excursion
+Antrag|application / request|demande
+Überraschung|surprise|surprise
+Wohnzimmer|living room|salon
+Training|training|entraînement
+Tourist|tourist (m.)|touriste
+Tablet|tablet|tablette
+Strom|electricity|électricité
+Mantel|coat|manteau
+Kneipentour|pub crawl|tournée des bars
+Karte|card / map / ticket|carte / billet
+Elektroauto|electric car|voiture électrique
+Brauhaus|brewery pub|brasserie
+Baum|tree|arbre
+Baby|baby|bébé
+Artikel|article|article
+Amt|office / authority|administration / service public
+Uhr|clock / o'clock|horloge / heure
+Treppenhaus|stairwell|cage d'escalier
+Touristin|tourist (f.)|touriste (f.)
+Staubsauger|vacuum cleaner|aspirateur
+Restaurant|restaurant|restaurant
+Prüfung|exam / test|examen
+Kritik|criticism|critique
+Hunger|hunger|faim
+Forschung|research|recherche
+Erholung|rest / recovery|repos / détente
+Entscheidung|decision|décision
+Änderung|change|changement
+Ziel|goal / destination|but / destination
+Wanderung|hike|randonnée
+Verzögerung|delay|retard
+Versprechen|promise|promesse
+Veranstaltung|event|événement
+Tür|door|porte
+Studie|study|étude
+Schüler|pupil (m.)|élève (m.)
+Sachbearbeiterin|clerk (f.)|chargée de dossier
+Ruhe|quiet / calm|calme
+Protokoll|minutes / protocol|procès-verbal / protocole
+Mietwagen|rental car|voiture de location
+Lösung|solution|solution
+Krankenhaus|hospital|hôpital
+Gespräch|conversation|conversation / entretien
+Gehalt|salary|salaire
+Flug|flight|vol
+Filiale|branch|succursale
+Fieber|fever|fièvre
+Datenbank|database|base de données
+Datei|file|fichier
+Bohrmaschine|drill|perceuse
+Beschwerde|complaint|réclamation
+Antwort|answer|réponse
+Angeber|show-off|frimeur
+Abschleppwagen|tow truck|dépanneuse
+Wecker|alarm clock|réveil
+Wald|forest|forêt
+Wahl|choice / election|choix / élection
+Stift|pen|stylo
+Schlaf|sleep|sommeil
+Sachbearbeiter|clerk (m.)|chargé de dossier
+Roller|scooter|trottinette / scooter
+Pflege|care|soins
+Moment|moment|moment
+Lob|praise|éloge
+Laune|mood|humeur
+Ladegerät|charger|chargeur
+Kühlschrank|fridge|réfrigérateur
+Innenstadt|city centre|centre-ville
+Headset|headset|casque-micro
+Glas|glass|verre
+Erkältung|cold (illness)|rhume
+Brot|bread|pain
+App|app|appli
+Anfrage|enquiry / request|demande
+Akku|battery|batterie
+Thema|topic|sujet
+Radweg|cycle path|piste cyclable
+Praxis|practice / surgery|cabinet / pratique
+Papier|paper|papier
+Paket|parcel|colis
+Meinung|opinion|opinion / avis
+Internetverbindung|internet connection|connexion internet
+Haftung|liability|responsabilité
+Formular|form|formulaire
+Currywurst|curry sausage|saucisse au curry
+Bürgerin|citizen (f.)|citoyenne
+Brezel|pretzel|bretzel
+Auftrag|order / assignment|commande / mission
+Adresse|address|adresse
+Zugausfall|cancelled train|train supprimé
+Zahl|number|nombre / chiffre
+Yoga|yoga|yoga
+Tasse|cup|tasse
+Spielverderber|spoilsport|rabat-joie
+Spezialist|specialist|spécialiste
+Sonne|sun|soleil
+Sicherheitslücke|security hole|faille de sécurité
+Playlist|playlist|playlist
+Netzwerk|network|réseau
+Nervensäge|pain in the neck|casse-pieds
+Name|name|nom
+Nacht|night|nuit
+Kundenberater|customer adviser (m.)|conseiller clientèle
+Krach|racket / noise|vacarme
+Heizung|heating|chauffage
+Fluss|river|rivière / fleuve
+Flohmarkt|flea market|marché aux puces
+Dickkopf|stubborn person|tête de mule
+Chaos|chaos|chaos
+Bürostuhl|office chair|chaise de bureau
+Bier|beer|bière
+Besserwisser|know-it-all|je-sais-tout
+Bahnstreik|rail strike|grève des trains
+Autopanne|car breakdown|panne de voiture
+Anmeldung|registration|inscription
+Anerkennung|recognition|reconnaissance
+Ärger|trouble / anger|ennui / colère
+Zeitplan|schedule|calendrier
+Vorlesung|lecture|cours magistral
+Videokonferenz|video conference|visioconférence
+Update|update|mise à jour
+Unterlage|document / material|document
+Torte|gateau|tarte / gâteau
+Theater|theatre|théâtre
+Tastatur|keyboard|clavier
+Sommer|summer|été
+Schiff|ship|bateau
+Reiseleiterin|tour guide (f.)|guide (f.)
+Regelung|arrangement / rule|réglementation
+Radtour|bike ride|balade à vélo
+Probezeit|probation period|période d'essai
+Nervosität|nervousness|nervosité
+Nachtbus|night bus|bus de nuit
+Maus|mouse|souris
+Lager|warehouse / camp|entrepôt / camp
+Klimawandel|climate change|changement climatique
+Klasse|class|classe
+Kaffeemaschine|coffee machine|machine à café
+Heft|notebook|cahier
+Grippe|flu|grippe
+Gerät|device|appareil
+Fähre|ferry|ferry
+Datum|date|date
+Brücke|bridge|pont
+Biergarten|beer garden|jardin à bière
+Bestellung|order|commande
+Beitrag|contribution / post|contribution / article
+Armut|poverty|pauvreté
+Abendessen|dinner|dîner
+Zukunft|future|avenir
+Zelt|tent|tente
+Weiterbildung|further training|formation continue
+Weihnachtsmarkt|Christmas market|marché de Noël
+Vorstellungsgespräch|job interview|entretien d'embauche
+Vogel|bird|oiseau
+Video|video|vidéo
+Verkäufer|seller / shop assistant (m.)|vendeur
+Verantwortung|responsibility|responsabilité
+Unterschrift|signature|signature
+Suche|search|recherche
+Studium|studies / university|études
+Spiel|game|jeu
+Region|region|région
+Rathaus|town hall|mairie
+Plattform|platform|plateforme
+Planung|planning|planification
+Pflanze|plant|plante
+Peinlichkeit|embarrassment|gêne
+Parkplatz|car park / parking space|parking / place de parking
+Mitarbeitergespräch|performance review|entretien annuel
+Mikrofon|microphone|microphone
+Leiter|head / manager (m.)|responsable / directeur
+Lage|situation / location|situation / emplacement
+Kundenberaterin|customer adviser (f.)|conseillère clientèle
+Kostüm|costume|costume / déguisement
+Hausmeister|caretaker|concierge / gardien
+Geschäftsführerin|managing director (f.)|directrice générale
+Geschenk|present|cadeau
+Geburtstagskind|birthday person|héros / héroïne de l'anniversaire
+Entwurf|draft|brouillon / projet
+Engagement|commitment|engagement
+Ende|end|fin
+Dienstwagen|company car|voiture de fonction
+Brille|glasses|lunettes
+Bibliothek|library|bibliothèque
+Bett|bed|lit
+Bahnsteig|platform (station)|quai
+Ausstellung|exhibition|exposition
+Arbeitszeit|working hours|temps de travail
+Anforderung|requirement|exigence
+Wurst|sausage|saucisse
+Vermieterin|landlady|propriétaire (bailleresse)
+Stulle|sandwich (slice of bread)|tartine
+Stadion|stadium|stade
+Serie|series|série
+Selfie|selfie|selfie
+See|lake|lac
+Screenshot|screenshot|capture d'écran
+Saft|juice|jus
+Ruhestörung|disturbance of the peace|tapage
+Reifenpanne|flat tyre|crevaison
+Professorin|professor (f.)|professeure
+Platz|place / square / seat|place
+Nähe|vicinity|proximité
+Leiterin|head / manager (f.)|responsable / directrice
+Landschaft|landscape|paysage
+Ladekabel|charging cable|câble de chargement
+Konto|account|compte
+Klingel|doorbell|sonnette
+Klimaschutz|climate protection|protection du climat
+Journalistin|journalist (f.)|journaliste (f.)
+Gruppe|group|groupe
+Geschäftsführer|managing director (m.)|directeur général
+Frist|deadline|délai
+Flugverspätung|flight delay|retard de vol
+Flughafen|airport|aéroport
+Fischbrötchen|fish sandwich|sandwich au poisson
+Ferienwohnung|holiday flat|location de vacances
+Experiment|experiment|expérience (scientifique)
+Döner|doner kebab|kebab
+Cocktail|cocktail|cocktail
+Cloud|cloud|cloud
+Bürger|citizen (m.)|citoyen
+Besprechungsraum|meeting room|salle de réunion
+Benutzer|user|utilisateur
+Altstadt|old town|vieille ville
+Absturz|crash|plantage / chute

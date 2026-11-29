@@ -1,0 +1,128 @@
+module Learning
+  # Records one graded answer and everything that follows from it, in ONE transaction (docs/02-architecture.md 3.2):
+  # attempt + per-RC outcomes, mastery update, points event (+ topic rows), counters, session progress, level estimate,
+  # and the frozen recap when the session just reached its last slot. Idempotent on (user, client_attempt_id).
+  #
+  #   RecordAttempt.call(item:, grading:, raw_answer:, client_attempt_id:, time_ms: nil, at: Time.current,
+  #                      feedback_builder: DefaultFeedback) -> Result
+  #
+  # Callers normally go through Learning::Session.submit, which also checks the item and does the grading.
+  class RecordAttempt
+    Result = Data.define(:attempt, :item, :session, :user, :exercise, :grading, :deltas, :points, :progress, :session_complete, :replayed,
+                         :feedback)
+
+    def self.call(...) = new.call(...)
+
+    def call(item:, grading:, raw_answer:, client_attempt_id:, time_ms: nil, at: Time.current, feedback_builder: DefaultFeedback,
+             params: Config.params)
+      existing = Attempt.find_by(user_id: item.user_id, client_attempt_id: client_attempt_id)
+      return replay(existing, item) if existing
+
+      # requires_new: inside Session.submit's outer transaction a unique-index violation must roll back to a savepoint,
+      # otherwise the rescue below runs in an aborted transaction (500 on Postgres).
+      ActiveRecord::Base.transaction(requires_new: true) do
+        write(item, grading, raw_answer, client_attempt_id, time_ms, at, feedback_builder, params)
+      end
+    rescue ActiveRecord::RecordNotUnique
+      # Two requests with the same client_attempt_id raced: the loser reports the winner's stored result.
+      existing = Attempt.find_by(user_id: item.user_id, client_attempt_id: client_attempt_id)
+      raise unless existing
+
+      replay(existing, item)
+    end
+
+    private
+
+    def write(item, grading, raw_answer, client_attempt_id, time_ms, at, feedback_builder, params)
+      user = item.user
+      session = item.learning_session
+      exercise = item.exercise
+      states = MasteryStore.load(user)
+
+      attempt = Attempt.create!(user: user, exercise: exercise, session_item: item, client_attempt_id: client_attempt_id,
+                                raw_answer: raw_answer.to_s.first(200), normalized_answer: grading.normalized.to_s.first(200),
+                                verdict: grading.verdict, correct: grading.correct, matched_variant: grading.matched_variant.to_s.first(200).presence,
+                                diagnosis: grading.diagnosis, time_ms: time_ms&.to_i&.clamp(0, 3_600_000), counts_for_mastery: true,
+                                answered_at: at)
+      rc_ids = RuleContext.where(code: grading.outcomes.map(&:rc_code)).pluck(:code, :id, :grammar_topic).to_h { |c, id, t| [ c, [ id, t ] ] }
+      grading.outcomes.each do |o|
+        AttemptRuleContext.create!(attempt: attempt, rule_context_id: rc_ids.fetch(o.rc_code).first, correct: o.correct, weight: o.weight)
+      end
+
+      deltas = MasteryStore.apply!(user, grading.outcomes, at: at, params: params, states: states)
+      points = award_points(user, attempt, exercise, grading, raw_answer, rc_ids, at, params)
+      bump_counters(user, session, exercise, grading.correct, points[:awarded], at)
+      track_word(user, exercise, grading, raw_answer, at)
+      item.update!(status: "answered", answered_at: at)
+      session.reload
+      user.reload
+      Placement.refresh!(user, states: states.merge(deltas.to_h { |d| [ d.rc_code, d.state ] }), at: at, params: params)
+
+      complete = session.in_progress? && session.answered_count >= session.size
+      finish_session(session, at) if complete
+      result = Result.new(attempt: attempt, item: item, session: session, user: user.reload, exercise: exercise, grading: grading, deltas: deltas,
+                          points: points.merge(session: session.points_earned, total: user.points_total),
+                          progress: { answered: session.answered_count, of: session.size, correct: session.correct_count },
+                          session_complete: session.completed?, replayed: false, feedback: nil)
+      feedback = feedback_builder.call(result)
+      attempt.update!(feedback: feedback)
+      result.with(feedback: feedback)
+    end
+
+    def award_points(user, attempt, exercise, grading, raw_answer, rc_ids, at, params)
+      typed_eszett = %w[correct correct_typo].include?(grading.verdict) &&
+                     Points.eszett_typed?(typed: raw_answer, expected: grading.matched_variant)
+      breakdown = Points.breakdown(correct: grading.correct, band: exercise.points_band, eszett_typed: typed_eszett,
+                                   eszett_bonus: params.points.eszett_bonus, outcomes: grading.outcomes, cefr_of: Points.cefr_lookup(CatalogCache.fetch))
+      return breakdown if breakdown[:awarded].zero?
+
+      event = PointsEvent.create!(user: user, attempt: attempt, points: breakdown[:awarded], base_points: breakdown[:base],
+                                  band: exercise.points_band, week_key: Leaderboards::Period.week_key(at), occurred_at: at)
+      rc_ids.values.map(&:last).uniq.each do |topic|
+        PointsEventTopic.create!(points_event: event, user: user, grammar_topic: topic, week_key: event.week_key,
+                                 points: breakdown[:awarded], occurred_at: at)
+      end
+      Leaderboards::Query.invalidate!
+      breakdown
+    end
+
+    # Per-word memory: how this learner does with this head word, whatever the rule (cosmetic for the attempt: never breaks it).
+    # For an n-Deklination exercise the word is judged by its own rule-context (did the learner get the -n/-en right?), not by the whole
+    # answer: a wrong article must not count against the noun.
+    def track_word(user, exercise, grading, raw_answer, at)
+      ndecl = grading.outcomes.select { |o| o.rc_code.start_with?("NOUN.NDECL.") }
+      correct = ndecl.empty? ? grading.correct : ndecl.all?(&:correct)
+      WordTracker.record!(user, exercise.head_lemma, correct, at: at)
+      # the gender of the noun, apart from the case: only answers whose article shows it count (Learning::GenderCheck)
+      gender = GenderCheck.verdict(token_info: exercise.token_info, raw_answer: raw_answer, correct: grading.correct, paradigms: Grammar::Registry.current.paradigms)
+      WordTracker.record!(user, exercise.head_lemma, gender == :ok, at: at, kind: "gender") if gender
+      # the plural of the noun: judged by its own rule-context (NOUN.PL.*), so a wrong article does not count against the plural
+      plural = grading.outcomes.select { |o| o.rc_code.start_with?("NOUN.PL.") }
+      WordTracker.record!(user, exercise.head_lemma, plural.all?(&:correct), at: at, kind: "plural") if plural.any?
+    rescue StandardError => e
+      Rails.logger.warn("track_word failed: #{e.class}: #{e.message}")
+    end
+
+    def bump_counters(user, session, exercise, correct, points, at)
+      gain = correct ? 1 : 0
+      User.update_counters(user.id, attempts_count: 1, correct_count: gain, points_total: points)
+      LearningSession.update_counters(session.id, answered_count: 1, correct_count: gain, points_earned: points)
+      LearningSession.where(id: session.id).update_all(last_activity_at: at)
+      Exercise.update_counters(exercise.id, answered_count: 1, correct_count: gain)
+    end
+
+    def finish_session(session, at)
+      session.update!(status: "completed", completed_at: at, last_activity_at: at)
+      session.update!(recap: RecapBuilder.build(session.reload))
+    end
+
+    def replay(attempt, item)
+      raise AppError.validation({ client_attempt_id: [ I18n.t("errors.api.already_answered") ] }) if attempt.session_item_id != item.id
+
+      session = item.learning_session
+      Result.new(attempt: attempt, item: item, session: session, user: item.user, exercise: item.exercise, grading: nil, deltas: [], points: {},
+                 progress: { answered: session.answered_count, of: session.size, correct: session.correct_count },
+                 session_complete: session.completed?, replayed: true, feedback: (attempt.feedback || {}).merge("replayed" => true))
+    end
+  end
+end

@@ -1,0 +1,647 @@
+---
+de:
+  ui:
+    admin:
+      active_sentences: aktive Sätze
+      approve: Freigeben
+      approve_note: Der Satz kommt wieder vor.
+      back_reports: Meldungen
+      blocked: Gesperrt
+      blocked_first: Gesperrte Sätze stehen oben.
+      budget_of: von %{limit} heute
+      cards_readonly: Nur zum Ansehen. Geprüft wird später außerhalb der App.
+      cards_summary: "%{reviewed} von %{total} Karten sind geprüft."
+      check_title: Satz prüfen
+      chips: Chips
+      conflict: Das hat schon jemand entschieden.
+      counts: zählt
+      daily_cap: Tageslimit erreicht
+      decided: Entschieden.
+      dismiss: Meldung schließen, nichts ändern
+      key: Schlüssel
+      level: Niveau
+      lock_name: Name sperren (die Person kann ihn nicht mehr ändern)
+      low_pool: Regeln mit wenig Sätzen
+      name_updated: Der Name ist gespeichert.
+      names: Namen
+      new_name: Neuer Name
+      none: Hier ist nichts.
+      not_counted: zählt nicht
+      not_reviewed: nicht geprüft
+      pool: Pool
+      pool_title: Pool und Kosten
+      reject: Verwerfen
+      reject_note: Der Satz kommt nie wieder vor. Antworten darauf zählen nicht mehr.
+        Die Stärken werden neu berechnet.
+      rename: Umbenennen
+      reported: Gemeldet
+      reporter_guest: Gast
+      reporter_user: Konto
+      reports: Meldungen
+      reports_count:
+        one: 1 Meldung
+        other: "%{count} Meldungen"
+      reviewed: geprüft
+      rule: Regel
+      rule_cards: Regelkarten
+      run_kind:
+        generate: Erzeugen
+        polish: Glätten
+        reap: Aufräumen
+        seed_fill: Startsätze
+        verify: Prüfen
+      run_status:
+        failed: Fehler
+        running: läuft
+        skipped_budget: Budget erreicht
+        succeeded: fertig
+      runs: Läufe
+      runs_title: Letzte Läufe
+      sections_aria: Admin-Bereiche
+      source: Quelle
+      sources:
+        claude: KI
+        manual: von Hand
+        mock: Test
+        seed: Startsatz
+      still_active: Noch aktiv
+      title: Admin
+      unlock: Sperre aufheben
+      view: Ansehen
+    auth:
+      back_to_login: Zurück zur Anmeldung
+      carries_over: 'Dein bisheriger Fortschritt kommt mit: %{points}.'
+      done_body: Du kannst dich jetzt anmelden.
+      done_title: Dein Passwort ist neu.
+      email_invalid: Bitte gib eine gültige E-Mail ein.
+      forgot_lead: Schreib deine E-Mail. Wir schicken dir einen Link.
+      generic_failure: Das hat nicht geklappt. Prüfe deine Eingaben oder melde dich
+        an.
+      have_account: Schon ein Konto?
+      login_link: Anmelden
+      merge_account_points: Punkte im Konto
+      merge_carry: Alle Antworten und deine Stärken kommen zusammen. Nichts wird doppelt
+        gezählt.
+      merge_guest_points: Punkte als Gast
+      merge_no: Nein, nur anmelden
+      merge_no_hint: Bei „Nein“ bleibt der Gast-Fortschritt getrennt und du übst mit
+        dem Konto weiter.
+      merge_total: 'Zusammen: %{points}.'
+      merge_yes: Ja, zusammenführen
+      new_password: Neues Passwort
+      password_short: Das Passwort ist zu kurz. Nimm mindestens 10 Zeichen.
+      signup_lead: Mit E-Mail und Passwort bleibt dein Fortschritt sicher.
+      too_many: Zu viele Versuche. Bitte warte ein paar Minuten.
+    language_prompt:
+      body: Bei jedem Wort, das nicht ganz einfach ist, siehst du die Übersetzung, wenn du mit der Maus darüberfährst oder es antippst.
+      hint: Das kannst du jederzeit unter Konto ändern.
+      none: Keine Übersetzung
+      title: In welcher Sprache sollen wir Wörter übersetzen?
+    level_up:
+      congrats: Glückwunsch!
+      congrats_sub: Du bist jetzt auf Niveau %{level}.
+      context: Hintergrund zum Bild
+      continue: Weiter
+      subtitle_a2: Hauptsache, er fährt!
+      subtitle_b1: Ich bin ein B1-Liner.
+      subtitle_b2: Tooor! Tooor! Tooor!
+      subtitle_c1: Ich bin ein Berliner.
+      next: "Nächstes Ziel: %{next}. Dazu gehören %{rules} Regeln."
+      title: Neues Niveau %{level}
+    drill:
+      again: Weiter
+      answer_no: Nein, keine n-Deklination
+      answer_yes: Ja, n-Deklination
+      case_akk: Akkusativ
+      case_fact:
+        akk: "%{word} verlangt den Akkusativ."
+        dat: "%{word} verlangt den Dativ."
+        datakk: "%{word} verlangt Dativ und Akkusativ."
+        gen: "%{word} verlangt den Genitiv."
+        wechsel: "%{word} ist eine Wechselpräposition."
+      case_prompt_prep: Welchen Fall verlangt diese Präposition?
+      case_prompt_verb: Welchen Fall verlangt dieses Verb?
+      case_dat: Dativ
+      case_gen: Genitiv
+      case_nom: Nominativ
+      cue_e: 'Maskulin auf -e: meist eine Person oder ein Tier. Das hat die n-Deklination.'
+      cue_er: 'Auf -er, -el oder -or: meist keine n-Deklination (der Lehrer, der Onkel, der Direktor).'
+      cue_exception: Eine Ausnahme. Dieses Wort musst du dir merken.
+      cue_plain: 'Kein -n in den Fällen: den Chef, dem Chef.'
+      cue_suffix: 'Endung -%{suffix}: Wörter mit dieser Endung haben die n-Deklination.'
+      eyebrow: 'Wortübung: n-Deklination'
+      eyebrow_gender: 'Wortübung: Artikel'
+      eyebrow_plural: 'Wortübung: Plural'
+      eyebrow_prep: 'Wortübung: Präpositionen'
+      eyebrow_verb: 'Wortübung: Verben'
+      eyebrow_retry: 'Noch einmal: dieses Wort war vorhin falsch.'
+      fact_no: "%{word} hat keine n-Deklination."
+      fact_yes: "%{word} hat die n-Deklination."
+      gender_fact: "Richtig ist: %{word}."
+      gender_prompt: 'Welcher Artikel passt: der, die oder das?'
+      plural_fact: "Richtig ist: %{singular}, die %{plural}."
+      plural_prompt: Wie lautet der Plural?
+      has_it: hat die n-Deklination
+      has_not: hat keine n-Deklination
+      headline_good: Gut dabei!
+      headline_great: Stark!
+      headline_low: Das sitzt bald!
+      headline_perfect: Perfekt! Alle Wörter richtig!
+      hint_f: 'Endung -%{suffix}: Wörter mit dieser Endung sind meistens feminin (die).'
+      hint_m: 'Endung -%{suffix}: Wörter mit dieser Endung sind meistens maskulin (der).'
+      hint_n: 'Endung -%{suffix}: Wörter mit dieser Endung sind meistens neutral (das).'
+      klass:
+        akk: Akkusativ
+        dat: Dativ
+        datakk: Dativ + Akkusativ
+        gen: Genitiv
+        wechsel: Wechsel (Akk. / Dat.)
+      missed_title: Das üben wir weiter
+      newly_learned: Neu gelernt
+      next: Weiter
+      pick_prompt: Welches Wort hat die n-Deklination?
+      recap_title: Wortübung
+      right: Richtig!
+      rule:
+        verb:
+          akk: "Das Objekt antwortet auf „wen oder was?“: Akkusativ."
+          dat: "Das Objekt antwortet auf „wem?“: Dativ."
+          gen: "Das Objekt antwortet auf „wessen?“: Genitiv."
+          datakk: "Die Person steht im Dativ („wem?“), die Sache im Akkusativ („was?“)."
+        prep:
+          akk: "Immer Akkusativ, egal ob Ort oder Bewegung."
+          dat: "Immer Dativ, egal ob Ort oder Bewegung."
+          gen: "Immer Genitiv, egal ob Ort oder Bewegung."
+          wechsel: "Wohin? (Bewegung zu einem Ziel) Akkusativ. Wo? (Ort, Ruhe) Dativ."
+      cases_label: Die vier Fälle
+      sub: "%{correct} von %{of} richtig."
+      title: Wortübung
+      to_recap: Zur Auswertung
+      words_label: sicher gelernt
+      wrong: Nicht ganz.
+      you_said: 'Du hast %{klass} gewählt.'
+      yn_prompt: Hat dieses Wort die n-Deklination?
+    exercise:
+      answer_hint: 'Schreibe alle Wörter: richtig geschrieben, in der richtigen Reihenfolge.'
+      answer_label: Deine Antwort
+      check: Prüfen
+      checking: Wird geprüft …
+      checking_sr: Antwort wird geprüft.
+      chips_label: Diese Wörter gehören in die Lücke
+      number_label:
+        sg: Singular
+        pl: Plural
+      register_label:
+        formal: formell
+        informal: informell
+        third: 3. Person
+      empty: Bitte schreib eine Antwort.
+      expired_body: Deine Runde war länger als 7 Tage offen. Alle Antworten sind gespeichert.
+      expired_new: Neue Runde
+      expired_recap: Auswertung ansehen
+      expired_title: Das ist zu lange her.
+      gap: Lücke
+      instruction: Schreibe die Wörter richtig in die Lücke.
+      next: Weiter
+      next_loading: Nächster Satz wird geladen …
+      no_connection_body: Deine Antwort ist noch da. Versuche es gleich noch einmal.
+      no_connection_title: Keine Verbindung.
+      no_sentence_body: Das dauert einen Moment.
+      no_sentence_title: Wir suchen einen neuen Satz.
+      position: Satz %{position} von %{of}
+      report: Fehler melden
+      more: Mehr
+      title: Satz %{position} von %{of}
+      try_again: Nochmal versuchen
+      umlaut_tip: 'Tipp: ä, ö, ü, ß oder ae, oe, ue, ss'
+    feedback:
+      also_correct_html: 'Auch richtig: <b>%{variants}</b>'
+      compare: Vergleich
+      correct: Richtig!
+      correct_is: Richtig ist
+      eszett_typed_html: 'ß richtig geschrieben: <b>+%{bonus} Bonus</b>'
+      extra_sr: "(zu viel)"
+      gap_bad_sr: "falsch:"
+      gap_ok_sr: "richtig:"
+      misplaced_sr: "(falsche Stelle)"
+      order_marker: Reihenfolge
+      order_sr: "Die Wörter sind richtig, aber die Reihenfolge nicht."
+      missing_sr: "(fehlt)"
+      points_ss_html: 'Punkte: <b>%{points}</b>. Mit ß gibt es +1 Bonus.'
+      points_sum_html: 'Punkte: %{base} für die Antwort + %{bonus} Bonus = <b>%{total}</b>.'
+      points_partial_html: 'Teilweise richtig: <b>%{points}</b> für die richtige Nomenform.'
+      right_sr: "(richtig)"
+      rule_open: Ganze Regel öffnen
+      rule_view: 'Regel ansehen: %{title}'
+      rules_menu:
+        one: Regel zum Nachlesen
+        other: Regeln zum Nachlesen
+      rule_view_plain: Regel ansehen
+      table_view: 'Tabelle ansehen: %{title}'
+      why: Warum?
+      why_case: Warum dieser Kasus?
+      why_form: Warum diese Form?
+      table_given: Dein Wort
+      table_unmatched: "✗ „%{given}“ gibt es in dieser Tabelle nicht."
+      table_given_sr: "(dein Wort)"
+      table_expected: Richtig
+      with_eszett_html: 'Mit ß: <b>%{word}</b>'
+      wrong: Nicht ganz.
+      wrong_sr: "(falsch)"
+      you_wrote: Du hast geschrieben
+    forms:
+      email: E-Mail
+      field_names:
+        display_name: Anzeigename
+        email: E-Mail
+        password: Passwort
+        token: Link
+      password: Passwort
+      problems:
+        one: 1 Ding stimmt nicht.
+        other: "%{count} Dinge stimmen nicht."
+    groups:
+      code_copied: Code kopiert.
+      code_label: Code
+      code_valid: Der Code gilt 30 Tage.
+      copy_code: Code kopieren
+      copy_failed: Kopieren geht hier nicht. Markiere den Code und kopiere ihn.
+      copy_link: Link kopieren
+      create: Gruppe erstellen
+      create_name_hint: 'Zum Beispiel: Kurs, Team oder Familie.'
+      create_name_label: Name der Gruppe
+      decline: Nein, danke
+      empty_body: Eine Gruppe hat eine eigene Rangliste, nur für euch.
+      empty_title: Übt zusammen.
+      guest_tip: Du übst als Gast. Speichere dein Konto, damit du die Gruppe nicht
+        verlierst.
+      guest_tip_action: Fortschritt speichern
+      invalid_code: Dieser Einladungscode ist ungültig.
+      invitation: Einladung
+      invite_name_title: Wähle zuerst einen Namen.
+      invited: Du bist eingeladen.
+      invited_group: 'Gruppe: %{name} · %{people}'
+      invited_visible: Alle in der Gruppe sehen deinen Namen und deine Punkte.
+      join: Mit Code beitreten
+      join_label: Code
+      join_submit: Beitreten
+      lead_badge: Leitung
+      leave: Gruppe verlassen
+      leave_confirm: Ja, Gruppe verlassen
+      leave_text: Du bist dann nicht mehr in dieser Rangliste. Deine Punkte bleiben
+        in den anderen Ranglisten.
+      link_copied: Link kopiert.
+      manage: Gruppe verwalten
+      manage_title: "%{name} verwalten"
+      members: Mitglieder (%{count})
+      moderation_hint: Gemeldete Namen siehst du nicht hier. Du kannst einen Namen
+        in der Rangliste melden.
+      my_groups: Meine Gruppen
+      name_step_body: Deine Freunde sehen diesen Namen in der Gruppe.
+      name_step_next: Weiter
+      name_step_title: Wähle zuerst einen Namen.
+      new_code: Neuen Code erzeugen
+      new_code_confirm: Ja, neuen Code erzeugen
+      new_code_done: Neuer Code ist da.
+      new_code_done_body: Der alte Code geht nicht mehr.
+      new_code_warning: 'Der alte Code und der alte Link gehen dann nicht mehr. Neue
+        Frist: 30 Tage.'
+      people: "%{count} Personen"
+      people_one: 1 Person
+      ready: "%{name} ist bereit."
+      ready_body: Schick den Code oder den Link an deine Freunde.
+      remove: Entfernen
+      remove_confirm: Ja, entfernen
+      remove_confirm_text: "%{name} aus der Gruppe entfernen? Seine oder ihre Punkte
+        bleiben in den anderen Ranglisten."
+      removed: "%{name} ist nicht mehr in der Gruppe."
+      share_link: Link teilen
+      step1: Schritt 1 von 2
+      title: Freunde
+      to_board: Zur Gruppen-Rangliste
+      too_many_tries: Zu viele Versuche. Bitte warte kurz.
+      unnamed: Ohne Namen
+      valid_until: Gültig bis %{date}
+      you_lead: Du bist Leitung
+      your_code: Dein Code
+    home:
+      back_title: Willkommen zurück!
+      level_points: Niveau %{level} · %{points}
+      level_unknown: Wir finden dein Niveau beim Üben. · %{points}
+      new_hint: Los geht’s mit leichten Sätzen.
+      new_lead: Ohne Anmeldung. Dauert 5 Minuten.
+      new_title: Deutsch üben, Satz für Satz.
+      open_continue: Weiter üben
+      open_new: Neue Runde starten
+      open_progress: "%{answered} von %{size} Sätzen sind fertig."
+      open_saved: Deine %{count} Antworten sind gespeichert.
+      open_title: Du warst mitten in einer Runde.
+      practice: Üben
+      progress_title: Gut gemacht!
+      save_action: Konto erstellen
+      save_body: Mit E-Mail und Passwort geht nichts verloren.
+      save_title: Fortschritt speichern
+      title: Start
+    layout:
+      back: Zurück
+      back_aria: Zurück
+      end_session: Beenden
+      imprint: Impressum
+      offline_strip: Du bist offline. Deine Eingabe bleibt stehen.
+      privacy: Datenschutz
+      progress: Fortschritt
+      skip: Zum Inhalt springen
+    leaderboard:
+      all_time: Gesamt
+      caption: "%{title} · %{period}"
+      empty_all: Niemand hat Punkte%{where}. Übe jetzt und sei die Erste oder der
+        Erste.
+      empty_scope: " in %{topic}"
+      empty_title: Noch niemand hier.
+      empty_week: Niemand hat diese Woche Punkte%{where}. Übe jetzt und sei die Erste
+        oder der Erste.
+      gap_sr: 'Platzhalter: weitere Plätze'
+      loading: Rangliste wird geladen.
+      me: Du
+      name: Name
+      name_body: Dann siehst du dich in der Rangliste.
+      name_errors:
+        length: Der Name braucht 2 bis 20 Zeichen.
+        locked: Dein Name ist gesperrt.
+        not_allowed: Dieser Name geht nicht. Bitte nimm einen anderen.
+        taken: Diesen Namen gibt es schon. Bitte nimm einen anderen.
+      name_hint: Nimm am besten nicht deinen echten Namen. 2 bis 20 Zeichen.
+      name_label: Dein Name
+      name_save: Name speichern
+      name_title: Wähle einen Namen
+      options: "(Optionen)"
+      period_aria: Zeitraum
+      pick_topic: Thema wählen
+      points: Punkte
+      practice: Üben
+      rank: Platz
+      tab_all: Alle
+      tab_friends: Freunde
+      tab_topics: Themen
+      tabs_aria: Ranglisten
+      title: Rangliste
+      week: Diese Woche
+      your_place: Du bist auf Platz %{rank} von %{total}. Gleich viele Punkte = gleicher
+        Platz.
+    legal:
+      address: Anschrift
+      address_value: "[Straße, PLZ Ort]"
+      cookie_duration: Dauer
+      cookie_name: Name
+      cookie_purpose: Wofür
+      cookies_body: Wir nutzen nur nötige Cookies. Kein Tracking, keine Werbung.
+      cookies_caption: Cookies
+      cookies_title: Cookies
+      durations:
+        placeholder: "[Dauer]"
+        session: Sitzung
+        thirty_minutes: 30 Minuten
+      email: E-Mail
+      email_value: "[Adresse]"
+      free: Lücke ist kostenlos und ohne Werbung.
+      sources_title: Quellen
+      sources_tatoeba: Einige Beispielsätze stammen vom Tatoeba-Projekt (tatoeba.org), Lizenz CC BY 2.0 FR. Sie wurden für die Übung in Satzanfang und Satzende geteilt.
+      imprint_section: Angaben nach § 5 DDG
+      imprint_title: Impressum
+      name: Name
+      name_value: "[Name des Betreibers]"
+      placeholder_body: Der Betreiber muss diesen Text vor dem Start durch den echten
+        Text ersetzen.
+      placeholder_label: Platzhalter.
+      privacy_title: Datenschutz
+      purposes:
+        merge: Zusammenführen merken
+        session: Sitzung und Schutz vor Fälschung
+        token: Dich erkennen (Gast oder Konto)
+      rights_body: Du kannst dein Konto im Menü „Konto“ selbst löschen. [Weitere Angaben
+        des Betreibers]
+      rights_title: Deine Rechte
+      stores_body: Deine Antworten, deine Punkte und, wenn du ein Konto hast, deine
+        E-Mail.
+      stores_title: Was wir speichern
+      theme_note: Die Darstellung (Hell/Dunkel) merkt sich dein Gerät selbst, ohne
+        Cookie.
+    mastery:
+      empty_action: Üben
+      empty_body: Übe eine Runde. Dann siehst du, was gut klappt.
+      empty_title: Hier ist noch nichts.
+      delta_down: "%{points} Punkte seit %{days} Tagen schlechter"
+      delta_new: neu seit dem letzten Mal
+      delta_same: unverändert
+      delta_up: "%{points} Punkte seit %{days} Tagen besser"
+      path:
+        accuracy: bei deiner Trefferquote von %{accuracy} %
+        blockers_title: Erst festigen
+        blockers_note: "%{level}: dein Durchschnitt liegt bei %{mean} %, nötig sind %{need} %."
+        done: Du bist auf dem höchsten Niveau.
+        effort: "Noch etwa %{count} Übungen bis %{next}, %{accuracy}."
+        effort_none: "Du hast alles für %{next} gelernt, was dafür nötig ist. Das Niveau wird mit der nächsten Runde aktualisiert."
+        focus_new: noch nicht geübt
+        focus_title: Damit kommst du weiter
+        progress_label: "Weg zu %{next}"
+        rules: "%{next}-Regeln: %{solid} sicher, %{started} angefangen, %{total} insgesamt."
+        since:
+          one: "Seit %{count} Tag: %{delta} Niveaupunkte"
+          other: "Seit %{count} Tagen: %{delta} Niveaupunkte"
+        since_flat:
+          one: "Seit %{count} Tag: kaum Veränderung"
+          other: "Seit %{count} Tagen: kaum Veränderung"
+        since_move:
+          one: "Seit %{count} Tag: %{from} → %{to}"
+          other: "Seit %{count} Tagen: %{from} → %{to}"
+        position: "Du stehst bei %{where}"
+        range_label: Zeitraum
+        range_month: Monat
+        range_week: Woche
+        trend_empty: Der Verlauf erscheint, sobald du an mindestens zwei Tagen geübt hast.
+        title: "Dein Weg zu %{next}"
+        trend_label: Verlauf deines Niveaus
+      pct: "%{value} %"
+      legend: Erklärung
+      legend_aria: Erklärung der Stufen
+      legend_items:
+        good: Gut
+        mid: Mittel
+        new: 'Neu: noch nicht geübt'
+        secure: Sicher
+        weak: 'Schwach: hier übst du am meisten.'
+      level: Niveau
+      level_note: "(wird mit jeder Runde genauer)"
+      more_topics: Mehr Themen (%{count})
+      never: Noch nicht geübt
+      new_topics: Neu für dich (%{count} Themen)
+      new_topics_note: Hier hast du noch nicht geübt. Das sind keine Schwächen.
+      practice: Üben
+      states:
+        good: Gut
+        mid: Mittel
+        new: Neu
+        secure: Sicher
+        weak: Schwach
+      step_sr: "%{level} von 4"
+      tally: "%{correct} von %{attempts} richtig"
+      title: Meine Stärken & Schwächen
+      topic_sr: 'Thema: %{state}'
+      unpractised: Noch nicht geübt (%{count})
+    nav:
+      account: Konto
+      leaderboard: Rangliste
+      main_menu: Hauptmenü
+      practice: Üben
+      strengths: Stärken
+    points:
+      one: "%{count} Punkt"
+      other: "%{count} Punkte"
+    points_gain:
+      one: "+%{count} Punkt"
+      other: "+%{count} Punkte"
+    pwa:
+      app_body: Öffnet schneller, auch vom Startbildschirm.
+      app_title: Lücke als App
+      description: Deutsche Grammatik üben, Satz für Satz.
+      install: Installieren
+      install_guest: Erst Fortschritt speichern. Dann kannst du die App installieren.
+      installed: Lücke ist als App installiert.
+      ios_body: Tippe auf „Teilen“. Dann auf „Zum Home-Bildschirm“.
+      ios_ok: Verstanden
+      later: Später
+      name: Lücke – Deutsch üben
+    recap:
+      continue: Weiter üben
+      correct_label: richtig
+      correct_of: "von %{of}"
+      gap_blank: ___
+      headline_good: Gut gemacht!
+      headline_great: Fast perfekt!
+      headline_low: Dranbleiben lohnt sich!
+      headline_ok: Solide Runde!
+      improved_top: Hier bist du am meisten besser geworden
+      level_body: Das haben wir beim Üben gesehen. Es wird mit jeder Runde genauer.
+      level_title: 'Dein Niveau: %{level}'
+      level_up_link: Weiter zu deinem neuen Niveau
+      mistakes: Das war nicht richtig
+      perfect: Perfekt! Alles richtig!
+      perfect_body: Sehr gut. %{correct} von %{of} Sätzen sind richtig.
+      placement_label: Einstufung
+      points_label: Punkte
+      right: 'Richtig:'
+      rule_gain: 'Diese Runde:'
+      save_action: Konto erstellen
+      save_body: Dann kannst du auch auf einem anderen Gerät weiterüben.
+      save_title: Fortschritt speichern
+      strengths_link: Meine Stärken & Schwächen
+      sub_good: "%{correct} von %{of} richtig. Das sitzt schon gut."
+      sub_great: "%{correct} von %{of} richtig. Fast alles sitzt."
+      sub_low: "%{correct} von %{of} richtig. Genau dafür übst du: Unten siehst du, woran es lag."
+      sub_ok: "%{correct} von %{of} richtig. Die Fehler unten bringen dich weiter."
+      title: Auswertung
+      total_label: 'Punkte insgesamt:'
+      you: 'Du:'
+    report:
+      back_to_exercise: Zurück zur Übung
+      cancel: Abbrechen
+      cap_body: Du hast heute schon 20 Sätze gemeldet. Weitere Sätze bleiben für dich
+        sichtbar.
+      cap_title: Wir lesen deine Meldung.
+      categories:
+        ambiguous: Mehrere Antworten sind richtig
+        other: Etwas anderes
+        unnatural: Der Satz klingt nicht natürlich
+        wrong_answer: Die Antwort ist falsch
+      choose: Bitte wähle, was falsch ist.
+      name_categories:
+        impersonation: Das ist ein echter Name
+        inappropriate: Der Name ist beleidigend
+        other: Etwas anderes
+      name_label: 'Name: %{name}'
+      name_problem: Was ist das Problem?
+      name_thanks: Danke! Wir schauen uns den Namen an.
+      name_title: Name melden
+      new_sentence: Hier ist ein neuer Satz.
+      note_label: Möchtest du etwas schreiben?
+      note_left: Noch %{count} Zeichen
+      note_optional: "(Nicht nötig)"
+      rate_body: Bitte warte eine Stunde. Danke für deine Hilfe!
+      rate_title: Zu viele Meldungen.
+      send: Senden
+      sent_answered: Deine Antwort zählt trotzdem.
+      sent_unanswered: Wir prüfen den Satz. Er kommt für dich nicht mehr vor.
+      sheet_title: Fehler melden
+      thanks: Danke!
+      what_wrong: Was ist falsch?
+    rule:
+      empty: Hier gibt es noch keine Regel.
+      examples: Beispiele
+      group_forms: Formen und Endungen
+      group_government: 'Kasus: Verben und Präpositionen'
+      index_lead: Hier stehen alle Regelkarten.
+      index_title: Alle Regeln
+      mistake: Typischer Fehler
+      practice: Üben
+      remember: Merke
+      see_also: Siehe auch
+      table_caption: Formen
+      table_corner: Form
+      title: Regel
+      why_case: Warum dieser Kasus?
+    settings:
+      admin: Admin
+      appearance: Darstellung
+      translation: Übersetzung
+      translation_hint: Fahre mit der Maus über ein Wort oder tippe es an, um die Übersetzung zu sehen.
+      translation_off: Keine Übersetzung
+      change_password: Passwort ändern
+      delete_check: Ja, ich will alles löschen.
+      delete_check_hint: Ohne Häkchen wird nichts gelöscht.
+      delete_confirm_guest: Alles löschen
+      delete_confirm_registered: Konto endgültig löschen
+      delete_guest_body: Wir löschen deinen Gast-Fortschritt, deine Punkte und deinen
+        Namen in den Ranglisten.
+      delete_guest_summary: Alle meine Daten löschen
+      delete_intro: 'Wir löschen dein Konto und alles, was dazu gehört:'
+      delete_irreversible: Das geht nicht zurück.
+      delete_item_answers: deine Antworten und Stärken
+      delete_item_groups: deine Gruppen-Mitgliedschaften
+      delete_item_points: deine Punkte und deinen Platz in allen Ranglisten
+      delete_no_check: Bitte setze das Häkchen.
+      delete_password_hint: Zur Sicherheit brauchen wir dein Passwort.
+      delete_password_label: Dein Passwort
+      delete_summary: Konto löschen
+      delete_wrong_password: Das Passwort stimmt nicht.
+      display_name: Anzeigename
+      display_name_label: Dein Name
+      guest_body: Speichere deinen Fortschritt mit E-Mail und Passwort.
+      guest_save: Fortschritt speichern
+      guest_title: Du übst als Gast.
+      install_heading: App installieren
+      login: Anmelden
+      logout: Abmelden
+      new_password: Neues Passwort
+      old_password: Altes Passwort
+      other_devices: Du wirst auf anderen Geräten abgemeldet.
+      password_hint: Mindestens 10 Zeichen.
+      save: Speichern
+      signed_in_as: Angemeldet als %{email}
+      theme_dark: Dunkel
+      theme_light: Hell
+      theme_system: Wie mein Gerät
+      title: Konto
+    states:
+      error_body: Versuche es noch einmal.
+      error_title: Das hat nicht geklappt.
+      forbidden_body: Dafür fehlt dir die Berechtigung.
+      forbidden_title: Hier darfst du nicht hin.
+      internal_body: Das ist nicht deine Schuld. Bitte versuche es gleich noch einmal.
+      internal_title: Hier ist etwas schiefgegangen.
+      loading: Wird geladen …
+      not_found_body: Den Link gibt es nicht mehr.
+      not_found_title: Seite nicht gefunden.
+      offline_body: Sobald du wieder online bist, geht es weiter.
+      offline_title: Du bist offline.
+      retry: Nochmal versuchen
+      to_start: Zur Startseite

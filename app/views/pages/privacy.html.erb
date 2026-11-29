@@ -1,0 +1,26 @@
+<% page_title t("ui.legal.privacy_title") %>
+<% chrome(topbar: :back, title: t("ui.legal.privacy_title"), tabs: false) %>
+<div class="legal">
+  <%= render "pages/placeholder" %>
+  <h1 id="datenschutz"><%= t("ui.legal.privacy_title") %></h1>
+  <h2><%= t("ui.legal.stores_title") %></h2>
+  <p><%= t("ui.legal.stores_body") %></p>
+  <h2><%= t("ui.legal.cookies_title") %></h2>
+  <p><%= t("ui.legal.cookies_body") %></p>
+  <table class="forms">
+    <caption class="vh"><%= t("ui.legal.cookies_caption") %></caption>
+    <thead><tr><th scope="col"><%= t("ui.legal.cookie_name") %></th><th scope="col"><%= t("ui.legal.cookie_purpose") %></th><th scope="col"><%= t("ui.legal.cookie_duration") %></th></tr></thead>
+    <tbody>
+      <% @screen.cookies.each do |cookie| %>
+        <tr>
+          <td><%= cookie[:name] %></td>
+          <td><%= t("ui.legal.purposes.#{cookie[:purpose]}") %></td>
+          <td><%= t("ui.legal.durations.#{cookie[:duration]}") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+  <p class="muted small"><%= t("ui.legal.theme_note") %></p>
+  <h2><%= t("ui.legal.rights_title") %></h2>
+  <p><%= t("ui.legal.rights_body") %></p>
+</div>

@@ -1,0 +1,15 @@
+<% s = @screen %>
+<% page_title t("ui.admin.rule_cards") %>
+<% chrome(topbar: :back, title: t("ui.admin.title"), back_path: account_path, tabs: false, footer: false) %>
+<h1><%= t("ui.admin.rule_cards") %></h1>
+<%= render "admin/nav", section: :rule_cards %>
+<p class="muted small"><%= t("ui.admin.cards_summary", reviewed: s.rule_cards.size - s.unreviewed_count, total: s.rule_cards.size) %></p>
+<ul class="plain">
+  <% s.rule_cards.each do |card| %>
+    <li class="list-item">
+      <span><%= link_to card[:title], rule_card_path(card[:id]) %><br><span class="small muted"><%= Array(card[:rc_codes]).first %></span></span>
+      <% if card[:reviewed] %><span class="tag tag--ok"><%= icon(:ok) %> <%= t("ui.admin.reviewed") %></span><% else %><span class="tag tag--warn"><%= icon(:warn) %> <%= t("ui.admin.not_reviewed") %></span><% end %>
+    </li>
+  <% end %>
+</ul>
+<p class="small muted"><%= t("ui.admin.cards_readonly") %></p>

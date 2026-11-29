@@ -1,0 +1,376 @@
+# Inhaltsbereiche (Domänen), Register und Klischee-Sperren fuer die Satzgenerierung.
+version: 1
+
+work_share_target: 0.30
+
+registers: [informal, neutral, formal]
+
+domains:
+  - id: arbeit_team
+    title_de: Team und Kollegen
+    group: work
+    work_related: true
+    cefr_min: A1
+    weight: 1.8
+    prompt_hint: "Everyday collaboration in a team: colleagues, bosses, breaks, shared tasks, working hours, onboarding, team events."
+  - id: arbeit_buero
+    title_de: Büro und Arbeitsplatz
+    group: work
+    work_related: true
+    cefr_min: A1
+    weight: 1.3
+    prompt_hint: "Office life: desk, equipment, printer, supplies, coffee corner, room booking, office rules."
+  - id: arbeit_meeting
+    title_de: Besprechungen und Termine
+    group: work
+    work_related: true
+    cefr_min: A1
+    weight: 1.8
+    prompt_hint: "Realistic office situations: meetings, agendas, minutes, scheduling, video calls, hybrid teams, rescheduling."
+  - id: arbeit_homeoffice
+    title_de: Homeoffice und hybrides Arbeiten
+    group: work
+    work_related: true
+    cefr_min: A2
+    weight: 1.5
+    prompt_hint: "Remote and hybrid work: home office setup, video calls, shared files, connectivity, commuting days, availability."
+  - id: arbeit_projekt
+    title_de: Projekte und Fristen
+    group: work
+    work_related: true
+    cefr_min: A1
+    weight: 1.6
+    prompt_hint: "Project work: tasks, deadlines, milestones, budgets, status updates, risks, delays, results."
+  - id: arbeit_kunden
+    title_de: Kunden und Verträge
+    group: work
+    work_related: true
+    cefr_min: A1
+    weight: 1.5
+    prompt_hint: "Customer contact: offers, orders, invoices, complaints, contracts, deliveries, support requests."
+  - id: arbeit_bewerbung
+    title_de: Bewerbung und Einstellung
+    group: work
+    work_related: true
+    cefr_min: A2
+    weight: 1.0
+    prompt_hint: "Job search and hiring: applications, CVs, interviews, onboarding, probation, references, salary talks."
+  - id: arbeit_feedback
+    title_de: Feedback und Entwicklung
+    group: work
+    work_related: true
+    cefr_min: B1
+    weight: 0.8
+    prompt_hint: "Feedback and career development: appraisal talks, goals, training, promotion, strengths and weaknesses."
+  - id: arbeit_finanzen
+    title_de: "Budget, Umsatz und Controlling"
+    group: work
+    work_related: true
+    cefr_min: B1
+    weight: 0.8
+    prompt_hint: "Business finance: budgets, revenue, costs, investments, markets, competitors, pricing."
+  - id: arbeit_it
+    title_de: IT und Softwareentwicklung
+    group: work
+    work_related: true
+    cefr_min: A2
+    weight: 1.0
+    prompt_hint: "IT at work: software, updates, servers, accounts, access rights, bugs, security, developers and users."
+  - id: arbeit_nachhaltigkeit
+    title_de: Nachhaltigkeit im Unternehmen
+    group: work
+    work_related: true
+    cefr_min: B1
+    weight: 0.7
+    prompt_hint: "Corporate sustainability: energy, packaging, supply chains, company cars, emissions, recycling, reports."
+  - id: arbeit_recht
+    title_de: "Recht, Datenschutz und Compliance"
+    group: work
+    work_related: true
+    cefr_min: B1
+    weight: 0.6
+    prompt_hint: "Legal and compliance topics at work: data protection, contract clauses, liability, regulations, permits."
+  - id: handel
+    title_de: Handel und Dienstleistung
+    group: work
+    work_related: true
+    cefr_min: A1
+    weight: 0.8
+    prompt_hint: "Retail and services: shops, sales staff, returns, stock, prices, customer service."
+  - id: arbeit_gesundheit
+    title_de: Gesundheit am Arbeitsplatz
+    group: work
+    work_related: true
+    cefr_min: B1
+    weight: 0.6
+    prompt_hint: "Health at work: stress, ergonomics, sick notes, occupational doctor, work-life balance."
+  - id: alltag
+    title_de: Alltag
+    group: everyday
+    work_related: false
+    cefr_min: A1
+    weight: 2.0
+    prompt_hint: "Everyday situations of adults: errands, appointments, small talk, routines, messages, lost and found."
+  - id: wohnen
+    title_de: Wohnen und Nachbarschaft
+    group: everyday
+    work_related: false
+    cefr_min: A1
+    weight: 1.6
+    prompt_hint: "Housing: flat-sharing, rent, landlord, furniture, moving, house rules, neighbours."
+  - id: einkauf
+    title_de: Einkaufen und Konsum
+    group: everyday
+    work_related: false
+    cefr_min: A1
+    weight: 1.4
+    prompt_hint: "Shopping online and offline: orders, returns, vouchers, price comparison, delivery, packaging."
+  - id: essen
+    title_de: Essen und Kochen
+    group: everyday
+    work_related: false
+    cefr_min: A1
+    weight: 1.2
+    prompt_hint: "Eating and cooking: meal planning, canteen, restaurants, delivery services, recipes, diets (avoid cliche shopping dialogues)."
+  - id: familie
+    title_de: Familie und Freunde
+    group: everyday
+    work_related: false
+    cefr_min: A1
+    weight: 1.3
+    prompt_hint: "Family and friends in modern life: patchwork families, childcare, birthdays, visits, shared plans."
+  - id: freizeit
+    title_de: Freizeit und Sport
+    group: everyday
+    work_related: false
+    cefr_min: A1
+    weight: 1.4
+    prompt_hint: "Leisure: sport, gym, clubs, series, games, hobbies, festivals, cinema."
+  - id: natur
+    title_de: Natur und Garten
+    group: everyday
+    work_related: false
+    cefr_min: A1
+    weight: 0.7
+    prompt_hint: "Nature: hiking, garden, parks, weather, animals, plants, seasons."
+  - id: reisen
+    title_de: Reisen und Urlaub
+    group: mobility
+    work_related: false
+    cefr_min: A1
+    weight: 1.4
+    prompt_hint: "Travel: booking, hotels, flights, luggage, city trips, holiday homes, delays."
+  - id: mobilitaet
+    title_de: Mobilität und Verkehr
+    group: mobility
+    work_related: false
+    cefr_min: A1
+    weight: 1.4
+    prompt_hint: "Mobility: public transport, Deutschlandticket, e-bikes, car sharing, traffic, commuting, charging."
+  - id: gesundheit
+    title_de: Gesundheit und Arzt
+    group: health
+    work_related: false
+    cefr_min: A1
+    weight: 1.3
+    prompt_hint: "Health: doctor visits, pharmacy, prevention, sleep, nutrition, insurance, therapy."
+  - id: geld
+    title_de: Geld und Finanzen privat
+    group: money
+    work_related: false
+    cefr_min: A1
+    weight: 1.2
+    prompt_hint: "Personal finance: bank, account, transfer, savings, rent, insurance, taxes."
+  - id: behoerde
+    title_de: Behörden und Anträge
+    group: admin
+    work_related: false
+    cefr_min: A1
+    weight: 1.2
+    prompt_hint: "Public administration: registration, forms, appointments at the Bürgeramt, permits, documents, fees."
+  - id: bildung
+    title_de: "Schule, Studium und Weiterbildung"
+    group: society
+    work_related: false
+    cefr_min: A1
+    weight: 1.2
+    prompt_hint: "Education: school, university, apprenticeship, courses, exams, language learning, scholarships."
+  - id: kultur
+    title_de: Kultur und Veranstaltungen
+    group: culture
+    work_related: false
+    cefr_min: A1
+    weight: 1.2
+    prompt_hint: "Culture: museums, concerts, theatre, books, exhibitions, festivals."
+  - id: medien
+    title_de: Medien und Social Media
+    group: culture
+    work_related: false
+    cefr_min: A2
+    weight: 1.0
+    prompt_hint: "Media: news, social networks, podcasts, journalism, influencers, opinions, fake news."
+  - id: gesellschaft
+    title_de: Gesellschaft und Politik
+    group: society
+    work_related: false
+    cefr_min: B1
+    weight: 1.0
+    prompt_hint: "Society and politics: elections, associations, volunteering, integration, debates, inequality."
+  - id: umwelt
+    title_de: Umwelt und Klima
+    group: society
+    work_related: false
+    cefr_min: B1
+    weight: 1.0
+    prompt_hint: "Environment and climate: energy, waste, recycling, climate protection, biodiversity."
+  - id: wissenschaft
+    title_de: Wissenschaft und Forschung
+    group: culture
+    work_related: false
+    cefr_min: B2
+    weight: 0.6
+    prompt_hint: "Science and research: studies, experiments, theories, researchers, sources, results."
+  - id: tech
+    title_de: Technik und Geräte
+    group: tech
+    work_related: false
+    cefr_min: A2
+    weight: 1.4
+    prompt_hint: "Consumer technology: smartphones, apps, smart home, cables, updates, drones, robots."
+  - id: stadt
+    title_de: Stadt und Quartier
+    group: society
+    work_related: false
+    cefr_min: A2
+    weight: 1.0
+    prompt_hint: "City life: districts, parks, libraries, construction sites, public services, cafes."
+  - id: familie_streit
+    title_de: "Familie, Streit und Alltag"
+    group: life
+    work_related: false
+    cefr_min: A1
+    weight: 1.5
+    prompt_hint: "Family life as it really is: siblings and parents, chores, the TV remote, homework, small quarrels and making up, birthdays and visits. Informal, direct, a bit grumpy or funny; negative feelings are fine (annoyed, sulking, fed up), always without insults or cruelty."
+  - id: freunde
+    title_de: Freunde und Freundschaft
+    group: life
+    work_related: false
+    cefr_min: A1
+    weight: 1.4
+    prompt_hint: "Friends: plans, cancellations, voice messages, secrets, advice, jealousy, disappointment, favours, flatmates, the regulars' table. Spoken-style German in standard spelling."
+  - id: party
+    title_de: Party und Ausgehen
+    group: life
+    work_related: false
+    cefr_min: A1
+    weight: 1.3
+    prompt_hint: "Going out and celebrating: birthday parties, pub (Kneipe), club, bar, cocktails, guest lists, the queue at the door, the walk home, the morning after (Kater), after-work drinks. Keep it social and light; no drug use, no drunken behaviour."
+  - id: urlaub
+    title_de: "Urlaub, Pannen und Reisestress"
+    group: life
+    work_related: false
+    cefr_min: A1
+    weight: 1.3
+    prompt_hint: "Holidays and journeys including what goes wrong: delays, strikes, cancelled trains, breakdowns, lost luggage, queues, sunburn, camping in the rain, jet lag, homesickness and the joy before departure."
+  - id: langeweile
+    title_de: Langeweile und Freizeit
+    group: life
+    work_related: false
+    cefr_min: A1
+    weight: 1.3
+    prompt_hint: "Boredom and lazy time: sofa, series and streaming, phone and games, puzzles, hammock, barbecue, bridge days, Sunday walks, nothing to do. Dry humour welcome."
+  - id: gefuehle
+    title_de: Gefühle
+    group: life
+    work_related: false
+    cefr_min: A1
+    weight: 1.6
+    prompt_hint: "Feelings and moods in everyday situations: tired, annoyed, angry, sad, bored, worried, nervous, jealous, disappointed, embarrassed, proud, looking forward to something. Say what a person feels and why; negative feelings are welcome but never cruel."
+  - id: nachbarn
+    title_de: "Nachbarn, Lärm und Hausflur"
+    group: life
+    work_related: false
+    cefr_min: A1
+    weight: 1.2
+    prompt_hint: "Life in a block of flats: noise, stairwell, house rules, quiet hours, bins, parcels, the doorbell, flatmates, the landlord, a note on the door. Annoyance is fine, abuse is not."
+  - id: berlin
+    title_de: "Berlin: Kiez, Späti und Schnauze"
+    group: life
+    work_related: false
+    cefr_min: A2
+    weight: 0.9
+    prompt_hint: "Berlin everyday life: Kiez, Späti, Currywurst, Döner, S-Bahn and U-Bahn, flea market, courtyards, Altbau, the Berlin way of talking (Berliner Schnauze: direct and dry) described in standard German spelling, never written as dialect."
+  - id: koeln
+    title_de: "Köln: Veedel, Kölsch und Karneval"
+    group: life
+    work_related: false
+    cefr_min: A2
+    weight: 0.9
+    prompt_hint: "Cologne everyday life: Veedel, Kölsch beer in the Brauhaus, Karneval and Rosenmontag, cathedral, the Rhine bank, football fans, the Büdchen on the corner. Regional words appear in standard spelling; never write Kölsch dialect."
+  - id: regionen
+    title_de: "Regionen: Ruhrgebiet, Hamburg, München, Sachsen"
+    group: life
+    work_related: false
+    cefr_min: B1
+    weight: 0.5
+    prompt_hint: "Light regional touches: Ruhrgebiet (Büdchen, Zeche), Hamburg (Hafen, Fischbrötchen, Moin), Munich (Biergarten, Brezel, Brotzeit, Oktoberfest, Servus), Saxony (Bemme). Describe habits and words neutrally and kindly; no stereotypes about people."
+  - id: social_media
+    title_de: Social Media und Handy
+    group: life
+    work_related: false
+    cefr_min: A1
+    weight: 1.3
+    prompt_hint: "Phone and social media in daily life: group chats, voice messages, notifications, screen time, battery at 3 percent, screenshots, memes, selfies, read receipts, missing signal."
+
+vocab_ceiling:
+  A1: A1
+  A2: A2
+  B1: B1
+  B2: B2
+  C1: C1
+  gap_extra_levels: 1
+
+cliche_policy:
+  max_share: 0.03
+  lemmas: [Bahnhof, Apfel, Oma, Opa, Hund, Katze, Banane, Tante, Onkel, Bäckerei, Wetterbericht]
+  banned_frames:
+    - der hund beißt den mann
+    - ich esse einen apfel
+    - der mann liest die zeitung
+    - "die katze (sitzt|schläft) auf dem (tisch|sofa)"
+    - "die oma (backt|kocht) (einen|den) kuchen"
+    - "das wetter ist (heute )?(schön|schlecht)"
+    - wo ist der bahnhof
+    - ich gehe zum bahnhof
+    - der kleine hund
+    - die schöne frau
+    - "der alte mann (sitzt|geht)"
+    - ich habe einen bruder und eine schwester
+    - der junge liest ein buch
+  banned_topics: [Wetterbericht, Bahnhofsdurchsagen, Wegbeschreibung zum Bahnhof, Bestellung beim Bäcker, Obst und Gemüse auf dem Markt als Dauerthema, "Tierbeschreibungen (Hund, Katze, Pferd)", Oma und Opa als Standardfiguren, "Stereotype über Nationalitäten, Geschlechter oder Berufe", "Krieg, Gewalt, Sucht, Suizid, Sexualität, Parteipolitik und Religion als Streitthema"]
+
+blocked_terms:
+  - scheiß
+  - scheiss
+  - fick
+  - wichser
+  - hurensohn
+  - schlampe
+  - fotze
+  - nutte
+  - neger
+  - spast
+  - nazi
+  - hitler
+  - vergewalt
+  - selbstmord
+  - terror
+  - koks
+  - porno
+  - arschloch
+  - idiot
+  - trottel
+  - kacke
+  - kotz
+  - hure
+  - wixer

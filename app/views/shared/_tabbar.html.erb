@@ -1,0 +1,7 @@
+<nav class="tabbar" aria-label="<%= t("ui.nav.main_menu") %>">
+  <% tab_items.each do |tab| %>
+    <%= link_to tab[:path], "aria-current": (tab[:key] == current ? "page" : nil) do %>
+      <%= icon(tab[:icon]) %><%= tab[:label] %>
+    <% end %>
+  <% end %>
+</nav>

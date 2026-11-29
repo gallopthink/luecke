@@ -1,0 +1,5 @@
+<nav class="tabs" aria-label="<%= t("ui.leaderboard.tabs_aria") %>">
+  <%= link_to t("ui.leaderboard.tab_all"), leaderboard_path, "aria-current": (tab == :all ? "page" : nil) %>
+  <%= link_to t("ui.leaderboard.tab_topics"), leaderboard_topics_path, "aria-current": (tab == :topics ? "page" : nil) %>
+  <%= link_to t("ui.leaderboard.tab_friends"), groups_path, "aria-current": (tab == :friends ? "page" : nil) %>
+</nav>

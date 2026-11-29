@@ -1,0 +1,44 @@
+## d=arbeit_team r=nf
+Hilfe f - A2 abs d=alltag,arbeit_team,gesundheit
+Unterstützung f - B1 abs d=arbeit_team,arbeit_projekt,gesellschaft
+Qualität f Qualitäten B1 abs d=arbeit_projekt,handel,arbeit_kunden
+Vorbereitung f Vorbereitungen B1 prc d=arbeit_meeting,arbeit_projekt,bildung
+Zusammenarbeit f - B1 abs d=arbeit_team,arbeit_projekt
+Kommunikation f - B1 abs d=arbeit_team,arbeit_kunden,medien
+Stimmung f Stimmungen B1 abs d=arbeit_team,familie
+Lage f Lagen B1 abs,plc d=stadt,wohnen,arbeit_finanzen
+Stadt f Städte A1 plc d=stadt,reisen,alltag r=inf
+Lärm m - B1 nat d=wohnen,stadt,arbeit_gesundheit gen=Lärms
+Verkehr m - A2 abs d=mobilitaet,stadt gen=Verkehrs
+Meeting n Meetings A2 evt d=arbeit_meeting,arbeit_homeoffice gen=Meetings r=inf
+Personal n - B2 org,abs d=arbeit_team,arbeit_finanzen,handel gen=Personals
+Überstunde f Überstunden B1 tim d=arbeit_team,arbeit_gesundheit,arbeit_recht
+Gehaltsabrechnung f Gehaltsabrechnungen B2 doc d=arbeit_finanzen,arbeit_bewerbung
+Bürostuhl m Bürostühle B1 obj d=arbeit_buero,arbeit_gesundheit gen=Bürostuhls|Bürostuhles
+Teilzeit f - B1 tim d=arbeit_bewerbung,familie
+Besprechungsraum m Besprechungsräume A2 plc d=arbeit_meeting,arbeit_buero gen=Besprechungsraums|Besprechungsraumes
+Beamer m Beamer B1 dev d=arbeit_meeting,arbeit_buero gen=Beamers
+Whiteboard n Whiteboards B2 obj d=arbeit_meeting gen=Whiteboards
+Laptop m Laptops A2 dev d=arbeit_homeoffice,tech,arbeit_buero gen=Laptops
+Newsletter m Newsletter B1 msg d=arbeit_kunden,medien gen=Newsletters
+Videoanruf m Videoanrufe B1 evt d=arbeit_homeoffice,familie gen=Videoanrufs|Videoanrufes
+Arbeitsbelastung f - B2 abs d=arbeit_gesundheit,arbeit_team
+Gleitzeit f - B1 tim d=arbeit_homeoffice,arbeit_team
+Betriebsausflug m Betriebsausflüge B1 evt d=arbeit_team,freizeit gen=Betriebsausflugs|Betriebsausfluges
+Pausenraum m Pausenräume B1 plc d=arbeit_team,arbeit_gesundheit gen=Pausenraums|Pausenraumes
+Mülltrennung f - B1 prc d=umwelt,wohnen,arbeit_nachhaltigkeit
+Plastik n - B1 obj d=umwelt,arbeit_nachhaltigkeit,einkauf gen=Plastiks
+Windrad n Windräder B2 dev d=umwelt,natur gen=Windrads|Windrades
+Solarenergie f - B2 nat d=umwelt,arbeit_nachhaltigkeit
+Klimawandel m - B2 nat,abs d=umwelt,gesellschaft gen=Klimawandels
+Artenvielfalt f - C1 nat d=umwelt,natur,wissenschaft
+Treibhausgas n Treibhausgase C1 nat d=umwelt,arbeit_nachhaltigkeit gen=Treibhausgases
+Abfall m Abfälle B1 obj d=umwelt,wohnen gen=Abfalls|Abfalles
+Naturschutz m - B2 abs d=umwelt,natur gen=Naturschutzes
+Fußball m - A1 abs d=freizeit gen=Fußballs|Fußballes
+Yoga n - B1 abs d=freizeit,gesundheit gen=Yogas
+Schwimmbad n Schwimmbäder A2 plc d=freizeit,stadt gen=Schwimmbads|Schwimmbades
+Brettspiel n Brettspiele B1 obj d=freizeit,familie gen=Brettspiels|Brettspieles
+Wettkampf m Wettkämpfe B2 evt d=freizeit gen=Wettkampfs|Wettkampfes
+Kundenberater m Kundenberater B1 per,rol d=arbeit_kunden,geld gen=Kundenberaters
+Kundenberaterin f Kundenberaterinnen B1 per,rol d=arbeit_kunden,geld

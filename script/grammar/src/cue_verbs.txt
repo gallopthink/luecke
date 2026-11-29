@@ -1,0 +1,278 @@
+# Infinitiv (= 3. Person Plural) ; 3. Person Singular.  "-" = 3sg nicht aufnehmen (Form fällt mit dem Partizip II oder anderen Formen zusammen)
+sein ist
+haben hat
+werden wird
+können kann
+müssen muss
+sollen soll
+wollen will
+dürfen darf
+mögen mag
+bleiben bleibt
+gehen geht
+kommen kommt
+stehen steht
+liegen liegt
+sitzen sitzt
+geben gibt
+nehmen nimmt
+sehen sieht
+lesen liest
+fahren fährt
+laufen läuft
+helfen hilft
+treffen trifft
+sprechen spricht
+essen isst
+tragen trägt
+halten hält
+lassen lässt
+wissen weiß
+tun tut
+heißen heißt
+scheinen scheint
+gelten gilt
+bieten bietet
+bringen bringt
+denken denkt
+kennen kennt
+nennen nennt
+brauchen braucht
+arbeiten arbeitet
+beginnen beginnt
+fehlen fehlt
+funktionieren funktioniert
+kosten kostet
+dauern dauert
+passen passt
+gehören gehört
+gefallen gefällt
+schmecken schmeckt
+warten wartet
+wohnen wohnt
+leben lebt
+lernen lernt
+machen macht
+sagen sagt
+fragen fragt
+antworten antwortet
+zeigen zeigt
+suchen sucht
+finden findet
+bestellen -
+bekommen bekommt
+besuchen -
+bearbeiten -
+beantworten -
+beschäftigen -
+entstehen -
+erscheinen -
+erklären -
+erreichen -
+erwarten -
+verändern -
+verkaufen -
+verlieren -
+vorbereiten -
+planen plant
+leiten leitet
+bauen baut
+kaufen kauft
+zahlen zahlt
+nutzen nutzt
+öffnen öffnet
+schließen schließt
+starten startet
+laden lädt
+einladen lädt
+ankommen kommt
+anfangen fängt
+aufhören hört
+stattfinden findet
+aussehen sieht
+mitkommen kommt
+mitarbeiten arbeitet
+fertig_sein ist
+wirken wirkt
+bleiben bleibt
+steigen steigt
+sinken sinkt
+wachsen wächst
+fallen fällt
+sprechen spricht
+klingen klingt
+reichen reicht
+lohnen lohnt
+nützen nützt
+schaden schadet
+helfen hilft
+stören stört
+fehlen fehlt
+spielen spielt
+singen singt
+tanzen tanzt
+reisen reist
+fliegen fliegt
+parken parkt
+liefern liefert
+kündigen kündigt
+sparen spart
+lachen lacht
+weinen weint
+schlafen schläft
+lächeln lächelt
+mitbringen bringt
+# Präteritum (3. Person Singular, 3. Person Plural)
++ war waren
++ wurde wurden
++ hatte hatten
++ gab gaben
++ kam kamen
++ ging gingen
++ stand standen
++ lag lagen
++ blieb blieben
++ fand fanden
++ kostete kosteten
++ dauerte dauerten
++ begann begannen
++ fehlte fehlten
++ funktionierte funktionierten
++ passte passten
++ schien schienen
++ galt galten
++ bot boten
++ brachte brachten
++ wusste wussten
++ konnte konnten
++ musste mussten
++ sollte sollten
++ wollte wollten
++ durfte durften
++ mochte mochten
++ arbeitete arbeiteten
++ lebte lebten
++ wohnte wohnten
++ wartete warteten
++ half halfen
++ sah sahen
++ las lasen
++ fuhr fuhren
++ lief liefen
++ sprach sprachen
++ aß aßen
++ trug trugen
++ hielt hielten
++ ließ ließen
++ nahm nahmen
++ traf trafen
++ schrieb schrieben
++ zeigte zeigten
++ suchte suchten
++ wirkte wirkten
++ stieg stiegen
++ fiel fielen
++ wuchs wuchsen
++ sank sanken
++ lud luden
++ rief riefen
++ verlief verliefen
++ hing hingen
++ lächelte lächelten
++ kündigte kündigten
++ startete starteten
++ lieferte lieferten
++ sparte sparten
++ plante planten
++ baute bauten
++ öffnete öffneten
++ gehörte gehörten
++ gefiel gefielen
++ schmeckte schmeckten
++ reichte reichten
++ nützte nützten
++ schadete schadeten
++ störte störten
++ spielte spielten
++ zählte zählten
++ kontrollierte kontrollierten
++ zeigte zeigten
++ blühte blühten
++ lachte lachten
++ schlief schliefen
++ reiste reisten
++ flog flogen
++ parkte parkten
++ stellte stellten
++ lernte lernten
++ machte machten
++ sagte sagten
++ fragte fragten
++ antwortete antworteten
+schreiben schreibt
+rufen ruft
+reden redet
+stellen stellt
+melden meldet
+anhalten anhält
+nachlassen nachlässt
+abstürzen abstürzt
+auftreten -
+bestehen besteht
+vorkommen vorkommt
+aufhören hört
+hängen hängt
+blühen blüht
+enden endet
+vorliegen vorliegt
+studieren studiert
+beginnen beginnt
+ausfallen ausfällt
+anfallen anfällt
+betreffen betrifft
+erscheinen erscheint
++ anhielt anhielten
+entstehen entsteht
+gehen geht
++ herrscht herrschen
++ hängt hängen
++ stört stören
+trinken trinkt
+# real-life layer
+nerven nervt
+ärgern ärgert
+stressen stresst
+klingeln klingelt
+piepen piept
+streiken streikt
+schnarchen schnarcht
+streiten streitet
+meckern meckert
+schreien schreit
+feiern feiert
+klappen klappt
+passieren passiert
+stimmen stimmt
+tropfen tropft
+lärmen lärmt
+brennen brennt
+schimpfen schimpft
+quatschen quatscht
+grillen grillt
+klopfen klopft
+vibrieren vibriert
+langweilen langweilt
+eskalieren eskaliert
+gewinnen gewinnt
+übernachten übernachtet
+losgehen geht
+abfahren fährt
+kochen kocht
+kontrollieren kontrolliert
+erzählen erzählt
+fließen fließt
+backen backt
+quälen quält
+verbieten verbietet
+jubeln jubelt
+schicken schickt

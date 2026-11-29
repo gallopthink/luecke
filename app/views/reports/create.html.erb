@@ -1,0 +1,14 @@
+<% page_title t("ui.report.sheet_title") %>
+<% chrome(topbar: :back, title: t("ui.report.sheet_title"), back_path: @screen.cancel_path, tabs: false) %>
+<% if turbo_frame_request? %>
+  <%= turbo_frame_tag "modal" do %>
+    <dialog class="sheet-dialog" data-controller="dialog" aria-label="<%= t("ui.report.sheet_title") %>">
+      <div class="sheet" id="report-result">
+        <%= render "reports/result", screen: @screen %>
+      </div>
+    </dialog>
+  <% end %>
+<% else %>
+  <h1 class="vh"><%= t("ui.report.sheet_title") %></h1>
+  <%= render "reports/result", screen: @screen %>
+<% end %>

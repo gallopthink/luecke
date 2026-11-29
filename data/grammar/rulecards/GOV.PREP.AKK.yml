@@ -1,0 +1,141 @@
+version: 1
+id: GOV.PREP.AKK
+covers: []
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Präpositionen mit Akkusativ
+variants:
+- cefr_min: A1
+  rule_de: 'Nach „für“ und „ohne“ steht immer der Akkusativ. Nur maskulin ändert sich: der wird den, ein wird einen.'
+  table:
+    headers:
+    - ''
+    - Nominativ
+    - Akkusativ
+    rows:
+    - - maskulin
+      - der Mann
+      - für den Mann
+    - - feminin
+      - die Frau
+      - für die Frau
+    - - neutral
+      - das Kind
+      - ohne das Kind
+    - - Plural
+      - die Kinder
+      - ohne die Kinder
+  mistake_de: 'Fehler: Das ist für der Chef. Richtig: Das ist für den Chef.'
+  hook_de: 'für, ohne: immer den, die, das.'
+- cefr_min: A2
+  rule_de: 'Diese Präpositionen haben immer den Akkusativ: durch, für, gegen, ohne, um, dazu „bis“. Merkhilfe: FUDGEBO (für, um, durch, gegen, entlang, bis, ohne). Bei „bis“ steht das Nomen oft ohne Artikel (bis Montag). Bei einem Ort sagt man „bis zum“ mit Dativ. Kurzformen: fürs (für das), durchs (durch das), ums (um das).'
+  table:
+    headers:
+    - Präposition
+    - Beispiel
+    rows:
+    - - durch
+      - Wir gehen **durch den Park**.
+    - - für
+      - Das Geschenk ist **für den Chef**.
+    - - gegen
+      - Ich bin **gegen den Plan**.
+    - - ohne
+      - Wir starten **ohne den Chef**.
+    - - um
+      - Wir sitzen **um den Tisch**.
+    - - bis
+      - Das Angebot gilt **bis nächsten Freitag**.
+  mistake_de: 'Fehler: Wir gehen durch dem Park. Richtig: Wir gehen durch den Park.'
+  hook_de: 'FUDGEBO: für, um, durch, gegen, entlang, bis, ohne.'
+- cefr_min: B1
+  rule_de: 'Auch „entlang“ verlangt den Akkusativ, wenn es nach dem Nomen steht: den Fluss entlang. Vor dem Nomen (formell) steht der Genitiv: entlang des Flusses. Bei „gegen“ und „um“ gibt es auch Zeitangaben: gegen Abend (ohne Artikel), um die Mittagszeit.'
+  examples:
+  - de: Wir gehen **den Fluss** entlang.
+  - de: Sie fährt **die Hauptstraße** entlang.
+  - de: Das Team arbeitet **ohne einen Plan**.
+  mistake_de: 'Fehler: Wir fahren der Straße entlang. Richtig: Wir fahren die Straße entlang.'
+  hook_de: 'entlang: nach dem Nomen Akkusativ (den Weg entlang).'
+- cefr_min: B2
+  rule_de: 'Diese Präpositionen haben auch feste Verbindungen mit Verben, zum Beispiel „sich kümmern um“, „sich entscheiden für“, „sich bewerben um“. Auch dort steht der Akkusativ. Die Präpositionen durch, für, gegen, ohne und um sind keine Wechselpräpositionen: Es gibt keine Wahl zwischen Akkusativ und Dativ.'
+  examples:
+  - de: Wir entscheiden uns **für das Angebot**.
+  - de: Der Betriebsrat stimmt **gegen den Vorschlag**.
+  mistake_de: 'Fehler: Wir entscheiden uns für dem Angebot. Richtig: Wir entscheiden uns für das Angebot.'
+  hook_de: 'Hier gibt es keine Wahl: nur Akkusativ.'
+error_patterns:
+- id: dat_for_akk_art
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Dativ statt Akkusativ
+- id: nom_for_akk_art
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Akkusativ
+- id: gen_for_akk_art
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: gen
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Genitiv statt Akkusativ
+- id: dat_for_akk_pron
+  when:
+    expected:
+      word_class: pron
+      case: akk
+    given:
+      word_class: pron
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Dativ statt Akkusativ
+- id: nom_for_akk_pron
+  when:
+    expected:
+      word_class: pron
+      case: akk
+    given:
+      word_class: pron
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Akkusativ
+- id: gen_for_akk_pron
+  when:
+    expected:
+      word_class: pron
+      case: akk
+    given:
+      word_class: pron
+      case: gen
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Genitiv statt Akkusativ
+kind: government
+lex:
+  case: akk
+  preps:
+  - durch
+  - für
+  - gegen
+  - ohne
+  - um
+  - bis
+  - entlang
+see_also:
+- GOV.PREP.WECHSEL
+- GOV.VERB.AKK

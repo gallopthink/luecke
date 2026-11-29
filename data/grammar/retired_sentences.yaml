@@ -1,0 +1,10 @@
+# Sentences taken out of circulation on purpose (applied by Content::SeedLoader whenever the full seed bank is loaded, so by bin/dev and
+# grammar:seed). source_ref is the exercise's source_ref; reason is for the next person.
+version: 1
+retired:
+  - source_ref: "tatoeba:2723123:0"
+    reason: "bezüglich + 'dieses Punktes' (one of three near-identical Punkt sentences; too easy and too repetitive)"
+  - source_ref: "tatoeba:2723130:0"
+    reason: "bezüglich + 'dieses Punktes' (Ich gebe zu, dass Sie bezüglich ___ recht haben)"
+  - source_ref: "tatoeba:2723151:0"
+    reason: "bezüglich + 'dieses Punktes' (Bezüglich ___ stimmen wir überein)"

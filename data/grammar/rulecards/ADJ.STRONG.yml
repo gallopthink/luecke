@@ -1,0 +1,109 @@
+version: 1
+id: ADJ.STRONG
+covers:
+- ADJ.*.STRONG
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Adjektivendungen ohne Artikel
+variants:
+- cefr_min: A1
+  rule_de: 'Manchmal steht kein Artikel vor dem Adjektiv. Dann zeigt das Adjektiv selbst die Endung. Beispiele: guter Kaffee, gute Milch, gutes Brot.'
+  table:
+    headers:
+    - ''
+    - Nominativ
+    rows:
+    - - maskulin
+      - frischer Kaffee
+    - - feminin
+      - frische Milch
+    - - neutral
+      - frisches Brot
+    - - Plural
+      - frische Brötchen
+  examples:
+  - de: Ich esse **frisches** Obst.
+  - de: Wir trinken **heißen** Tee.
+  mistake_de: 'Fehler: Ich trinke kalt Wasser. Richtig: Ich trinke kaltes Wasser.'
+  hook_de: Kein Artikel? Dann hat das Adjektiv die Endung.
+- cefr_min: B1
+  rule_de: 'Ohne Artikel trägt das Adjektiv die Endung des Artikels: -er, -e, -es, -em, -er, -en. Nur im Genitiv Singular (maskulin, neutral) steht -en, denn das Nomen hat schon -s.'
+  table:
+    headers:
+    - ''
+    - maskulin
+    - feminin
+    - neutral
+    - Plural
+    rows:
+    - - Nominativ
+      - guter Kaffee
+      - gute Milch
+      - gutes Brot
+      - gute Brötchen
+    - - Akkusativ
+      - guten Kaffee
+      - gute Milch
+      - gutes Brot
+      - gute Brötchen
+    - - Dativ
+      - gutem Kaffee
+      - guter Milch
+      - gutem Brot
+      - guten Brötchen
+    - - Genitiv
+      - guten Kaffees
+      - guter Milch
+      - guten Brotes
+      - guter Brötchen
+  examples:
+  - de: Bei **starkem** Fieber bleibe ich zu Hause.
+  - de: Wir suchen **motivierte** Mitarbeiter.
+  - de: Trotz **großer** Unterstützung verliert die Partei.
+  mistake_de: 'Fehler: mit warm Milch. Richtig: mit warmer Milch.'
+  hook_de: 'Ohne Artikel wie der Artikel: -er, -e, -es, -em, -en.'
+- cefr_min: B2
+  rule_de: 'Auch nach Wörtern ohne Endung steht die starke Endung: nach Zahlen und Mengen (zwei, drei, viele, wenige, einige, mehrere, etwas, genug) und nach Mengenangaben (ein Glas kaltes Wasser, eine Tasse heißer Tee). Nach „alle“ und „beide“ gilt die schwache Endung: alle neuen Kunden.'
+  examples:
+  - de: Wir haben **viele neue** Kunden.
+  - de: Es gibt **mehrere große** Projekte.
+  - de: Im Meeting waren **einige junge** Kolleginnen.
+  mistake_de: 'Fehler: viele neuen Kunden. Richtig: viele neue Kunden.'
+  hook_de: 'viele, einige, mehrere, wenige: starke Endung. alle, beide: schwache Endung.'
+error_patterns:
+- id: weak_for_strong
+  when:
+    expected:
+      word_class: adj
+      decl: strong
+    given:
+      word_class: adj
+      decl: weak
+  note_de: 'Hier steht kein Artikel. Dann zeigt das Adjektiv den Kasus: „{expected}“ ({case_expected_de}, {gn_de}).'
+  cause_de: Schwache statt starke Endung
+- id: bare_adj_strong
+  when:
+    expected:
+      word_class: adj
+      decl: strong
+    given:
+      word_class: adj
+      typed: bare_adjective
+  note_de: 'Das Adjektiv braucht eine Endung. Richtig: „{expected}“ ({case_expected_de}, {gn_de}).'
+  cause_de: Endung fehlt
+- id: wrong_strong_ending
+  when:
+    expected:
+      word_class: adj
+      decl: strong
+    given:
+      word_class: adj
+      decl: strong
+  note_de: 'Das Adjektiv ohne Artikel hat die Endung wie der Artikel. Hier: {case_expected_de}, {gn_de}. Richtig: „{expected}“.'
+  cause_de: Falsche starke Endung
+see_also:
+- GOV.ERKENNEN
+- GOV.VERB.AKK
+- GOV.VERB.DAT
+- GOV.PREP.WECHSEL

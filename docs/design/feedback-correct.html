@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rückmeldung: richtig - Lücke Wireframe</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="wf-bar"><a href="index.html">&larr; Übersicht</a><span class="sp"></span><span>Wireframe, 360 px zuerst</span><button type="button" data-toggle-theme>Hell / Dunkel</button></div>
+<div class="wf-head"><h1>Rückmeldung: richtig</h1><p>Kurz und ruhig. Keine Regelkarte erzwungen, nur ein optionaler Link. Antwort ersetzt das Formular im selben Turbo Frame.</p></div>
+<div class="frames">
+<section class="frame"><h2>1. Richtig</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 3 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="3"><span style="width:30%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p>
+<p class="sentence">Ich gebe <span class="gap gap--filled gap--ok">dem kleinen Mann</span> ein Buch.</p><div id="feedback" role="status" aria-live="polite"><div class="panel panel--ok">
+<p class="panel__title"><span class="ico" aria-hidden="true">&#10003;</span> Richtig!</p>
+<p>+2 Punkte</p></div>
+<form action="exercise.html" method="get" class="weiter"><button class="btn btn--primary btn--block btn--lg" type="submit" data-autofocus>Weiter</button></form>
+<p class="center"><a class="link-btn" href="rulecard.html">Regel ansehen</a></p></div><div class="report-link"><a class="link-btn" href="report.html">Fehler melden</a></div></main></div></div><p class="annot"><b>Fokus nach dem Senden: auf „Weiter“</b> (Turbo-Stream ersetzt Formular + füllt <code>#feedback</code>; <code>autofocus</code> auf Weiter). „Weiter“ ist ein <code>button_to</code> (POST <code>/runden/:id/weiter</code> bindet den nächsten Satz, kein GET mit Nebenwirkung); Enter auf dem fokussierten Button = nächster Satz (AC-7). Die Live-Region meldet „Richtig! +2 Punkte“, ohne den Fokus zu bewegen (AC-66). Stimulus ignoriert <code>keydown</code> mit <code>repeat</code> auf Weiter für 400 ms, damit gehaltenes Enter nicht einen Satz überspringt. Keine Regelkarte erzwungen (AC-33).</p></section>
+<section class="frame"><h2>2. Richtig mit Tippfehler-Hinweis (AC-4)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 4 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="4"><span style="width:40%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p><p class="sentence">Ich besuche <span class="gap gap--filled gap--ok">meine Freundin</span>.</p><div id="feedback" role="status" aria-live="polite"><div class="panel panel--ok">
+<p class="panel__title"><span class="ico" aria-hidden="true">&#10003;</span> Richtig!</p>
+<p>Achte auf die Schreibung: <b>meine Freundin</b></p><p>+1 Punkt</p></div>
+<form action="exercise.html" method="get" class="weiter"><button class="btn btn--primary btn--block btn--lg" type="submit" data-autofocus>Weiter</button></form></div><div class="report-link"><a class="link-btn" href="report.html">Fehler melden</a></div></main></div></div><p class="annot">Du schreibst „meine Freundinn“: wird akzeptiert, der Hinweis zeigt die richtige Schreibung. Nie bei falscher Endung oder bei einem echten deutschen Wort (AC-3, AC-63, AC-64).</p></section>
+<section class="frame"><h2>3. Richtig, andere Form möglich (AC-6)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 5 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="5"><span style="width:50%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p><p class="sentence">Wir geben <span class="gap gap--filled gap--ok">dem Hund</span> Wasser.</p><div id="feedback" role="status" aria-live="polite"><div class="panel panel--ok">
+<p class="panel__title"><span class="ico" aria-hidden="true">&#10003;</span> Richtig!</p>
+<p>Auch richtig: <b>dem Hunde</b></p><p>+2 Punkte</p></div>
+<form action="exercise.html" method="get" class="weiter"><button class="btn btn--primary btn--block btn--lg" type="submit" data-autofocus>Weiter</button></form></div><div class="report-link"><a class="link-btn" href="report.html">Fehler melden</a></div></main></div></div><p class="annot">Wenn mehrere Formen gelten, zeigt die Bestätigung die übrigen in einer Zeile. Keine Strafe, kein Extra-Klick.</p></section>
+<section class="frame"><h2>4. Richtig, letzter Satz (10 von 10)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 10 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="10"><span style="width:100%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p>
+<p class="sentence">Ich gebe <span class="gap gap--filled gap--ok">dem kleinen Mann</span> ein Buch.</p><div id="feedback" role="status" aria-live="polite"><div class="panel panel--ok">
+<p class="panel__title"><span class="ico" aria-hidden="true">&#10003;</span> Richtig!</p>
+<p>+2 Punkte</p></div>
+<form action="recap.html" method="get" class="weiter"><button class="btn btn--primary btn--block btn--lg" type="submit" data-autofocus>Weiter</button></form>
+<p class="center"><a class="link-btn" href="rulecard.html">Regel ansehen</a></p></div></main></div></div><p class="annot">Nach Satz 10 führt „Weiter“ zur Auswertung (AC-35). Beschriftung bleibt „Weiter“, damit Tastatur-Muster gleich bleibt.</p></section>
+<section class="frame"><h2>5. Richtig mit „ss“ statt „ß“ (zählt voll)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 6 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="6"><span style="width:60%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p><p class="sentence">Wir wohnen in der <span class="gap gap--filled gap--ok">Strasse</span> hier.</p><div id="feedback" role="status" aria-live="polite"><div class="panel panel--ok">
+<p class="panel__title"><span class="ico" aria-hidden="true">&#10003;</span> Richtig!</p>
+<p>Mit ß: <b>Straße</b></p>
+<p class="small" style="margin:0">Punkte: <b>+1 Punkt</b>. Mit ß gibt es +1 Bonus.</p></div>
+<form action="exercise.html" method="get" class="weiter"><button class="btn btn--primary btn--block btn--lg" type="submit" data-autofocus>Weiter</button></form></div><div class="report-link"><a class="link-btn" href="report.html">Fehler melden</a></div></main></div></div><p class="annot"><b>Owner-Entscheidung (rev. nach Critic):</b> „ss“ für „ß“ ist <u>voll richtig</u>, zählt für die Stärken wie „ß“ und gibt die normalen Punkte (base). Die Rückmeldung zeigt nur die ß-Schreibung und erwähnt ruhig den Bonus. Grünes „Richtig!“, kein Fehler-Symbol, kein Rot, kein Abzug. Der Umlaut-Tipp unter dem Feld bleibt. Live-Region: „Richtig! Mit ß: Straße. +1 Punkt.“ Fokus auf Weiter. Zahlen kommen aus <code>points_breakdown</code> {base, bonus, awarded, reason}, nicht aus dem Client.</p></section>
+<section class="frame"><h2>6. Richtig mit „ß“ (+1 Bonus)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 7 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="7"><span style="width:70%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p><p class="sentence">Wir wohnen in der <span class="gap gap--filled gap--ok">Straße</span> hier.</p><div id="feedback" role="status" aria-live="polite"><div class="panel panel--ok">
+<p class="panel__title"><span class="ico" aria-hidden="true">&#10003;</span> Richtig!</p>
+<p>ß richtig geschrieben: <b>+1 Bonus</b></p>
+<p class="small" style="margin:0">Punkte: 1 für die Antwort + 1 Bonus = <b>+2 Punkte</b>.</p></div>
+<form action="exercise.html" method="get" class="weiter"><button class="btn btn--primary btn--block btn--lg" type="submit" data-autofocus>Weiter</button></form></div><div class="report-link"><a class="link-btn" href="report.html">Fehler melden</a></div></main></div></div><p class="annot">Wer das „ß“ tippt, bekommt base + 1 (AC-75). Der Bonus steht als eigene Zeile in der Rechnung. Bei „ae/oe/ue“ gibt es weder Bonus noch Abzug. Hat die erwartete Antwort kein „ß“, gibt es keine Bonus-Zeile.</p></section>
+</div>
+<script>
+/* wireframe-only theme switch (the real app follows the OS and settings) */
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('wf-theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toggle-theme]');if(!b)return;
+var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wf-theme',n);}catch(e){}});})();
+</script>
+
+</body>
+</html>

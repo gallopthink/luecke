@@ -1,0 +1,158 @@
+/* Lücke design tokens. Calm, large type, WCAG AA (contrast verified, see docs/03-ux.md §9).
+   Light is default; dark follows the OS unless the user forces a theme via <html data-theme="light|dark">. */
+
+:root {
+  color-scheme: light dark;
+
+  /* ---- Colour: surfaces and text ---- */
+  --c-bg: #FBFAF7;
+  --c-surface: #FFFFFF;
+  --c-surface-2: #F1EEE7;
+  --c-text: #1B1F23;
+  --c-text-muted: #4A5260;
+  --c-border: #D3CEC3;          /* decorative dividers only */
+  --c-border-strong: #6A7280;   /* controls: >= 3:1 on bg and surface */
+
+  /* ---- Colour: brand / actions ---- */
+  --c-primary: #1C4EA6;
+  --c-primary-hover: #153E85;
+  --c-on-primary: #FFFFFF;
+  --c-primary-soft: #E6EEFB;
+  --c-on-primary-soft: #143B7E;
+  --c-focus: #0B57D0;
+
+  /* ---- Colour: feedback (never colour alone: always icon + text) ---- */
+  --c-success-bg: #E2F3E7;
+  --c-success-text: #0A5628;
+  --c-success-border: #2E7D4B;
+  --c-error-bg: #FCE9E6;
+  --c-error-text: #8C1A10;
+  --c-error-border: #B3261E;
+  --c-warn-bg: #FFF1D6;
+  --c-warn-text: #6B4300;
+  --c-warn-border: #A35F00;
+
+  /* ---- Colour: mastery scale (orange - grey - blue = colour-blind-safe; also segments + words) ---- */
+  --c-m-weak: #B54708;
+  --c-m-mid: #6A7280;
+  --c-m-good: #2F6FDE;
+  --c-m-strong: #123C8C;
+
+  /* ---- Typography ---- */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fs-sm: 0.9375rem;     /* 15px, smallest allowed */
+  --fs-base: 1.125rem;    /* 18px body */
+  --fs-md: 1.25rem;       /* 20px */
+  --fs-lg: 1.5rem;        /* 24px */
+  --fs-xl: 1.875rem;      /* 30px */
+  --fs-sentence: clamp(1.625rem, 6.2vw, 2.25rem);  /* exercise sentence 26 to 36px */
+  --lh-tight: 1.25;
+  --lh-base: 1.5;
+  --lh-sentence: 1.6;
+  --fw-regular: 400;
+  --fw-medium: 600;
+  --fw-bold: 700;
+
+  /* ---- Spacing (4px base) ---- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --gutter: 1rem;          /* 16px side gutter at 360px */
+  --content-max: 40rem;    /* readable column on wide screens */
+
+  /* ---- Sizing ---- */
+  --tap: 3rem;             /* 48px minimum target (AC-8 needs >= 44px) */
+  --tap-lg: 3.5rem;        /* primary buttons */
+  --focus-ring: 3px;
+
+  /* ---- Radius / shadow / motion ---- */
+  --r-sm: 0.5rem;
+  --r-md: 0.875rem;
+  --r-lg: 1.25rem;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgb(20 25 30 / 0.08), 0 1px 3px rgb(20 25 30 / 0.06);
+  --shadow-2: 0 4px 16px rgb(20 25 30 / 0.12);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --c-bg: #14171A;
+    --c-surface: #1D2126;
+    --c-surface-2: #262B31;
+    --c-text: #ECEFF1;
+    --c-text-muted: #B4BCC6;
+    --c-border: #343A42;
+    --c-border-strong: #8B95A1;
+
+    --c-primary: #8CB4FF;
+    --c-primary-hover: #A9C6FF;
+    --c-on-primary: #0A1A38;
+    --c-primary-soft: #1E2B45;
+    --c-on-primary-soft: #CFE0FF;
+    --c-focus: #9CC2FF;
+
+    --c-success-bg: #14301F;
+    --c-success-text: #A9E5BE;
+    --c-success-border: #4CAF7A;
+    --c-error-bg: #3A1B18;
+    --c-error-text: #FFB9B1;
+    --c-error-border: #F2766B;
+    --c-warn-bg: #3A2A0B;
+    --c-warn-text: #FFD58A;
+    --c-warn-border: #E0A030;
+
+    --c-m-weak: #F59E5B;
+    --c-m-mid: #A0A9B5;
+    --c-m-good: #6FA0F5;
+    --c-m-strong: #B8D2FF;
+
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-2: 0 4px 16px rgb(0 0 0 / 0.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  --c-bg: #14171A;
+  --c-surface: #1D2126;
+  --c-surface-2: #262B31;
+  --c-text: #ECEFF1;
+  --c-text-muted: #B4BCC6;
+  --c-border: #343A42;
+  --c-border-strong: #8B95A1;
+
+  --c-primary: #8CB4FF;
+  --c-primary-hover: #A9C6FF;
+  --c-on-primary: #0A1A38;
+  --c-primary-soft: #1E2B45;
+  --c-on-primary-soft: #CFE0FF;
+  --c-focus: #9CC2FF;
+
+  --c-success-bg: #14301F;
+  --c-success-text: #A9E5BE;
+  --c-success-border: #4CAF7A;
+  --c-error-bg: #3A1B18;
+  --c-error-text: #FFB9B1;
+  --c-error-border: #F2766B;
+  --c-warn-bg: #3A2A0B;
+  --c-warn-text: #FFD58A;
+  --c-warn-border: #E0A030;
+
+  --c-m-weak: #F59E5B;
+  --c-m-mid: #A0A9B5;
+  --c-m-good: #6FA0F5;
+  --c-m-strong: #B8D2FF;
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 4px 16px rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; }
+}

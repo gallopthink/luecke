@@ -1,0 +1,67 @@
+version: 1
+id: NOUN.NDECL
+covers:
+- NOUN.NDECL.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Die n-Deklination
+variants:
+- cefr_min: A1
+  rule_de: 'Wenige maskuline Nomen haben ein -n oder -en. Das ist so in allen Fällen, nur nicht im Nominativ. Beispiel: der Kunde, den Kunden, dem Kunden. Das sind oft Personen.'
+  table:
+    headers:
+    - Nominativ
+    - Akkusativ
+    - Dativ
+    - Genitiv
+    rows:
+    - - der Kunde
+      - den Kunden
+      - dem Kunden
+      - des Kunden
+    - - der Student
+      - den Studenten
+      - dem Studenten
+      - des Studenten
+    - - der Herr
+      - den Herrn
+      - dem Herrn
+      - des Herrn
+    - - der Mensch
+      - den Menschen
+      - dem Menschen
+      - des Menschen
+  mistake_de: 'Fehler: Ich kenne den Kunde. Richtig: Ich kenne den Kunden.'
+  hook_de: 'Nur der Nominativ ohne -n: der Kunde, den Kunden.'
+- cefr_min: B1
+  rule_de: 'Zur n-Deklination gehören maskuline Nomen auf -e (der Kunde, der Kollege, der Experte), Personen auf -ant, -ent, -ist und -oge (der Praktikant, der Student, der Journalist, der Psychologe) und einige andere (der Mensch, der Herr, der Nachbar). Ausnahmen im Genitiv: der Name → des Namens. Der Plural endet ebenfalls auf -n oder -en.'
+  examples:
+  - de: Wir besuchen morgen **den Kunden** in Köln.
+  - de: Ich schicke **dem Kollegen** das Angebot.
+  - de: Die Aufgabe **des Praktikanten** ist einfach.
+  mistake_de: 'Fehler: Wir helfen dem Praktikant. Richtig: Wir helfen dem Praktikanten.'
+  hook_de: 'Maskulin + Person (oft auf -e, -ent, -ant, -ist): -n/-en.'
+- cefr_min: B2
+  rule_de: 'Nicht alle männlichen Personen gehören dazu: der Chef, der Direktor, der Arzt und der Lehrer haben keine n-Deklination. Im Alltag hört man oft die Formen ohne -n. In geschriebenen und formalen Texten gilt die n-Deklination.'
+  examples:
+  - de: Ich rufe **den Chef** an.
+  - de: Wir fragen **den Arzt**.
+  mistake_de: 'Fehler: Ich rufe den Chefen an. Richtig: Ich rufe den Chef an (keine n-Deklination).'
+  hook_de: 'Chef, Arzt, Lehrer: keine n-Deklination.'
+error_patterns:
+- id: ndecl_unchanged
+  when:
+    expected:
+      word_class: noun
+      phenomenon: n_declension
+    given:
+      word_class: noun
+      typed: ndecl_unchanged
+  note_de: 'Dieses Nomen hat -n oder -en. Das ist so in allen Fällen, nur nicht im Nominativ: „{expected}“.'
+  cause_de: n-Deklination vergessen
+see_also:
+- GOV.ERKENNEN
+- GOV.VERB.AKK
+- GOV.VERB.DAT
+- GOV.PREP.WECHSEL

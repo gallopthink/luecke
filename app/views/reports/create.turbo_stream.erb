@@ -1,0 +1,11 @@
+<%# Closes the sheet and shows the confirmation. For an unanswered item the exercise frame is swapped for the replacement
+    sentence (same rule-context), so the learner simply continues (AC-60). %>
+<%= turbo_stream.update "modal", "" %>
+<% if @exercise_screen %>
+  <%= turbo_stream.update "exercise" do %>
+    <%= render "rounds/exercise_body", screen: @exercise_screen %>
+  <% end %>
+<% end %>
+<%= turbo_stream.update "feedback" do %>
+  <%= render "reports/result", screen: @screen %>
+<% end %>

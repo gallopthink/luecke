@@ -1,0 +1,40 @@
+<% s = @screen %>
+<% case s.state %>
+<% when :expired %>
+  <% page_title t("ui.exercise.expired_title") %>
+  <% chrome(topbar: :brand, tab: :practice) %>
+  <%= render "shared/state", icon: :clock, title: t("ui.exercise.expired_title"), body: t("ui.exercise.expired_body"),
+             action: t("ui.exercise.expired_recap"), path: s.recap_path || root_path, secondary_action: nil %>
+  <p class="center"><%= button_to t("ui.exercise.expired_new"), rounds_path, class: "btn btn--block" %></p>
+<% when :no_sentence %>
+  <% page_title t("ui.exercise.no_sentence_title") %>
+  <% chrome(topbar: :session, progress: { position: s.position, of: s.of }, tabs: false, footer: false) %>
+  <%= render "shared/state", icon: :wait, title: t("ui.exercise.no_sentence_title"), body: t("ui.exercise.no_sentence_body"),
+             action: t("ui.exercise.try_again"), path: round_exercise_path(s.round_id) %>
+<% else %>
+  <% page_title t("ui.exercise.title", position: s.position, of: s.of) %>
+  <% chrome(topbar: :session, progress: { position: s.position, of: s.of }, tabs: false, footer: false) %>
+
+  <div data-controller="answer-form"
+       data-answer-form-empty-value="<%= t("ui.exercise.empty") %>"
+       data-answer-form-busy-value="<%= t("ui.exercise.checking") %>"
+       data-answer-form-checking-value="<%= t("ui.exercise.checking_sr") %>">
+    <%= turbo_frame_tag "exercise", class: "exercise-frame" do %>
+      <%= render "rounds/exercise_body", screen: s %>
+    <% end %>
+
+    <div id="feedback" role="status" aria-live="polite">
+      <% if s.answered? %>
+        <%= render "answers/feedback", screen: s %>
+      <% else %>
+        <span class="vh" data-answer-form-target="status"></span>
+      <% end %>
+    </div>
+    <div id="next-loading" hidden>
+      <div class="skeleton sk-sentence"></div><div class="skeleton sk-sentence-2"></div>
+      <p class="muted center" role="status"><%= t("ui.exercise.next_loading") %></p>
+    </div>
+  </div>
+
+  <%= turbo_frame_tag "modal" %>
+<% end %>

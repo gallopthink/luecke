@@ -1,0 +1,16 @@
+<% now = 2.days.ago.iso8601 %>
+<% { "gi_1" => ["guest_done", "guest_progress", "akk_1", "art_akk_m_def", 1], "gi_2" => ["guest_done", "guest_progress", "dat_1", "art_dat_m_def", 2], "gi_3" => ["guest_done", "guest_progress", "dat_2", "art_dat_m_def", 3],
+     "mi_1" => ["mara_done", "mara", "dat_1", "art_dat_m_def", 1], "mi_2" => ["mara_done", "mara", "dat_2", "art_dat_m_def", 2], "mi_3" => ["mara_done", "mara", "akk_1", "art_akk_m_def", 3], "mi_4" => ["mara_done", "mara", "dat_1", "art_dat_m_def", 4] }.each do |label, (session, user, ex, rc, pos)| %>
+<%= label %>:
+  public_id: itm_<%= label.upcase.ljust(16, "0") %>
+  learning_session: <%= session %>
+  user: <%= user %>
+  exercise: <%= ex %>
+  rule_context: <%= rc %>
+  position: <%= pos %>
+  slot_kind: drill
+  chip_order: ["Mann", "der", "klein"]
+  status: answered
+  served_at: <%= now %>
+  answered_at: <%= now %>
+<% end %>

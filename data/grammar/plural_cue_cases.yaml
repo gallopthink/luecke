@@ -1,0 +1,19 @@
+# Gemeinsame Testdaten fuer Grammar::PluralCue (Ruby) und script/grammar/pluralcue.py: explicit = Hinweis-Wort ausserhalb der Luecke, das das Luecken-Nomen mengt.
+version: 1
+cases:
+  - {sentence: "Heute antworten wir ___ per E-Mail, denn sie haben viel Erfahrung.", cue: null, note: "Verbkongruenz und Nebensatz sind kein Hinweis"}
+  - {sentence: "Die ___ sind heute alle im Büro.", cue: null, note: "alle steht vor einem anderen Nomen (Büro)"}
+  - {sentence: "Wir haben zwei ___ eingeladen.", cue: zwei}
+  - {sentence: "Wir danken mehreren ___ für die Hilfe.", cue: mehreren}
+  - {sentence: "In unserer Firma gibt es mehrere ___.", cue: mehrere}
+  - {sentence: "Wie viele ___ arbeiten hier?", cue: viele}
+  - {sentence: "Wir kennen ___ alle.", cue: alle}
+  - {sentence: "Wir haben zwei Termine mit ___ vereinbart.", cue: null, note: "zwei gehoert zu Termine, nicht zur Luecke"}
+  - {sentence: "Seit zwei Jahren helfen wir ___ bei der Arbeit.", cue: null, note: "Zeitangabe"}
+  - {sentence: "Beide ___ kommen später.", cue: beide}
+  - {sentence: "Ich treffe viele von ___ nur selten.", cue: viele}
+  - {sentence: "Die Besprechung dauert zwei Stunden, ___ sind pünktlich.", cue: null, note: "zwei steht in einem anderen Teilsatz"}
+  - {sentence: "Wir laden die ___ ein, die schon lange hier arbeiten.", cue: null}
+  - {sentence: "Am Samstag kochen ___ für alle.", cue: null, note: "alle ist hier das Objekt von für"}
+  - {sentence: "Die ___ sind alle da.", cue: alle, note: "schwebendes alle direkt hinter dem Verb"}
+  - {sentence: "Wir danken ___ für die Hilfe von allen.", cue: null}

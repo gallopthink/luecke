@@ -1,0 +1,332 @@
+version: 1
+id: VERB.WERDEN
+covers:
+- VERB.WERDEN.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: 'werden: wird, wurde, würde, geworden, worden'
+variants:
+- cefr_min: A1
+  rule_de: 'Mit „werden“ sagt man: etwas ändert sich. Ich werde müde. Er wird groß. Die Formen: ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden.'
+  table:
+    headers:
+    - ''
+    - werden
+    rows:
+    - - ich
+      - werde
+    - - du
+      - wirst
+    - - er / sie / es
+      - wird
+    - - wir
+      - werden
+    - - ihr
+      - werdet
+    - - sie / Sie
+      - werden
+  examples:
+  - de: Ich **werde** müde.
+  - de: Es **wird** kalt.
+  mistake_de: 'Fehler: Er werdet müde. Richtig: Er wird müde.'
+  hook_de: ich werde, du wirst, er wird.
+- cefr_min: A2
+  rule_de: 'Gegenwart: ich werde, er wird. Vergangenheit (Präteritum): ich wurde, wir wurden. Für das Perfekt mit „sein“ braucht man „geworden“: Er ist müde geworden. Nach „werden“ steht der Nominativ.'
+  table:
+    headers:
+    - ''
+    - Präsens
+    - Präteritum
+    - Perfekt
+    rows:
+    - - ich
+      - werde
+      - wurde
+      - bin … geworden
+    - - du
+      - wirst
+      - wurdest
+      - bist … geworden
+    - - er / sie / es
+      - wird
+      - wurde
+      - ist … geworden
+    - - wir / sie / Sie
+      - werden
+      - wurden
+      - sind … geworden
+    - - ihr
+      - werdet
+      - wurdet
+      - seid … geworden
+  examples:
+  - de: Gestern **wurde** es plötzlich kalt.
+  - de: Mein Sohn ist groß **geworden**.
+  - de: Morgen **werde** ich dreißig.
+  mistake_de: 'Fehler: Gestern wird es kalt. Richtig: Gestern wurde es kalt.'
+  hook_de: 'gestern, damals, letztes Jahr: wurde, wurden. Perfekt: ist … geworden.'
+- cefr_min: B1
+  rule_de: 'Konjunktiv II: ich würde, du würdest, wir würden. Man sagt damit einen Wunsch, eine Bitte oder eine Möglichkeit, meistens nach „wenn … hätte/wäre“ oder „an deiner Stelle“. Im Passiv steht im Perfekt „worden“ (nicht „geworden“): Das Haus ist gebaut worden. „Geworden“ ist das Vollverb: Er ist Arzt geworden.'
+  table:
+    headers:
+    - ''
+    - Form
+    - Wann?
+    - Beispiel
+    rows:
+    - - Präteritum
+      - wurde, wurden
+      - Vergangenheit
+      - Gestern wurde es kalt.
+    - - Konjunktiv II
+      - würde, würden
+      - Wunsch, Möglichkeit
+      - Ich würde gern reisen.
+    - - Perfekt (Vollverb)
+      - geworden
+      - ist … geworden
+      - Es ist kalt geworden.
+    - - Perfekt (Passiv)
+      - worden
+      - Partizip II + worden
+      - Es ist gebaut worden.
+  examples:
+  - de: Wenn ich Zeit hätte, **würde** ich Sport machen.
+  - de: Der Vertrag ist gestern unterschrieben **worden**.
+  - de: Sie ist Chefin **geworden**.
+  mistake_de: 'Fehler: Das Haus ist gebaut geworden. Richtig: Das Haus ist gebaut worden.'
+  hook_de: würde = Möglichkeit, wurde = Vergangenheit; mit Partizip II (gebaut) steht worden, ohne Partizip II steht geworden.
+error_patterns:
+- id: person_for_praes
+  when:
+    expected:
+      word_class: verb
+      verb_form: praes
+    given:
+      word_class: verb
+      verb_form: praes
+  note_de: „{given}“ ist eine richtige Form von „werden“, passt aber nicht zum Subjekt. Hier braucht man „{expected}“.
+  cause_de: Falsche Person
+- id: praet_for_praes
+  when:
+    expected:
+      word_class: verb
+      verb_form: praes
+    given:
+      word_class: verb
+      verb_form: praet
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: Präteritum statt Präsens
+- id: konj2_for_praes
+  when:
+    expected:
+      word_class: verb
+      verb_form: praes
+    given:
+      word_class: verb
+      verb_form: konj2
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: Konjunktiv II statt Präsens
+- id: part_voll_for_praes
+  when:
+    expected:
+      word_class: verb
+      verb_form: praes
+    given:
+      word_class: verb
+      verb_form: part_voll
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: das Partizip von „werden“ als Vollverb statt Präsens
+- id: part_passiv_for_praes
+  when:
+    expected:
+      word_class: verb
+      verb_form: praes
+    given:
+      word_class: verb
+      verb_form: part_passiv
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: das Partizip im Passiv statt Präsens
+- id: praes_for_praet
+  when:
+    expected:
+      word_class: verb
+      verb_form: praet
+    given:
+      word_class: verb
+      verb_form: praes
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: Präsens statt Präteritum
+- id: person_for_praet
+  when:
+    expected:
+      word_class: verb
+      verb_form: praet
+    given:
+      word_class: verb
+      verb_form: praet
+  note_de: „{given}“ ist eine richtige Form von „werden“, passt aber nicht zum Subjekt. Hier braucht man „{expected}“.
+  cause_de: Falsche Person
+- id: konj2_for_praet
+  when:
+    expected:
+      word_class: verb
+      verb_form: praet
+    given:
+      word_class: verb
+      verb_form: konj2
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: Konjunktiv II statt Präteritum
+- id: part_voll_for_praet
+  when:
+    expected:
+      word_class: verb
+      verb_form: praet
+    given:
+      word_class: verb
+      verb_form: part_voll
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: das Partizip von „werden“ als Vollverb statt Präteritum
+- id: part_passiv_for_praet
+  when:
+    expected:
+      word_class: verb
+      verb_form: praet
+    given:
+      word_class: verb
+      verb_form: part_passiv
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: das Partizip im Passiv statt Präteritum
+- id: praes_for_konj2
+  when:
+    expected:
+      word_class: verb
+      verb_form: konj2
+    given:
+      word_class: verb
+      verb_form: praes
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: Präsens statt Konjunktiv II
+- id: praet_for_konj2
+  when:
+    expected:
+      word_class: verb
+      verb_form: konj2
+    given:
+      word_class: verb
+      verb_form: praet
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: Präteritum statt Konjunktiv II
+- id: person_for_konj2
+  when:
+    expected:
+      word_class: verb
+      verb_form: konj2
+    given:
+      word_class: verb
+      verb_form: konj2
+  note_de: „{given}“ ist eine richtige Form von „werden“, passt aber nicht zum Subjekt. Hier braucht man „{expected}“.
+  cause_de: Falsche Person
+- id: part_voll_for_konj2
+  when:
+    expected:
+      word_class: verb
+      verb_form: konj2
+    given:
+      word_class: verb
+      verb_form: part_voll
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: das Partizip von „werden“ als Vollverb statt Konjunktiv II
+- id: part_passiv_for_konj2
+  when:
+    expected:
+      word_class: verb
+      verb_form: konj2
+    given:
+      word_class: verb
+      verb_form: part_passiv
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: das Partizip im Passiv statt Konjunktiv II
+- id: praes_for_part_voll
+  when:
+    expected:
+      word_class: verb
+      verb_form: part_voll
+    given:
+      word_class: verb
+      verb_form: praes
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: Präsens statt das Partizip von „werden“ als Vollverb
+- id: praet_for_part_voll
+  when:
+    expected:
+      word_class: verb
+      verb_form: part_voll
+    given:
+      word_class: verb
+      verb_form: praet
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: Präteritum statt das Partizip von „werden“ als Vollverb
+- id: konj2_for_part_voll
+  when:
+    expected:
+      word_class: verb
+      verb_form: part_voll
+    given:
+      word_class: verb
+      verb_form: konj2
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: Konjunktiv II statt das Partizip von „werden“ als Vollverb
+- id: part_passiv_for_part_voll
+  when:
+    expected:
+      word_class: verb
+      verb_form: part_voll
+    given:
+      word_class: verb
+      verb_form: part_passiv
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: das Partizip im Passiv statt das Partizip von „werden“ als Vollverb
+- id: praes_for_part_passiv
+  when:
+    expected:
+      word_class: verb
+      verb_form: part_passiv
+    given:
+      word_class: verb
+      verb_form: praes
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: Präsens statt das Partizip im Passiv
+- id: praet_for_part_passiv
+  when:
+    expected:
+      word_class: verb
+      verb_form: part_passiv
+    given:
+      word_class: verb
+      verb_form: praet
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: Präteritum statt das Partizip im Passiv
+- id: konj2_for_part_passiv
+  when:
+    expected:
+      word_class: verb
+      verb_form: part_passiv
+    given:
+      word_class: verb
+      verb_form: konj2
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: Konjunktiv II statt das Partizip im Passiv
+- id: part_voll_for_part_passiv
+  when:
+    expected:
+      word_class: verb
+      verb_form: part_passiv
+    given:
+      word_class: verb
+      verb_form: part_voll
+  note_de: '„{given}“ ist {form_given_de}. Hier braucht man aber {form_expected_de}: „{expected}“.'
+  cause_de: das Partizip von „werden“ als Vollverb statt das Partizip im Passiv
+see_also:
+- GOV.ERKENNEN

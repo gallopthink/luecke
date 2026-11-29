@@ -1,0 +1,12 @@
+import { launch, BASE, itemId, answersForItem, text, db, shot } from './lib.mjs';
+const b = await launch(); const ctx = await b.newContext({viewport:{width:1280,height:800}}); const p = await ctx.newPage();
+await p.goto(BASE+'/'); await p.getByRole('button',{name:/Üben/i}).first().click(); await p.waitForURL(/uebung/);
+const i1 = await itemId(p); const s1 = (await p.locator('#sentence').innerText()).replace(/\s+/g,' '); console.log('before', i1, s1, answersForItem(i1).ep);
+await p.click('#report-link'); await p.waitForSelector('input[name=category]'); await p.locator('input[name=category]').first().check();
+await p.getByRole('button', { name: /Senden|Melden|Absenden/ }).last().click(); await p.waitForTimeout(1500);
+console.log('url', p.url());
+console.log(await p.locator('body').innerText());
+const items = await p.locator('input[name=item]').evaluateAll(a=>a.map(x=>x.value)); console.log('items in DOM', items);
+const i2 = await itemId(p).catch(()=>null); console.log('after', i2, i2 && answersForItem(i2)?.ep, (await p.locator('#sentence').innerText().catch(()=>'')));
+await shot(p,'report-after'); console.log(db().prepare('select si.public_id, si.status, si.replaced_reason, si.position, e.public_id ep from session_items si join exercises e on e.id=si.exercise_id order by si.id desc limit 3').all());
+await b.close();

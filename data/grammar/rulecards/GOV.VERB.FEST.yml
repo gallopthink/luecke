@@ -1,0 +1,148 @@
+version: 1
+id: GOV.VERB.FEST
+covers: []
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Verben mit fester Präposition
+variants:
+- cefr_min: A1
+  rule_de: 'Einige Verben haben eine Präposition. Die Präposition bestimmt den Kasus. Verb und Präposition gehören zusammen. Zum Beispiel: Ich freue mich auf das Wochenende.'
+  examples:
+  - de: Ich freue mich auf **das Wochenende**.
+  - de: Ich treffe mich mit **dem Chef**.
+  mistake_de: 'Fehler: Ich freue mich auf dem Wochenende. Richtig: Ich freue mich auf das Wochenende.'
+  hook_de: Verb und Präposition gehören zusammen.
+- cefr_min: B1
+  rule_de: Bei diesen Verben verlangt die feste Präposition den Kasus. Bei „auf“, „über“ und „um“ in diesen Verben steht hier immer der Akkusativ, bei „mit“ und „bei“ der Dativ. Man fragt nicht „Wo?“ oder „Wohin?“, sondern lernt Verb und Präposition als Paar.
+  table:
+    headers:
+    - Verb + Präposition
+    - Kasus
+    - Beispiel
+    rows:
+    - - sich freuen auf
+      - Akkusativ
+      - Ich freue mich **auf den Urlaub**.
+    - - sich freuen über
+      - Akkusativ
+      - Ich freue mich **über das Geschenk**.
+    - - sich ärgern über
+      - Akkusativ
+      - Er ärgert sich **über den Fehler**.
+    - - sich kümmern um
+      - Akkusativ
+      - Sie kümmert sich **um die Kunden**.
+    - - sich bewerben um
+      - Akkusativ
+      - Ich bewerbe mich **um die Stelle**.
+    - - sich bewerben bei
+      - Dativ
+      - Ich bewerbe mich **bei der Firma**.
+    - - sich vorbereiten auf
+      - Akkusativ
+      - Wir bereiten uns **auf den Test** vor.
+    - - sich entscheiden für
+      - Akkusativ
+      - Sie entscheidet sich **für das Angebot**.
+    - - sich beschweren über
+      - Akkusativ
+      - Er beschwert sich **über den Lärm**.
+    - - sich beschweren bei
+      - Dativ
+      - Er beschwert sich **beim Chef**.
+    - - sich treffen mit
+      - Dativ
+      - Ich treffe mich **mit dem Kunden**.
+    - - sich anmelden für
+      - Akkusativ
+      - Ich melde mich **für den Kurs** an.
+    - - sich anmelden zu
+      - Dativ
+      - Ich melde mich **zum Kurs** an.
+  mistake_de: 'Fehler: Ich kümmere mich um dem Kunden. Richtig: Ich kümmere mich um den Kunden. („um“ verlangt immer den Akkusativ.)'
+  hook_de: Verb + Präposition + Kasus als Paket lernen.
+- cefr_min: B2
+  rule_de: 'Auch andere Verben haben eine feste Präposition: „sprechen über“ und „investieren in“ verlangen den Akkusativ. Bei Präpositionen wie „über“, „in“ oder „auf“ kann man sich leicht irren, weil sie bei Orten Akkusativ oder Dativ haben (Wechselpräpositionen). Bei festen Verben gilt aber die Regel des Verbs. Neue Verben lernst du am besten immer mit Präposition und Kasus.'
+  examples:
+  - de: Wir sprechen über **den Plan**.
+  - de: Die Stadt investiert in **neue Software**.
+  - de: Ich bewerbe mich um **ein Stipendium**.
+  mistake_de: 'Fehler: Wir sprechen über dem Plan. Richtig: Wir sprechen über den Plan. („sprechen über“ verlangt den Akkusativ.)'
+  hook_de: Neues Verb = neue Präposition + Kasus mitlernen.
+error_patterns:
+- id: dat_for_akk_art
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Dativ statt Akkusativ
+- id: nom_for_akk_art
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Akkusativ
+- id: akk_for_dat_art
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Akkusativ statt Dativ
+- id: dat_for_akk_pron
+  when:
+    expected:
+      word_class: pron
+      case: akk
+    given:
+      word_class: pron
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Dativ statt Akkusativ
+- id: nom_for_akk_pron
+  when:
+    expected:
+      word_class: pron
+      case: akk
+    given:
+      word_class: pron
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Akkusativ
+- id: akk_for_dat_pron
+  when:
+    expected:
+      word_class: pron
+      case: dat
+    given:
+      word_class: pron
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Akkusativ statt Dativ
+kind: government
+lex:
+  verbs:
+  - sich_freuen
+  - sich_ärgern
+  - sich_kümmern
+  - sich_bewerben
+  - sich_vorbereiten
+  - sich_entscheiden
+  - sich_beschweren
+  - sich_treffen
+  - sich_anmelden
+see_also:
+- GOV.PREP.AKK
+- GOV.PREP.WECHSEL

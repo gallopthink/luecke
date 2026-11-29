@@ -1,0 +1,40 @@
+# Keep the build context small and free of secrets.
+.git
+.github
+.gitignore
+.claude
+CLAUDE.md
+
+# Environment files (never bake secrets into an image)
+.env*
+!.env.example
+/config/master.key
+
+# Local state
+/log/*
+/tmp/*
+/storage/*
+!/storage/.keep
+/coverage
+/vendor/bundle
+/node_modules
+/public/assets
+.bundle
+*.sqlite3
+*.sqlite3-*
+
+# Tests and QA tooling are not needed at runtime
+/test
+/script
+.rubocop.yml
+
+# Docs are not shipped, except the OpenAPI contract that GET /api/v1/openapi serves
+/docs/*
+!/docs/openapi.yaml
+
+# Docker files themselves
+Dockerfile
+docker-compose.yml
+.dockerignore
+fly.toml
+render.yaml

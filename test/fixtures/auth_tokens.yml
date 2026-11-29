@@ -1,0 +1,50 @@
+<% require Rails.root.join("test/support/fixture_tokens") %>
+guest_new:
+  user: guest_new
+  token_digest: <%= AuthToken.digest(FixtureTokens::GUEST_NEW) %>
+  purpose: guest
+  client: api
+  expires_at: <%= 300.days.from_now.iso8601 %>
+
+guest_progress:
+  user: guest_progress
+  token_digest: <%= AuthToken.digest(FixtureTokens::GUEST_PROGRESS) %>
+  purpose: guest
+  client: web
+  expires_at: <%= 300.days.from_now.iso8601 %>
+
+mara:
+  user: mara
+  token_digest: <%= AuthToken.digest(FixtureTokens::MARA) %>
+  purpose: session
+  client: api
+  expires_at: <%= 60.days.from_now.iso8601 %>
+
+tom:
+  user: tom
+  token_digest: <%= AuthToken.digest(FixtureTokens::TOM) %>
+  purpose: session
+  client: api
+  expires_at: <%= 60.days.from_now.iso8601 %>
+
+admin_user:
+  user: admin_user
+  token_digest: <%= AuthToken.digest(FixtureTokens::ADMIN) %>
+  purpose: session
+  client: api
+  expires_at: <%= 60.days.from_now.iso8601 %>
+
+expired:
+  user: expired_guest
+  token_digest: <%= AuthToken.digest(FixtureTokens::EXPIRED) %>
+  purpose: guest
+  client: api
+  expires_at: <%= 1.day.ago.iso8601 %>
+
+revoked:
+  user: tom
+  token_digest: <%= AuthToken.digest(FixtureTokens::REVOKED) %>
+  purpose: session
+  client: api
+  expires_at: <%= 60.days.from_now.iso8601 %>
+  revoked_at: <%= 1.day.ago.iso8601 %>

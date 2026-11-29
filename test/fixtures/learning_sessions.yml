@@ -1,0 +1,23 @@
+guest_done:
+  public_id: ses_GUESTDONE0000001
+  user: guest_progress
+  status: completed
+  size: 3
+  answered_count: 3
+  correct_count: 2
+  points_earned: 2
+  started_at: <%= 2.days.ago.iso8601 %>
+  completed_at: <%= 2.days.ago.iso8601 %>
+  last_activity_at: <%= 2.days.ago.iso8601 %>
+
+mara_done:
+  public_id: ses_MARADONE00000001
+  user: mara
+  status: completed
+  size: 4
+  answered_count: 4
+  correct_count: 3
+  points_earned: 3
+  started_at: <%= 3.days.ago.iso8601 %>
+  completed_at: <%= 3.days.ago.iso8601 %>
+  last_activity_at: <%= 3.days.ago.iso8601 %>

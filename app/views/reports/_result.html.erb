@@ -1,0 +1,35 @@
+<%# Confirmation after POST /fehler-meldungen. screen: Ui::ReportScreen (state :sent | :sent_answered | :cap_reached | :rate_limited). %>
+<% s = screen %>
+<% case s.state %>
+<% when :rate_limited %>
+  <%= banner(:warn, title: t("ui.report.rate_title"), role: "alert") { content_tag(:p, t("ui.report.rate_body")) } %>
+  <div class="stack mt-4"><%= link_to t("ui.report.back_to_exercise"), s.cancel_path, class: "btn btn--primary btn--block btn--lg" %></div>
+<% when :cap_reached %>
+  <div class="panel panel--ok" role="status">
+    <p class="panel__title"><%= icon(:ok) %> <%= t("ui.report.thanks") %></p>
+    <p><%= t("ui.report.cap_title") %></p>
+  </div>
+  <%= banner(:warn) { content_tag(:p, t("ui.report.cap_body")) } %>
+  <div class="mt-4"><%= link_to t("ui.exercise.next"), s.cancel_path, class: "btn btn--primary btn--block btn--lg", data: { autofocus: true, controller: "focus" } %></div>
+<% else %>
+  <div class="panel panel--ok" role="status">
+    <p class="panel__title"><%= icon(:ok) %> <%= t("ui.report.thanks") %></p>
+    <% if s.kind == :name %>
+      <p><%= t("ui.report.name_thanks") %></p>
+    <% else %>
+      <p><%= t("ui.report.sent_unanswered") %></p>
+      <% if s.state == :sent_answered %><p><%= t("ui.report.sent_answered") %></p><% end %>
+    <% end %>
+  </div>
+  <% if s.kind == :sentence %>
+    <% if s.state == :sent && s.replacement %><p class="h-md"><%= t("ui.report.new_sentence") %></p><% end %>
+    <% if s.state == :sent_answered && s.round_id %>
+      <%= button_to t("ui.exercise.next"), round_advance_path(s.round_id), class: "btn btn--primary btn--block btn--lg", data: { autofocus: true },
+                    form: { class: "weiter", data: { controller: "focus" } } %>
+    <% else %>
+      <div class="weiter">
+        <%= link_to t("ui.exercise.next"), s.cancel_path, class: "btn btn--primary btn--block btn--lg", data: { autofocus: true, controller: "focus" } %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

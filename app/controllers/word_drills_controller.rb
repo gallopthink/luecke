@@ -1,0 +1,55 @@
+# GET /woerter/:id (current card, or the feedback of the card just answered), POST /woerter/:id/antworten, GET /woerter/:id/auswertung.
+class WordDrillsController < ApplicationController
+  before_action :require_user!
+  before_action :load_drill, except: :create
+
+  # The start screen's own button: the same drill the auto-start opens, available whenever the learner wants it.
+  def create
+    kind = %w[ndecl gender plural verb prep].include?(params[:kind]) ? params[:kind] : Learning::WordDrillPlay::MIXED
+    drill = current_user.word_drills.in_progress.order(:id).last || Learning::WordDrillPlay.start(current_user, kind: kind, reason: "manual")
+    return redirect_to(rounds_path, status: :see_other) unless drill # nothing to practise
+    redirect_to word_drill_path(drill.public_id), status: :see_other
+  end
+
+  def show
+    @answered = params[:answered].present? ? params[:answered].to_i : nil
+    return redirect_to(word_drill_recap_path(@drill.public_id), status: :see_other) if @drill.completed? && !valid_answered?
+
+    if valid_answered?
+      @card = @drill.cards[@answered]
+    else
+      @answered = nil
+      @card = @drill.cards[@drill.position]
+    end
+  end
+
+  def answer
+    index = params[:card].to_i
+    Learning::WordDrillPlay.answer!(@drill, answer: params[:answer].to_s, card_index: index)
+    redirect_to word_drill_path(@drill.public_id, answered: index), status: :see_other
+  end
+
+  def recap
+    return redirect_to(word_drill_path(@drill.public_id), status: :see_other) unless @drill.completed?
+
+    @recap = Learning::WordDrillPlay.recap(@drill)
+    @confetti = confetti_for(@recap)
+  end
+
+  private
+
+  def load_drill
+    @drill = current_user.word_drills.find_by!(public_id: params[:id])
+  end
+
+  def valid_answered?
+    @answered && @answered >= 0 && @answered < @drill.position
+  end
+
+  # More pieces for a better drill, plus some for every word learned for good.
+  def confetti_for(recap)
+    ratio = recap[:of].positive? ? recap[:correct].fdiv(recap[:of]) : 0.0
+    base = ratio >= 1.0 ? 40 : ratio >= 0.8 ? 26 : ratio >= 0.6 ? 14 : 0
+    base + [ recap[:newly_learned].size * 8, 24 ].min
+  end
+end

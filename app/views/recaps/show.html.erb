@@ -1,0 +1,122 @@
+<% s = @screen %>
+<% recap = s.recap %>
+<% page_title t("ui.recap.title") %>
+<% chrome(topbar: :brand, title: t("ui.recap.title"), tab: :practice) %>
+
+<h1 id="recap-h" class="rise<%= " grand" if s.perfect? %>" tabindex="-1" data-controller="focus" data-autofocus><%= s.headline %></h1>
+<p class="rise rise--late"><%= s.subline %></p>
+
+<% points = s.points %>
+<% bar = s.bar %>
+<% pct = ->(value, max) { max.to_f.positive? ? [ (value.to_f / max * 100).round, 100 ].min : 0 } %>
+<div data-controller="tally" data-tally-confetti-value="<%= s.celebration %>" data-tally-grand-value="<%= s.perfect? %>">
+  <% if points %>
+    <section class="rbar" data-tally-target="card" data-stage="0" aria-label="<%= t("ui.recap.correct_label") %>">
+      <div class="rbar__row">
+        <span class="stat__num rbar__big"><span data-tally-target="number" data-sync="segs" data-big="true" data-from="0" data-to="<%= recap[:correct] %>"><%= recap[:correct] %></span> <%= t("ui.recap.correct_of", of: recap[:of]) %></span>
+        <span class="stat__label"><%= t("ui.recap.correct_label") %></span>
+      </div>
+      <ol class="segs" aria-hidden="true">
+        <% s.segments.each do |kind| %><li class="seg seg--<%= kind %>" data-tally-target="seg"></li><% end %>
+      </ol>
+    </section>
+
+    <section class="rbar" data-tally-target="card" data-stage="1" aria-label="<%= t("ui.recap.points_label") %>">
+      <div class="rbar__row">
+        <span class="stat__num rbar__big">+<span data-tally-target="number" data-stage="1" data-big="true" data-from="0" data-to="<%= points[:earned] %>"><%= points[:earned] %></span></span>
+        <span class="stat__label"><%= t("ui.recap.points_label") %></span>
+      </div>
+      <div class="fillbar fillbar--points" role="progressbar" aria-label="<%= t("ui.recap.points_label") %>" aria-valuemin="0" aria-valuemax="<%= points[:scale] %>" aria-valuenow="<%= points[:earned] %>">
+        <span class="fillbar__fill w-<%= pct.call(points[:earned], points[:scale]) %>" data-tally-target="fill" data-stage="1" data-from="0" data-to="<%= points[:earned] %>" data-max="<%= points[:scale] %>"></span>
+      </div>
+    </section>
+  <% else %>
+    <div class="stats">
+      <div class="stat"><span class="stat__num"><%= recap[:correct] %> <%= t("ui.recap.correct_of", of: recap[:of]) %></span><span class="stat__label"><%= t("ui.recap.correct_label") %></span></div>
+      <div class="stat"><span class="stat__num">+<%= recap[:points_earned] %></span><span class="stat__label"><%= t("ui.recap.points_label") %></span></div>
+    </div>
+  <% end %>
+
+  <% if bar && bar[:kind] == "placement" %>
+    <section class="rbar" data-tally-target="card" data-stage="2" aria-label="<%= t("ui.recap.placement_label") %>">
+      <div class="rbar__row">
+        <span><%= t("ui.recap.placement_label") %></span>
+        <b><span data-tally-target="percent" data-stage="2" data-from="<%= bar[:from] %>" data-to="<%= bar[:to] %>"><%= bar[:to] %></span>&nbsp;%</b>
+      </div>
+      <div class="fillbar fillbar--thin" role="progressbar" aria-label="<%= t("ui.recap.placement_label") %>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<%= bar[:to] %>">
+        <span class="fillbar__fill w-<%= bar[:to] %>" data-tally-target="fill" data-stage="2" data-from="<%= bar[:from] %>" data-to="<%= bar[:to] %>" data-max="100"></span>
+      </div>
+    </section>
+  <% end %>
+
+  <% s.improved_rules.each do |rule| %>
+    <% gain = rule[:to] - rule[:from] %>
+    <section class="rbar" data-tally-target="card" data-stage="2" aria-label="<%= rule[:title] %>">
+      <p class="small muted"><%= t("ui.recap.improved_top") %></p>
+      <div class="rbar__row">
+        <span><%= rule[:title] %></span>
+        <b><span data-tally-target="percent" data-stage="2" data-from="<%= rule[:from] %>" data-to="<%= rule[:to] %>"><%= rule[:to] %></span>&nbsp;%</b>
+      </div>
+      <div class="fillbar fillbar--thin fillbar--split" role="progressbar" aria-label="<%= rule[:title] %>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<%= rule[:to] %>">
+        <span class="fillbar__base w-<%= rule[:from] %>"></span><span class="fillbar__fill w-<%= gain %>" data-tally-target="fill" data-stage="2" data-from="<%= rule[:from] %>" data-to="<%= rule[:to] %>" data-base="<%= rule[:from] %>" data-max="100"></span>
+      </div>
+      <p class="small mt-2 rbar__gain"><%= t("ui.recap.rule_gain") %> +<span data-tally-target="percent" data-stage="2" data-from="0" data-to="<%= gain %>"><%= gain %></span>&nbsp;%</p>
+    </section>
+  <% end %>
+
+  <% if points && points[:to] > 0 %>
+    <p class="small muted tally__total"><%= t("ui.recap.total_label") %> <b><span data-tally-target="number" data-stage="2" data-from="<%= points[:from] %>" data-to="<%= points[:to] %>"><%= number_with_delimiter(points[:to], delimiter: ".") %></span></b></p>
+  <% end %>
+</div>
+
+<div class="mt-3 mb-4" data-controller="shortcut">
+  <%# Enter or Space goes on, like on every other screen %>
+  <% if s.level_up %>
+    <%= link_to level_up_path, class: "btn btn--primary btn--block btn--lg", data: { shortcut_target: "next", turbo_prefetch: false }, "aria-keyshortcuts": "Enter Space" do %>
+      <%= t("ui.recap.level_up_link") %> <kbd class="key" aria-hidden="true">&crarr;</kbd>
+    <% end %>
+  <% else %>
+    <%= button_to rounds_path, class: "btn btn--primary btn--block btn--lg", data: { shortcut_target: "next" }, "aria-keyshortcuts": "Enter Space" do %>
+      <%= t("ui.recap.continue") %> <kbd class="key" aria-hidden="true">&crarr;</kbd>
+    <% end %>
+  <% end %>
+</div>
+
+<% if s.level %>
+  <%= banner(:ok, title: t("ui.recap.level_title", level: s.level)) do %>
+    <p><%= t("ui.recap.level_body") %></p>
+    <% if s.strengths_enabled %><%= link_to t("ui.recap.strengths_link"), strengths_path, class: "btn" %><% end %>
+  <% end %>
+<% end %>
+
+<% unless s.perfect? %>
+  <h2 class="mt-5"><%= t("ui.recap.mistakes") %></h2>
+  <% recap[:mistakes].each do |mistake| %>
+    <article class="mistake">
+      <p lang="de"><%= mistake[:sentence_before] %> <%= t("ui.recap.gap_blank") %><%= mistake[:sentence_after].to_s.match?(/\A[.,;:!?)]/) ? "" : " " %><%= mistake[:sentence_after] %></p>
+      <p>
+        <%= t("ui.recap.you") %> <span class="tok tok--bad" lang="de"><%= mistake[:given] %><span class="vh"> <%= t("ui.feedback.wrong_sr") %></span></span><br>
+        <%= t("ui.recap.right") %> <span class="tok tok--good" lang="de"><%= mistake[:expected] %><span class="vh"> <%= t("ui.feedback.right_sr") %></span></span>
+      </p>
+      <% s.cards_for(mistake).each do |card| %>
+        <details class="rulecard">
+          <summary><%= t("ui.feedback.rule_view", title: card[:title]) %></summary>
+          <div class="rulecard__body">
+            <p><%= inline_markup(card[:summary]) %></p>
+            <p><%= link_to t("ui.feedback.rule_open"), rule_card_path(card[:slug]) %></p>
+          </div>
+        </details>
+      <% end %>
+    </article>
+  <% end %>
+<% end %>
+
+<% if s.show_save_banner %>
+  <div class="mt-4 mb-4">
+    <%= banner(:info, title: t("ui.recap.save_title")) do %>
+      <p><%= t("ui.recap.save_body") %></p>
+      <%= link_to t("ui.recap.save_action"), signup_path, class: "btn" %>
+    <% end %>
+  </div>
+<% end %>
+

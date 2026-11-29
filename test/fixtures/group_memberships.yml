@@ -1,0 +1,11 @@
+mara_in_kurs:
+  friend_group: kurs_b1
+  user: mara
+  role: owner
+  joined_at: <%= 5.days.ago.iso8601 %>
+
+guest_in_kurs:
+  friend_group: kurs_b1
+  user: guest_progress
+  role: member
+  joined_at: <%= 2.days.ago.iso8601 %>

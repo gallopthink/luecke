@@ -1,0 +1,1402 @@
+version: 1
+sentences:
+  - id: werden.001
+    sentence: "Schau mal, gleich ___ es dunkel."
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "3sg"}
+    answers: [wird]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: alltag
+    register: neutral
+    frame: werden.001
+    lemmas: []
+  - id: werden.002
+    sentence: Morgen ___ ich dreißig Jahre alt.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "1sg"}
+    answers: [werde]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: neutral
+    frame: werden.002
+    lemmas: []
+  - id: werden.003
+    sentence: Nächstes Jahr ___ wir Eltern.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "1pl"}
+    answers: [werden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: neutral
+    frame: werden.003
+    lemmas: []
+  - id: werden.004
+    sentence: "Wenn du so lange arbeitest, ___ du bald müde."
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "2sg"}
+    answers: [wirst]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: werden.004
+    lemmas: []
+  - id: werden.005
+    sentence: Nächsten Monat ___ ihr Onkel und Tante.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "2pl"}
+    answers: [werdet]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: informal
+    frame: werden.005
+    lemmas: []
+  - id: werden.006
+    sentence: Meine Schwester ___ im nächsten Mai Ärztin.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "3sg"}
+    answers: [wird]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: neutral
+    frame: werden.006
+    lemmas: []
+  - id: werden.007
+    sentence: "Schau, die Kinder ___ jeden Tag größer."
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "3pl"}
+    answers: [werden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: neutral
+    frame: werden.007
+    lemmas: []
+  - id: werden.008
+    sentence: Im Herbst ___ es jetzt früh dunkel.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "3sg"}
+    answers: [wird]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: natur
+    register: neutral
+    frame: werden.008
+    lemmas: []
+  - id: werden.009
+    sentence: Das Haus ___ gerade gebaut.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "3sg"}
+    answers: [wird]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: wohnen
+    register: neutral
+    frame: werden.009
+    lemmas: []
+  - id: werden.010
+    sentence: Die Pakete ___ heute noch geliefert.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "3pl"}
+    answers: [werden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: einkauf
+    register: neutral
+    frame: werden.010
+    lemmas: []
+  - id: werden.011
+    sentence: Bald ___ ich mein Studium beenden.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "1sg"}
+    answers: [werde]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: bildung
+    register: neutral
+    frame: werden.011
+    lemmas: []
+  - id: werden.012
+    sentence: Meine Eltern ___ bald Großeltern.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "3pl"}
+    answers: [werden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: neutral
+    frame: werden.012
+    lemmas: []
+  - id: werden.013
+    sentence: Gestern ___ es plötzlich kalt.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "3sg"}
+    answers: [wurde]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: natur
+    register: neutral
+    frame: werden.013
+    lemmas: []
+  - id: werden.014
+    sentence: Letztes Jahr ___ wir Nachbarn.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "1pl"}
+    answers: [wurden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: wohnen
+    register: neutral
+    frame: werden.014
+    lemmas: []
+  - id: werden.015
+    sentence: Als Kind ___ ich oft krank.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "1sg"}
+    answers: [wurde]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: gesundheit
+    register: neutral
+    frame: werden.015
+    lemmas: []
+  - id: werden.016
+    sentence: Gestern Abend ___ du ganz still.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "2sg"}
+    answers: [wurdest]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freunde
+    register: informal
+    frame: werden.016
+    lemmas: []
+  - id: werden.017
+    sentence: Nach dem Streit ___ ihr sehr laut.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "2pl"}
+    answers: [wurdet]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie_streit
+    register: informal
+    frame: werden.017
+    lemmas: []
+  - id: werden.018
+    sentence: Vor drei Jahren ___ mein Bruder Vater.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "3sg"}
+    answers: [wurde]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: neutral
+    frame: werden.018
+    lemmas: []
+  - id: werden.019
+    sentence: Vor einem Monat ___ die Preise höher.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "3pl"}
+    answers: [wurden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: einkauf
+    register: neutral
+    frame: werden.019
+    lemmas: []
+  - id: werden.020
+    sentence: Schon mit 25 Jahren ___ sie damals Chefin.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "3sg"}
+    answers: [wurde]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: werden.020
+    lemmas: []
+  - id: werden.021
+    sentence: Gestern ___ die Gäste müde.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "3pl"}
+    answers: [wurden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: party
+    register: neutral
+    frame: werden.021
+    lemmas: []
+  - id: werden.022
+    sentence: Das Haus ___ 1990 gebaut.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "3sg"}
+    answers: [wurde]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: wohnen
+    register: neutral
+    frame: werden.022
+    lemmas: []
+  - id: werden.023
+    sentence: Letzten Sommer ___ ich fast verrückt vor Hitze.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "1sg"}
+    answers: [wurde]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: natur
+    register: informal
+    frame: werden.023
+    lemmas: []
+  - id: werden.024
+    sentence: Damals ___ er sehr schnell wütend.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "3sg"}
+    answers: [wurde]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: gefuehle
+    register: informal
+    frame: werden.024
+    lemmas: []
+  - id: werden.025
+    sentence: Mein Sohn ist letztes Jahr groß ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: neutral
+    frame: werden.025
+    lemmas: []
+  - id: werden.026
+    sentence: Die Stimmung ist nach dem Streit schlecht ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie_streit
+    register: neutral
+    frame: werden.026
+    lemmas: []
+  - id: werden.027
+    sentence: Meine Schwester ist Lehrerin ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: neutral
+    frame: werden.027
+    lemmas: []
+  - id: werden.028
+    sentence: Es ist plötzlich ganz dunkel ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: alltag
+    register: neutral
+    frame: werden.028
+    lemmas: []
+  - id: werden.029
+    sentence: Wir sind endlich Freunde ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freunde
+    register: neutral
+    frame: werden.029
+    lemmas: []
+  - id: werden.030
+    sentence: Die Suppe ist leider kalt ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: essen
+    register: neutral
+    frame: werden.030
+    lemmas: []
+  - id: werden.031
+    sentence: Du bist wirklich schnell ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freizeit
+    register: informal
+    frame: werden.031
+    lemmas: []
+  - id: werden.032
+    sentence: "Was ist aus deinem Plan ___?"
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: alltag
+    register: neutral
+    frame: werden.032
+    lemmas: []
+  - id: werden.033
+    sentence: Die Kinder sind nach dem Spielen richtig müde ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: neutral
+    frame: werden.033
+    lemmas: []
+  - id: werden.034
+    sentence: Unser Büro ist in diesem Jahr viel zu klein ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_buero
+    register: neutral
+    frame: werden.034
+    lemmas: []
+  - id: werden.035
+    sentence: Er ist nach der Prüfung ganz blass ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: bildung
+    register: neutral
+    frame: werden.035
+    lemmas: []
+  - id: werden.036
+    sentence: Die Preise sind in den letzten Monaten höher ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: einkauf
+    register: neutral
+    frame: werden.036
+    lemmas: []
+  - id: werden.037
+    sentence: "Wenn ich mehr Zeit hätte, ___ ich öfter Sport machen."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "1sg"}
+    answers: [würde]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freizeit
+    register: neutral
+    frame: werden.037
+    lemmas: []
+  - id: werden.038
+    sentence: "Wenn wir reich wären, ___ wir ein Haus kaufen."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "1pl"}
+    answers: [würden]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: geld
+    register: neutral
+    frame: werden.038
+    lemmas: []
+  - id: werden.039
+    sentence: "Wenn du Hunger hättest, ___ du etwas essen."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "2sg"}
+    answers: [würdest]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: essen
+    register: neutral
+    frame: werden.039
+    lemmas: []
+  - id: werden.040
+    sentence: An deiner Stelle ___ ich zum Arzt gehen.
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "1sg"}
+    answers: [würde]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: gesundheit
+    register: neutral
+    frame: werden.040
+    lemmas: []
+  - id: werden.041
+    sentence: "Wenn ihr mehr Zeit hättet, ___ ihr besser lernen."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "2pl"}
+    answers: [würdet]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: bildung
+    register: informal
+    frame: werden.041
+    lemmas: []
+  - id: werden.042
+    sentence: "Wenn er mehr Geld hätte, ___ er sich ein Auto kaufen."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "3sg"}
+    answers: [würde]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: geld
+    register: neutral
+    frame: werden.042
+    lemmas: []
+  - id: werden.043
+    sentence: "Wenn sie Zeit hätten, ___ sie uns besuchen."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "3pl"}
+    answers: [würden]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: neutral
+    frame: werden.043
+    lemmas: []
+  - id: werden.044
+    sentence: "Wenn sie jünger wäre, ___ sie noch einmal studieren."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "3sg"}
+    answers: [würde]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: bildung
+    register: neutral
+    frame: werden.044
+    lemmas: []
+  - id: werden.045
+    sentence: "Wenn ich du wäre, ___ ich die Stelle nehmen."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "1sg"}
+    answers: [würde]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_bewerbung
+    register: neutral
+    frame: werden.045
+    lemmas: []
+  - id: werden.046
+    sentence: "Wenn das Wetter besser wäre, ___ wir draußen essen."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "1pl"}
+    answers: [würden]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: essen
+    register: neutral
+    frame: werden.046
+    lemmas: []
+  - id: werden.047
+    sentence: "Wenn du mehr schlafen könntest, ___ du dich besser fühlen."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "2sg"}
+    answers: [würdest]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: gesundheit
+    register: neutral
+    frame: werden.047
+    lemmas: []
+  - id: werden.048
+    sentence: "Wenn die Kinder älter wären, ___ sie allein verreisen."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "3pl"}
+    answers: [würden]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: familie
+    register: neutral
+    frame: werden.048
+    lemmas: []
+  - id: werden.049
+    sentence: Das Haus ist letztes Jahr gebaut ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: wohnen
+    register: neutral
+    frame: werden.049
+    lemmas: []
+  - id: werden.050
+    sentence: Der Vertrag ist gestern unterschrieben ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_recht
+    register: neutral
+    frame: werden.050
+    lemmas: []
+  - id: werden.051
+    sentence: Die Rechnung ist schon bezahlt ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: geld
+    register: neutral
+    frame: werden.051
+    lemmas: []
+  - id: werden.052
+    sentence: Wir sind zur Party eingeladen ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: party
+    register: neutral
+    frame: werden.052
+    lemmas: []
+  - id: werden.053
+    sentence: Das Paket ist heute früh geliefert ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: einkauf
+    register: neutral
+    frame: werden.053
+    lemmas: []
+  - id: werden.054
+    sentence: Mein Auto ist gestern repariert ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: mobilitaet
+    register: neutral
+    frame: werden.054
+    lemmas: []
+  - id: werden.055
+    sentence: Er ist von allen gelobt ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_feedback
+    register: neutral
+    frame: werden.055
+    lemmas: []
+  - id: werden.056
+    sentence: Die Tür ist nicht abgeschlossen ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: wohnen
+    register: neutral
+    frame: werden.056
+    lemmas: []
+  - id: werden.057
+    sentence: Die Mails sind noch nicht gelesen ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_buero
+    register: neutral
+    frame: werden.057
+    lemmas: []
+  - id: werden.058
+    sentence: Sie sind rechtzeitig informiert ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_projekt
+    register: neutral
+    frame: werden.058
+    lemmas: []
+  - id: werden.059
+    sentence: Die Straße ist im Sommer repariert ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: stadt
+    register: neutral
+    frame: werden.059
+    lemmas: []
+  - id: werden.060
+    sentence: Das Fenster ist nicht geöffnet ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: wohnen
+    register: neutral
+    frame: werden.060
+    lemmas: []
+  - id: werden.061
+    sentence: In zwei Wochen ___ wir umziehen.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "1pl"}
+    answers: [werden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: wohnen
+    register: neutral
+    frame: werden.061
+    lemmas: []
+  - id: werden.062
+    sentence: Nächste Woche ___ ich meinen Chef fragen.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "1sg"}
+    answers: [werde]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: werden.062
+    lemmas: []
+  - id: werden.063
+    sentence: Bald ___ du es verstehen.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "2sg"}
+    answers: [wirst]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: bildung
+    register: neutral
+    frame: werden.063
+    lemmas: []
+  - id: werden.064
+    sentence: Morgen ___ ihr die Ergebnisse sehen.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "2pl"}
+    answers: [werdet]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: bildung
+    register: neutral
+    frame: werden.064
+    lemmas: []
+  - id: werden.065
+    sentence: Jetzt im Herbst ___ die Tage wieder kürzer.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "3pl"}
+    answers: [werden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: natur
+    register: neutral
+    frame: werden.065
+    lemmas: []
+  - id: werden.066
+    sentence: Der Kaffee ___ gerade kalt.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "3sg"}
+    answers: [wird]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: essen
+    register: neutral
+    frame: werden.066
+    lemmas: []
+  - id: werden.067
+    sentence: Die Zimmer ___ gerade gereinigt.
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "3pl"}
+    answers: [werden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: reisen
+    register: neutral
+    frame: werden.067
+    lemmas: []
+  - id: werden.068
+    sentence: "Ich glaube, es ___ bald regnen."
+    gap: {type: verb, lemma: werden, verb_form: praes, person: "3sg"}
+    answers: [wird]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAES]
+    primary: VERB.WERDEN.PRAES
+    trigger: {kind: construction, id: werden_praes, text_de: "Gegenwart oder Zukunft (jetzt, gerade, bald, morgen): „werden“ steht im Präsens."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: natur
+    register: neutral
+    frame: werden.068
+    lemmas: []
+  - id: werden.069
+    sentence: Letzte Woche ___ es auf einmal sehr heiß.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "3sg"}
+    answers: [wurde]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: natur
+    register: neutral
+    frame: werden.069
+    lemmas: []
+  - id: werden.070
+    sentence: "Als wir klein waren, ___ wir oft krank."
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "1pl"}
+    answers: [wurden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: neutral
+    frame: werden.070
+    lemmas: []
+  - id: werden.071
+    sentence: Vor zehn Jahren ___ du Vater.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "2sg"}
+    answers: [wurdest]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: informal
+    frame: werden.071
+    lemmas: []
+  - id: werden.072
+    sentence: Gestern ___ ihr ganz nass im Regen.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "2pl"}
+    answers: [wurdet]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freunde
+    register: informal
+    frame: werden.072
+    lemmas: []
+  - id: werden.073
+    sentence: Letzten Monat ___ das Wetter endlich besser.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "3sg"}
+    answers: [wurde]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: natur
+    register: neutral
+    frame: werden.073
+    lemmas: []
+  - id: werden.074
+    sentence: Gestern nach der Pause ___ die Sitzung laut.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "3sg"}
+    answers: [wurde]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_meeting
+    register: neutral
+    frame: werden.074
+    lemmas: []
+  - id: werden.075
+    sentence: Damals ___ viele Häuser abgerissen.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "3pl"}
+    answers: [wurden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: stadt
+    register: neutral
+    frame: werden.075
+    lemmas: []
+  - id: werden.076
+    sentence: Der Brief ___ gestern geschrieben.
+    gap: {type: verb, lemma: werden, verb_form: praet, person: "3sg"}
+    answers: [wurde]
+    chips: [werden]
+    rc: [VERB.WERDEN.PRAET]
+    primary: VERB.WERDEN.PRAET
+    trigger: {kind: construction, id: werden_praet, text_de: "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_buero
+    register: neutral
+    frame: werden.076
+    lemmas: []
+  - id: werden.077
+    sentence: Der Tee ist leider zu kalt ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: essen
+    register: neutral
+    frame: werden.077
+    lemmas: []
+  - id: werden.078
+    sentence: Seit Montag ist es richtig heiß ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: natur
+    register: neutral
+    frame: werden.078
+    lemmas: []
+  - id: werden.079
+    sentence: "Was ist denn aus ihm ___?"
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: neutral
+    frame: werden.079
+    lemmas: []
+  - id: werden.080
+    sentence: Ihr seid wirklich gute Freunde ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freunde
+    register: informal
+    frame: werden.080
+    lemmas: []
+  - id: werden.081
+    sentence: Das Kind ist in einem Jahr sehr groß ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: neutral
+    frame: werden.081
+    lemmas: []
+  - id: werden.082
+    sentence: Er ist nach dem Studium Lehrer ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: bildung
+    register: neutral
+    frame: werden.082
+    lemmas: []
+  - id: werden.083
+    sentence: Die Nächte sind im Herbst wieder länger ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: natur
+    register: neutral
+    frame: werden.083
+    lemmas: []
+  - id: werden.084
+    sentence: Du bist ganz blass ___.
+    gap: {type: verb, lemma: werden, verb_form: part_voll}
+    answers: [geworden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_VOLL]
+    primary: VERB.WERDEN.PART_VOLL
+    trigger: {kind: construction, id: werden_part_voll, text_de: "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: gesundheit
+    register: informal
+    frame: werden.084
+    lemmas: []
+  - id: werden.085
+    sentence: "Ich ___ gern mit dir ins Kino gehen, wenn ich nicht arbeiten müsste."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "1sg"}
+    answers: [würde]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freizeit
+    register: neutral
+    frame: werden.085
+    lemmas: []
+  - id: werden.086
+    sentence: "Entschuldigung, ___ Sie mir bitte helfen?"
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "3pl"}
+    answers: [würden]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: behoerde
+    register: formal
+    frame: werden.086
+    lemmas: []
+  - id: werden.087
+    sentence: "Ich ___ nie ohne Handy verreisen, wenn ich du wäre."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "1sg"}
+    answers: [würde]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: reisen
+    register: informal
+    frame: werden.087
+    lemmas: []
+  - id: werden.088
+    sentence: "Wenn wir mehr Platz hätten, ___ wir einen Hund kaufen."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "1pl"}
+    answers: [würden]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: wohnen
+    register: neutral
+    frame: werden.088
+    lemmas: []
+  - id: werden.089
+    sentence: "Wenn es nicht so kalt wäre, ___ wir spazieren gehen."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "1pl"}
+    answers: [würden]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freizeit
+    register: neutral
+    frame: werden.089
+    lemmas: []
+  - id: werden.090
+    sentence: An deiner Stelle ___ wir das Angebot annehmen.
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "1pl"}
+    answers: [würden]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_bewerbung
+    register: neutral
+    frame: werden.090
+    lemmas: []
+  - id: werden.091
+    sentence: "Wenn ihr Lust hättet, ___ ihr mitkommen."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "2pl"}
+    answers: [würdet]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: informal
+    frame: werden.091
+    lemmas: []
+  - id: werden.092
+    sentence: "Wenn sie mehr üben könnte, ___ sie besser sprechen."
+    gap: {type: verb, lemma: werden, verb_form: konj2, person: "3sg"}
+    answers: [würde]
+    chips: [werden]
+    rc: [VERB.WERDEN.KONJ2]
+    primary: VERB.WERDEN.KONJ2
+    trigger: {kind: construction, id: werden_konj2, text_de: "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: bildung
+    register: neutral
+    frame: werden.092
+    lemmas: []
+  - id: werden.093
+    sentence: Alle Gäste sind schon begrüßt ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: party
+    register: neutral
+    frame: werden.093
+    lemmas: []
+  - id: werden.094
+    sentence: Der Plan ist leider nie umgesetzt ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_projekt
+    register: neutral
+    frame: werden.094
+    lemmas: []
+  - id: werden.095
+    sentence: Das Auto ist letzte Woche verkauft ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: mobilitaet
+    register: neutral
+    frame: werden.095
+    lemmas: []
+  - id: werden.096
+    sentence: Der Fehler ist noch nicht gefunden ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: tech
+    register: neutral
+    frame: werden.096
+    lemmas: []
+  - id: werden.097
+    sentence: Wir sind vom Chef angerufen ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: werden.097
+    lemmas: []
+  - id: werden.098
+    sentence: Das Zimmer ist gestern gestrichen ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: wohnen
+    register: neutral
+    frame: werden.098
+    lemmas: []
+  - id: werden.099
+    sentence: Die Kinder sind vom Lehrer gelobt ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: bildung
+    register: neutral
+    frame: werden.099
+    lemmas: []
+  - id: werden.100
+    sentence: Der Kuchen ist nicht gebacken ___.
+    gap: {type: verb, lemma: werden, verb_form: part_passiv}
+    answers: [worden]
+    chips: [werden]
+    rc: [VERB.WERDEN.PART_PASSIV]
+    primary: VERB.WERDEN.PART_PASSIV
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: essen
+    register: neutral
+    frame: werden.100
+    lemmas: []

@@ -1,0 +1,79 @@
+version: 1
+id: PRON.REFL.DAT
+covers:
+- PRON.REFL.DAT.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Reflexivpronomen im Dativ
+variants:
+- cefr_min: A1
+  rule_de: Manchmal steht „mir“ oder „dir“ statt „mich“ oder „dich“. Das ist so, wenn im Satz schon ein Akkusativ steht.
+  table:
+    headers:
+    - ''
+    - Reflexivpronomen im Dativ
+    rows:
+    - - ich kaufe
+      - mir ein Buch
+    - - du kaufst
+      - dir ein Buch
+    - - er / sie kauft
+      - sich ein Buch
+    - - wir kaufen
+      - uns ein Buch
+    - - ihr kauft
+      - euch ein Buch
+    - - sie kaufen
+      - sich ein Buch
+  examples:
+  - de: Ich kaufe **mir** ein Buch.
+  - de: Du kaufst **dir** einen Tisch.
+  mistake_de: 'Fehler: Ich kaufe mich ein Buch. Richtig: Ich kaufe mir ein Buch.'
+  hook_de: 'Schon ein Akkusativ im Satz? Dann: mir, dir.'
+- cefr_min: B1
+  rule_de: 'Das Reflexivpronomen steht im Dativ, wenn es schon ein Akkusativobjekt gibt: Ich merke mir den Termin. Nur bei „ich“ und „du“ sieht man den Unterschied (mir, dir statt mich, dich). Typische Verben: sich merken, sich kaufen, sich ansehen, sich überlegen, sich wünschen, sich vorstellen, sich notieren, sich gönnen.'
+  examples:
+  - de: Ich merke **mir** den Termin.
+  - de: Du solltest **dir** den Vertrag ansehen.
+  - de: Das Team wünscht **sich** mehr Zeit.
+  mistake_de: 'Fehler: Ich merke mich den Termin. Richtig: Ich merke mir den Termin.'
+  hook_de: 'Akkusativobjekt da? Dann Dativ: mir, dir.'
+error_patterns:
+- id: akk_for_refl_dat
+  when:
+    expected:
+      word_class: pron
+      pron_type: reflexive
+      case: dat
+    given:
+      word_class: pron
+      pron_type: reflexive
+      case: akk
+  note_de: '„{given}“ ist Akkusativ. Im Satz steht schon ein Akkusativobjekt. Dann steht das Pronomen im Dativ: „{expected}“.'
+  cause_de: Akkusativ statt Dativ
+- id: pers_for_refl_dat
+  when:
+    expected:
+      word_class: pron
+      pron_type: reflexive
+      case: dat
+    given:
+      word_class: pron
+      pron_type: personal
+  note_de: „{given}“ ist ein Personalpronomen. Dieses Verb ist reflexiv. Dann braucht man „{expected}“.
+  cause_de: Personalpronomen statt Reflexivpronomen
+- id: wrong_person_refl_dat
+  when:
+    expected:
+      word_class: pron
+      pron_type: reflexive
+      case: dat
+    given:
+      word_class: pron
+      pron_type: reflexive
+      case: dat
+  note_de: Das Reflexivpronomen muss zum Subjekt passen. Hier braucht man „{expected}“.
+  cause_de: Falsche Person
+see_also:
+- GOV.VERB.DATAKK

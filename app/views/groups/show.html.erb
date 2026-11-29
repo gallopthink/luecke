@@ -1,0 +1,82 @@
+<% s = @screen %>
+<% group = s.group %>
+<% page_title group[:name] %>
+<% chrome(topbar: :back, title: s.mode == :manage ? t("ui.groups.manage") : t("ui.groups.title"), back_path: s.mode == :board ? groups_path : group_path(group[:id]), tab: :leaderboard, tabs: false) %>
+
+<% case s.mode %>
+<% when :created %>
+  <h1 tabindex="-1" data-controller="focus" data-autofocus><%= t("ui.groups.ready", name: group[:name]) %></h1>
+  <p><%= t("ui.groups.ready_body") %></p>
+  <%= render "groups/code", group: group, label_id: "code-label", label: t("ui.groups.your_code"), hint: t("ui.groups.code_valid") %>
+  <div class="stack mt-4">
+    <%= render "groups/share", group: group %>
+    <%= link_to t("ui.groups.to_board"), group_path(group[:id]), class: "btn btn--ghost btn--block" %>
+  </div>
+  <% if s.guest %>
+    <div class="mt-4">
+      <%= banner(:info) do %>
+        <p><%= t("ui.groups.guest_tip") %></p>
+        <%= link_to t("ui.groups.guest_tip_action"), signup_path, class: "btn" %>
+      <% end %>
+    </div>
+  <% end %>
+<% when :manage %>
+  <h1 id="verwalten" tabindex="-1" data-controller="focus" data-autofocus><%= t("ui.groups.manage_title", name: group[:name]) %></h1>
+  <% if s.flash_status == :new_code %>
+    <%= banner(:ok, title: t("ui.groups.new_code_done"), role: "status", id: "neu") { content_tag(:p, t("ui.groups.new_code_done_body")) } %>
+    <div class="mb-4"></div>
+  <% elsif s.flash_status == :removed %>
+    <%= banner(:ok, title: t("ui.groups.removed", name: s.removed_name), role: "status") %>
+    <div class="mb-4"></div>
+  <% end %>
+  <h2><%= t("ui.groups.invitation") %></h2>
+  <%= render "groups/code", group: group, label_id: "code-label", label: t("ui.groups.code_label"),
+             hint: (group[:invite_expires_at] ? t("ui.groups.valid_until", date: date_de(Time.zone.parse(group[:invite_expires_at].to_s))) : t("ui.groups.code_valid")) %>
+  <div class="stack mt-4">
+    <%= render "groups/share", group: group, share: false %>
+    <details class="rulecard">
+      <summary><%= t("ui.groups.new_code") %></summary>
+      <div class="rulecard__body">
+        <p><%= t("ui.groups.new_code_warning") %></p>
+        <%= button_to t("ui.groups.new_code_confirm"), group_invite_rotation_path(group[:id]), class: "btn btn--block" %>
+      </div>
+    </details>
+  </div>
+  <h2 class="mt-5"><%= t("ui.groups.members", count: s.members.size) %></h2>
+  <ul class="plain">
+    <% s.members.each do |member| %>
+      <li class="list-item">
+        <% if member[:role] == "owner" %>
+          <span><%= member[:name] %> <span class="badge"><%= t("ui.leaderboard.me") %></span> <span class="small muted"><%= t("ui.groups.lead_badge") %></span></span>
+        <% else %>
+          <span><%= member[:name] %></span>
+          <details class="rulecard no-border">
+            <summary><%= t("ui.groups.remove") %><span class="vh"> <%= member[:name] %></span></summary>
+            <div class="rulecard__body">
+              <p><%= t("ui.groups.remove_confirm_text", name: member[:name]) %></p>
+              <%= button_to t("ui.groups.remove_confirm"), group_member_path(group[:id], member[:user_id]), method: :delete, class: "btn btn--block btn--danger" %>
+            </div>
+          </details>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+  <p class="small muted"><%= t("ui.groups.moderation_hint") %></p>
+<% when :board %>
+  <h1><%= group[:name] %></h1>
+  <% if s.owner? %><p class="small muted"><%= t("ui.groups.you_lead") %>.</p><% end %>
+  <%= render "shared/period_toggle", base: group_path(group[:id]), period: s.period %>
+  <% scope_label = s.period == "week" ? t("ui.leaderboard.week") : t("ui.leaderboard.all_time") %>
+  <%= render "shared/board", caption: t("ui.leaderboard.caption", title: group[:name], period: scope_label), entries: s.board[:entries], me: s.board[:me], total: nil %>
+  <% if s.owner? %>
+    <p class="mt-4"><%= link_to t("ui.groups.manage"), group_path(group[:id], ansicht: "verwalten"), class: "btn btn--block" %></p>
+  <% else %>
+    <details class="rulecard mt-5">
+      <summary><%= t("ui.groups.leave") %></summary>
+      <div class="rulecard__body">
+        <p><%= t("ui.groups.leave_text") %></p>
+        <%= button_to t("ui.groups.leave_confirm"), group_membership_path(group[:id]), method: :delete, class: "btn btn--block" %>
+      </div>
+    </details>
+  <% end %>
+<% end %>

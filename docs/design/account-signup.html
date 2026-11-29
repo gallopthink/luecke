@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konto erstellen - Lücke Wireframe</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="wf-bar"><a href="index.html">&larr; Übersicht</a><span class="sp"></span><span>Wireframe, 360 px zuerst</span><button type="button" data-toggle-theme>Hell / Dunkel</button></div>
+<div class="wf-head"><h1>Konto erstellen</h1><p>Gast → Konto. E-Mail + Passwort (mind. 10 Zeichen), Fortschritt wird automatisch übernommen. Route <code>GET /registrieren</code>.</p></div>
+<div class="frames">
+<section class="frame"><h2>1. Konto erstellen (Gast mit Fortschritt)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html" aria-label="Zurück">&larr; Zurück</a><h1 class="topbar__title">Konto</h1></header><main class="main" id="main"><h1>Fortschritt speichern</h1><p>Mit E-Mail und Passwort bleibt dein Fortschritt sicher.</p>
+<div class="banner banner--ok" role="note" style="margin-bottom:var(--s-4)"><span class="ico" aria-hidden="true">&#10003;</span><div class="banner__body"><p>Dein bisheriger Fortschritt kommt mit: <b>124 Punkte</b>.</p></div></div>
+<form action="account-merge.html" method="get" novalidate>
+<div class="field"><label for="em">E-Mail</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email"></div>
+<div class="field"><label for="pw">Passwort</label><input id="pw" name="password" type="password" autocomplete="new-password" aria-describedby="pw-h"><p class="field__hint" id="pw-h">Mindestens 10 Zeichen.</p></div>
+<button class="btn btn--primary btn--block btn--lg" type="submit">Konto erstellen</button></form>
+<p class="center" style="margin-top:var(--s-4)">Schon ein Konto? <a href="account-login.html">Anmelden</a></p></main><footer class="footer-legal"><a href="legal.html#impressum">Impressum</a><a href="legal.html#datenschutz">Datenschutz</a></footer><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html" aria-current="page"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot">Zeigt vorab, was übernommen wird (AC-41). Kein Passwort-Anzeigen-Zwang; „Passwort anzeigen“ als Checkbox ist optional. Fokus aufs E-Mail-Feld. <code>autocomplete</code> richtig gesetzt, damit Passwortmanager funktionieren. Nach Erfolg: angemeldet, Weiterleitung auf Start mit „Fertig! Dein Fortschritt ist jetzt im Konto.“</p></section>
+<section class="frame"><h2>2. Fehler im Formular</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html" aria-label="Zurück">&larr; Zurück</a><h1 class="topbar__title">Konto</h1></header><main class="main" id="main"><div class="banner banner--bad" role="alert" tabindex="-1" id="err-sum" style="margin-bottom:var(--s-4)"><span class="ico" aria-hidden="true">&#9888;</span><div class="banner__body"><p class="banner__title">2 Dinge stimmen nicht.</p><ul><li><a href="#em">E-Mail</a></li><li><a href="#pw">Passwort</a></li></ul></div></div><h1>Fortschritt speichern</h1><p>Mit E-Mail und Passwort bleibt dein Fortschritt sicher.</p>
+<div class="banner banner--ok" role="note" style="margin-bottom:var(--s-4)"><span class="ico" aria-hidden="true">&#10003;</span><div class="banner__body"><p>Dein bisheriger Fortschritt kommt mit: <b>124 Punkte</b>.</p></div></div>
+<form action="account-merge.html" method="get" novalidate>
+<div class="field field--invalid"><label for="em">E-Mail</label><input id="em" name="email" type="email" value="mara@" autocomplete="email" aria-invalid="true" aria-describedby="em-e"><p class="field__error" id="em-e" role="alert">Bitte gib eine gültige E-Mail ein.</p></div>
+<div class="field field--invalid"><label for="pw">Passwort</label><input id="pw" name="password" type="password" autocomplete="new-password" aria-invalid="true" aria-describedby="pw-h pw-e"><p class="field__error" id="pw-e" role="alert">Das Passwort ist zu kurz. Nimm mindestens 10 Zeichen.</p><p class="field__hint" id="pw-h">Mindestens 10 Zeichen.</p></div>
+<button class="btn btn--primary btn--block btn--lg" type="submit">Konto erstellen</button></form>
+<p class="center" style="margin-top:var(--s-4)">Schon ein Konto? <a href="account-login.html">Anmelden</a></p></main><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html" aria-current="page"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot">Fehlerübersicht oben (Fokus darauf, Links zu den Feldern), zusätzlich Text direkt am Feld. Das Formular behält die E-Mail, nie das Passwort.</p></section>
+<section class="frame"><h2>3. E-Mail schon vergeben (AC-43)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html" aria-label="Zurück">&larr; Zurück</a><h1 class="topbar__title">Konto</h1></header><main class="main" id="main"><h1>Fortschritt speichern</h1><div class="banner banner--bad" role="alert" style="margin-bottom:var(--s-4)"><span class="ico" aria-hidden="true">&#9888;</span><div class="banner__body"><p>Das hat nicht geklappt. Prüfe deine Eingaben oder melde dich an.</p><a class="btn" href="account-login.html">Anmelden</a></div></div><p>Mit E-Mail und Passwort bleibt dein Fortschritt sicher.</p>
+<div class="banner banner--ok" role="note" style="margin-bottom:var(--s-4)"><span class="ico" aria-hidden="true">&#10003;</span><div class="banner__body"><p>Dein bisheriger Fortschritt kommt mit: <b>124 Punkte</b>.</p></div></div>
+<form action="account-merge.html" method="get" novalidate>
+<div class="field"><label for="em">E-Mail</label><input id="em" name="email" type="email" autocomplete="email" inputmode="email"></div>
+<div class="field"><label for="pw">Passwort</label><input id="pw" name="password" type="password" autocomplete="new-password" aria-describedby="pw-h"><p class="field__hint" id="pw-h">Mindestens 10 Zeichen.</p></div>
+<button class="btn btn--primary btn--block btn--lg" type="submit">Konto erstellen</button></form>
+<p class="center" style="margin-top:var(--s-4)">Schon ein Konto? <a href="account-login.html">Anmelden</a></p></main><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html" aria-current="page"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot">Bewusst allgemeiner Text: verrät nicht, dass die E-Mail existiert. Ein Weg zur Anmeldung wird trotzdem angeboten.</p></section>
+</div>
+<script>
+/* wireframe-only theme switch (the real app follows the OS and settings) */
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('wf-theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toggle-theme]');if(!b)return;
+var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wf-theme',n);}catch(e){}});})();
+</script>
+
+</body>
+</html>

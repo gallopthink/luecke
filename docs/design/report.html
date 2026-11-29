@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fehler melden - Lücke Wireframe</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="wf-bar"><a href="index.html">&larr; Übersicht</a><span class="sp"></span><span>Wireframe, 360 px zuerst</span><button type="button" data-toggle-theme>Hell / Dunkel</button></div>
+<div class="wf-head"><h1>Fehler melden</h1><p>Sätze (AC-58 bis AC-61, Regel des Design-Gates) und Namen. Route <code>GET /fehler-melden</code>, Turbo Frame <code>modal</code>.</p></div>
+<div class="frames">
+<section class="frame"><h2>1. Fehler melden öffnen</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 3 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="3"><span style="width:30%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p><p class="sentence" style="opacity:.6">Ich gebe <span class="gap" role="img" aria-label="Lücke"></span> ein Buch.</p><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rp-h"><h2 id="rp-h" tabindex="-1">Fehler melden</h2>
+<form action="#" method="get" novalidate>
+<fieldset class="choices"><legend>Was ist falsch?</legend>
+<div class="choice"><input type="radio" id="c1" name="cat" value="antwort"><label for="c1">Die Antwort ist falsch</label></div>
+<div class="choice"><input type="radio" id="c2" name="cat" value="natuerlich"><label for="c2">Der Satz klingt nicht natürlich</label></div>
+<div class="choice"><input type="radio" id="c3" name="cat" value="mehrdeutig"><label for="c3">Mehrere Antworten sind richtig</label></div>
+<div class="choice"><input type="radio" id="c4" name="cat" value="sonst"><label for="c4">Etwas anderes</label></div></fieldset>
+<div class="field"><label for="nt">Möchtest du etwas schreiben? <span class="muted">(Nicht nötig)</span></label><textarea id="nt" name="note" maxlength="500" aria-describedby="nt-c"></textarea><p class="field__hint counter" id="nt-c">Noch 500 Zeichen</p></div>
+<div class="stack"><button class="btn btn--primary btn--block btn--lg" type="submit">Senden</button><a class="btn btn--block" href="exercise.html">Abbrechen</a></div></form></div></main></div></div><p class="annot"><b>Bottom-Sheet über der Übung</b> (<code>&lt;dialog&gt;</code> in einem Turbo Frame; ohne JS eigene Seite <code>/fehler-melden?satz=…</code>). <b>Fokus:</b> auf die Überschrift; <b>Esc</b>/„Abbrechen“ schließt und gibt den Fokus an „Fehler melden“ zurück. Kategorie ist Pflicht; Notiz max. 500 Zeichen. <b>Regel (Design-Gate):</b> der Satz verschwindet <u>sofort für dich</u>; für alle gesperrt, sobald 2 Personen oder 1 Konto gemeldet haben. Das siehst du nicht und es ist nicht nötig.</p></section>
+<section class="frame"><h2>2. Keine Kategorie gewählt</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 3 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="3"><span style="width:30%"></span></div></div></header><main class="main" id="main"><p class="eyebrow">Schreibe die Wörter richtig in die Lücke.</p><p class="sentence" style="opacity:.6">Ich gebe <span class="gap" role="img" aria-label="Lücke"></span> ein Buch.</p><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rp-h"><h2 id="rp-h" tabindex="-1">Fehler melden</h2>
+<form action="#" method="get" novalidate>
+<div class="banner banner--bad" role="alert" style="margin-bottom:var(--s-3)"><span class="ico" aria-hidden="true">&#9888;</span><div class="banner__body"><p>Bitte wähle, was falsch ist.</p></div></div><fieldset class="choices"><legend>Was ist falsch?</legend>
+<div class="choice"><input type="radio" id="c1" name="cat" value="antwort"><label for="c1">Die Antwort ist falsch</label></div>
+<div class="choice"><input type="radio" id="c2" name="cat" value="natuerlich"><label for="c2">Der Satz klingt nicht natürlich</label></div>
+<div class="choice"><input type="radio" id="c3" name="cat" value="mehrdeutig"><label for="c3">Mehrere Antworten sind richtig</label></div>
+<div class="choice"><input type="radio" id="c4" name="cat" value="sonst"><label for="c4">Etwas anderes</label></div></fieldset>
+<div class="field"><label for="nt">Möchtest du etwas schreiben? <span class="muted">(Nicht nötig)</span></label><textarea id="nt" name="note" maxlength="500" aria-describedby="nt-c"></textarea><p class="field__hint counter" id="nt-c">Noch 500 Zeichen</p></div>
+<div class="stack"><button class="btn btn--primary btn--block btn--lg" type="submit">Senden</button><a class="btn btn--block" href="exercise.html">Abbrechen</a></div></form></div></main></div></div><p class="annot">Text am Formularanfang, Fokus darauf.</p></section>
+<section class="frame"><h2>3. Gemeldet, Satz noch nicht beantwortet (AC-59/60)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 3 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="3"><span style="width:30%"></span></div></div></header><main class="main" id="main"><div class="panel panel--ok"><p class="panel__title"><span class="ico" aria-hidden="true">&#10003;</span> Danke!</p><p>Wir prüfen den Satz. Er kommt für dich nicht mehr vor.</p></div>
+<p class="sentence" style="font-size:var(--fs-md)">Hier ist ein neuer Satz.</p><form action="exercise.html" method="get" class="weiter"><button class="btn btn--primary btn--block btn--lg" type="submit" data-autofocus>Weiter</button></form></main></div></div><p class="annot">Der Satz wird gegen einen neuen mit <u>derselben Regel</u> getauscht, die Zählung bleibt „3 von 10“. Es gibt keine Antwort, also nichts zu zählen.</p></section>
+<section class="frame"><h2>4. Gemeldet nach der Antwort (Rückmeldung-Screen)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 3 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="3"><span style="width:30%"></span></div></div></header><main class="main" id="main"><div class="panel panel--ok"><p class="panel__title"><span class="ico" aria-hidden="true">&#10003;</span> Danke!</p><p>Wir prüfen den Satz. Er kommt für dich nicht mehr vor.</p><p>Deine Antwort zählt trotzdem.</p></div>
+<form action="exercise.html" method="get" class="weiter"><button class="btn btn--primary btn--block btn--lg" type="submit" data-autofocus>Weiter</button></form></main></div></div><p class="annot"><b>Geändert gegenüber v1:</b> eine falsche Antwort auf einen gemeldeten Satz zählt weiter für Stärken und Punkte (Meldung löscht keine Fehler). Nur wenn ein Admin den Satz <u>verwirft</u>, werden die Antworten darauf entfernt. Der Text sagt das vorher klar, damit niemand Meldungen als „Radiergummi“ benutzt. „Weiter“ geht zum nächsten Satz der Runde.</p></section>
+<section class="frame"><h2>5. Tageslimit erreicht (20 ausblendende Meldungen)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 3 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="3"><span style="width:30%"></span></div></div></header><main class="main" id="main"><div class="panel panel--ok"><p class="panel__title"><span class="ico" aria-hidden="true">&#10003;</span> Danke!</p><p>Wir lesen deine Meldung.</p></div>
+<div class="banner banner--warn" role="note"><span class="ico" aria-hidden="true">&#9888;</span><div class="banner__body"><p>Du hast heute schon 20 Sätze gemeldet. Weitere Sätze bleiben für dich sichtbar.</p></div></div>
+<form action="exercise.html" method="get" class="weiter" style="margin-top:var(--s-4)"><button class="btn btn--primary btn--block btn--lg" type="submit" data-autofocus>Weiter</button></form></main></div></div><p class="annot">Die Meldung wird gespeichert (Admin sieht „zählt nicht“), blendet den Satz aber nicht aus und zählt nicht zur Sperre. Antwort-Text zeigt es offen, kein Fehler.</p></section>
+<section class="frame"><h2>6. Zu viele Anfragen pro Stunde (HTTP 429, AC-61)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="home.html">Beenden</a>
+<div class="progress"><span class="progress__text">Satz 3 von 10</span><div class="progress__bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="10" aria-valuenow="3"><span style="width:30%"></span></div></div></header><main class="main" id="main"><div class="banner banner--warn" role="alert"><span class="ico" aria-hidden="true">&#9888;</span><div class="banner__body"><p class="banner__title">Zu viele Meldungen.</p><p>Bitte warte eine Stunde. Danke für deine Hilfe!</p></div></div><div class="stack" style="margin-top:var(--s-4)"><a class="btn btn--primary btn--block btn--lg" href="exercise.html">Zurück zur Übung</a></div></main></div></div><p class="annot">Gleicher Satz zweimal gemeldet: still zusammengeführt, Person sieht wieder „Danke!“.</p></section>
+<section class="frame"><h2>7. Name in der Rangliste melden</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><h1 class="topbar__title">Rangliste</h1></header><main class="main" id="main"><h1>Rangliste</h1><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="nm-h" id="name"><h2 id="nm-h" tabindex="-1">Name melden</h2><p>Name: <b>Max_Mustermann_1984</b></p>
+<form action="leaderboard.html" method="get" novalidate>
+<fieldset class="choices"><legend>Was ist das Problem?</legend>
+<div class="choice"><input type="radio" id="n1" name="ncat"><label for="n1">Der Name ist beleidigend</label></div>
+<div class="choice"><input type="radio" id="n2" name="ncat"><label for="n2">Das ist ein echter Name</label></div>
+<div class="choice"><input type="radio" id="n3" name="ncat"><label for="n3">Etwas anderes</label></div></fieldset>
+<div class="stack"><button class="btn btn--primary btn--block btn--lg" type="submit">Senden</button><a class="btn btn--block" href="leaderboard.html">Abbrechen</a></div></form></div></main><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html" aria-current="page"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot"><code>POST /users/:id/report</code>. Erreichbar über den Namen einer anderen Person in jedem Brett (der Name ist ein Link „… Optionen“, ein Tipp öffnet dieses Sheet; der eigene Name ist kein Link). Danach: „Danke! Wir schauen uns den Namen an.“ Ein Admin benennt um oder sperrt (<a href="admin.html">Admin</a>).</p></section>
+</div>
+<script>
+/* wireframe-only theme switch (the real app follows the OS and settings) */
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('wf-theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toggle-theme]');if(!b)return;
+var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wf-theme',n);}catch(e){}});})();
+</script>
+
+</body>
+</html>

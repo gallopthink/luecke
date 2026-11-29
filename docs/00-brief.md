@@ -1,0 +1,37 @@
+# Brief: German grammar trainer (working name: "Lücke")
+
+## Concept
+A web app where learners practice German grammar through one dead-simple exercise: a sentence with a gap. Under it, the words that belong in the gap are shown in **base form** (no case/gender/number endings applied) and in **scrambled order**. The learner **types the full, correctly ordered and inflected phrase** into the gap.
+Example: `Ich gebe ___ ein Buch.` Chips: `klein`, `Mann`, `der` → answer `dem kleinen Mann`.
+
+## Goal
+Teach the underlying grammar RULE, not individual sentences. The learner must never feel they see the same content twice; variety of lexicon, topic, sentence frame and register is essential, while the rule being drilled is explicit and tracked.
+
+## Decisions (from the product owner, final)
+- **Scope v1**: articles, pronouns (personal, reflexive, relative, possessive), noun endings, adjective endings. Levels **A1 to C1** (cases Nom/Akk/Dat/Gen, gender, number, weak/strong/mixed declension, n-Deklination, etc.). Verbs, prepositions-as-topic and word order are OUT of scope for v1 (prepositions appear only as context that triggers a case).
+- **Language**: UI, rule explanations and feedback are **German only** (simple German, calibrated to the learner's level; A1 explanations use very simple German).
+- **Input**: type the whole inflected phrase. Typo tolerance (small edit distance) only where it cannot mask a grammar error; a missing/wrong ending is always an error. Umlaut/ß alternatives (ae/oe/ue/ss) accepted.
+- **Sentence sourcing (hybrid)**: a structured grammar-rule taxonomy is the backbone. An LLM (Claude API, key from `ANTHROPIC_API_KEY`) generates sentences from an explicit **generation spec** (rule IDs, case/gender/number, determiner type, CEFR level, topic, register, lexical constraints). Output is validated by an automated multi-check pipeline and stored in a **tagged pool**. The learner is only ever served from the pool (zero latency). A background job tops up the pool for rules where learners are weak or the unseen-supply is low. Rule tags come from the spec and are verified, never guessed after the fact. A **seed bank** ships with the app and an **offline mock generator** exists so the app and tests work without any API key.
+- **Quality of German**: automated multi-check (second independent LLM pass, deterministic inflection engine that recomputes the expected answer from lemma + features, morphology/parser check where feasible, dedup and similarity checks) before a sentence enters the pool; a **"Fehler melden" button** lets learners flag a sentence, which pulls it from the pool into a review queue.
+- **Feedback on failure**: curated, reviewed **rule cards** (German) per rule, plus a short sentence-specific note that links the learner's wrong answer to the exact rule (which word, which case/gender trigger, what they wrote vs expected). Notes may be template-generated or LLM-generated with fallback to template.
+- **Weakness model**: mastery estimate per **rule-context** (fine grain, e.g. Dativ + feminin + bestimmter Artikel; Dativ + Plural + Nomen -n; Nominativ + schwache Adjektivdeklination), with time decay and spaced repetition. Next-exercise selection mixes: weakest/due rule-contexts (drill), new rule-contexts at the learner's frontier, and a little review of mastered ones. Drill sessions must vary surface sentences while hammering the same rule-context. Difficulty rises when mastery is demonstrated.
+- **Placement**: adaptive inside the flow. Start at A1 and ramp quickly across rules; ~20 exercises to pin the level. No separate test.
+- **Sessions**: fixed sessions of ~10 exercises ending with a recap (what you got right, rule cards for mistakes, points). A "weiter üben" button starts another, unlimited.
+- **Leaderboards** (simple gamification): one global board, plus smaller **per-grammar-topic** boards (e.g. Dativ, Adjektivendungen) and **friends/invite groups** (private boards joined by invite code or link). Points per correct answer weighted by rule difficulty, with no streak pressure. Boards should have a weekly view so newcomers can compete.
+- **Accounts**: users can start immediately as guests; progress is stored server-side against an anonymous guest identity kept in a cookie. Optional sign-up with **email + password** later to keep progress; signing up must **merge** the guest progress into the account. Guests may appear on leaderboards only after choosing a display name (or are excluded; architect decides, document it).
+- **Platform**: web app with accounts from day one, responsive and installable (PWA). The backend must be **API-first** (documented JSON API, OpenAPI) so a native mobile app can be added later without backend changes: bearer-token-capable auth next to cookie auth, versioned `/api/v1`.
+- **Business**: free, no billing. Cap LLM cost (per-day generation budget, configurable).
+- **Hosting**: single container deploy to a cheap PaaS (Fly.io or Render), managed Postgres in prod; SQLite or Postgres in dev via the same ORM/migrations. docker-compose for local run.
+- **Stack (owner decision, final)**: **Ruby on Rails 8** (Hotwire/Turbo/Stimulus web UI, Postgres, Solid Queue for background jobs, Minitest or RSpec) with a versioned JSON API under `/api/v1` plus OpenAPI for future native clients (Hotwire Native or fully native). Python is rejected by the owner. Elixir/Phoenix was considered and not chosen. `docs/02a-stack-options.md` (FastAPI recommendation) is **superseded**; the architect must redo the stack/architecture for Rails.
+- **Topics and vocabulary (owner decision, final)**: sentence topics must be **contemporary and relevant to today's world**, and **avoid cliché textbook topics** (no endless "Bahnhof, Apfel, Hund, Oma" content). Work-related topics are an explicit priority (meetings, remote/hybrid work, projects, deadlines, feedback, hiring, tech/IT, customers, contracts, sustainability, finance, healthcare, public administration, etc.). **Vocabulary difficulty rises together with grammar level**: lexicon entries carry a CEFR level and topic tags; the generator is constrained to lexicon at or slightly above the learner's level and per-topic vocabulary gradually widens (A1 everyday and simple work, up to C1 professional and abstract registers). Topic and register selection is part of the generation spec, rotated for variety, and user-visible controls are minimal (optional topic preference such as "Beruf" vs "Alltag" may be added later; the default is a balanced mix with a work-related share).
+- **UI principle**: dead simple. Exercise screen = sentence, chips, one input, one button. Calm design, large type, keyboard-first (Enter submits, Tab to continue), accessible, works at 360px.
+
+## Out of scope for v1
+Billing, verbs/tenses/word-order exercises, audio, native mobile apps (but design for them), teacher/classroom features, other UI languages.
+
+## Key risks to address explicitly
+1. Variety without rote: sentence diversity, near-duplicate detection, per-user "recently seen" memory, lexicon rotation.
+2. Correctness of generated German and of the answer key (answer key must be computed/verified deterministically, not trusted from the LLM alone).
+3. Rule-context taxonomy granularity: fine enough to diagnose, coarse enough to get data.
+4. Cold start: seed bank + mock generator; pool top-up cost control.
+5. Ambiguity: gaps where more than one answer is correct (accept all valid variants; the generation spec must avoid unintended ambiguity).

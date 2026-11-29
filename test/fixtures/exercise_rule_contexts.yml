@@ -1,0 +1,23 @@
+dat_1_primary:
+  exercise: dat_1
+  rule_context: art_dat_m_def
+  role: primary
+  slots: [0]
+
+dat_1_secondary:
+  exercise: dat_1
+  rule_context: adj_dat_m_weak
+  role: secondary
+  slots: [1]
+
+dat_2_primary:
+  exercise: dat_2
+  rule_context: art_dat_m_def
+  role: primary
+  slots: [0]
+
+akk_1_primary:
+  exercise: akk_1
+  rule_context: art_akk_m_def
+  role: primary
+  slots: [0]

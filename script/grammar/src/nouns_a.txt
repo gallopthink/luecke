@@ -1,0 +1,260 @@
+# Format: Lemma g Plural cefr sem[,sem] [d=dom,dom] [gen=A|B] [N] [r=inf] [id=X]
+# Plural "-" = singular_only. N = n-Deklination (weak masculine).
+# Group directive: ## d=<default domains> r=<default registers: i=informal n=neutral f=formal>
+## d=arbeit_team,arbeit_buero r=nf
+Kollege m Kollegen A1 per,rol N d=arbeit_team,alltag r=inf
+Kollegin f Kolleginnen A1 per,rol d=arbeit_team,alltag r=inf
+Chef m Chefs A1 per,rol d=arbeit_team r=in gen=Chefs
+Chefin f Chefinnen A1 per,rol d=arbeit_team r=in
+Mitarbeiter m Mitarbeiter A2 per,rol d=arbeit_team,arbeit_buero
+Mitarbeiterin f Mitarbeiterinnen A2 per,rol d=arbeit_team,arbeit_buero
+Team n Teams A1 org d=arbeit_team,arbeit_projekt r=inf gen=Teams
+Abteilung f Abteilungen A2 org
+Firma f Firmen A1 org d=arbeit_team,handel
+Unternehmen n Unternehmen A2 org d=arbeit_team,arbeit_finanzen
+Büro n Büros A1 plc
+Arbeitsplatz m Arbeitsplätze A2 plc
+Schreibtisch m Schreibtische A1 obj gen=Schreibtisches|Schreibtischs
+Computer m Computer A1 dev d=arbeit_buero,tech
+Drucker m Drucker A1 dev
+Bildschirm m Bildschirme A2 dev d=arbeit_buero,arbeit_homeoffice,tech gen=Bildschirms|Bildschirmes
+Telefon n Telefone A1 dev d=arbeit_buero,alltag gen=Telefons
+Handy n Handys A1 dev d=alltag,tech r=in
+Kaffeemaschine f Kaffeemaschinen A2 obj d=arbeit_buero,essen
+Pause f Pausen A1 tim d=arbeit_team,alltag
+Mittagspause f Mittagspausen A2 tim
+Kantine f Kantinen A2 plc
+Aufzug m Aufzüge A2 obj gen=Aufzugs|Aufzuges
+Stelle f Stellen A2 abs,rol d=arbeit_bewerbung
+Arbeitszeit f Arbeitszeiten A2 tim d=arbeit_team,arbeit_homeoffice
+Urlaub m Urlaube A2 tim d=arbeit_team,reisen gen=Urlaubs|Urlaubes
+Gehalt n Gehälter A2 mon d=arbeit_bewerbung,arbeit_finanzen gen=Gehalts|Gehaltes
+Vertrag m Verträge A2 doc d=arbeit_kunden,arbeit_recht gen=Vertrags|Vertrages
+Termin m Termine A1 evt d=arbeit_meeting,alltag gen=Termins
+Besprechung f Besprechungen A2 evt d=arbeit_meeting
+Sitzung f Sitzungen B1 evt d=arbeit_meeting
+Konferenz f Konferenzen B1 evt d=arbeit_meeting
+Präsentation f Präsentationen B1 evt,doc d=arbeit_meeting,arbeit_projekt
+Protokoll n Protokolle B1 doc d=arbeit_meeting gen=Protokolls|Protokolles
+Tagesordnung f Tagesordnungen B1 doc d=arbeit_meeting
+Einladung f Einladungen A2 msg d=arbeit_meeting,familie
+Gast m Gäste A2 per d=arbeit_meeting,familie gen=Gastes|Gasts
+Teilnehmer m Teilnehmer A2 per d=arbeit_meeting,bildung
+Teilnehmerin f Teilnehmerinnen A2 per d=arbeit_meeting,bildung
+Teamleiter m Teamleiter B1 per,rol d=arbeit_team,arbeit_meeting
+Teamleiterin f Teamleiterinnen B1 per,rol d=arbeit_team,arbeit_meeting
+Geschäftsführer m Geschäftsführer B1 per,rol d=arbeit_team,arbeit_finanzen
+Geschäftsführerin f Geschäftsführerinnen B1 per,rol d=arbeit_team,arbeit_finanzen
+Praktikant m Praktikanten A2 per,rol N d=arbeit_team,bildung
+Praktikantin f Praktikantinnen A2 per,rol d=arbeit_team,bildung
+Azubi m Azubis A2 per,rol d=arbeit_team,bildung r=in
+Bewerber m Bewerber B1 per d=arbeit_bewerbung
+Bewerberin f Bewerberinnen B1 per d=arbeit_bewerbung
+Bewerbung f Bewerbungen A2 doc,evt d=arbeit_bewerbung
+Lebenslauf m Lebensläufe B1 doc d=arbeit_bewerbung gen=Lebenslaufs|Lebenslaufes
+Anschreiben n Anschreiben B1 doc d=arbeit_bewerbung gen=Anschreibens
+Vorstellungsgespräch n Vorstellungsgespräche B1 evt d=arbeit_bewerbung gen=Vorstellungsgesprächs|Vorstellungsgespräches
+Arbeitgeber m Arbeitgeber B1 org,rol d=arbeit_bewerbung,arbeit_recht
+Arbeitnehmer m Arbeitnehmer B1 per,rol d=arbeit_bewerbung,arbeit_recht
+Arbeitsvertrag m Arbeitsverträge B1 doc d=arbeit_bewerbung,arbeit_recht gen=Arbeitsvertrags|Arbeitsvertrages
+Stellenanzeige f Stellenanzeigen B1 doc,msg d=arbeit_bewerbung
+Probezeit f Probezeiten B1 tim d=arbeit_bewerbung
+Kündigung f Kündigungen B2 doc,evt d=arbeit_bewerbung,arbeit_recht
+Gehaltserhöhung f Gehaltserhöhungen B2 mon,evt d=arbeit_bewerbung,arbeit_finanzen
+Beförderung f Beförderungen B2 evt d=arbeit_bewerbung,arbeit_feedback
+Zeugnis n Zeugnisse B1 doc d=arbeit_bewerbung,bildung
+Referenz f Referenzen B1 doc d=arbeit_bewerbung,arbeit_kunden
+Erfahrung f Erfahrungen A2 abs d=arbeit_bewerbung,alltag
+Qualifikation f Qualifikationen B2 abs d=arbeit_bewerbung,bildung
+Fähigkeit f Fähigkeiten B1 abs d=arbeit_bewerbung,arbeit_feedback
+Stärke f Stärken B1 abs d=arbeit_feedback,arbeit_bewerbung
+Schwäche f Schwächen B1 abs d=arbeit_feedback,arbeit_bewerbung
+Ziel n Ziele A2 abs d=arbeit_projekt,arbeit_feedback gen=Ziels|Zieles
+Aufgabe f Aufgaben A2 abs d=arbeit_projekt,arbeit_team
+Verantwortung f - B1 abs d=arbeit_team,arbeit_feedback
+Zuständigkeit f Zuständigkeiten B2 abs d=arbeit_team,arbeit_recht
+Entscheidung f Entscheidungen B1 abs,evt d=arbeit_meeting,arbeit_projekt
+Vorschlag m Vorschläge A2 abs d=arbeit_meeting,arbeit_projekt gen=Vorschlags|Vorschlages
+Idee f Ideen A1 abs d=arbeit_projekt,alltag
+Lösung f Lösungen A2 abs d=arbeit_projekt,arbeit_it
+Problem n Probleme A2 abs d=arbeit_projekt,alltag gen=Problems
+Frage f Fragen A1 abs,msg d=arbeit_meeting,alltag
+Antwort f Antworten A1 abs,msg d=arbeit_kunden,alltag
+Rückmeldung f Rückmeldungen B1 msg d=arbeit_feedback,arbeit_projekt
+Feedback n - B1 abs,msg d=arbeit_feedback gen=Feedbacks
+Kritik f Kritiken B1 abs d=arbeit_feedback,medien
+Lob n - B1 abs d=arbeit_feedback gen=Lobs|Lobes
+Anerkennung f - B2 abs d=arbeit_feedback
+Zielvereinbarung f Zielvereinbarungen B2 doc d=arbeit_feedback
+Mitarbeitergespräch n Mitarbeitergespräche B2 evt d=arbeit_feedback gen=Mitarbeitergesprächs|Mitarbeitergespräches
+Weiterbildung f Weiterbildungen B1 evt,srv d=arbeit_feedback,bildung
+Schulung f Schulungen B1 evt d=arbeit_feedback,bildung
+Seminar n Seminare B1 evt d=bildung,arbeit_feedback gen=Seminars
+Kurs m Kurse A1 evt d=bildung,freizeit
+Workshop m Workshops B1 evt d=arbeit_meeting,bildung gen=Workshops
+Betriebsrat m Betriebsräte B2 org d=arbeit_recht,arbeit_team gen=Betriebsrats|Betriebsrates
+Personalabteilung f Personalabteilungen B1 org d=arbeit_bewerbung,arbeit_team
+## d=arbeit_projekt r=nf
+Projekt n Projekte A2 prc,abs gen=Projekts|Projektes d=arbeit_projekt,bildung
+Frist f Fristen B1 tim d=arbeit_projekt,arbeit_recht,behoerde
+Deadline f Deadlines B1 tim r=in
+Zeitplan m Zeitpläne B1 doc gen=Zeitplans|Zeitplanes
+Budget n Budgets B1 mon d=arbeit_projekt,arbeit_finanzen gen=Budgets
+Ergebnis n Ergebnisse A2 abs d=arbeit_projekt,wissenschaft
+Bericht m Berichte B1 doc d=arbeit_projekt,medien gen=Berichts|Berichtes
+Entwurf m Entwürfe B1 doc gen=Entwurfs|Entwurfes
+Angebot n Angebote A2 doc,srv d=arbeit_kunden,einkauf gen=Angebots|Angebotes
+Auftrag m Aufträge B1 doc,srv d=arbeit_kunden gen=Auftrags|Auftrages
+Anfrage f Anfragen B1 msg d=arbeit_kunden,behoerde
+Anforderung f Anforderungen B2 abs d=arbeit_projekt,arbeit_it
+Lieferung f Lieferungen A2 obj,srv d=arbeit_kunden,einkauf
+Lieferant m Lieferanten B1 per,rol N d=arbeit_kunden,handel
+Partner m Partner B1 per,rol d=arbeit_kunden,familie gen=Partners
+Partnerin f Partnerinnen B1 per,rol d=arbeit_kunden,familie
+Konzept n Konzepte B1 doc,abs gen=Konzepts|Konzeptes
+Strategie f Strategien B2 abs d=arbeit_projekt,arbeit_finanzen
+Ablauf m Abläufe B2 prc d=arbeit_projekt,arbeit_buero gen=Ablaufs|Ablaufes
+Prozess m Prozesse B1 prc d=arbeit_projekt,arbeit_it
+Meilenstein m Meilensteine B2 abs gen=Meilensteins|Meilensteines
+Fortschritt m Fortschritte B1 abs d=arbeit_projekt,wissenschaft gen=Fortschritts|Fortschrittes
+Verzögerung f Verzögerungen B1 abs,evt
+Fehler m Fehler A2 abs d=arbeit_projekt,arbeit_it,alltag
+Änderung f Änderungen B1 abs d=arbeit_projekt,arbeit_it
+Verbesserung f Verbesserungen B1 abs d=arbeit_projekt,arbeit_feedback
+Umsetzung f - B2 prc
+Planung f Planungen B1 prc d=arbeit_projekt,reisen
+Wettbewerb m Wettbewerbe B2 abs,evt d=arbeit_finanzen,arbeit_projekt gen=Wettbewerbs|Wettbewerbes
+## d=arbeit_kunden r=nf
+Kunde m Kunden A2 per,rol N d=arbeit_kunden,handel
+Kundin f Kundinnen A2 per,rol d=arbeit_kunden,handel
+Beschwerde f Beschwerden B1 msg,abs
+Reklamation f Reklamationen B2 msg,abs d=arbeit_kunden,handel
+Rechnung f Rechnungen A2 doc,mon d=arbeit_kunden,arbeit_finanzen,alltag
+Bestellung f Bestellungen A2 doc,srv d=arbeit_kunden,handel,einkauf
+Produkt n Produkte A2 obj gen=Produkts|Produktes d=arbeit_kunden,handel,einkauf
+Dienstleistung f Dienstleistungen B2 srv
+Garantie f Garantien B1 abs,doc d=arbeit_kunden,einkauf
+Kündigungsfrist f Kündigungsfristen B2 tim d=arbeit_recht,arbeit_kunden
+Klausel f Klauseln B2 doc d=arbeit_recht
+Unterschrift f Unterschriften B1 doc d=arbeit_kunden,behoerde
+Zahlung f Zahlungen B1 mon d=arbeit_finanzen,arbeit_kunden,geld
+Mahnung f Mahnungen B2 doc d=arbeit_finanzen,arbeit_kunden
+Preis m Preise A1 mon d=handel,einkauf,arbeit_kunden gen=Preises
+Rabatt m Rabatte B1 mon d=handel,einkauf gen=Rabatts|Rabattes
+Verkäufer m Verkäufer A1 per,rol d=handel,einkauf
+Verkäuferin f Verkäuferinnen A1 per,rol d=handel,einkauf
+Filiale f Filialen B1 org,plc d=handel,arbeit_kunden
+Geschäft n Geschäfte A1 org,plc d=handel,einkauf gen=Geschäfts|Geschäftes
+Händler m Händler B1 per,rol d=handel
+Händlerin f Händlerinnen B1 per,rol d=handel
+Ware f Waren B1 obj d=handel
+Sortiment n Sortimente B2 abs d=handel gen=Sortiments|Sortimentes
+Kasse f Kassen A1 plc,obj d=handel,einkauf
+Quittung f Quittungen B1 doc d=handel,einkauf
+Gutschein m Gutscheine A2 doc,mon d=handel,einkauf gen=Gutscheins|Gutscheines
+Lager n Lager B1 plc d=handel,arbeit_kunden gen=Lagers
+Vertragspartner m Vertragspartner B2 per,rol d=arbeit_recht,arbeit_kunden
+## d=arbeit_homeoffice r=nf
+Homeoffice n Homeoffices B1 plc,abs gen=Homeoffices d=arbeit_homeoffice r=inf
+Videokonferenz f Videokonferenzen B1 evt d=arbeit_homeoffice,arbeit_meeting
+Kamera f Kameras A2 dev d=arbeit_homeoffice,tech,freizeit
+Mikrofon n Mikrofone B1 dev gen=Mikrofons d=arbeit_homeoffice,tech
+Headset n Headsets B1 dev gen=Headsets d=arbeit_homeoffice,tech
+Internetverbindung f Internetverbindungen B1 srv,abs d=arbeit_homeoffice,tech
+Kalender m Kalender A2 doc,sw d=arbeit_meeting,arbeit_buero
+Link m Links B1 msg,doc gen=Links d=arbeit_homeoffice,medien
+Passwort n Passwörter A2 doc,abs d=arbeit_it,tech gen=Passworts|Passwortes
+Datei f Dateien A2 doc d=arbeit_homeoffice,arbeit_it,tech
+Ordner m Ordner A2 doc,obj d=arbeit_buero,arbeit_homeoffice
+Dokument n Dokumente A2 doc gen=Dokuments|Dokumentes d=arbeit_buero,behoerde
+Nachricht f Nachrichten A1 msg d=arbeit_homeoffice,alltag,medien
+E-Mail f E-Mails A1 msg d=arbeit_homeoffice,arbeit_buero,alltag
+Anhang m Anhänge B1 doc,msg gen=Anhangs|Anhanges d=arbeit_homeoffice
+Chat m Chats A2 msg gen=Chats d=arbeit_homeoffice,medien r=in
+Arbeitsweg m Arbeitswege A2 abs d=arbeit_homeoffice,mobilitaet gen=Arbeitswegs|Arbeitsweges
+Arbeitsalltag m - B1 tim d=arbeit_homeoffice,arbeit_team gen=Arbeitsalltags
+## d=arbeit_it r=nf
+Software f - A2 sw d=arbeit_it,tech
+Programm n Programme A1 sw gen=Programms d=arbeit_it,tech
+App f Apps A2 sw d=arbeit_it,tech,alltag r=inf
+Server m Server B1 dev,sw gen=Servers
+Datenbank f Datenbanken B1 sw
+Datensicherung f Datensicherungen B2 prc d=arbeit_it,arbeit_recht
+Sicherheitslücke f Sicherheitslücken B2 abs d=arbeit_it,arbeit_recht
+Update n Updates B1 sw gen=Updates d=arbeit_it,tech
+Benutzer m Benutzer B1 per,rol d=arbeit_it,tech
+Benutzerin f Benutzerinnen B1 per,rol d=arbeit_it,tech
+Benutzerkonto n Benutzerkonten B1 sw d=arbeit_it,tech gen=Benutzerkontos
+Zugang m Zugänge B1 abs gen=Zugangs|Zuganges d=arbeit_it,arbeit_homeoffice
+Schnittstelle f Schnittstellen B2 sw
+Cloud f Clouds B1 sw d=arbeit_it,tech r=inf
+Netzwerk n Netzwerke B1 sw,dev gen=Netzwerks|Netzwerkes
+Anwendung f Anwendungen B2 sw
+Entwickler m Entwickler B1 per,rol
+Entwicklerin f Entwicklerinnen B1 per,rol
+Fehlermeldung f Fehlermeldungen B1 msg d=arbeit_it,tech
+Absturz m Abstürze B2 evt gen=Absturzes d=arbeit_it,tech
+Algorithmus m Algorithmen B2 sw,abs gen=Algorithmus d=arbeit_it,wissenschaft
+Intelligenz f - B2 abs d=arbeit_it,wissenschaft
+Speicher m Speicher B1 dev,abs d=arbeit_it,tech
+Tastatur f Tastaturen A2 dev d=arbeit_buero,tech
+Maus f Mäuse A2 dev d=arbeit_buero,tech
+Webseite f Webseiten A2 sw,doc d=arbeit_it,medien,tech
+Internet n - A1 abs d=tech,alltag,arbeit_homeoffice gen=Internets
+Plattform f Plattformen B1 sw d=arbeit_it,medien
+Anbieter m Anbieter B1 org,rol d=arbeit_it,tech,arbeit_kunden
+Dienst m Dienste B2 srv,sw gen=Dienstes
+Abonnement n Abonnements B1 srv gen=Abonnements d=tech,medien,einkauf
+Zugriff m Zugriffe B2 abs gen=Zugriffs|Zugriffes
+Datum n Daten A2 abs gen=Datums d=arbeit_it,arbeit_projekt,wissenschaft
+## d=arbeit_recht r=f
+Datenschutz m - B1 abs gen=Datenschutzes d=arbeit_recht,arbeit_it
+Gesetz n Gesetze B1 abs gen=Gesetzes d=arbeit_recht,gesellschaft,behoerde
+Vorschrift f Vorschriften B2 abs d=arbeit_recht,behoerde
+Regelung f Regelungen B2 abs d=arbeit_recht,behoerde,arbeit_team
+Genehmigung f Genehmigungen B2 doc d=behoerde,arbeit_recht
+Haftung f - C1 abs
+Pflicht f Pflichten B1 abs d=arbeit_recht,gesellschaft
+Recht n Rechte B1 abs gen=Rechts|Rechtes d=arbeit_recht,gesellschaft
+Anwalt m Anwälte B2 per,rol gen=Anwalts|Anwaltes
+Anwältin f Anwältinnen B2 per,rol
+Gericht n Gerichte B2 org,plc gen=Gerichts|Gerichtes
+Verstoß m Verstöße C1 abs gen=Verstoßes
+Einwilligung f Einwilligungen C1 doc,abs
+Richtlinie f Richtlinien B2 doc d=arbeit_recht,arbeit_team
+Vertraulichkeit f - C1 abs
+Geheimhaltung f - C1 abs
+## d=arbeit_finanzen r=nf
+Umsatz m Umsätze B1 mon gen=Umsatzes
+Gewinn m Gewinne B1 mon gen=Gewinns|Gewinnes
+Verlust m Verluste B1 mon gen=Verlusts|Verlustes
+Investition f Investitionen B2 mon
+Steuer f Steuern B1 mon d=arbeit_finanzen,geld,behoerde
+Ausgabe f Ausgaben B1 mon d=arbeit_finanzen,geld
+Einnahme f Einnahmen B2 mon
+Haushalt m Haushalte B1 abs,org gen=Haushalts|Haushaltes d=arbeit_finanzen,gesellschaft
+Bilanz f Bilanzen C1 doc
+Aktie f Aktien B2 mon d=arbeit_finanzen,geld
+Markt m Märkte B1 abs,plc gen=Marktes|Markts d=arbeit_finanzen,handel
+Konkurrent m Konkurrenten B2 per,org N d=arbeit_finanzen,handel
+Nachfrage f - B2 abs d=arbeit_finanzen,handel
+Preiserhöhung f Preiserhöhungen B2 abs,evt d=arbeit_finanzen,handel,einkauf
+Kredit m Kredite B1 mon gen=Kredits|Kredites d=arbeit_finanzen,geld
+Versicherung f Versicherungen A2 srv,org d=geld,arbeit_finanzen
+## d=arbeit_nachhaltigkeit,umwelt r=nf
+Nachhaltigkeit f - B2 abs
+Umwelt f - B1 nat,abs
+Klima n - B1 nat,abs gen=Klimas
+Energie f Energien B1 nat,abs d=umwelt,arbeit_nachhaltigkeit,tech
+Strom m - A2 nat,abs d=umwelt,wohnen,tech gen=Stroms|Stromes
+Müll m - A2 obj d=umwelt,wohnen gen=Mülls
+Verpackung f Verpackungen B1 obj d=arbeit_nachhaltigkeit,einkauf
+Recycling n - B2 prc gen=Recyclings
+Ressource f Ressourcen B2 abs
+Emission f Emissionen C1 abs
+Solaranlage f Solaranlagen B2 obj,dev
+Dienstwagen m Dienstwagen B2 veh d=arbeit_nachhaltigkeit,mobilitaet gen=Dienstwagens
+Ladestation f Ladestationen B2 obj,plc d=mobilitaet,arbeit_nachhaltigkeit
+Lieferkette f Lieferketten C1 prc d=arbeit_nachhaltigkeit,handel
+Maßnahme f Maßnahmen B2 abs d=arbeit_nachhaltigkeit,gesellschaft,arbeit_projekt
+Klimaschutz m - B2 abs gen=Klimaschutzes

@@ -1,0 +1,8 @@
+<% if flash[:notice].present? %>
+  <%= banner(:ok, role: "status") { content_tag(:p, flash[:notice]) } %>
+  <div class="mb-4"></div>
+<% end %>
+<% if flash[:alert].present? %>
+  <%= banner(:bad, role: "alert") { content_tag(:p, flash[:alert]) } %>
+  <div class="mb-4"></div>
+<% end %>

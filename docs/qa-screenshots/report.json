@@ -1,0 +1,64 @@
+{
+  "viewports": {
+    "m360": {
+      "console": [],
+      "pageErrors": [],
+      "axe": {
+        "start": [],
+        "exercise": [],
+        "wrong-feedback": [],
+        "recap": [],
+        "05-mastery": [],
+        "06-leaderboard": [],
+        "07-rules": [],
+        "08-groups": [],
+        "rulecard": []
+      },
+      "steps": [
+        "empty submit shows: Bitte schreib eine Antwort.",
+        "#1 right typed=\"der Drucker\" -> ✓ Richtig! +1 Punkt Weiter Regel ansehen",
+        "#2 right typed=\"den Rucksack\" -> ✓ Richtig! +1 Punkt Weiter Regel ansehen",
+        "#3 WRONG typed=\"zzz\" -> ✗ Nicht ganz. Du hast geschrieben zzz (falsch) Richtig ist den (richtig)Kollegen (fehlt) Warum? Hier fehlt ein Wort, oder es ist ein Wort zu",
+        "#4 right typed=\"dieser ruhige Freund\" -> ✓ Richtig! +1 Punkt Weiter Regel ansehen",
+        "#5 right typed=\"ein wichtiger Kunde\" -> ✓ Richtig! +1 Punkt Weiter Regel ansehen",
+        "#6 right typed=\"des Klimawandels\" -> ✓ Richtig! +2 Punkte Weiter Regel ansehen",
+        "#7 right typed=\"kleiner Käse\" -> ✓ Richtig! +2 Punkte Weiter Regel ansehen",
+        "#8 right typed=\"denen\" -> ✓ Richtig! +2 Punkte Weiter Regel ansehen",
+        "#9 right typed=\"meinem\" -> ✓ Richtig! +2 Punkte Weiter Regel ansehen",
+        "#10 right typed=\"seiner\" -> ✓ Richtig! +3 Punkte Weiter Regel ansehen"
+      ],
+      "failedRequests": [],
+      "recap": "Geschafft! 9 von 10richtig +15Punkte Das war nicht richtig Ich fahre mit ___ nach Hause. Sie wohnen in meiner Nähe. Du: zzz (falsch) Richtig: den Kollegen (richtig) Regel ansehen: Der Dativ: Artikel Wem gebe ich etwas? Ganze Regel öffnen Regel ansehen: Pluralformen der Nomen Die meisten Nomen haben im Plural eine Endung: -e, -n, -en, -er oder -s. Ganze Regel öffnen ⓘFortschritt speichern Dann kannst du auch auf einem anderen Gerät weiterüben. Konto erstellen Weiter üben Fertig für heute"
+    },
+    "d1280": {
+      "console": [],
+      "pageErrors": [],
+      "axe": {
+        "start": [],
+        "exercise": [],
+        "wrong-feedback": [],
+        "recap": [],
+        "05-mastery": [],
+        "06-leaderboard": [],
+        "07-rules": [],
+        "08-groups": [],
+        "rulecard": []
+      },
+      "steps": [
+        "empty submit shows: Bitte schreib eine Antwort.",
+        "#1 right typed=\"der Drucker\" -> ✓ Richtig! +1 Punkt Weiter Regel ansehen",
+        "#2 right typed=\"den Zug\" -> ✓ Richtig! +1 Punkt Weiter Regel ansehen",
+        "#3 WRONG typed=\"zzz\" -> ✗ Nicht ganz. Du hast geschrieben zzz (falsch) Richtig ist den (richtig)Nachbarn (fehlt) Warum? Hier fehlt ein Wort, oder es ist ein Wort zu",
+        "#4 right typed=\"dieser teure Flug\" -> ✓ Richtig! +1 Punkt Weiter Regel ansehen",
+        "#5 right typed=\"mein schneller Laptop\" -> ✓ Richtig! +1 Punkt Weiter Regel ansehen",
+        "#6 right typed=\"des Fehlers\" -> ✓ Richtig! +2 Punkte Weiter Regel ansehen",
+        "#7 right typed=\"scharfer Reis\" -> ✓ Richtig! +2 Punkte Weiter Regel ansehen",
+        "#8 right typed=\"denen\" -> ✓ Richtig! +2 Punkte Weiter Regel ansehen",
+        "#9 right typed=\"meinem\" -> ✓ Richtig! +2 Punkte Weiter Regel ansehen",
+        "#10 right typed=\"deiner\" -> ✓ Richtig! +3 Punkte Weiter Regel ansehen"
+      ],
+      "failedRequests": [],
+      "recap": "Geschafft! 9 von 10richtig +15Punkte Das war nicht richtig In der Pause hören wir ___ gern zu, denn sie sind neu hier. Du: zzz (falsch) Richtig: den Nachbarn (richtig) Regel ansehen: Der Dativ: Artikel Wem gebe ich etwas? Ganze Regel öffnen Regel ansehen: Pluralformen der Nomen Die meisten Nomen haben im Plural eine Endung: -e, -n, -en, -er oder -s. Ganze Regel öffnen ⓘFortschritt speichern Dann kannst du auch auf einem anderen Gerät weiterüben. Konto erstellen Weiter üben Fertig für heute"
+    }
+  }
+}

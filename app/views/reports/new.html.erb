@@ -1,0 +1,24 @@
+<% s = @screen %>
+<% title = s.kind == :name ? t("ui.report.name_title") : t("ui.report.sheet_title") %>
+<% page_title title %>
+<% chrome(topbar: :back, title: title, back_path: s.cancel_path, tabs: false) %>
+
+<% if turbo_frame_request? %>
+  <%# Loaded into <turbo-frame id="modal">: a modal <dialog> (Esc closes, focus returns to the link that opened it). %>
+  <%= turbo_frame_tag "modal" do %>
+    <dialog class="sheet-dialog" data-controller="dialog" data-dialog-return-to-value="<%= s.kind == :name ? "" : "report-link" %>" aria-labelledby="report-heading">
+      <div class="sheet">
+        <h2 id="report-heading" tabindex="-1" data-dialog-target="heading"><%= title %></h2>
+        <% if s.kind == :name %><p><%= t("ui.report.name_label", name: s.user_name) %></p><% end %>
+        <%= render "reports/form", screen: s %>
+      </div>
+    </dialog>
+  <% end %>
+<% else %>
+  <%# No JavaScript / direct link: the same sheet as an ordinary page. %>
+  <div class="sheet">
+    <h1 id="report-heading" tabindex="-1" data-controller="focus" data-autofocus><%= title %></h1>
+    <% if s.kind == :name %><p><%= t("ui.report.name_label", name: s.user_name) %></p><% end %>
+    <%= render "reports/form", screen: s %>
+  </div>
+<% end %>

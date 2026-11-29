@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konto löschen - Lücke Wireframe</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="wf-bar"><a href="index.html">&larr; Übersicht</a><span class="sp"></span><span>Wireframe, 360 px zuerst</span><button type="button" data-toggle-theme>Hell / Dunkel</button></div>
+<div class="wf-head"><h1>Konto löschen</h1><p>Löschen mit erneuter Bestätigung (Passwort bzw. Häkchen für Gäste). Route <code>GET /konto/loeschen</code>, <code>DELETE /konto</code>. Enthalten in v1 (Entscheidung des Design-Gates); Datenexport nicht in v1.</p></div>
+<div class="frames">
+<section class="frame"><h2>1. Angemeldet: Passwort eingeben</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="account-settings.html" aria-label="Zurück">&larr; Zurück</a><h1 class="topbar__title">Konto löschen</h1></header><main class="main" id="main"><h1>Konto löschen</h1>
+<div class="banner banner--warn" role="note"><span class="ico" aria-hidden="true">&#9888;</span><div class="banner__body"><p class="banner__title">Das geht nicht zurück.</p>
+<p>Wir löschen dein Konto und alles, was dazu gehört:</p><ul><li>deine Antworten und Stärken</li><li>deine Punkte und deinen Platz in allen Ranglisten</li><li>deine Gruppen-Mitgliedschaften</li></ul></div></div>
+<form action="account-deleted.html" method="get" novalidate style="margin-top:var(--s-4)">
+<div class="field"><label for="dp">Dein Passwort</label><input id="dp" name="password" type="password" autocomplete="current-password" aria-describedby="dp-h"><p class="field__hint" id="dp-h">Zur Sicherheit brauchen wir dein Passwort.</p></div>
+<div class="stack"><button class="btn btn--block btn--lg btn--danger" type="submit">Konto endgültig löschen</button><a class="btn btn--block" href="account-settings.html">Abbrechen</a></div></form></main><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html" aria-current="page"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot"><code>DELETE /konto</code> mit erneuter Anmeldung (Passwort). Der Löschen-Button ist <u>nicht</u> primär eingefärbt, „Abbrechen“ steht darunter; der Fokus startet auf der Überschrift (nicht auf dem gefährlichen Button). Listet auf, was verschwindet. Eine Datenkopie (Export) gibt es in v1 nicht; wer sie braucht, schreibt an die Adresse im Impressum.</p></section>
+<section class="frame"><h2>2. Falsches Passwort</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="account-settings.html" aria-label="Zurück">&larr; Zurück</a><h1 class="topbar__title">Konto löschen</h1></header><main class="main" id="main"><h1>Konto löschen</h1>
+<div class="banner banner--warn" role="note"><span class="ico" aria-hidden="true">&#9888;</span><div class="banner__body"><p class="banner__title">Das geht nicht zurück.</p>
+<p>Wir löschen dein Konto und alles, was dazu gehört:</p><ul><li>deine Antworten und Stärken</li><li>deine Punkte und deinen Platz in allen Ranglisten</li><li>deine Gruppen-Mitgliedschaften</li></ul></div></div>
+<form action="account-deleted.html" method="get" novalidate style="margin-top:var(--s-4)">
+<div class="field field--invalid"><label for="dp">Dein Passwort</label><input id="dp" name="password" type="password" autocomplete="current-password" aria-invalid="true" aria-describedby="dp-h dp-e"><p class="field__error" id="dp-e" role="alert">Das Passwort stimmt nicht.</p><p class="field__hint" id="dp-h">Zur Sicherheit brauchen wir dein Passwort.</p></div>
+<div class="stack"><button class="btn btn--block btn--lg btn--danger" type="submit">Konto endgültig löschen</button><a class="btn btn--block" href="account-settings.html">Abbrechen</a></div></form></main><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html" aria-current="page"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot">Nichts wird gelöscht. Fokus auf das Feld.</p></section>
+<section class="frame"><h2>3. Gast: Häkchen statt Passwort</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="btn btn--ghost" href="account-settings.html" aria-label="Zurück">&larr; Zurück</a><h1 class="topbar__title">Daten löschen</h1></header><main class="main" id="main"><h1 id="gast">Alle meine Daten löschen</h1>
+<div class="banner banner--warn" role="note"><span class="ico" aria-hidden="true">&#9888;</span><div class="banner__body"><p class="banner__title">Das geht nicht zurück.</p><p>Wir löschen deinen Gast-Fortschritt, deine Punkte und deinen Namen in den Ranglisten.</p></div></div>
+<form action="account-deleted.html" method="get" novalidate style="margin-top:var(--s-4)">
+<div class="check"><input type="checkbox" id="ok" name="confirm" aria-describedby="ok-h"><label for="ok">Ja, ich will alles löschen.</label></div>
+<div class="stack"><button class="btn btn--block btn--lg btn--danger" type="submit">Alles löschen</button><a class="btn btn--block" href="account-settings.html">Abbrechen</a></div></form>
+<p class="small muted" id="ok-h" style="margin-top:var(--s-3)">Ohne Häkchen wird nichts gelöscht.</p></main><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html" aria-current="page"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot">Gäste haben kein Passwort: Häkchen als Bestätigung (API: Header <code>X-Confirm-Delete: true</code>). Ohne Häkchen: Fehlermeldung „Bitte setze das Häkchen.“ am Feld.</p></section>
+</div>
+<script>
+/* wireframe-only theme switch (the real app follows the OS and settings) */
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('wf-theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toggle-theme]');if(!b)return;
+var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wf-theme',n);}catch(e){}});})();
+</script>
+
+</body>
+</html>

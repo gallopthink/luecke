@@ -1,0 +1,16 @@
+<% s = @screen %>
+<% budget = s.pool[:budget] %>
+<% page_title t("ui.admin.pool_title") %>
+<% chrome(topbar: :back, title: t("ui.admin.title"), back_path: account_path, tabs: false, footer: false) %>
+<h1><%= t("ui.admin.pool_title") %></h1>
+<%= render "admin/nav", section: :pool %>
+<div class="stats">
+  <div class="stat"><span class="stat__num"><%= number_to_currency(budget[:spent_usd], unit: "$", precision: 2) %></span><span class="stat__label"><%= t("ui.admin.budget_of", limit: number_to_currency(budget[:limit_usd], unit: "$", precision: 2)) %></span></div>
+  <div class="stat"><span class="stat__num"><%= s.pool[:rule_contexts].sum { |rc| rc[:active].to_i } %></span><span class="stat__label"><%= t("ui.admin.active_sentences") %></span></div>
+</div>
+<% low = s.pool[:rule_contexts].select { |rc| rc[:active].to_i < 12 } %>
+<% if low.any? %>
+  <%= banner(:warn, title: t("ui.admin.low_pool")) do %>
+    <ul><% low.each do |rc| %><li><%= rc[:rc_code] %> (<%= rc[:active] %>)</li><% end %></ul>
+  <% end %>
+<% end %>

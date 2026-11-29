@@ -1,0 +1,75 @@
+---
+de:
+  password_reset_mailer:
+    reset:
+      greeting: Hallo!
+      ignore: Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren.
+      intro: 'Mit diesem Link kannst du ein neues Passwort wählen:'
+      subject: Passwort für Lücke zurücksetzen
+      validity: Der Link gilt eine Stunde und nur einmal.
+  ui:
+    accounts:
+      delete_confirm_box: Ja, ich möchte meinen Fortschritt endgültig löschen.
+      delete_heading: Konto löschen
+      delete_submit: Konto löschen
+      delete_warning: Dabei werden dein Konto und dein ganzer Lernfortschritt endgültig
+        gelöscht.
+      deleted: Dein Konto und alle deine Daten sind gelöscht.
+      email_label: E-Mail-Adresse
+      logout: Abmelden
+      name_heading: Dein Name
+      language_saved: Die Sprache der Übersetzungen ist gespeichert.
+      name_saved: Dein Name ist gespeichert.
+      password_changed: Dein Passwort ist geändert.
+      password_heading: Passwort ändern
+      save_name: Name speichern
+      save_password: Passwort speichern
+      save_progress_first: 'Erst Fortschritt speichern:'
+      signup_link: Konto anlegen
+      title: Konto
+    app_name: Lücke
+    fields:
+      current_password: Aktuelles Passwort
+      display_name: Name
+      display_name_hint: Nur mit Namen erscheinst du in Ranglisten. Nimm am besten
+        nicht deinen echten Namen.
+      display_name_optional: Name (freiwillig)
+      email: E-Mail-Adresse
+      new_password: Neues Passwort
+      password: Passwort
+    logins:
+      forgot: Passwort vergessen?
+      invalid: E-Mail oder Passwort stimmt nicht.
+      no_account: Noch kein Konto? Fortschritt speichern
+      signed_in: Du bist angemeldet.
+      signed_out: Du bist abgemeldet.
+      submit: Anmelden
+      title: Anmelden
+    merges:
+      confirm: Zusammenführen
+      decline: Nicht zusammenführen
+      declined: Alles bleibt, wie es ist.
+      intro: Du hast als Gast schon geübt. Sollen wir deine Punkte mit denen deines
+        Kontos zusammenführen?
+      merged: 'Zusammengeführt: %{points} Punkte aus deiner Gast-Runde sind jetzt
+        in deinem Konto.'
+      sum: "%{guest} + %{account} = %{total} Punkte"
+      title: Fortschritt zusammenführen
+    password_resets:
+      changed: Dein Passwort ist geändert. Bitte melde dich neu an.
+      edit_title: Neues Passwort wählen
+      intro: Wir schicken dir einen Link, mit dem du ein neues Passwort wählen kannst.
+      invalid_body: Der Link ist abgelaufen oder wurde schon benutzt.
+      invalid_title: Der Link gilt nicht mehr
+      request_again: Neuen Link anfordern
+      requested: Wenn es zu dieser Adresse ein Konto gibt, haben wir dir einen Link
+        geschickt. Er gilt eine Stunde.
+      save: Passwort speichern
+      submit: Link senden
+      title: Passwort vergessen
+    registrations:
+      created: Dein Konto ist angelegt. Dein Fortschritt bleibt erhalten.
+      have_account: Ich habe schon ein Konto
+      password_hint: Mindestens 10 Zeichen.
+      submit: Konto anlegen
+      title: Fortschritt speichern

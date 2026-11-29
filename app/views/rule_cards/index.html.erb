@@ -1,0 +1,19 @@
+<% s = @screen %>
+<% page_title t("ui.rule.index_title") %>
+<% chrome(topbar: :back, title: t("ui.rule.title"), back_path: root_path, tabs: false) %>
+<h1><%= t("ui.rule.index_title") %></h1>
+<p class="muted"><%= t("ui.rule.index_lead") %></p>
+<% if s.cards.empty? %>
+  <p><%= t("ui.rule.empty") %></p>
+<% else %>
+  <% groups = s.cards.group_by { |card| card[:kind] == "government" ? :government : :forms } %>
+  <% { government: t("ui.rule.group_government"), forms: t("ui.rule.group_forms") }.each do |key, label| %>
+    <% next if groups[key].blank? %>
+    <h2><%= label %></h2>
+    <ul class="plain">
+      <% groups[key].each do |card| %>
+        <li class="list-item"><%= link_to card[:title], card[:url] || rule_card_path(card[:id]) %><span class="muted small"><%= card[:cefr] %></span></li>
+      <% end %>
+    </ul>
+  <% end %>
+<% end %>

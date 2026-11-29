@@ -1,0 +1,52 @@
+guest_new:
+  public_id: usr_GUESTNEW00000001
+  kind: guest
+  role: user
+  last_seen_at: <%= Time.current.iso8601 %>
+
+guest_progress:
+  public_id: usr_GUESTPROG0000001
+  kind: guest
+  role: user
+  display_name: Gast Eins
+  display_name_key: gast eins
+  attempts_count: 3
+  correct_count: 2
+  points_total: 2
+  level_estimate: A1
+  last_seen_at: <%= Time.current.iso8601 %>
+
+mara:
+  public_id: usr_MARA00000000001A
+  kind: registered
+  role: user
+  display_name: Mara
+  display_name_key: mara
+  attempts_count: 4
+  correct_count: 3
+  points_total: 3
+  level_estimate: A2
+  registered_at: <%= 10.days.ago.iso8601 %>
+  last_seen_at: <%= Time.current.iso8601 %>
+
+tom:
+  public_id: usr_TOM0000000000001
+  kind: registered
+  role: user
+  registered_at: <%= 5.days.ago.iso8601 %>
+  last_seen_at: <%= Time.current.iso8601 %>
+
+admin_user:
+  public_id: usr_ADMIN00000000001
+  kind: registered
+  role: admin
+  display_name: Chefin
+  display_name_key: chefin
+  registered_at: <%= 30.days.ago.iso8601 %>
+  last_seen_at: <%= Time.current.iso8601 %>
+
+expired_guest:
+  public_id: usr_EXPIRED000000001
+  kind: guest
+  role: user
+  last_seen_at: <%= 500.days.ago.iso8601 %>

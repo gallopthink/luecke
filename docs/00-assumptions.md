@@ -1,0 +1,44 @@
+# Assumptions (append-only, product-strategist, 2026-10-15)
+
+Brief decisions in `00-brief.md` are final; the items below are assumptions I made to fill gaps. Owner: product owner to confirm; QA treats thresholds as spec until changed.
+
+- A-1 Learner pain (inflection production under time pressure; sentence memorisation in fixed decks) comes from competitor reviews and general knowledge, not primary research.
+- A-2 DW Nicos Weg details were not verified (site blocked for fetch); treated as free, linear A1-B1 course.
+- A-3 Typo tolerance: edit distance <= 1, only for tokens of 5 or more characters, and only if the typed token is not itself a valid German word or inflected form (word list + inflection engine); a wrong or missing ending is never forgiven. Examples: `Freundinn` accepted, `Man` rejected (AC-4, AC-63, AC-64).
+- A-4 Placement: ~20 exercises, at least 3 distinct rules and 2 CEFR levels covered.
+- A-5 Selection mix target per session of 10: drill ~5-6, frontier ~2-3, review ~1 (averages 50-65 / 20-35 / 5-15 percent).
+- A-6 Variety windows: no sentence repeat within 50 served exercises per user; no frame repeat within the last min(15, F - 1) exercises of the same RC (F = frames available at the learner's level for that RC; frame exhaustion does not trigger pool top-up) and no noun lemma repeat within the last 10 for the same RC; within a drill no noun repeat in any 5 consecutive.
+- A-7 Near-duplicate threshold: token Jaccard >= 0.8 within same RC (configurable; architect may use a better similarity measure).
+- A-8 Performance target: p95 < 300 ms server time for serving from the pool.
+- A-9 A1 feedback restricted to an A1 allowed-word list plus a fixed grammar glossary, max 15 words/sentence; both lists are deliverables owned by the grammar-linguist agent.
+- A-10 Password minimum length 10, no composition rules.
+- A-11 (revised, design gate) A display name is required for any user, guest or registered, to appear on boards.
+- A-12 Points: 1 / 2 / 3 for A1-A2 / B1-B2 / C1 style difficulty bands; exact weights are tunable, only monotonicity is specified.
+- A-13 Rate limit: 20 error reports per hour per user.
+- A-14 Success-metric targets are guesses with no baseline.
+- A-15 Session length is exactly 10 exercises (brief says "~10").
+- A-16 Weekly boards use ISO weeks in Europe/Berlin.
+- A-17 (revised) The generation pipeline, seed bank and mock generator are part of MUST feature F2; no separate SHOULD label.
+- A-18 Competitor price data is from third-party reviews (Babbel) and may be outdated; Duolingo and Clozemaster prices unverified.
+- A-19 Difficulty tier (1-5) formula: 1 + min(2, max(0, chips-2)) + distractorFlag + frameBand (0/1/2 for A1-A2/B1-B2/C1), clamped to 1-5.
+- A-20 Installable PWA (owner decision in 00-brief.md) is part of F5 and tested by AC-65; only offline-shell depth is SHOULD.
+- A-21 Accessibility bar: 0 serious/critical axe or Lighthouse violations, aria-live feedback, keyboard-only operation (AC-66). WCAG level target AA is assumed.
+- A-22 Cut order if time runs out is defined in the brief (friends groups, then topic boards, then weekly view, then SHOULDs, then background generation).
+- A-23 Competitor evidence: Duolingo and DW details and most prices are n/a, not verified; none is used as a differentiator claim. Babbel pricing comes from a secondary review only.
+- A-24 (design gate) Known-form index for typo tolerance = lexicon of pool/seed lemmas and their inflected forms plus function words; an optional Hunspell-derived list may come later. Limitation: a typo yielding a real German word outside the index can be forgiven. Tests cover the index only; full German coverage is not claimed. Umlaut/ss slips are never forgiven as typos (AC-5).
+- A-25 (design gate, owner) Number must be forced by context for every item; exactly one number reading; no number cue on chips (AC-71).
+- A-26 (design gate, owner) Reports: hide for reporter immediately; quarantine for all after 2 distinct reporters or 1 registered reporter; reporter's attempt still counts for mastery; cap of 20 report-based exclusions per user per day (AC-59 to AC-61).
+- A-27 (design gate, owner) LLM budget default USD 0.50 per day hard cap; generator default `claude-sonnet-5-5`; verifier model by env (default same as generator, a cheaper one recommended); per-model price pairs (AC-26).
+- A-28 (design gate, owner) Rule cards ship `reviewed: false` with a visible admin flag; native-speaker review is post-launch (AC-32). This is a known quality risk for rule explanations.
+- A-29 (design gate) Parity reading of AC-45: every capability exists as HTML route and `/api/v1` endpoint on shared services, enforced by a parity test.
+- A-30 (design gate) Admin only via `bin/rails admin:grant/revoke EMAIL=...`; no ADMIN_EMAILS auto-grant. Email verification is out of v1. Login throttle is per IP + email so it cannot be used to lock out a victim (AC-68).
+- A-31 (design gate) Display name required for any user to appear on boards; blocklist file `data/grammar/blocklist_de.txt` owned by grammar-linguist; admin can rename/lock; group owner can kick and rotate code; invite codes expire after 30 days unless refreshed (AC-46, AC-47, AC-72).
+- A-32 (design gate) Legal: `/impressum` and `/datenschutz` ship with placeholder text the owner must replace before launch; functional cookies only (Rails session, guest token, pending-merge; theme is localStorage only, not a cookie). Account deletion with re-authentication is in v1 (AC-69, AC-70).
+- A-33 (design gate, waiver) DSGVO data export is NOT in v1: documented waiver and post-launch item; a simple `bin/rails user:export` task is provided only if cheap. Owner accepts the compliance risk until then.
+- A-34 (design gate) iOS PWA note: the install hint is shown only to registered users; guests on iOS first see "Erst Fortschritt speichern", because iOS Safari storage and cookies for installed web apps may be separate from the browser, so a guest identity could be lost on install (AC-73). Behaviour is not verified on devices.
+- A-35 (design gate) A started round stays resumable for 7 days (AC-37). Answer capitalisation is lenient (kept and documented). Group boards count a member's points per the board's period; all-time includes pre-join points (AC-74).
+- A-37 (owner decision, from learner feedback on "hinter ___ Lampe" showing chip `der`) Determiner chips are always the plain nominative singular form of the noun's gender (die Lampe, eine, keine, meine, diese; relative/demonstrative pronouns der/die/das). Trade-off: the chips now reveal the noun's gender, so gender is no longer tested by the chips; only the case form and endings are. Existing exercises are re-chipped by `exercises:rechip` (run by `grammar:seed`).
+- A-38 (owner decision, from learner feedback on "Ich melde ___ an" showing chip `sich` for `mich`) Personal and reflexive pronoun chips are the nominative personal pronoun of the person the gap form belongs to (mich/mir -> ich, dich/dir -> du, ihn/ihm/sich of a masculine subject -> er, sie/es/wir/ihr/Sie likewise), never `sich` or any other inflected form. Possessive, relative and demonstrative chips follow A-37. Explanations name the subject ("Zu „ich“ passt „mich“ (Akkusativ)."), the person/case the learner's form really is, and the reason for the case. `exercises:rechip` re-chips stored rows.
+- A-36 (owner decision, final) Typing `ß` when `ß` is expected earns a +1 bonus point; `ss` is accepted, earns the normal points and counts fully for mastery; ae/oe/ue transliterations are unaffected (AC-5, AC-75). The bonus is +1 flat regardless of the base award.
+- A-39 (owner decision, real-life shift) Topics shift from a work-heavy pool to real life: `work_share_target` is 0.30 (was 0.40) and personal-life domains carry at least 45 percent of the domain weight. New domains: familie_streit, freunde, party, urlaub, langeweile, gefuehle, nachbarn, berlin, koeln, regionen, social_media, plus new life frames/seeds in wohnen/familie/freizeit; A1 starter set uses müde, sauer, traurig, langweilig. Negative feelings and mild conflict are in scope (Mist, Quatsch, blöd, nervig, Stress, Zoff); nothing harsh, no profanity.
+- A-40 (owner decision) Colloquial register (`register: informal`) and regional colour are written in standard Hochdeutsch spelling only (Kiez, Späti, Schrippe, Kölsch, Moin; never ick/dit/det/wat/jut/nüscht/isch/hamse/kannste/haste and no apostrophe contractions). Regional words live in `data/grammar/regional.yaml` (word, region, meaning_de, register) and must be tagged; `validate_all.py` section 5c enforces both rules, `Content::Validators::Plausibility` rejects dialect spelling in generated sentences.

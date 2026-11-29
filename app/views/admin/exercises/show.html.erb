@@ -1,0 +1,28 @@
+<% s = @screen %>
+<% ex = s.exercise %>
+<% page_title t("ui.admin.check_title") %>
+<% chrome(topbar: :back, title: t("ui.admin.title"), back_path: admin_reports_path, tabs: false, footer: false) %>
+<h1><%= t("ui.admin.check_title") %></h1>
+<p class="small"><%= link_to safe_join([ raw("&larr; "), t("ui.admin.back_reports") ]), admin_reports_path %></p>
+<% if s.conflict %><%= banner(:warn, role: "alert") { content_tag(:p, t("ui.admin.conflict")) } %><div class="mb-4"></div><% end %>
+<p class="sentence h-md" lang="de"><%= sentence_html(ex, fill: Array(ex[:answers]).first) %></p>
+<dl class="kv">
+  <dt><%= t("ui.admin.chips") %></dt><dd><%= Array(ex[:chips]).join(", ") %></dd>
+  <dt><%= t("ui.admin.key") %></dt><dd><%= Array(ex[:answers]).join(" / ") %></dd>
+  <dt><%= t("ui.admin.rule") %></dt><dd><%= Array(ex[:rc_codes]).join(", ") %></dd>
+  <dt><%= t("ui.admin.level") %></dt><dd><%= ex[:cefr] %> · <%= ex[:tier] %></dd>
+  <dt><%= t("ui.admin.source") %></dt><dd><%= t("ui.admin.sources.#{ex[:source]}") %><% if ex[:unverified] %> <span class="tag tag--warn"><%= icon(:warn) %> <%= t("ui.admin.not_reviewed") %></span><% end %></dd>
+</dl>
+<h2><%= t("ui.admin.reports") %> (<%= s.reports.size %>)</h2>
+<ul class="plain">
+  <% s.reports.each do |report| %>
+    <li class="list-item">
+      <span><%= t("ui.report.categories.#{report[:category]}") %><br><span class="small muted"><%= t("ui.admin.reporter_#{report[:reporter_kind]}") %><%= " · #{t("ui.admin.daily_cap")}" unless report[:counted] %></span></span>
+      <% if report[:counted] %><span class="tag tag--ok"><%= icon(:ok) %> <%= t("ui.admin.counts") %></span><% else %><span class="tag tag--warn"><%= icon(:warn) %> <%= t("ui.admin.not_counted") %></span><% end %>
+    </li>
+  <% end %>
+</ul>
+<div class="stack mt-4">
+  <div><%= button_to t("ui.admin.approve"), admin_approve_exercise_path(ex[:id]), class: "btn btn--primary btn--block btn--lg" %><p class="small muted"><%= t("ui.admin.approve_note") %></p></div>
+  <div><%= button_to t("ui.admin.reject"), admin_reject_exercise_path(ex[:id]), class: "btn btn--block btn--lg btn--danger" %><p class="small muted"><%= t("ui.admin.reject_note") %></p></div>
+</div>

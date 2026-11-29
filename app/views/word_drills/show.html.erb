@@ -1,0 +1,114 @@
+<% drill = @drill %>
+<% card = @card %>
+<% page_title t("ui.drill.title") %>
+<% shown = @answered ? @answered + 1 : [ drill.position + 1, drill.size ].min %>
+<% chrome(topbar: :session, progress: { position: shown, of: drill.size }, tabs: false, footer: false) %>
+
+<div data-controller="shortcut">
+<p class="small muted"><%= drill_eyebrow(drill, card) %></p>
+
+<% if @answered %>
+  <% correct = card["result"] %>
+  <% lemma = card["format"] == "pick4" ? card["target"] : card["lemma"] %>
+  <% if card["format"] == "case" %>
+    <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
+      <p><%= case_fact(card) %></p>
+      <% if !correct && card["answer"].present? %><p class="small"><%= t("ui.drill.you_said", klass: case_class_label(card["answer"])) %></p><% end %>
+    <% end %>
+    <%= case_class_strip(card) %>
+    <p class="drill__cue"><%= t("ui.drill.rule.#{card["kind"]}.#{card["klass"]}") %></p>
+    <% example = Learning::CaseWords.example(card["kind"], card["lemma"]) %>
+    <% if example %><p class="drill__cue" lang="de"><%= example %></p><% end %>
+  <% elsif card["format"] == "plural" %>
+    <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
+      <p lang="de"><%= t("ui.drill.plural_fact", singular: "#{card["article"]} #{card["lemma"]}", plural: card["plural"]) %></p>
+    <% end %>
+  <% elsif card["format"] == "gender" %>
+    <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
+      <p><%= t("ui.drill.gender_fact", word: "#{card["article"]} #{card["lemma"]}") %></p>
+    <% end %>
+    <% hint = gender_hint(card) %>
+    <% if hint %><p class="drill__cue"><%= hint %></p><% end %>
+  <% else %>
+    <% target = card["format"] == "yn" ? card : card["options"].find { |o| o["lemma"] == card["target"] } %>
+    <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
+      <p><%= drill_fact(target) %></p>
+    <% end %>
+
+    <% if card["format"] == "yn" %>
+      <section class="drill__card" aria-label="<%= card["forms"]["nom"] %>">
+        <table class="drill__forms">
+          <tbody>
+            <tr><th scope="row"><%= t("ui.drill.case_nom") %></th><td lang="de"><%= card["forms"]["nom"] %></td></tr>
+            <tr><th scope="row"><%= t("ui.drill.case_akk") %></th><td lang="de"><%= card["forms"]["akk"] %></td></tr>
+            <tr><th scope="row"><%= t("ui.drill.case_dat") %></th><td lang="de"><%= card["forms"]["dat"] %></td></tr>
+            <tr><th scope="row"><%= t("ui.drill.case_gen") %></th><td lang="de"><%= card["forms"]["gen"] %></td></tr>
+          </tbody>
+        </table>
+        <p class="drill__cue"><%= drill_cue(card) %></p>
+      </section>
+    <% elsif !correct %>
+      <%# four words: the explanation only after a wrong pick; a right one gets just the success banner above %>
+      <ul class="drill__list">
+        <% card["options"].each do |option| %>
+          <li class="drill__item <%= option["n_decl"] ? "drill__item--yes" : "drill__item--no" %>">
+            <b lang="de"><%= option["forms"]["nom"] %></b>
+            <span class="vh"><%= option["n_decl"] ? t("ui.drill.has_it") : t("ui.drill.has_not") %></span>
+            <span class="muted" lang="de">(<%= option["forms"]["akk"] %>)</span>
+          </li>
+        <% end %>
+      </ul>
+      <p class="drill__cue"><%= drill_cue(target) %></p>
+    <% end %>
+  <% end %>
+
+  <div class="mt-4 mb-4">
+    <%= link_to word_drill_path(drill.public_id), class: "btn btn--primary btn--block btn--lg", data: { shortcut_target: "next" }, "aria-keyshortcuts": "Enter Space" do %>
+      <%= drill.completed? ? t("ui.drill.to_recap") : t("ui.drill.next") %> <kbd class="key" aria-hidden="true">&crarr;</kbd>
+    <% end %>
+  </div>
+<% elsif card["format"] == "yn" %>
+  <h1 class="drill__prompt"><%= t("ui.drill.yn_prompt") %></h1>
+  <p class="drill__word" lang="de"><%= card["forms"]["nom"] %></p>
+  <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices" } do %>
+    <%= hidden_field_tag :card, drill.position, id: nil %>
+    <button class="btn btn--primary btn--block btn--lg" type="submit" name="answer" value="yes" data-shortcut-target="key" data-key="j" aria-keyshortcuts="J"><%= t("ui.drill.answer_yes") %> <kbd class="key" aria-hidden="true">J</kbd></button>
+    <button class="btn btn--block btn--lg" type="submit" name="answer" value="no" data-shortcut-target="key" data-key="n" aria-keyshortcuts="N"><%= t("ui.drill.answer_no") %> <kbd class="key" aria-hidden="true">N</kbd></button>
+  <% end %>
+<% elsif card["format"] == "case" %>
+  <h1 class="drill__prompt"><%= t("ui.drill.case_prompt_#{card["kind"]}") %></h1>
+  <p class="drill__word" lang="de"><%= card["lemma"] %></p>
+  <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices" } do %>
+    <%= hidden_field_tag :card, drill.position, id: nil %>
+    <% card["options"].each_with_index do |klass, i| %>
+      <button class="btn btn--block btn--lg drill__option" type="submit" name="answer" value="<%= klass %>" data-shortcut-target="key" data-key="<%= i + 1 %>" aria-keyshortcuts="<%= i + 1 %>"><%= case_class_label(klass) %> <kbd class="key" aria-hidden="true"><%= i + 1 %></kbd></button>
+    <% end %>
+  <% end %>
+<% elsif card["format"] == "plural" %>
+  <h1 class="drill__prompt"><%= t("ui.drill.plural_prompt") %></h1>
+  <p class="drill__word" lang="de"><%= card["article"] %> <%= card["lemma"] %></p>
+  <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices" } do %>
+    <%= hidden_field_tag :card, drill.position, id: nil %>
+    <% card["options"].each_with_index do |form, i| %>
+      <button class="btn btn--block btn--lg drill__option" type="submit" name="answer" value="<%= form %>" lang="de" data-shortcut-target="key" data-key="<%= i + 1 %>" aria-keyshortcuts="<%= i + 1 %>">die <%= form %> <kbd class="key" aria-hidden="true"><%= i + 1 %></kbd></button>
+    <% end %>
+  <% end %>
+<% elsif card["format"] == "gender" %>
+  <h1 class="drill__prompt"><%= t("ui.drill.gender_prompt") %></h1>
+  <p class="drill__word" lang="de"><%= card["lemma"] %></p>
+  <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices" } do %>
+    <%= hidden_field_tag :card, drill.position, id: nil %>
+    <% %w[der die das].each_with_index do |article, i| %>
+      <button class="btn btn--block btn--lg drill__option" type="submit" name="answer" value="<%= article %>" lang="de" data-shortcut-target="key" data-key="<%= i + 1 %>" aria-keyshortcuts="<%= i + 1 %>"><%= article %> <kbd class="key" aria-hidden="true"><%= i + 1 %></kbd></button>
+    <% end %>
+  <% end %>
+<% else %>
+  <h1 class="drill__prompt"><%= t("ui.drill.pick_prompt") %></h1>
+  <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices" } do %>
+    <%= hidden_field_tag :card, drill.position, id: nil %>
+    <% card["options"].each_with_index do |option, i| %>
+      <button class="btn btn--block btn--lg drill__option" type="submit" name="answer" value="<%= option["lemma"] %>" lang="de" data-shortcut-target="key" data-key="<%= i + 1 %>" aria-keyshortcuts="<%= i + 1 %>"><%= option["forms"]["nom"] %> <kbd class="key" aria-hidden="true"><%= i + 1 %></kbd></button>
+    <% end %>
+  <% end %>
+<% end %>
+</div>

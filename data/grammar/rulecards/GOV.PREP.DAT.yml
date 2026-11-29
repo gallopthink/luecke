@@ -1,0 +1,152 @@
+version: 1
+id: GOV.PREP.DAT
+covers: []
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Präpositionen mit Dativ
+variants:
+- cefr_min: A1
+  rule_de: 'Nach „aus“, „bei“, „mit“, „nach“, „von“ und „zu“ steht immer der Dativ. Der Artikel ändert sich: der wird dem, die wird der, das wird dem.'
+  table:
+    headers:
+    - ''
+    - Nominativ
+    - Dativ
+    rows:
+    - - maskulin
+      - der Zug
+      - mit dem Zug
+    - - feminin
+      - die Frau
+      - von der Frau
+    - - neutral
+      - das Kind
+      - bei dem Kind
+    - - Plural
+      - die Kinder
+      - mit den Kindern
+  mistake_de: 'Fehler: Wir fahren mit den Bus. Richtig: Wir fahren mit dem Bus.'
+  hook_de: 'aus, bei, mit, nach, von, zu: immer Dativ.'
+- cefr_min: A2
+  rule_de: 'Diese Präpositionen haben immer den Dativ: aus, außer, bei, mit, nach, seit, von, zu, gegenüber, ab. Merkhilfe: aus, außer, bei, mit, nach, seit, von, zu. Auch bei „zu“ und „nach“ mit einer Richtung steht immer der Dativ: Ich gehe zum Arzt. Kurzformen: zum (zu dem), zur (zu der), beim (bei dem), vom (von dem). Im Dativ Plural bekommt das Nomen meistens ein -n.'
+  table:
+    headers:
+    - Präposition
+    - Beispiel
+    rows:
+    - - aus
+      - Sie kommt **aus der Schweiz**.
+    - - außer
+      - Alle sind da, außer **dem Chef**.
+    - - bei
+      - Ich arbeite **bei einer Bank**.
+    - - mit
+      - Wir fahren **mit dem Zug**.
+    - - nach
+      - '**Nach dem Meeting** gehen wir essen.'
+    - - seit
+      - Ich wohne **seit einem Jahr** hier.
+    - - von
+      - Das ist ein Geschenk **von meiner Kollegin**.
+    - - zu
+      - Ich gehe **zum Arzt**.
+    - - ab
+      - Das Angebot gilt **ab dem ersten Mai**.
+  mistake_de: 'Fehler: Ich wohne seit ein Jahr hier. Richtig: Ich wohne seit einem Jahr hier.'
+  hook_de: 'aus, außer, bei, mit, nach, seit, von, zu: immer Dativ.'
+- cefr_min: B1
+  rule_de: '„Gegenüber“ steht vor oder nach dem Nomen: gegenüber dem Bahnhof oder dem Bahnhof gegenüber. Mit einem Pronomen steht es meistens danach: mir gegenüber. Bei „zu“ und „nach“ fragt man oft „Wohin?“, trotzdem steht der Dativ. Das ist anders als bei den Wechselpräpositionen, wo „Wohin?“ den Akkusativ bedeutet.'
+  examples:
+  - de: Das Café liegt **dem Bahnhof** gegenüber.
+  - de: Wir fahren **zu dem Kunden** nach Bonn.
+  - de: '**Von der Abteilung** bekomme ich Hilfe.'
+  mistake_de: 'Fehler: Wir gehen zu den Arzt. Richtig: Wir gehen zum Arzt (zu dem Arzt).'
+  hook_de: 'zu und nach: auch bei „Wohin?“ immer Dativ.'
+- cefr_min: C1
+  rule_de: 'In formellen Texten kommen auch entgegen, gemäß mit dem Dativ vor. Beispiele: gemäß dem Vertrag, entgegen den Erwartungen. Sie stehen vor oder nach dem Nomen und sind selten in der Alltagssprache.'
+  examples:
+  - de: '**Gemäß dem Vertrag** zahlt der Kunde in 30 Tagen.'
+  - de: '**Entgegen den Erwartungen** war das Projekt ein Erfolg.'
+  mistake_de: 'Fehler: Gemäß der Vertrag ... Richtig: Gemäß dem Vertrag ...'
+  hook_de: 'Formell, aber trotzdem Dativ: gemäß, entgegen.'
+error_patterns:
+- id: akk_for_dat_art
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Akkusativ statt Dativ
+- id: nom_for_dat_art
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Dativ
+- id: gen_for_dat_art
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: gen
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Genitiv statt Dativ
+- id: akk_for_dat_pron
+  when:
+    expected:
+      word_class: pron
+      case: dat
+    given:
+      word_class: pron
+      case: akk
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Akkusativ statt Dativ
+- id: nom_for_dat_pron
+  when:
+    expected:
+      word_class: pron
+      case: dat
+    given:
+      word_class: pron
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Dativ
+- id: gen_for_dat_pron
+  when:
+    expected:
+      word_class: pron
+      case: dat
+    given:
+      word_class: pron
+      case: gen
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Genitiv statt Dativ
+kind: government
+lex:
+  case: dat
+  preps:
+  - aus
+  - außer
+  - bei
+  - mit
+  - nach
+  - seit
+  - von
+  - zu
+  - gegenüber
+  - ab
+  - entgegen
+  - gemäß
+see_also:
+- GOV.PREP.WECHSEL
+- GOV.VERB.DAT

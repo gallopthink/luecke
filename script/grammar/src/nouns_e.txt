@@ -1,0 +1,270 @@
+# Frequent nouns of everyday German taken from the Tatoeba unknown-word list (most frequent first); same format as nouns_a.txt.
+## d=alltag,gefuehle r=n
+Leben n - A2 abs gen=Lebens
+Welt f Welten A2 plc,abs d=alltag,gesellschaft
+Wahrheit f Wahrheiten B1 abs d=alltag,gefuehle
+Liebe f - A2 fee d=gefuehle,freunde,familie
+Tod m - B1 abs gen=Todes d=gefuehle,gesellschaft
+Spaß m - A1 fee gen=Spaßes d=freizeit,party,freunde
+Angelegenheit f Angelegenheiten B1 abs d=alltag,behoerde
+Schicksal n Schicksale B2 abs gen=Schicksals d=gefuehle,gesellschaft
+Vergnügen n - B1 fee gen=Vergnügens d=freizeit,party
+Geduld f - B1 fee d=gefuehle,familie
+Unglück n - B1 con gen=Unglücks d=gefuehle,gesellschaft
+Gewissen n - B2 abs gen=Gewissens d=gefuehle
+Lächeln n - B1 abs gen=Lächelns d=gefuehle,freunde
+Schweigen n - B2 abs gen=Schweigens d=gefuehle,familie_streit
+Schuld f - B1 abs d=familie_streit,gefuehle
+Lüge f Lügen B1 abs d=familie_streit,freunde
+Gewalt f - B2 con d=gesellschaft
+Ehre f Ehren B2 abs d=gesellschaft
+Wunder n Wunder B1 abs gen=Wunders d=gefuehle
+Wunsch m Wünsche A2 abs gen=Wunsches d=gefuehle,familie
+Traum m Träume A2 abs gen=Traumes d=gefuehle
+Erinnerung f Erinnerungen B1 abs d=familie,gefuehle
+Kindheit f - B1 tim d=familie
+Jugend f - B1 tim d=familie,gesellschaft
+Ehe f Ehen B1 abs d=familie
+Beziehung f Beziehungen B1 abs d=familie,freunde,familie_streit
+Ehemann m Ehemänner A2 per gen=Ehemannes d=familie
+Dame f Damen A2 per d=alltag,stadt
+Kerl m Kerle B1 per gen=Kerls d=freunde,party r=i
+Typ m Typen B1 per gen=Typs d=freunde,party r=i
+Frühling m Frühlinge A1 tim gen=Frühlings d=natur,freizeit
+Herbst m Herbste A1 tim gen=Herbstes d=natur,freizeit
+Nachmittag m Nachmittage A1 tim gen=Nachmittags d=alltag,freizeit
+Mittag m Mittage A1 tim gen=Mittags d=alltag,essen
+Augenblick m Augenblicke B1 tim gen=Augenblicks d=alltag,gefuehle
+Ende n Enden A2 tim gen=Endes d=alltag
+Anfang m Anfänge A2 tim gen=Anfangs d=alltag
+## d=alltag,wohnen r=n
+Ding n Dinge A1 obj gen=Dinges
+Sache f Sachen A1 abs
+Grund m Gründe A2 abs gen=Grundes
+Fall m Fälle A2 abs gen=Falles
+Art f Arten A2 abs
+Teil m Teile A2 abs gen=Teils
+Menge f Mengen A2 abs
+Stück n Stücke A1 obj gen=Stücks
+Punkt m Punkte A2 abs gen=Punktes
+Beispiel n Beispiele A2 abs gen=Beispiels
+Unterschied m Unterschiede A2 abs gen=Unterschieds
+Zahl f Zahlen A2 abs
+Nummer f Nummern A1 abs d=alltag,behoerde
+Liste f Listen A2 doc d=alltag,arbeit_buero
+Text m Texte A2 doc gen=Textes d=bildung,medien
+Zeichen n Zeichen B1 abs gen=Zeichens
+Zufall m Zufälle B1 abs gen=Zufalls
+Tatsache f Tatsachen B1 abs d=gesellschaft
+Möglichkeit f Möglichkeiten A2 abs
+Gelegenheit f Gelegenheiten B1 abs
+Versuch m Versuche B1 abs gen=Versuchs
+Schritt m Schritte A2 abs gen=Schritts
+Richtung f Richtungen A2 abs d=mobilitaet,reisen
+Mitte f - A2 abs
+Rest m Reste B1 abs gen=Restes
+Hälfte f Hälften A2 abs
+Reihe f Reihen B1 abs
+Form f Formen B1 abs
+Farbe f Farben A1 abs d=alltag,wohnen
+Größe f Größen A2 abs d=alltag,einkauf
+Gewicht n Gewichte B1 abs gen=Gewichts d=gesundheit,einkauf
+Wert m Werte B1 abs gen=Wertes d=geld
+Mittel n Mittel B1 abs gen=Mittels
+Gegenteil n Gegenteile B1 abs gen=Gegenteils
+Ordnung f - A2 abs d=alltag,wohnen
+Sicherheit f - B1 abs d=gesellschaft,arbeit_recht
+Gefahr f Gefahren B1 abs d=gesellschaft,reisen
+Schaden m Schäden B1 abs gen=Schadens d=arbeit_recht,mobilitaet
+Risiko n Risiken B1 abs gen=Risikos d=arbeit_finanzen,gesundheit
+Bedeutung f Bedeutungen B1 abs
+Absicht f Absichten B1 abs
+Rede f Reden B1 abs d=gesellschaft,bildung
+Erklärung f Erklärungen B1 abs d=bildung,behoerde
+Übersetzung f Übersetzungen B1 doc d=bildung
+Eindruck m Eindrücke B1 abs gen=Eindrucks d=freunde,reisen
+Geschmack m Geschmäcker B1 abs gen=Geschmacks d=essen,freunde
+Geruch m Gerüche B1 abs gen=Geruchs d=essen,wohnen
+Geräusch n Geräusche B1 abs gen=Geräusches d=wohnen,stadt
+Stimme f Stimmen A2 abs d=freunde,familie
+Kraft f Kräfte B1 abs d=gesundheit
+Wirklichkeit f - B2 abs d=gesellschaft
+Wissenschaft f Wissenschaften B1 abs d=wissenschaft,bildung
+Mathematik f - A2 abs d=bildung
+Religion f Religionen B1 abs d=gesellschaft
+Demokratie f Demokratien B2 abs d=gesellschaft
+Muttersprache f Muttersprachen B1 abs d=bildung,familie
+Wörterbuch n Wörterbücher A2 doc gen=Wörterbuchs d=bildung
+Gedicht n Gedichte B1 doc gen=Gedichts d=kultur,bildung
+Satz m Sätze A1 abs gen=Satzes d=bildung
+Wort n Wörter A1 abs gen=Wortes d=bildung
+Witz m Witze B1 abs gen=Witzes d=freunde,party r=i
+Gerücht n Gerüchte B1 abs gen=Gerüchts d=freunde,arbeit_team
+Talent n Talente B1 abs gen=Talents d=kultur,freunde
+Interesse n Interessen A2 abs gen=Interesses d=freizeit,bildung
+Aufmerksamkeit f - B2 abs d=bildung,arbeit_meeting
+Mühe f Mühen B1 abs d=alltag,arbeit_team
+Weise f Weisen B1 abs
+## d=natur,umwelt r=n
+Erde f - A2 nat
+Himmel m - A2 nat gen=Himmels
+Luft f - A2 nat d=natur,gesundheit
+Licht n Lichter A2 nat,obj gen=Lichtes d=wohnen,natur
+Feuer n Feuer A2 nat gen=Feuers
+Meer n Meere A2 nat gen=Meeres d=natur,urlaub,reisen
+Mond m Monde A2 nat gen=Mondes
+Stern m Sterne A2 nat gen=Sternes
+Wolke f Wolken A2 nat
+Sturm m Stürme B1 nat gen=Sturmes
+Blitz m Blitze A2 nat gen=Blitzes
+Nebel m Nebel A2 nat gen=Nebels
+Sand m - A2 nat gen=Sandes d=natur,urlaub
+Gras n Gräser A2 nat gen=Grases
+Stein m Steine A2 nat,obj gen=Steines
+Hügel m Hügel B1 nat gen=Hügels
+Teich m Teiche B1 nat gen=Teiches
+Natur f - A2 nat
+Insel f Inseln A2 plc d=natur,urlaub,reisen
+Schatten m Schatten B1 nat gen=Schattens
+Erdbeben n Erdbeben B1 nat gen=Erdbebens d=gesellschaft
+Land n Länder A2 plc gen=Landes d=reisen,gesellschaft
+Gegend f Gegenden B1 plc d=wohnen,reisen
+Ausland n - B1 plc gen=Auslands d=reisen,arbeit_kunden
+Heimat f - B1 plc d=familie,gesellschaft
+## d=stadt,wohnen r=n
+Weg m Wege A2 plc gen=Weges d=stadt,mobilitaet
+Ort m Orte A2 plc gen=Ortes d=stadt,reisen
+Nähe f - A2 plc d=stadt,wohnen
+Raum m Räume A2 plc gen=Raumes d=wohnen,arbeit_buero
+Laden m Läden A2 plc gen=Ladens d=einkauf,stadt
+Kirche f Kirchen A2 plc d=stadt,kultur
+Gefängnis n Gefängnisse B1 plc gen=Gefängnisses d=gesellschaft
+Schloss n Schlösser B1 plc gen=Schlosses d=kultur,reisen
+Fabrik f Fabriken B1 org d=handel,arbeit_projekt
+Garage f Garagen A2 plc d=wohnen,mobilitaet
+Ecke f Ecken A2 plc d=stadt,wohnen
+Zoo m Zoos A1 plc gen=Zoos d=freizeit,familie
+Grab n Gräber B1 plc gen=Grabes d=gesellschaft
+Staat m Staaten B1 org gen=Staates d=gesellschaft,behoerde
+Volk n Völker B1 org gen=Volkes d=gesellschaft
+Polizei f - A2 org d=stadt,behoerde
+Publikum n - B1 org gen=Publikums d=kultur,freizeit
+## d=wohnen,alltag r=n
+Dach n Dächer A2 obj gen=Daches d=wohnen
+Tor n Tore A2 obj gen=Tores d=wohnen,stadt
+Mauer f Mauern B1 obj d=wohnen,stadt
+Zaun m Zäune B1 obj gen=Zaunes d=wohnen,natur
+Teppich m Teppiche A2 obj gen=Teppichs d=wohnen
+Spiegel m Spiegel A2 obj gen=Spiegels d=wohnen
+Kiste f Kisten A2 obj d=wohnen,handel
+Schachtel f Schachteln A2 obj d=wohnen,einkauf
+Brunnen m Brunnen B1 obj gen=Brunnens d=stadt,natur
+Knopf m Knöpfe A2 obj gen=Knopfes d=alltag
+Regenschirm m Regenschirme A2 obj gen=Regenschirms d=alltag
+Bleistift m Bleistifte A1 obj gen=Bleistifts d=bildung,arbeit_buero
+Holz n Hölzer A2 obj gen=Holzes d=wohnen,natur
+Gold n - B1 obj gen=Goldes d=geld
+Waffe f Waffen B1 obj d=gesellschaft
+Klavier n Klaviere A2 obj gen=Klaviers d=kultur,freizeit
+Gitarre f Gitarren A2 obj d=kultur,freizeit,party
+Ball m Bälle A1 obj gen=Balles d=freizeit
+Wagen m Wagen A2 veh gen=Wagens d=mobilitaet
+Flugzeug n Flugzeuge A1 veh gen=Flugzeugs d=reisen,mobilitaet
+Boot n Boote A2 veh gen=Bootes d=reisen,urlaub
+Unfall m Unfälle A2 con gen=Unfalls d=mobilitaet,gesundheit
+Krieg m Kriege B1 con gen=Krieges d=gesellschaft
+Kampf m Kämpfe B1 con gen=Kampfes d=gesellschaft
+Verbrechen n Verbrechen B1 con gen=Verbrechens d=gesellschaft
+Sieg m Siege B1 abs gen=Sieges d=freizeit,gesellschaft
+## d=essen,einkauf r=n
+Essen n - A1 food gen=Essens
+Fleisch n - A1 food gen=Fleisches
+Fisch m Fische A1 ani,food gen=Fisches
+Ei n Eier A1 food gen=Eies
+Apfel m Äpfel A1 food gen=Apfels
+Zucker m - A1 food gen=Zuckers
+Salz n Salze A1 food gen=Salzes
+Butter f - A1 food
+Honig m - A2 food gen=Honigs
+Schokolade f Schokoladen A1 food d=essen,party
+Pizza f Pizzen A1 food d=essen,party,freunde
+Alkohol m - B1 food gen=Alkohols d=party,gesundheit
+Kleid n Kleider A1 obj gen=Kleides d=einkauf,party
+Kleidung f - A2 obj d=einkauf,alltag
+Hut m Hüte A2 obj gen=Hutes d=einkauf
+Anzug m Anzüge A2 obj gen=Anzugs d=einkauf,arbeit_team
+Pullover m Pullover A1 obj gen=Pullovers d=einkauf
+Krawatte f Krawatten A2 obj d=einkauf,arbeit_team
+Euro m Euro A1 mon gen=Euros d=geld,einkauf
+Dollar m Dollar A2 mon gen=Dollars d=geld
+Vermögen n Vermögen B2 mon gen=Vermögens d=geld
+Reichtum m Reichtümer B2 abs gen=Reichtums d=geld,gesellschaft
+## d=gesundheit,alltag r=n
+Körper m Körper A2 body gen=Körpers
+Gesicht n Gesichter A2 body gen=Gesichts d=alltag,gesundheit,freunde
+Haar n Haare A2 body gen=Haares
+Nase f Nasen A1 body
+Mund m Münder A2 body gen=Mundes
+Finger m Finger A1 body gen=Fingers
+Zunge f Zungen B1 body
+Haut f Häute B1 body
+Hals m Hälse A2 body gen=Halses
+Magen m Mägen A2 body gen=Magens
+Schulter f Schultern A2 body
+Gehirn n Gehirne B1 body gen=Gehirns
+Bart m Bärte A2 body gen=Bartes
+Bauch m Bäuche A2 body gen=Bauches
+Blut n - B1 body gen=Blutes
+Atem m - B2 body gen=Atems
+Seele f Seelen B1 abs d=gefuehle
+Verstand m - B2 abs gen=Verstandes d=gefuehle,bildung
+Medizin f - B1 abs d=gesundheit,wissenschaft
+## d=natur,freizeit,familie r=n
+Hund m Hunde A1 ani gen=Hundes
+Katze f Katzen A1 ani
+Pferd n Pferde A1 ani gen=Pferdes
+Kuh f Kühe A2 ani d=natur,familie
+Esel m Esel B1 ani gen=Esels
+Fuchs m Füchse B1 ani gen=Fuchses
+Schlange f Schlangen B1 ani
+## d=arbeit_team,alltag r=n
+Job m Jobs A2 abs gen=Jobs d=arbeit_team,arbeit_bewerbung,alltag r=i
+Beruf m Berufe A2 rol gen=Berufs d=arbeit_bewerbung,bildung
+Arbeit f Arbeiten A1 prc d=arbeit_team,alltag,arbeit_projekt
+Arbeiter m Arbeiter A2 per,rol gen=Arbeiters d=arbeit_team,handel
+Schauspieler m Schauspieler A2 per,rol gen=Schauspielers d=kultur,freizeit
+Spieler m Spieler A2 per,rol gen=Spielers d=freizeit
+Schriftsteller m Schriftsteller B1 per,rol gen=Schriftstellers d=kultur,medien
+Doktor m Doktoren A2 per,rol gen=Doktors d=gesundheit
+Polizist m Polizisten A2 per,rol N d=stadt,behoerde
+Soldat m Soldaten B1 per,rol N d=gesellschaft
+Dieb m Diebe B1 per gen=Diebes d=stadt,gesellschaft
+König m Könige A2 per,rol gen=Königs d=kultur
+Prinzessin f Prinzessinnen B1 per d=kultur,familie
+Feind m Feinde B1 per gen=Feindes d=gesellschaft
+Gott m Götter B1 abs gen=Gottes d=gesellschaft,kultur
+Teufel m Teufel B1 abs gen=Teufels d=kultur
+Genie n Genies B2 per gen=Genies d=wissenschaft,kultur
+Elefant m Elefanten A2 ani N d=natur,familie
+Bär m Bären A2 ani N d=natur,familie
+Planet m Planeten B1 nat N d=wissenschaft,natur
+Opfer n Opfer B1 abs gen=Opfers d=gesellschaft
+Fernsehen n - A1 abs gen=Fernsehens d=medien,freizeit,familie
+Meter m Meter A2 abs gen=Meters d=alltag,mobilitaet
+Kilometer m Kilometer A2 abs gen=Kilometers d=mobilitaet,reisen
+Paar n Paare A2 abs gen=Paares d=alltag,freunde
+Suche f - B1 abs d=alltag,tech
+Mode f Moden A2 abs d=einkauf,kultur
+Erlaubnis f Erlaubnisse B1 abs d=behoerde,familie
+Unrecht n - B2 abs gen=Unrechts d=gesellschaft,familie_streit
+Zustand m Zustände B1 abs gen=Zustands d=gesundheit,wohnen
+Charakter m Charaktere B1 abs gen=Charakters d=freunde,familie
+Ansicht f Ansichten B1 abs d=gesellschaft,freunde
+Freiheit f Freiheiten B1 abs d=gesellschaft
+Frieden m - B1 abs gen=Friedens d=gesellschaft
+Geist m Geister B2 abs gen=Geistes d=kultur
+Kunst f Künste B1 abs d=kultur
+Versprechen n Versprechen B1 abs gen=Versprechens d=freunde,familie
+Weisheit f Weisheiten B2 abs d=gesellschaft
+Dummheit f Dummheiten B1 abs d=freunde,gefuehle
+Schönheit f - B1 abs d=gesellschaft,kultur

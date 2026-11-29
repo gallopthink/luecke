@@ -1,0 +1,91 @@
+---
+de:
+  explain:
+    adj_bare: "„%{given}“ hat keine Endung."
+    adj_here: "Hier (%{pos}): -%{ending}%{not_given}."
+    adj_here_zero: "Hier (%{pos}): -%{ending}. „%{art}“ hat hier keine Endung. Das Adjektiv zeigt sie."
+    adj_not_given: ", nicht -%{given}"
+    adj_correct: "Richtig: „%{expected}“."
+    adj_rule:
+      mixed:
+        akk: "Mit „%{art}“ steht im Akkusativ Singular maskulin -en, neutral -es, feminin -e"
+        dat: "Mit „%{art}“ steht im Dativ immer -en"
+        gen: "Mit „%{art}“ steht im Genitiv immer -en"
+        nom: "Mit „%{art}“ steht im Nominativ Singular maskulin -er, neutral -es, feminin -e"
+        pl: "Mit „%{art}“ steht im Plural immer -en (Nominativ, Akkusativ, Dativ, Genitiv)"
+      strong:
+        base: "Ohne Artikel hat das Adjektiv die Endung des Artikels: %{pos} = -%{ending}%{like}"
+        gen_mn: "Im Genitiv maskulin und neutral steht -en, denn das Nomen hat schon -s"
+      weak:
+        akk: "Mit „%{art}“ steht im Akkusativ Singular -e bei feminin und neutral, aber -en bei maskulin"
+        dat: "Mit „%{art}“ steht im Dativ immer -en"
+        gen: "Mit „%{art}“ steht im Genitiv immer -en"
+        nom: "Mit „%{art}“ steht im Nominativ Singular immer -e"
+        pl: "Mit „%{art}“ steht im Plural immer -en (Nominativ, Akkusativ, Dativ, Genitiv)"
+    adj_ending: "„%{given}“ hat die Endung -%{ending}."
+    adj_fits: "%{ctx} steht -%{ending} bei: %{cells}."
+    ctx_mixed: Mit „ein“, „kein“, „mein“
+    ctx_strong: Ohne Artikel
+    ctx_weak: Mit „der“, „dieser“
+    dat_pl_n: 'Im Dativ Plural kommt -n dazu: „%{expected}“.'
+    fallback: "„%{given}“ stimmt hier nicht. Richtig: „%{expected}“."
+    verb_for: " (%{persons})"
+    verb_is: "„%{given}“ ist %{reading}."
+    verb_need: "Hier braucht man %{form}%{who}: „%{expected}“."
+    verb_person: "„%{given}“ passt zu %{persons}. Hier braucht man die Form%{who}: „%{expected}“."
+    gen_s: 'Im Genitiv bekommen maskuline und neutrale Nomen -s oder -es: „%{expected}“.'
+    gender: "„%{noun}“ ist %{gn}."
+    like: ", wie bei „%{word}“"
+    ndecl: "„%{lemma}“ gehört zur n-Deklination: Nur im Nominativ Singular steht keine
+      Endung. Hier: „%{expected}“."
+    ndecl_nom: 'Im Nominativ Singular hat „%{lemma}“ keine Endung: „%{expected}“.'
+    need_form: "%{pos}: „%{expected}“."
+    need_form_bare: "%{pos}: „%{expected}“ (ohne Endung)."
+    need_word: Hier braucht man „%{lemma}“%{what}.
+    no_dat_n: 'Nur im Dativ Plural kommt -n dazu. Hier: „%{expected}“.'
+    no_ending: 'Im %{pos} hat das Nomen hier keine Endung: „%{expected}“.'
+    no_gen_s: 'Nur im Genitiv hat das Nomen -s oder -es. Hier: „%{expected}“.'
+    not_a_form: "„%{given}“ gibt es nicht."
+    not_form_of: "„%{given}“ ist keine Form von „%{lemma}“."
+    other_word: "„%{given}“ ist ein anderes Wort%{what}."
+    other_word_simple: "„%{given}“ passt hier nicht."
+    plural_class:
+      e: " (-e)"
+      en: " (-en)"
+      er: " (-er)"
+      irregular: ''
+      "n": " (-n)"
+      nen: " (-nen)"
+      s: " (-s)"
+      umlaut: " (Umlaut)"
+      umlaut_e: " (Umlaut und -e)"
+      umlaut_er: " (Umlaut und -er)"
+      zero: " (ohne Endung)"
+    plural_here: Hier steht „%{noun}“ im Plural.
+    plural_of: 'Plural von „%{noun}“: „%{plural}“%{how}.'
+    pron_case_is: "„%{given}“ ist %{case}."
+    pron_also: "„%{given}“ kann auch %{others} sein."
+    pron_demonstrative: Pronomen, %{case} %{gn}
+    pron_fit: Zu „%{subj}“ passt „%{expected}“ (%{case}).
+    pron_is_reflexive: "„%{given}“ ist reflexiv."
+    pron_not_reflexive: "„%{given}“ ist nicht reflexiv."
+    pron_other_personal: Hier ist „%{lemma}“ gemeint.
+    pron_other_reflexive: Das Pronomen bezieht sich auf das Subjekt zurück.
+    pron_other_relative: Das Relativpronomen bezieht sich auf das Nomen davor.
+    pron_person: "„%{given}“ gehört zu %{owners}, nicht zu „%{subj}“."
+    pron_personal: "%{case} von „%{lemma}“"
+    pron_possessive: "„%{lemma}“, %{case} %{gn}"
+    pron_reflexive: Reflexivpronomen im %{case}
+    pron_relative: Relativpronomen, %{case} %{gn}
+    reading: "„%{given}“ ist %{reading}."
+    reading_alt: "„%{given}“ ist %{reading} (auch: %{alt})."
+    reason_generic: Hier braucht man den %{case}.
+    reason_prep: "„%{word}“ %{asks} den %{case}."
+    reason_prep_always: "„%{word}“ %{asks} immer den %{case}."
+    reason_wechsel: "„%{word}“ ist eine Wechselpräposition: Wo? (Ort) = Dativ, Wohin? (Richtung) = Akkusativ. Hier: %{question} %{case}."
+    reason_reflexive: Bei „%{word}“ steht das Reflexivpronomen im %{case}.
+    reason_sein: Nach „sein“ steht der Nominativ.
+    reason_subjekt: 'Hier ist es das Subjekt: %{case}.'
+    reason_verb: "„%{word}“ %{asks} den %{case}."
+    reason_verb_always: "„%{word}“ %{asks} immer den %{case}."
+    singular_here: Hier steht „%{noun}“ im Singular.

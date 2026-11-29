@@ -1,0 +1,11 @@
+<tr<%= raw ' class="me"' if entry[:is_me] %>>
+  <td><%= entry[:rank] %></td>
+  <td>
+    <% if entry[:is_me] %>
+      <%= entry[:display_name] %><span class="badge"><%= t("ui.leaderboard.me") %></span>
+    <% else %>
+      <%= link_to new_report_path(name: entry[:user_id]), data: { turbo_frame: "modal" } do %><%= entry[:display_name] %><span class="vh"> <%= t("ui.leaderboard.options") %></span><% end %>
+    <% end %>
+  </td>
+  <td><%= entry[:points] %></td>
+</tr>

@@ -1,0 +1,36 @@
+<%# Content of <turbo-frame id="exercise">: instruction, sentence and (while unanswered) chips + the one form. %>
+<% s = screen %>
+<% exercise = s.exercise %>
+<% if s.connection_error %>
+  <%= banner(:warn, title: t("ui.exercise.no_connection_title"), role: "alert") { content_tag(:p, t("ui.exercise.no_connection_body")) } %>
+  <div class="mb-4"></div>
+<% end %>
+<h1 class="eyebrow vh"><%= t("ui.exercise.instruction") %></h1>
+<% if s.answered? %>
+  <p class="sentence" id="sentence"><%= sentence_html(exercise, fill: s.given, fill_state: s.correct? ? :ok : :bad, diff: s.feedback&.dig(:diff)) %></p>
+<% else %>
+  <p class="sentence" id="sentence"><%= sentence_html(exercise) %></p>
+  <ul class="chips" aria-label="<%= t("ui.exercise.chips_label") %>">
+    <% exercise[:chips].each do |chip| %><li class="chip" lang="de"><%= chip %></li><% end %>
+    <% if exercise[:number_label] %><li class="vh" id="number-label" lang="de"><%= t("ui.exercise.number_label.#{exercise[:number_label]}") %></li><% end %>
+    <% if exercise[:register_label] %><li class="vh" id="register-label" lang="de"><%= t("ui.exercise.register_label.#{exercise[:register_label]}") %></li><% end %>
+  </ul>
+  <%= form_with url: round_answers_path(s.round_id), method: :post, id: "answer-form", html: { novalidate: true },
+                data: { action: "submit->answer-form#validate turbo:submit-start->answer-form#start turbo:submit-end->answer-form#finish" } do %>
+    <%= hidden_field_tag :item, s.item_id, id: nil %>
+    <%= hidden_field_tag :client_attempt_id, s.client_attempt_id || SecureRandom.uuid, id: nil %>
+    <% error = s.error %>
+    <div class="field<%= " field--invalid" if error %>" data-answer-form-target="field">
+      <label for="answer" class="vh"><%= t("ui.exercise.answer_label") %></label>
+      <input id="answer" name="answer" type="text" value="<%= s.answer %>" placeholder="<%= t("ui.exercise.instruction") %>" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off"
+             spellcheck="false" enterkeyhint="go" autofocus data-autofocus data-controller="focus" data-focus-select-value="true"
+             data-answer-form-target="input" data-action="input->answer-form#clearError"
+             <% if error %>aria-invalid="true"<% end %>
+             aria-describedby="answer-hint<%= " answer-tip" if exercise[:has_umlaut] %><%= " answer-error" if error %>">
+      <p class="field__hint" id="answer-hint"><%= t("ui.exercise.answer_hint") %></p>
+      <% if exercise[:has_umlaut] %><p class="field__hint" id="answer-tip"><%= t("ui.exercise.umlaut_tip") %></p><% end %>
+      <% if error %><p class="field__error" id="answer-error" role="alert"><%= error %></p><% end %>
+    </div>
+    <button class="btn btn--primary btn--block btn--lg" type="submit" data-answer-form-target="submit"><%= t("ui.exercise.check") %></button>
+  <% end %>
+<% end %>

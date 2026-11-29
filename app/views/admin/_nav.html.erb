@@ -1,0 +1,5 @@
+<ul class="pills" aria-label="<%= t("ui.admin.sections_aria") %>">
+  <% [ [ :reports, admin_reports_path ], [ :names, admin_reports_path(art: "name") ], [ :rule_cards, admin_rule_cards_path ], [ :pool, admin_pool_path ], [ :runs, admin_generation_runs_path ] ].each do |key, path| %>
+    <li><%= link_to t("ui.admin.#{key}"), path, "aria-current": (key == section ? "true" : nil) %></li>
+  <% end %>
+</ul>

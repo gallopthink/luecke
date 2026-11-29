@@ -1,0 +1,46 @@
+<% s = @screen %>
+<% page_title t("ui.admin.title") %>
+<% chrome(topbar: :back, title: t("ui.admin.title"), back_path: account_path, tabs: false, footer: false) %>
+<h1><%= s.section == :names ? t("ui.admin.names") : t("ui.admin.reports") %></h1>
+<%= render "admin/nav", section: s.section %>
+
+<% if s.entries.empty? %>
+  <p class="muted"><%= t("ui.admin.none") %></p>
+<% elsif s.section == :names %>
+  <% s.entries.each do |entry| %>
+    <% user = entry[:user] %>
+    <article class="item">
+      <div class="item__head">
+        <span class="tag tag--bad"><%= t("ui.admin.reported") %></span>
+        <span class="tag"><%= t("ui.admin.reports_count", count: entry[:reports].size) %></span>
+        <% if user[:name_locked] %><span class="tag tag--warn"><%= icon(:warn) %> <%= t("ui.admin.blocked") %></span><% end %>
+      </div>
+      <dl class="kv">
+        <dt><%= t("ui.leaderboard.name") %></dt><dd><%= user[:display_name] %></dd>
+        <dt><%= t("ui.leaderboard.points") %></dt><dd><%= user[:points_total] %></dd>
+      </dl>
+      <%= form_with url: admin_user_path(user[:id]), method: :patch, html: { novalidate: true }, class: "stack" do %>
+        <%= form_field :display_name, id: "rename-#{user[:id]}", label: t("ui.admin.new_name"), value: user[:display_name], maxlength: 20 %>
+        <div class="check">
+          <input type="checkbox" id="lock-<%= user[:id] %>" name="name_locked" value="1"<%= " checked" if user[:name_locked] %>>
+          <label for="lock-<%= user[:id] %>"><%= t("ui.admin.lock_name") %></label>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit"><%= t("ui.admin.rename") %></button>
+      <% end %>
+    </article>
+  <% end %>
+<% else %>
+  <p class="muted small"><%= t("ui.admin.blocked_first") %></p>
+  <% s.entries.each do |entry| %>
+    <% exercise = entry[:exercise] %>
+    <article class="item">
+      <div class="item__head">
+        <% if entry[:quarantined] %><span class="tag tag--bad"><%= icon(:warn) %> <%= t("ui.admin.blocked") %></span>
+        <% else %><span class="tag tag--warn">&#9679; <%= t("ui.admin.still_active") %></span><% end %>
+        <span class="tag"><%= t("ui.admin.reports_count", count: entry[:reports].size) %></span>
+      </div>
+      <p lang="de"><%= exercise[:sentence_before] %> ___ <%= exercise[:sentence_after] %></p>
+      <%= link_to t("ui.admin.view"), admin_exercise_path(exercise[:id]), class: "btn btn--block" %>
+    </article>
+  <% end %>
+<% end %>

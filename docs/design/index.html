@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Übersicht - Lücke Wireframe</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="wf-bar"><a href="index.html">&larr; Übersicht</a><span class="sp"></span><span>Wireframe, 360 px zuerst</span><button type="button" data-toggle-theme>Hell / Dunkel</button></div>
+<div class="wf-head"><h1>Lücke: Wireframes</h1>
+<p>Statische, klickbare Entwürfe für eine Rails-8-/Hotwire-App (serverseitig gerendert, Turbo-freundlich). Alles auf Deutsch, 360 px zuerst, Hell/Dunkel über <code>tokens.css</code>. Komponenten in <code>components.css</code> (der Teil „Wireframe chrome“ am Ende gehört nicht zur App). Details: <code>docs/03-ux.md</code>.</p>
+<p>Tipp: Auf der Übungsseite „dem kleinen Mann“ eingeben und Enter drücken.</p></div>
+<div class="frames"><ul class="idx-list" style="width:100%"><li><a href="home.html"><strong>Start</strong><span>Gast-zuerst, ein „Üben“-Button, winziger Hinweis</span></a></li><li><a href="exercise.html"><strong>Übung</strong><span>Satz, Chips, ein Feld, ein Button (klickbar)</span></a></li><li><a href="feedback-correct.html"><strong>Richtig</strong><span>Bestätigung, Tippfehler-Hinweis, Varianten</span></a></li><li><a href="feedback-wrong.html"><strong>Falsch</strong><span>Vergleich Wort für Wort, Notiz, Regelkarte</span></a></li><li><a href="recap.html"><strong>Auswertung</strong><span>10 Sätze, Punkte, Fehler, „Weiter üben“</span></a></li><li><a href="mastery.html"><strong>Stärken & Schwächen</strong><span>Karte nach Thema und Regelkontext</span></a></li><li><a href="leaderboard.html"><strong>Ranglisten</strong><span>Alle, Themen, Woche/Gesamt, Namens-Hinweis</span></a></li><li><a href="groups.html"><strong>Freunde-Gruppen</strong><span>Namensschritt, Code/Link, Leitung, Verlassen</span></a></li><li><a href="account-signup.html"><strong>Konto erstellen</strong><span>Fortschritt speichern</span></a></li><li><a href="account-login.html"><strong>Anmelden</strong><span>E-Mail + Passwort</span></a></li><li><a href="account-merge.html"><strong>Zusammenführen</strong><span>Bestätigung Gast + Konto</span></a></li><li><a href="account-settings.html"><strong>Konto & Einstellungen</strong><span>Name, Darstellung, Abmelden, Löschen</span></a></li><li><a href="account-password.html"><strong>Passwort ändern</strong><span>Altes + neues Passwort</span></a></li><li><a href="account-delete.html"><strong>Konto löschen</strong><span>Passwort bzw. Häkchen für Gäste</span></a></li><li><a href="account-deleted.html"><strong>Konto gelöscht</strong><span>Bestätigung</span></a></li><li><a href="password-forgot.html"><strong>Passwort vergessen</strong><span>E-Mail, Link, neues Passwort</span></a></li><li><a href="legal.html"><strong>Impressum & Datenschutz</strong><span>Platzhalter, Cookie-Liste</span></a></li><li><a href="admin.html"><strong>Admin</strong><span>Meldungen, Namen, Regelkarten, Pool</span></a></li><li><a href="report.html"><strong>Fehler melden</strong><span>Sätze und Namen, Tageslimit, 429</span></a></li><li><a href="rulecard.html"><strong>Regelkarte</strong><span>Vollansicht per URL</span></a></li><li><a href="states.html"><strong>Leer, Laden, Fehler, Offline</strong><span>Zustände</span></a></li><li><a href="errors.html"><strong>404 und 500</strong><span>Fehlerseiten</span></a></li><li><a href="pwa-install.html"><strong>PWA-Hinweis</strong><span>Nur Konten; Gäste: erst speichern</span></a></li></ul></div>
+<script>
+/* wireframe-only theme switch (the real app follows the OS and settings) */
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('wf-theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toggle-theme]');if(!b)return;
+var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wf-theme',n);}catch(e){}});})();
+</script>
+</body></html>

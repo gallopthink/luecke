@@ -1,0 +1,299 @@
+# Real-life layer (owner feedback 2026-10): family, friends, party, travel mishaps, boredom, feelings, neighbours, Berlin, Koeln, regions, social media.
+# Format as in nouns_a.txt. sem codes: fee = feeling/mood, con = conflict/mishap (see sem_classes.txt).
+## d=familie_streit,familie r=inf
+Streit m - A2 con gen=Streits|Streites
+Zoff m - B1 con gen=Zoffs r=i
+Ärger m - A2 con gen=Ärgers d=familie_streit,nachbarn,gefuehle
+Krach m - B1 con gen=Krachs d=nachbarn,familie_streit
+Frust m - B1 fee gen=Frustes|Frusts d=gefuehle,familie_streit r=i
+Laune f Launen A2 fee d=gefuehle,familie_streit
+Wutanfall m Wutanfälle B1 con,evt gen=Wutanfalls|Wutanfalles d=familie_streit,gefuehle
+Nervensäge f Nervensägen B2 per d=familie_streit,freunde r=i
+Spielverderber m Spielverderber B2 per d=freunde,party r=i
+Besserwisser m Besserwisser B2 per d=familie_streit,freunde r=i
+Angeber m Angeber B2 per d=freunde,party r=i
+Dickkopf m Dickköpfe B2 per gen=Dickkopfs|Dickkopfes d=familie_streit,freunde r=i
+Missverständnis n Missverständnisse B1 con d=familie_streit,freunde
+Vorwurf m Vorwürfe B1 con gen=Vorwurfs|Vorwurfes d=familie_streit,freunde r=nf
+Kompromiss m Kompromisse B1 abs d=familie_streit,arbeit_team r=nf
+Entschuldigung f Entschuldigungen A2 msg d=familie_streit,freunde
+Familienfeier f Familienfeiern A2 evt d=familie_streit,party
+Familienessen n Familienessen A2 evt d=familie_streit,essen
+Familienausflug m Familienausflüge A2 evt gen=Familienausflugs|Familienausfluges d=familie_streit,langeweile
+Fernbedienung f Fernbedienungen A2 dev d=familie_streit,langeweile
+Spülmaschine f Spülmaschinen A2 dev d=familie_streit,wohnen
+Abwasch m - B1 prc gen=Abwaschs|Abwasches d=familie_streit,wohnen
+Wäsche f - A2 obj d=familie_streit,wohnen
+Putzplan m Putzpläne B1 doc gen=Putzplans|Putzplanes d=familie_streit,nachbarn
+Unordnung f - B1 abs d=familie_streit,wohnen
+Chaos n - B1 abs gen=Chaos d=familie_streit,urlaub
+Taschengeld n - A2 mon gen=Taschengeldes|Taschengelds d=familie_streit,geld
+Teenager m Teenager B1 per d=familie_streit,familie
+Mama f Mamas A1 per d=familie_streit,familie r=i
+Onkel m Onkel A1 per gen=Onkels d=familie_streit,familie
+Tante f Tanten A1 per d=familie_streit,familie
+Oma f Omas A1 per d=familie_streit,familie r=i
+Opa m Opas A1 per d=familie_streit,familie r=i
+Großmutter f Großmütter A2 per d=familie_streit,familie
+Großvater m Großväter A2 per gen=Großvaters d=familie_streit,familie
+Neffe m Neffen B1 per N d=familie_streit,familie
+Nichte f Nichten B1 per d=familie_streit,familie
+Bahnhof m Bahnhöfe A1 plc gen=Bahnhofs|Bahnhofes d=urlaub,mobilitaet
+Wecker m Wecker A2 dev gen=Weckers d=gefuehle,wohnen
+Wurst f Würste A1 food d=essen,party
+Dorf n Dörfer A2 plc gen=Dorfes|Dorfs d=regionen,urlaub
+Region f Regionen B1 plc d=regionen,stadt
+Trainer m Trainer A2 per gen=Trainers d=freunde,freizeit
+Trainerin f Trainerinnen A2 per d=freunde,freizeit
+Limonade f Limonaden A2 food d=party,essen
+Papa m Papas A1 per gen=Papas d=familie_streit,familie r=i
+## d=freunde,alltag r=inf
+Freundschaft f Freundschaften A2 abs
+Clique f Cliquen B2 org
+Verabredung f Verabredungen B1 evt
+Spieleabend m Spieleabende A2 evt gen=Spieleabends|Spieleabendes d=freunde,langeweile
+Geheimnis n Geheimnisse B1 abs
+Vertrauen n - B1 abs gen=Vertrauens
+Eifersucht f - B2 fee d=freunde,gefuehle
+Enttäuschung f Enttäuschungen B1 fee d=freunde,gefuehle
+Überraschung f Überraschungen A2 evt d=freunde,party,gefuehle
+Sprachnachricht f Sprachnachrichten A2 msg d=freunde,social_media
+Zusage f Zusagen B1 msg d=freunde,party
+Absage f Absagen B1 msg d=freunde,party
+Mitbewohner m Mitbewohner A2 per d=freunde,nachbarn,familie_streit
+Mitbewohnerin f Mitbewohnerinnen A2 per d=freunde,nachbarn,familie_streit
+Schulfreund m Schulfreunde A2 per gen=Schulfreundes|Schulfreunds
+Schulfreundin f Schulfreundinnen A2 per
+Gespräch n Gespräche A2 evt gen=Gesprächs|Gespräches d=freunde,familie_streit
+Ratschlag m Ratschläge B1 abs gen=Ratschlags|Ratschlages
+Gefallen m Gefallen B1 abs gen=Gefallens d=freunde,familie_streit
+Stammtisch m Stammtische B1 evt gen=Stammtisches|Stammtischs d=freunde,party
+Treffpunkt m Treffpunkte A2 plc gen=Treffpunkts|Treffpunktes d=freunde,stadt
+## d=party,freunde r=inf
+Party f Partys A1 evt
+Fete f Feten B1 evt r=i
+Kneipe f Kneipen A2 plc
+Bar f Bars A2 plc
+Club m Clubs A2 plc gen=Clubs
+Disco f Discos A2 plc
+Tanzfläche f Tanzflächen B1 plc
+Geburtstagskind n Geburtstagskinder B1 per gen=Geburtstagskindes|Geburtstagskinds d=party,familie
+Kater m Kater B1 fee gen=Katers
+Gastgeber m Gastgeber B1 per
+Gastgeberin f Gastgeberinnen B1 per
+Gästeliste f Gästelisten B1 doc
+Türsteher m Türsteher B2 per
+Cocktail m Cocktails B1 food gen=Cocktails
+Torte f Torten A2 food d=party,essen
+Geburtstagstorte f Geburtstagstorten A2 food d=party,familie
+Sekt m - B1 food gen=Sekts|Sektes
+Kerze f Kerzen A2 obj d=party,familie
+Glückwunsch m Glückwünsche B1 msg gen=Glückwunsches
+Mitternacht f - B1 tim
+Eintritt m - B1 mon gen=Eintritts|Eintrittes
+Feierabend m Feierabende A2 tim gen=Feierabends|Feierabendes d=party,arbeit_team
+Lautsprecher m Lautsprecher B1 dev
+Playlist f Playlists B1 doc
+Gastgeschenk n Gastgeschenke B1 obj gen=Gastgeschenks|Gastgeschenkes
+Kneipentour f Kneipentouren B1 evt
+Stammkneipe f Stammkneipen B1 plc
+Nachtleben n - B1 abs gen=Nachtlebens d=party,stadt
+Heimweg m Heimwege A2 evt gen=Heimwegs|Heimweges
+Taxi n Taxis A2 veh gen=Taxis d=party,mobilitaet
+Nachtbus m Nachtbusse B1 veh gen=Nachtbusses d=party,mobilitaet
+## d=urlaub,reisen r=inf
+Panne f Pannen A2 con
+Autopanne f Autopannen B1 con d=urlaub,mobilitaet
+Reifenpanne f Reifenpannen B2 con d=urlaub,mobilitaet
+Pannenhilfe f - B1 srv d=urlaub,mobilitaet
+Abschleppwagen m Abschleppwagen B2 veh d=urlaub,mobilitaet
+Reifen m Reifen B1 obj gen=Reifens d=urlaub,mobilitaet
+Zugausfall m Zugausfälle B1 con gen=Zugausfalls|Zugausfalles d=urlaub,mobilitaet
+Flugverspätung f Flugverspätungen B1 con
+Anschluss m Anschlüsse B1 abs d=urlaub,mobilitaet
+Umleitung f Umleitungen B1 abs d=urlaub,mobilitaet
+Warteschlange f Warteschlangen B1 abs d=urlaub,alltag
+Sicherheitskontrolle f Sicherheitskontrollen B2 prc
+Reisetasche f Reisetaschen A2 obj
+Mietwagen m Mietwagen B1 veh
+Zelt n Zelte A2 obj gen=Zeltes|Zelts
+Campingplatz m Campingplätze B1 plc gen=Campingplatzes
+Wohnmobil n Wohnmobile B2 veh gen=Wohnmobils
+Raststätte f Raststätten B1 plc d=urlaub,mobilitaet
+Autobahn f Autobahnen A2 plc d=urlaub,mobilitaet
+Sonnenbrand m Sonnenbrände B2 body gen=Sonnenbrands|Sonnenbrandes
+Liegestuhl m Liegestühle B1 obj gen=Liegestuhls|Liegestuhles
+Handtuch n Handtücher A2 obj gen=Handtuchs|Handtuches
+Hotelzimmer n Hotelzimmer A2 plc
+Buchungsbestätigung f Buchungsbestätigungen B2 doc
+Reiseleiter m Reiseleiter B1 per
+Reiseleiterin f Reiseleiterinnen B1 per
+Jetlag m - B1 fee gen=Jetlags
+Heimweh n - B1 fee gen=Heimwehs d=urlaub,gefuehle
+Vorfreude f - B1 fee d=urlaub,gefuehle
+Zugfahrt f Zugfahrten A2 evt
+Autofahrt f Autofahrten A2 evt
+Städtetrip m Städtetrips B1 evt gen=Städtetrips
+Trip m Trips B1 evt gen=Trips
+Fahrplan m Fahrpläne B1 doc gen=Fahrplans|Fahrplanes
+Bahnsteig m Bahnsteige A2 plc gen=Bahnsteigs|Bahnsteiges
+Bahnstreik m Bahnstreiks B1 con gen=Bahnstreiks d=urlaub,mobilitaet
+Streik m Streiks B1 con gen=Streiks d=urlaub,mobilitaet
+Fähre f Fähren B1 veh
+Navi n Navis A2 dev gen=Navis r=i
+## d=langeweile,freizeit r=inf
+Langeweile f - A2 fee d=langeweile,gefuehle
+Hängematte f Hängematten B1 obj
+Decke f Decken A2 obj
+Kuscheldecke f Kuscheldecken B1 obj
+Streamingdienst m Streamingdienste B1 srv gen=Streamingdienstes|Streamingdiensts d=langeweile,social_media
+Folge f Folgen A2 evt
+Staffel f Staffeln B1 evt
+Krimi m Krimis A2 doc gen=Krimis
+Lieblingsserie f Lieblingsserien A2 evt
+Spielkonsole f Spielkonsolen B1 dev
+Computerspiel n Computerspiele A2 obj gen=Computerspiels|Computerspieles
+Videospiel n Videospiele A2 obj gen=Videospiels|Videospieles
+Handyspiel n Handyspiele A2 obj gen=Handyspiels|Handyspieles d=langeweile,social_media
+Controller m Controller B2 dev
+Puzzle n Puzzles B1 obj gen=Puzzles
+Kartenspiel n Kartenspiele B1 obj gen=Kartenspiels|Kartenspieles
+Hörbuch n Hörbücher A2 doc gen=Hörbuchs|Hörbuches
+Spaziergang m Spaziergänge A2 evt gen=Spaziergangs|Spazierganges
+Ausflug m Ausflüge A2 evt gen=Ausflugs|Ausfluges d=langeweile,urlaub
+Grillabend m Grillabende B1 evt gen=Grillabends|Grillabendes d=langeweile,freunde
+Grill m Grills A2 obj gen=Grills
+Feiertag m Feiertage A2 tim gen=Feiertags|Feiertages
+Brückentag m Brückentage B1 tim gen=Brückentags|Brückentages
+Ablenkung f Ablenkungen B2 abs
+Nichtstun n - B2 abs gen=Nichtstuns
+Freizeitpark m Freizeitparks B1 plc gen=Freizeitparks
+Schlafanzug m Schlafanzüge A2 obj gen=Schlafanzugs|Schlafanzuges
+## d=gefuehle,alltag r=inf
+Wut f - B1 fee
+Angst f Ängste A2 fee
+Trauer f - B2 fee
+Freude f Freuden A2 fee
+Sorge f Sorgen A2 fee
+Peinlichkeit f Peinlichkeiten B2 con
+Nervosität f - B2 fee
+Aufregung f Aufregungen B1 fee
+Gefühl n Gefühle A2 fee gen=Gefühls|Gefühles
+Panik f - B1 fee
+Müdigkeit f - B1 fee
+Zweifel m Zweifel B1 fee
+Hoffnung f Hoffnungen B1 fee
+Mut m - B1 fee gen=Mutes
+Träne f Tränen B1 body
+Stolz m - B2 fee gen=Stolzes
+Glück n - A2 fee gen=Glückes|Glücks
+Pech n - A2 abs gen=Pechs
+Hunger m - A1 fee gen=Hungers
+Durst m - A1 fee gen=Durstes|Dursts
+Lust f - A2 fee
+Erleichterung f - B2 fee
+Mist m - A2 abs gen=Mists r=i
+Quatsch m - A2 abs gen=Quatsches|Quatschs r=i
+Unsinn m - B1 abs gen=Unsinns
+Blödsinn m - B1 abs gen=Blödsinns r=i
+## d=nachbarn,wohnen r=inf
+Ruhestörung f Ruhestörungen B2 con
+Treppenhaus n Treppenhäuser B1 plc gen=Treppenhauses
+Treppe f Treppen A1 plc
+Hausflur m Hausflure B1 plc gen=Hausflurs|Hausflures
+Nachbarschaft f Nachbarschaften B1 org
+Hausordnung f Hausordnungen B1 doc
+Mülltonne f Mülltonnen A2 obj
+Ruhezeit f Ruhezeiten B1 tim
+Nachtruhe f - B2 tim
+Ruhe f - A2 abs
+Lautstärke f - B1 abs
+Bohrmaschine f Bohrmaschinen B2 dev
+Musikanlage f Musikanlagen B1 dev
+Staubsauger m Staubsauger A2 dev
+Radio n Radios A1 dev gen=Radios
+Wohnzimmer n Wohnzimmer A1 plc
+Schlafzimmer n Schlafzimmer A1 plc
+Flur m Flure A2 plc gen=Flurs|Flures
+Keller m Keller A2 plc
+Hinterhof m Hinterhöfe B1 plc gen=Hinterhofs|Hinterhofes d=nachbarn,berlin
+Klingel f Klingeln A2 dev
+Briefkasten m Briefkästen A2 obj
+Mieterhöhung f Mieterhöhungen B1 abs
+Straßenlärm m - B1 nat gen=Straßenlärms d=nachbarn,stadt
+WG f WGs A2 org d=nachbarn,freunde
+## d=berlin,stadt r=inf
+Kiez m Kieze B1 plc gen=Kiezes
+Späti m Spätis B1 plc gen=Spätis r=i
+Currywurst f Currywürste A2 food d=berlin,essen
+Döner m Döner A2 food d=berlin,essen
+S-Bahn f S-Bahnen A1 veh d=berlin,mobilitaet
+Schnauze f Schnauzen B2 abs r=i
+Humor m - B1 abs gen=Humors d=berlin,freunde
+Altbau m Altbauten B1 plc gen=Altbaus|Altbaues d=berlin,wohnen
+Flohmarkt m Flohmärkte A2 evt gen=Flohmarkts|Flohmarktes d=berlin,freizeit
+Berliner m Berliner A2 per d=berlin
+Berlinerin f Berlinerinnen A2 per d=berlin
+Tourist m Touristen A2 per N d=berlin,urlaub
+Touristin f Touristinnen A2 per d=berlin,urlaub
+Fernsehturm m Fernsehtürme B1 plc gen=Fernsehturms|Fernsehturmes
+Hauptstadt f Hauptstädte A2 plc d=berlin,stadt
+Biergarten m Biergärten B1 plc gen=Biergartens d=berlin,regionen
+Wochenmarkt m Wochenmärkte B1 plc gen=Wochenmarkts|Wochenmarktes d=berlin,stadt
+Imbiss m Imbisse A2 plc d=berlin,essen
+Imbissbude f Imbissbuden B1 plc d=berlin,essen
+Schrippe f Schrippen B1 food r=i d=berlin,essen
+Boulette f Bouletten B2 food r=i d=berlin,essen
+Stulle f Stullen B1 food r=i d=berlin,essen
+Kiezkneipe f Kiezkneipen B2 plc r=i
+Ausdruck m Ausdrücke B1 abs gen=Ausdrucks|Ausdruckes d=berlin,koeln,regionen
+## d=koeln,stadt r=inf
+Veedel n Veedel B1 plc gen=Veedels r=i
+Kölsch n - B1 food gen=Kölschs
+Karneval m - A2 evt gen=Karnevals
+Brauhaus n Brauhäuser B1 plc gen=Brauhauses
+Dom m Dome B1 plc gen=Doms|Domes
+Rhein m - B1 nat gen=Rheins|Rheines
+Rheinufer n Rheinufer B2 plc
+Ufer n Ufer B1 nat
+Kölner m Kölner A2 per
+Kölnerin f Kölnerinnen A2 per
+Rosenmontag m Rosenmontage B1 evt gen=Rosenmontags
+Rosenmontagszug m Rosenmontagszüge B2 evt gen=Rosenmontagszugs|Rosenmontagszuges
+Kostüm n Kostüme A2 obj gen=Kostüms|Kostümes d=koeln,party
+Altstadt f Altstädte A2 plc
+Weihnachtsmarkt m Weihnachtsmärkte A2 evt gen=Weihnachtsmarkts|Weihnachtsmarktes d=koeln,stadt
+Fan m Fans A2 per gen=Fans d=koeln,freizeit
+Stadion n Stadien A2 plc gen=Stadions d=koeln,freizeit
+Büdchen n Büdchen B1 plc r=i d=koeln,regionen
+Schiff n Schiffe A2 veh gen=Schiffes|Schiffs d=koeln,urlaub
+Karnevalsverein m Karnevalsvereine B2 org gen=Karnevalsvereins|Karnevalsvereines
+## d=regionen,stadt r=inf
+Ruhrgebiet n - B1 plc gen=Ruhrgebiets|Ruhrgebietes
+Zeche f Zechen B2 plc
+Hafen m Häfen A2 plc d=regionen,urlaub
+Fischbrötchen n Fischbrötchen B1 food d=regionen,essen
+Weißwurst f Weißwürste B1 food d=regionen,essen
+Brezel f Brezeln A2 food d=regionen,essen
+Oktoberfest n Oktoberfeste B1 evt gen=Oktoberfests|Oktoberfestes
+Brotzeit f Brotzeiten B2 food d=regionen,essen
+Bemme f Bemmen B2 food r=i d=regionen,essen
+Dialekt m Dialekte B1 abs gen=Dialekts|Dialektes d=regionen,berlin,koeln
+Mundart f Mundarten B2 abs
+Begrüßung f Begrüßungen B1 msg d=regionen,freunde
+## d=social_media,tech r=inf
+Chatgruppe f Chatgruppen A2 msg d=social_media,freunde
+Gruppenchat m Gruppenchats B1 msg gen=Gruppenchats d=social_media,freunde
+Benachrichtigung f Benachrichtigungen B1 msg
+Bildschirmzeit f - B1 tim
+Selfie n Selfies B1 doc gen=Selfies
+Profil n Profile B1 doc gen=Profils|Profiles
+Emoji n Emojis B1 doc gen=Emojis
+Meme n Memes B2 doc gen=Memes
+Handynummer f Handynummern A2 doc d=social_media,alltag
+Handyhülle f Handyhüllen B1 obj
+Datenvolumen n - B2 abs gen=Datenvolumens
+WLAN n WLANs A2 dev gen=WLANs
+Screenshot m Screenshots B1 doc gen=Screenshots
+Lesebestätigung f Lesebestätigungen B2 msg
+Anruf m Anrufe A2 msg gen=Anrufs|Anrufes d=social_media,alltag

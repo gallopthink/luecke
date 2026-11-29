@@ -1,0 +1,3 @@
+<% page_title t("ui.states.offline_title") %>
+<% chrome(topbar: :brand, tabs: false, footer: false) %>
+<%= render "shared/state", icon: :warn, title: t("ui.states.offline_title"), body: t("ui.states.offline_body"), action: t("ui.states.retry"), path: root_path %>

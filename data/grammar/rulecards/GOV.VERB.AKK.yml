@@ -1,0 +1,199 @@
+version: 1
+id: GOV.VERB.AKK
+covers: []
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Verben mit Akkusativ
+variants:
+- cefr_min: A1
+  rule_de: 'Viele Verben haben ein Objekt im Akkusativ. Frage: Wen oder was? Zum Beispiel: haben, brauchen, kaufen, sehen, suchen, finden, nehmen. Nur maskulin ändert sich: der wird den, ein wird einen.'
+  table:
+    headers:
+    - Verb
+    - Beispiel
+    rows:
+    - - haben
+      - Ich habe **einen Termin**.
+    - - brauchen
+      - Wir brauchen **einen Tisch**.
+    - - kaufen
+      - Sie kauft **das Brot**.
+    - - sehen
+      - Ich sehe **den Chef**.
+    - - suchen
+      - Er sucht **die Tasche**.
+  mistake_de: 'Fehler: Ich suche der Schlüssel. Richtig: Ich suche den Schlüssel.'
+  hook_de: 'Wen? Was? Nur maskulin: den, einen.'
+- cefr_min: A2
+  rule_de: 'Diese Verben haben ein Objekt im Akkusativ (Wen oder was?). Auch bei Personen: besuchen, einladen, anrufen, informieren, planen, ausfüllen. Bei diesen Verben steht die Person direkt im Akkusativ, ohne Präposition. Auch nach „es gibt“ steht der Akkusativ.'
+  table:
+    headers:
+    - Verb
+    - Beispiel
+    rows:
+    - - besuchen
+      - Wir besuchen **den Kunden** am Montag.
+    - - einladen
+      - Sie lädt **ihren Kollegen** ein.
+    - - anrufen
+      - Ich rufe **die Ärztin** an.
+    - - informieren
+      - Wir informieren **das Team** heute.
+    - - es gibt
+      - Im Büro gibt es **einen Drucker**.
+  mistake_de: 'Fehler: Ich rufe dem Kunden an. Richtig: Ich rufe den Kunden an. („anrufen“ hat ein Akkusativobjekt.)'
+  hook_de: 'anrufen, besuchen, einladen, fragen: die Person im Akkusativ, nicht im Dativ.'
+- cefr_min: B1
+  rule_de: 'Auch viele Verben der Arbeit haben ein Akkusativobjekt: bearbeiten, prüfen, erstellen, vorbereiten, unterschreiben, entwickeln, erledigen, vergleichen, lösen, organisieren, leiten, nutzen, überzeugen, begleiten. Reflexive Verben wie sich freuen, sich beeilen, sich entscheiden, sich ärgern haben das Reflexivpronomen im Akkusativ: mich, dich, sich, uns, euch. Mit einer festen Präposition steht danach der Kasus, den die Präposition verlangt (siehe „Verben mit Präposition“).'
+  examples:
+  - de: Die Abteilung bearbeitet **die Anfrage** noch heute.
+  - de: Sie überzeugt **den Kunden** mit guten Zahlen.
+  - de: Ich freue **mich** auf das Wochenende.
+  mistake_de: 'Fehler: Wir erstellen dem Bericht bis Freitag. Richtig: Wir erstellen den Bericht bis Freitag.'
+  hook_de: 'Bei „Wen oder was?“ im Satz: Akkusativ.'
+- cefr_min: B2
+  rule_de: 'Achtung bei Paaren: Manche Verben mit ähnlicher Bedeutung haben einen anderen Kasus. Akkusativ: vermeiden, beantragen, verlängern, bewerten, schützen. Dativ dagegen: „helfen“, „antworten“, „begegnen“. Vergleiche: Ich unterstütze **den Kollegen** (Akkusativ), aber ich helfe **dem Kollegen** (Dativ). Ich frage **den Chef** (Akkusativ), aber ich antworte **dem Chef** (Dativ). Die Verben muss man lernen: Der Kasus hängt vom Verb ab, nicht von der Bedeutung.'
+  table:
+    headers:
+    - Akkusativ
+    - Dativ
+    rows:
+    - - Ich unterstütze **den Kollegen**.
+      - Ich helfe **dem Kollegen**.
+    - - Ich frage **den Chef**.
+      - Ich antworte **dem Chef**.
+    - - Ich besuche **den Kunden**.
+      - Ich begegne **dem Kunden**.
+  mistake_de: 'Fehler: Wir unterstützen dem Team. Richtig: Wir unterstützen das Team. (Aber: Wir helfen dem Team.)'
+  hook_de: 'Bedeutung ähnlich, Kasus anders: unterstützen + Akkusativ, helfen + Dativ.'
+error_patterns:
+- id: nom_for_akk_art
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Dieses Verb hat ein Objekt: Wen oder was? Das ist der Akkusativ: „{expected}“.'
+  cause_de: Nominativ statt Akkusativ
+- id: dat_for_akk_art
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Dieses Verb braucht den Akkusativ, nicht den Dativ: „{expected}“.'
+  cause_de: Dativ statt Akkusativ
+- id: gen_for_akk_art
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: gen
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Genitiv statt Akkusativ
+- id: nom_for_akk_pron
+  when:
+    expected:
+      word_class: pron
+      case: akk
+    given:
+      word_class: pron
+      case: nom
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Dieses Verb hat ein Objekt: Wen oder was? Das ist der Akkusativ: „{expected}“.'
+  cause_de: Nominativ statt Akkusativ
+- id: dat_for_akk_pron
+  when:
+    expected:
+      word_class: pron
+      case: akk
+    given:
+      word_class: pron
+      case: dat
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Dieses Verb braucht den Akkusativ, nicht den Dativ: „{expected}“.'
+  cause_de: Dativ statt Akkusativ
+- id: gen_for_akk_pron
+  when:
+    expected:
+      word_class: pron
+      case: akk
+    given:
+      word_class: pron
+      case: gen
+  note_de: '„{given}“ ist {case_given_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Genitiv statt Akkusativ
+kind: government
+lex:
+  case: akk
+  verbs:
+  - haben
+  - brauchen
+  - kaufen
+  - sehen
+  - suchen
+  - finden
+  - nehmen
+  - bestellen
+  - lesen
+  - öffnen
+  - planen
+  - kennen
+  - besuchen
+  - einladen
+  - informieren
+  - bearbeiten
+  - prüfen
+  - erstellen
+  - vorbereiten
+  - unterschreiben
+  - überprüfen
+  - entwickeln
+  - vermeiden
+  - erledigen
+  - beantragen
+  - verlängern
+  - ausfüllen
+  - vergleichen
+  - überzeugen
+  - begleiten
+  - lösen
+  - organisieren
+  - leiten
+  - bewerten
+  - einstellen
+  - schützen
+  - nutzen
+  - anrufen
+  - mögen
+  - trinken
+  - hören
+  - vermissen
+  - nerven
+  - stören
+  - ärgern
+  - enttäuschen
+  - langweilen
+  - überraschen
+  - trösten
+  - umarmen
+  - beneiden
+  - feiern
+  - buchen
+  - verpassen
+  - packen
+  - sich_freuen
+  - sich_beeilen
+  - sich_entscheiden
+  - sich_ärgern
+  - sich_treffen
+  - sich_kümmern
+  - sich_anmelden
+see_also:
+- GOV.VERB.FEST
+- GOV.VERB.DAT

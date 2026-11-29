@@ -1,0 +1,42 @@
+<% s = @screen %>
+<% page_title t("ui.leaderboard.title") %>
+<% chrome(topbar: :brand, title: t("ui.leaderboard.title"), tab: :leaderboard) %>
+<% scope_label = s.week? ? t("ui.leaderboard.week") : t("ui.leaderboard.all_time") %>
+
+<h1><%= s.tab == :friends ? t("ui.groups.title") : t("ui.leaderboard.title") %></h1>
+<%= render "leaderboards/tabs", tab: s.tab %>
+
+<% if s.name_prompt %>
+  <%= banner(:info, title: t("ui.leaderboard.name_title"), role: "region") do %>
+    <p><%= t("ui.leaderboard.name_body") %></p>
+    <%= render "shared/name_form", value: s.name_value, error: s.name_error, return_to: "rangliste" %>
+  <% end %>
+  <div class="mt-5"></div>
+<% end %>
+
+<% if s.tab == :topics && s.topics.present? %>
+  <h2 id="themen" class="small muted h-sm"><%= t("ui.leaderboard.pick_topic") %></h2>
+  <ul class="pills" aria-labelledby="themen">
+    <% s.topics.each do |topic| %>
+      <li><%= link_to topic[:title], leaderboard_topic_path(topic[:id], zeitraum: s.period_param(s.period)), "aria-current": (topic[:id] == s.topic ? "true" : nil) %></li>
+    <% end %>
+  </ul>
+<% end %>
+
+<%= turbo_frame_tag "board" do %>
+  <% if s.board || s.loading %>
+    <%= render "shared/period_toggle", base: s.base_path, period: s.period %>
+  <% end %>
+  <% if s.loading %>
+    <div role="status"><span class="vh"><%= t("ui.leaderboard.loading") %></span></div>
+    <% 4.times do %><div class="skeleton sk-row"></div><% end %>
+  <% elsif s.board && s.empty? %>
+    <% scope = s.topic ? t("ui.leaderboard.empty_scope", topic: s.title) : "" %>
+    <%= empty_state :star, t("ui.leaderboard.empty_title"), t(s.week? ? "ui.leaderboard.empty_week" : "ui.leaderboard.empty_all", where: scope) do %>
+      <%= button_to t("ui.leaderboard.practice"), rounds_path, class: "btn btn--primary btn--block" %>
+    <% end %>
+  <% elsif s.board %>
+    <%= render "shared/board", caption: t("ui.leaderboard.caption", title: s.title, period: scope_label), entries: s.entries, me: s.me,
+               total: s.board[:total_participants] %>
+  <% end %>
+<% end %>

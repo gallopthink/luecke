@@ -1,0 +1,64 @@
+<% r = @recap %>
+<% page_title t("ui.drill.recap_title") %>
+<% chrome(topbar: :brand, title: t("ui.drill.recap_title"), tab: :practice) %>
+<% ratio = r[:of].positive? ? r[:correct].fdiv(r[:of]) : 0.0 %>
+
+<h1 id="recap-h" class="rise<%= " grand" if ratio >= 1.0 %>" tabindex="-1" data-controller="focus" data-autofocus>
+  <%= ratio >= 1.0 ? t("ui.drill.headline_perfect") : ratio >= 0.8 ? t("ui.drill.headline_great") : ratio >= 0.6 ? t("ui.drill.headline_good") : t("ui.drill.headline_low") %>
+</h1>
+<p class="rise rise--late"><%= t("ui.drill.sub", correct: r[:correct], of: r[:of]) %></p>
+
+<div data-controller="tally" data-tally-confetti-value="<%= @confetti %>" data-tally-grand-value="<%= ratio >= 1.0 %>">
+  <section class="rbar" data-tally-target="card" data-stage="0" aria-label="<%= t("ui.recap.correct_label") %>">
+    <div class="rbar__row">
+      <span class="stat__num rbar__big"><span data-tally-target="number" data-sync="segs" data-big="true" data-from="0" data-to="<%= r[:correct] %>"><%= r[:correct] %></span> <%= t("ui.recap.correct_of", of: r[:of]) %></span>
+      <span class="stat__label"><%= t("ui.recap.correct_label") %></span>
+    </div>
+    <ol class="segs" aria-hidden="true">
+      <% r[:segments].each do |kind| %><li class="seg seg--<%= kind %>" data-tally-target="seg"></li><% end %>
+    </ol>
+  </section>
+
+</div>
+
+<div class="mt-3 mb-4" data-controller="shortcut">
+  <%# always back to the sentence rounds: missed words come back later in the drill itself and first in the next drill (spaced, not massed) %>
+  <%= button_to rounds_path, class: "btn btn--primary btn--block btn--lg", data: { shortcut_target: "next" }, "aria-keyshortcuts": "Enter Space" do %>
+    <%= t("ui.recap.continue") %> <kbd class="key" aria-hidden="true">&crarr;</kbd>
+  <% end %>
+</div>
+
+<% if r[:newly_learned].any? %>
+  <section class="improved rise rise--late" aria-labelledby="learned-h">
+    <h2 id="learned-h"><%= t("ui.drill.newly_learned") %></h2>
+    <ul><% r[:newly_learned].each do |lemma| %><li lang="de"><%= lemma %></li><% end %></ul>
+  </section>
+<% end %>
+
+<% if r[:missed_items].any? %>
+  <h2 class="mt-5"><%= t("ui.drill.missed_title") %></h2>
+  <ul class="drill__list">
+    <% r[:missed_items].each do |kind, lemma| %>
+      <% if %w[verb prep].include?(kind) %>
+        <% word = Learning::CaseWords.find(kind, lemma) %>
+        <% next unless word %>
+        <li class="drill__item"><b lang="de"><%= word.lemma %></b>: <%= case_class_label(word.klass) %></li>
+      <% elsif kind == "plural" %>
+        <% word = Learning::PluralWords.find(lemma) %>
+        <% next unless word %>
+        <li class="drill__item"><b lang="de"><%= word.article %> <%= word.lemma %></b>, <span lang="de">die <%= word.plural %></span></li>
+      <% elsif kind == "gender" %>
+        <% word = Learning::GenderWords.find(lemma) %>
+        <% next unless word %>
+        <li class="drill__item"><b lang="de"><%= word.article %> <%= word.lemma %></b></li>
+      <% else %>
+        <% word = Learning::NDeclWords.find(lemma) %>
+        <% next unless word %>
+        <li class="drill__item <%= word.n_decl ? "drill__item--yes" : "drill__item--no" %>">
+          <b lang="de"><%= word.forms["nom"] %></b>: <%= word.n_decl ? t("ui.drill.has_it") : t("ui.drill.has_not") %>
+          <span class="muted" lang="de">(<%= word.forms["akk"] %>)</span>
+        </li>
+      <% end %>
+    <% end %>
+  </ul>
+<% end %>

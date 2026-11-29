@@ -1,0 +1,142 @@
+version: 1
+id: PRON.REL
+covers:
+- PRON.REL.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Das Relativpronomen
+variants:
+- cefr_min: A1
+  rule_de: 'Ein Relativpronomen macht aus zwei Sätzen einen Satz. Das ist der Mann. Der Mann arbeitet hier. Dann sagt man: Das ist der Mann, der hier arbeitet. Das Wort sieht aus wie der Artikel.'
+  table:
+    headers:
+    - ''
+    - Nominativ
+    - Akkusativ
+    rows:
+    - - maskulin
+      - der
+      - den
+    - - feminin
+      - die
+      - die
+    - - neutral
+      - das
+      - das
+    - - Plural
+      - die
+      - die
+  examples:
+  - de: Das ist der Mann, **der** hier arbeitet.
+  - de: Das ist die Frau, **die** ich kenne.
+  mistake_de: 'Fehler: Das ist die Frau, der hier arbeitet. Richtig: Das ist die Frau, die hier arbeitet.'
+  hook_de: Mann → der, Frau → die, Kind → das.
+- cefr_min: B1
+  rule_de: Das Genus (maskulin, feminin, neutral) und der Numerus kommen vom Bezugswort. Der Kasus kommt vom Verb oder von der Präposition im Relativsatz. Im Dativ Plural heißt das Pronomen „denen“.
+  table:
+    headers:
+    - ''
+    - maskulin
+    - feminin
+    - neutral
+    - Plural
+    rows:
+    - - Nominativ
+      - der
+      - die
+      - das
+      - die
+    - - Akkusativ
+      - den
+      - die
+      - das
+      - die
+    - - Dativ
+      - dem
+      - der
+      - dem
+      - denen
+    - - Genitiv
+      - dessen
+      - deren
+      - dessen
+      - deren
+  examples:
+  - de: Der Kollege, **dem** ich helfe, ist neu.
+  - de: Die Kunden, **die** wir gestern besucht haben, sind zufrieden.
+  - de: Das Team, mit **dem** ich arbeite, ist super.
+  mistake_de: 'Fehler: Der Kollege, den ich helfe, ist neu. Richtig: Der Kollege, dem ich helfe, ist neu (helfen: Dativ).'
+  hook_de: Genus vom Bezugswort, Kasus vom Relativsatz.
+- cefr_min: B2
+  rule_de: 'Das Relativpronomen im Genitiv (dessen, deren) ersetzt einen Besitzer. Danach steht kein Artikel: der Kunde, dessen Vertrag ausläuft (nicht: dessen der Vertrag). Der Plural und das Femininum haben beide „deren“.'
+  examples:
+  - de: Der Kunde, **dessen** Vertrag Ende Mai ausläuft, ruft an.
+  - de: Die Kollegen, **deren** Büros im Erdgeschoss liegen, hören den Lärm.
+  - de: Das Unternehmen, **dessen** Produkte wir kaufen, sitzt in Hamburg.
+  mistake_de: 'Fehler: Die Kundin, dessen Vertrag ausläuft, ruft an. Richtig: Die Kundin, deren Vertrag ausläuft, ruft an.'
+  hook_de: 'dessen: m, n. deren: f, Plural. Kein Artikel danach.'
+error_patterns:
+- id: case_for_rel_akk
+  when:
+    expected:
+      word_class: pron
+      pron_type: relative
+    given:
+      word_class: pron
+      pron_type: relative
+  note_de: 'Das Bezugswort ist {gn_de}. Im Relativsatz braucht man den {case_expected_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Falscher Kasus oder falsches Genus
+- id: nom_for_rel_gen
+  when:
+    expected:
+      word_class: pron
+      pron_type: relative
+      case: gen
+    given:
+      word_class: pron
+      pron_type: relative
+      case: nom
+  note_de: '„{given}“ ist Nominativ. Hier zeigt das Wort, wem etwas gehört. Dann braucht man den Genitiv: „{expected}“.'
+  cause_de: Nominativ statt Genitiv
+- id: akk_for_rel_dat
+  when:
+    expected:
+      word_class: pron
+      pron_type: relative
+      case: dat
+    given:
+      word_class: pron
+      pron_type: relative
+      case: akk
+  note_de: '„{given}“ ist Akkusativ. Im Relativsatz steht der Dativ. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Akkusativ statt Dativ
+- id: dat_for_rel_akk
+  when:
+    expected:
+      word_class: pron
+      pron_type: relative
+      case: akk
+    given:
+      word_class: pron
+      pron_type: relative
+      case: dat
+  note_de: '„{given}“ ist Dativ. Im Relativsatz steht der Akkusativ. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Dativ statt Akkusativ
+- id: nom_for_rel_akk
+  when:
+    expected:
+      word_class: pron
+      pron_type: relative
+      case: akk
+    given:
+      word_class: pron
+      pron_type: relative
+      case: nom
+  note_de: '„{given}“ ist Nominativ. Im Relativsatz steht der Akkusativ. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Nominativ statt Akkusativ
+see_also:
+- GOV.ERKENNEN
+- GOV.VERB.AKK
+- GOV.VERB.DAT
+- GOV.PREP.WECHSEL

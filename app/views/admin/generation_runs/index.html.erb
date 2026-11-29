@@ -1,0 +1,19 @@
+<% s = @screen %>
+<% page_title t("ui.admin.runs") %>
+<% chrome(topbar: :back, title: t("ui.admin.title"), back_path: account_path, tabs: false, footer: false) %>
+<h1><%= t("ui.admin.runs_title") %></h1>
+<%= render "admin/nav", section: :runs %>
+<% if s.runs.empty? %>
+  <p class="muted"><%= t("ui.admin.none") %></p>
+<% else %>
+  <ul class="plain">
+    <% s.runs.each do |run| %>
+      <% tag_class = { "succeeded" => "tag--ok", "failed" => "tag--bad", "running" => "tag--warn", "skipped_budget" => "tag--warn" }[run[:status]] %>
+      <% tag_icon = { "succeeded" => :ok, "failed" => :bad }[run[:status]] %>
+      <li class="list-item">
+        <span><%= t("ui.admin.run_kind.#{run[:kind]}", default: run[:kind]) %> · <%= run[:rc_code] %><br><span class="small muted"><%= l(Time.zone.parse(run[:started_at].to_s), format: :short) %> · <%= number_to_currency(run[:cost_usd], unit: "$", precision: 2) %></span></span>
+        <span class="tag <%= tag_class %>"><%= icon(tag_icon) if tag_icon %> <%= t("ui.admin.run_status.#{run[:status]}") %></span>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

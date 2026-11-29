@@ -1,0 +1,6 @@
+kurs_b1:
+  public_id: grp_KURSB1000000001
+  name: "Kurs B1 Dienstag"
+  invite_code: K7M2QX9R
+  invite_expires_at: <%= 30.days.from_now.iso8601 %>
+  owner: mara

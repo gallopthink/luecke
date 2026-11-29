@@ -1,0 +1,49 @@
+<% s = @screen %>
+<% page_title t("ui.mastery.title") %>
+<% chrome(topbar: :brand, title: t("ui.nav.strengths"), tab: :strengths) %>
+
+<h1><%= t("ui.mastery.title") %></h1>
+<% if s.empty? %>
+  <%= empty_state :up, t("ui.mastery.empty_title"), t("ui.mastery.empty_body") do %>
+    <%= button_to t("ui.mastery.empty_action"), rounds_path, class: "btn btn--primary btn--block" %>
+  <% end %>
+<% else %>
+  <% if s.level %>
+    <p><%= t("ui.mastery.level") %>: <b><%= s.level %></b> <span class="muted small"><%= t("ui.mastery.level_note") %></span></p>
+  <% end %>
+  <%= render "strengths/path", s: s %>
+  <%= button_to t("ui.mastery.practice"), rounds_path, class: "btn btn--primary btn--block" %>
+
+  <div class="mt-4">
+    <% s.visible_topics.each do |topic| %>
+      <%= render "strengths/topic", topic: topic, s: s %>
+    <% end %>
+    <% if s.more_topics.any? %>
+      <details class="topic-more">
+        <summary class="small"><%= t("ui.mastery.more_topics", count: s.more_topics.size) %></summary>
+        <% s.more_topics.each do |topic| %>
+          <%= render "strengths/topic", topic: topic, s: s %>
+        <% end %>
+      </details>
+    <% end %>
+  </div>
+
+  <% if s.new_topics.any? %>
+    <details class="topic-more mt-4">
+      <summary class="small"><%= t("ui.mastery.new_topics", count: s.new_topics.size) %></summary>
+      <p class="small muted"><%= t("ui.mastery.new_topics_note") %></p>
+      <ul class="plain">
+        <% s.new_topics.each do |topic| %>
+          <li class="mrow"><span class="mrow__name"><%= topic[:title] %></span> <span class="mrow__label"><%= t("ui.mastery.never") %></span></li>
+        <% end %>
+      </ul>
+    </details>
+  <% end %>
+
+  <h2 class="mt-5"><%= t("ui.mastery.legend") %></h2>
+  <ul class="legend" aria-label="<%= t("ui.mastery.legend_aria") %>">
+    <% [ [ "weak", 1 ], [ "mid", 2 ], [ "good", 3 ], [ "secure", 4 ], [ "new", 0 ] ].each do |state, level| %>
+      <li><%= meter(level, state) %> <span><span aria-hidden="true"><%= state_symbol(state) %></span> <%= t("ui.mastery.legend_items.#{state}") %></span></li>
+    <% end %>
+  </ul>
+<% end %>

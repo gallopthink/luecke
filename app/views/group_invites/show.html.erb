@@ -1,0 +1,21 @@
+<% s = @screen %>
+<% page_title t("ui.groups.invited") %>
+<% chrome(topbar: :brand, tabs: false) %>
+
+<% if s.mode == :invite_invalid %>
+  <h1 tabindex="-1" data-controller="focus" data-autofocus><%= t("ui.groups.invalid_code") %></h1>
+  <p><%= link_to t("ui.groups.join"), groups_path %></p>
+<% elsif s.needs_name %>
+  <p class="eyebrow"><%= t("ui.groups.step1") %></p>
+  <h1><%= t("ui.groups.invite_name_title") %></h1>
+  <p><%= t("ui.groups.name_step_body") %></p>
+  <%= render "shared/name_form", value: s.name_value, error: s.name_error, return_to: "g/#{s.invite_code}", submit: t("ui.groups.name_step_next"), large: true %>
+<% else %>
+  <h1><%= t("ui.groups.invited") %></h1>
+  <p><%= t("ui.groups.invited_group", name: s.group[:name], people: s.group[:member_count].to_i == 1 ? t("ui.groups.people_one") : t("ui.groups.people", count: s.group[:member_count])) %></p>
+  <div class="stack">
+    <%= button_to t("ui.groups.join_submit"), join_group_path, params: { code: s.invite_code }, class: "btn btn--primary btn--block btn--lg" %>
+    <%= link_to t("ui.groups.decline"), root_path, class: "btn btn--block" %>
+  </div>
+  <p class="small muted mt-4"><%= t("ui.groups.invited_visible") %></p>
+<% end %>

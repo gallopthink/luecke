@@ -1,0 +1,38 @@
+<% screen = @screen %>
+<% page_title t("ui.home.title") %>
+<% chrome(topbar: :brand, tab: :practice) %>
+
+<div class="hero">
+  <% if screen.open_round %>
+    <h1 tabindex="-1" data-controller="focus" data-autofocus><%= t("ui.home.open_title") %></h1>
+    <p class="muted"><%= t("ui.home.open_progress", answered: screen.open_round[:answered], size: screen.open_round[:size]) %></p>
+    <%= link_to t("ui.home.open_continue"), round_exercise_path(screen.open_round[:id]), class: "btn btn--primary btn--block" %>
+    <div class="mt-4">
+      <%= button_to t("ui.home.open_new"), rounds_path, params: { abandon_current: 1 }, class: "btn btn--block" %>
+    </div>
+    <p class="small muted"><%= t("ui.home.open_saved", count: screen.open_round[:answered]) %></p>
+  <% elsif screen.new_visitor? %>
+    <h1><%= t("ui.home.new_title") %></h1>
+    <p class="muted"><%= t("ui.home.new_lead") %></p>
+    <%= button_to t("ui.home.practice"), rounds_path, class: "btn btn--primary btn--block", form: { data: { controller: "focus" } }, data: { autofocus: true } %>
+    <p class="small muted mt-4"><%= t("ui.home.new_hint") %></p>
+  <% else %>
+    <h1><%= screen.level ? t("ui.home.back_title") : t("ui.home.progress_title") %></h1>
+    <%= button_to t("ui.home.practice"), rounds_path, class: "btn btn--primary btn--block", form: { data: { controller: "focus" } }, data: { autofocus: true } %>
+    <p class="small muted mt-4">
+      <% if screen.level %>
+        <%= t("ui.home.level_points", level: screen.level, points: points_text(screen.points_total)) %>
+      <% else %>
+        <%= t("ui.home.level_unknown", points: points_text(screen.points_total)) %>
+      <% end %>
+    </p>
+  <% end %>
+</div>
+
+<% case screen.banner %>
+<% when :save_progress %>
+  <%= banner(:info, title: t("ui.home.save_title")) do %>
+    <p><%= t("ui.home.save_body") %></p>
+    <%= link_to t("ui.home.save_action"), signup_path, class: "btn" %>
+  <% end %>
+<% end %>

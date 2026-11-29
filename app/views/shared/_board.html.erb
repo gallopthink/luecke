@@ -1,0 +1,21 @@
+<%# BoardTable. locals: caption, entries, me (or nil), total (or nil) %>
+<table class="board">
+  <caption><%= caption %></caption>
+  <thead><tr>
+    <th scope="col"><%= t("ui.leaderboard.rank") %></th>
+    <th scope="col"><%= t("ui.leaderboard.name") %></th>
+    <th scope="col"><%= t("ui.leaderboard.points") %></th>
+  </tr></thead>
+  <tbody>
+    <% entries.each do |entry| %>
+      <%= render "shared/board_row", entry: entry %>
+    <% end %>
+    <% if me.present? && entries.none? { |e| e[:is_me] } %>
+      <% if entries.any? %><tr class="gapmark"><td colspan="3"><span aria-hidden="true">&middot; &middot; &middot;</span><span class="vh"><%= t("ui.leaderboard.gap_sr") %></span></td></tr><% end %>
+      <%= render "shared/board_row", entry: me %>
+    <% end %>
+  </tbody>
+</table>
+<% if me.present? && total %>
+  <p class="small muted mt-4"><%= t("ui.leaderboard.your_place", rank: me[:rank], total: total) %></p>
+<% end %>

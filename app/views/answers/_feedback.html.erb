@@ -1,0 +1,93 @@
+<%# Feedback panel (S3/S4) rendered into the persistent #feedback live region. screen: Ui::ExerciseScreen (state :answered). %>
+<% fb = screen.feedback %>
+<% correct = fb[:correct] %>
+<% cards = Array(fb[:rule_cards]) %>
+<div class="panel panel--<%= correct ? "ok" : "bad" %>">
+  <p class="panel__title<%= " vh" unless correct %>"><%= icon(correct ? :ok : :bad) %> <%= correct ? t("ui.feedback.correct") : t("ui.feedback.wrong") %></p>
+
+  <% if correct %>
+    <% breakdown = fb[:points_breakdown] || {} %>
+    <% if fb[:hint].present? %><p><%= fb.dig(:hint, :text) %></p><% end %>
+    <% others = Array(fb.dig(:answer, :accepted_variants)) - [ fb.dig(:answer, :given), fb.dig(:answer, :expected) ] %>
+    <% if others.any? %><p><%= t("ui.feedback.also_correct_html", variants: others.to_sentence(two_words_connector: ", ", last_word_connector: ", ")) %></p><% end %>
+    <% if breakdown[:reason] == "eszett_typed" %>
+      <p><%= t("ui.feedback.eszett_typed_html", bonus: breakdown[:bonus]) %></p>
+      <p class="points-line"><%= t("ui.feedback.points_sum_html", base: breakdown[:base], bonus: breakdown[:bonus], total: points_gain_text(breakdown[:awarded])) %></p>
+    <% elsif fb[:verdict] == "correct_transliterated" && fb[:spelling_note].present? %>
+      <p><%= t("ui.feedback.with_eszett_html", word: eszett_words(fb[:spelling_note])) %></p>
+      <p class="points-line"><%= t("ui.feedback.points_ss_html", points: points_gain_text(breakdown[:awarded] || fb.dig(:points, :awarded))) %></p>
+    <% elsif (breakdown[:awarded] || fb.dig(:points, :awarded)).to_i.positive? %>
+      <p><%= points_gain_text(breakdown[:awarded] || fb.dig(:points, :awarded)) %></p>
+    <% end %>
+  <% else %>
+    <% partial = (fb[:points_breakdown] || {})[:awarded].to_i %>
+    <% if partial.positive? %><p class="points-line"><%= t("ui.feedback.points_partial_html", points: points_gain_text(partial)) %></p><% end %>
+    <div class="diff" role="group" aria-label="<%= t("ui.feedback.compare") %>">
+      <% { given: :you_wrote, expected: :correct_is }.each do |row, label| %>
+        <div class="diff__row">
+          <span class="diff__label vh"><%= t("ui.feedback.#{label}") %></span>
+          <p class="diff__words" lang="de"><%= safe_join(fb[:diff].filter_map { |token| diff_token(token, row == :given ? :given : :expected) }) %></p>
+        </div>
+      <% end %>
+      <% if order_only?(fb[:diff]) %>
+        <p class="diff__order"><span class="tok tok--order"><%= t("ui.feedback.order_marker") %></span> <%= t("ui.feedback.order_sr") %></p>
+      <% end %>
+    </div>
+    <% trigger_text = fb.dig(:trigger, :text) %>
+    <% government = fb[:government_card] %>
+    <% if trigger_text.present? %>
+      <div class="note note--case">
+        <p class="note__title"><%= t(fb.dig(:trigger, :id).to_s.start_with?("werden_") ? "ui.feedback.why_form" : "ui.feedback.why_case") %></p>
+        <p lang="de"><%= highlight_cases(trigger_text) %></p>
+      </div>
+    <% end %>
+    <% explanations = Array(fb[:explanations]).select { |e| e[:text].present? } %>
+    <% if explanations.any? %>
+      <div class="note">
+        <p class="note__title"><%= t("ui.feedback.why") %></p>
+        <ul class="why-list" lang="de">
+          <% explanations.each do |e| %>
+            <% token = fb[:diff].detect { |d| d[:index] == e[:slot] } || { given: e[:given], expected: e[:expected], status: "wrong" } %>
+            <li class="why-list__item"><%= diff_token(token, :given) %> <%= inline_markup(e[:text]) %>
+              <% if e[:table].present? %>
+                <div class="rulecard rulecard--table rulecard--open">
+                  <div class="rulecard__body"><%= case_table(e[:table]) %></div>
+                </div>
+              <% end %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% elsif fb[:note].present? %>
+      <% note_text = note_without_trigger(fb.dig(:note, :text), trigger_text) %>
+      <% if note_text.present? %>
+        <div class="note">
+          <p class="note__title"><%= t("ui.feedback.why") %></p>
+          <p><%= inline_markup(note_text) %></p>
+        </div>
+      <% end %>
+    <% end %>
+    <% cards = ([ government ].compact + cards).uniq { |card| card[:slug] } %>
+    <% if cards.any? %>
+      <details class="more">
+        <summary><%= t("ui.feedback.rules_menu", count: cards.size) %></summary>
+      <% cards.each_with_index do |card, index| %>
+        <details class="rulecard">
+          <summary><%= t("ui.feedback.rule_view", title: card[:title]) %></summary>
+          <div class="rulecard__body">
+            <p><%= inline_markup(card[:summary]) %></p>
+            <p><%= link_to t("ui.feedback.rule_open"), rule_card_path(card[:slug]) %></p>
+          </div>
+        </details>
+      <% end %>
+      </details>
+    <% end %>
+  <% end %>
+</div>
+
+<%= button_to t("ui.exercise.next"), round_advance_path(screen.round_id),
+              class: "btn btn--primary btn--block btn--lg", data: { autofocus: true, loading_target: "submit" },
+              form: { class: "weiter", data: { controller: "focus enter-guard loading", action: "turbo:submit-start->loading#start turbo:submit-end->loading#finish" } } %>
+<% if correct && cards.any? %>
+  <p class="center"><%= link_to t("ui.feedback.rule_view_plain"), rule_card_path(cards.first[:slug]), class: "link-btn" %></p>
+<% end %>
+<p class="report-link"><%= link_to t("ui.exercise.report"), new_report_path(satz: screen.item_id), id: "report-link", class: "link-btn", data: { turbo_frame: "modal" } %></p>

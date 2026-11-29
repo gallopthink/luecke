@@ -1,0 +1,83 @@
+version: 1
+id: PRON.PERS.GEN
+covers:
+- PRON.PERS.GEN.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Personalpronomen im Genitiv
+variants:
+- cefr_min: A1
+  rule_de: Diese Formen sind sehr selten. Du brauchst sie noch nicht.
+  table:
+    headers:
+    - Nominativ
+    - Genitiv
+    rows:
+    - - ich
+      - meiner
+    - - du
+      - deiner
+    - - er
+      - seiner
+    - - sie
+      - ihrer
+    - - es
+      - seiner
+    - - wir
+      - unser
+    - - ihr
+      - euer
+    - - sie (Plural)
+      - ihrer
+    - - Sie
+      - Ihrer
+  mistake_de: Du siehst diese Formen später.
+  hook_de: 'Später lernen: meiner, deiner, seiner, ihrer.'
+- cefr_min: C1
+  rule_de: 'Der Genitiv der Personalpronomen steht nur nach wenigen Verben, zum Beispiel gedenken und bedürfen. Er klingt formal oder veraltet. Im Alltag sagt man: Wir denken an ihn. Das Team braucht dich.'
+  examples:
+  - de: Wir gedenken **seiner** mit Respekt.
+  - de: Das Team bedarf **deiner**.
+  - de: Der Verein gedenkt **ihrer** jedes Jahr.
+  mistake_de: 'Fehler: Das Team bedarf dich. Richtig: Das Team bedarf deiner.'
+  hook_de: 'gedenken, bedürfen: Genitiv (seiner, ihrer, deiner).'
+error_patterns:
+- id: akk_for_gen
+  when:
+    expected:
+      word_class: pron
+      pron_type: personal
+      case: gen
+    given:
+      word_class: pron
+      case: akk
+  note_de: '„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“.'
+  cause_de: Akkusativ statt Genitiv
+- id: dat_for_gen
+  when:
+    expected:
+      word_class: pron
+      pron_type: personal
+      case: gen
+    given:
+      word_class: pron
+      case: dat
+  note_de: '„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“.'
+  cause_de: Dativ statt Genitiv
+- id: wrong_form_gen
+  when:
+    expected:
+      word_class: pron
+      pron_type: personal
+      case: gen
+    given:
+      word_class: pron
+      pron_type: personal
+      case: gen
+  note_de: Der Kasus stimmt. Aber das Wort „{lemma}“ braucht hier die Form „{expected}“.
+  cause_de: Falsche Person
+see_also:
+- GOV.PREP.GEN
+- GOV.VERB.GEN
+- GOV.ERKENNEN

@@ -1,0 +1,9 @@
+<% page_title t("ui.password_resets.title") %>
+<% chrome(topbar: :back, title: t("ui.password_resets.title"), back_path: login_path, tabs: false) %>
+<h1><%= t("ui.password_resets.title") %></h1>
+<p><%= t("ui.auth.forgot_lead") %></p>
+<%= form_with url: password_resets_path, method: :post, html: { novalidate: true } do %>
+  <%= form_field :email, id: "email", type: :email, label: t("ui.forms.email"), value: params[:email], autocomplete: "email", inputmode: "email", autofocus: true %>
+  <button class="btn btn--primary btn--block btn--lg" type="submit"><%= t("ui.password_resets.submit") %></button>
+<% end %>
+<p class="center mt-4"><%= link_to t("ui.auth.back_to_login"), login_path %></p>

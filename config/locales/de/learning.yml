@@ -1,0 +1,10 @@
+---
+de:
+  errors:
+    groups:
+      name_invalid: muss zwischen 1 und 40 Zeichen lang sein
+  learning:
+    recap:
+      done: Geschafft! %{correct} von %{of} richtig.
+      partial: "%{correct} von %{answered} richtig."
+      perfect: Alles richtig!

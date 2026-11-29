@@ -1,0 +1,42 @@
+{
+  "id": "msg_fixture_gen",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-sonnet-5-5",
+  "stop_reason": "tool_use",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_gen",
+      "name": "submit_sentences",
+      "input": {
+        "sentences": [
+          {
+            "frame_id": "__FRAME__",
+            "sentence_before": "Der Chef schickt",
+            "sentence_after": "die Unterlagen, denn sie ist sehr nett.",
+            "gap": {"type": "np", "case": "dat", "number": "sg", "det": {"type": "def"}, "adj": [], "noun": "Kollegin"},
+            "answer": "der Kollegin",
+            "trigger": {"kind": "verb", "id": "schicken", "text_de": "Bei „schicken“ steht die Person im Dativ."},
+            "number_cue": {"kind": "antecedent", "text": "sie", "forces": "sg"},
+            "lemmas": ["schicken", "Kollegin"],
+            "domain": "arbeit_projekt",
+            "register": "neutral",
+            "cefr": "A2"
+          },
+          {
+            "frame_id": "__FRAME__",
+            "sentence_before": "Der Chef schickt",
+            "sentence_after": "die Unterlagen, denn sie ist sehr nett.",
+            "gap": {"type": "np", "case": "dat", "number": "sg", "det": {"type": "def"}, "adj": [], "noun": "Kollegin"},
+            "answer": "der Kollegen",
+            "trigger": {"kind": "verb", "id": "schicken", "text_de": "x"},
+            "number_cue": {"kind": "antecedent", "text": "sie", "forces": "sg"},
+            "lemmas": ["schicken", "Kollegin"]
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {"input_tokens": 1200, "output_tokens": 400}
+}

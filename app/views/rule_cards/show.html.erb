@@ -1,0 +1,42 @@
+<% s = @screen %>
+<% card = s.card %>
+<% variant = card[:variant] %>
+<% page_title card[:title] %>
+<% chrome(topbar: :back, title: t("ui.rule.title"), back_path: s.back_path, tabs: false) %>
+
+<p class="rulecard__tag"><%= variant[:cefr_min] %></p>
+<h1><%= card[:title] %></h1>
+<% variant[:rule].to_s.split(/\n{2,}/).each do |paragraph| %><p><%= inline_markup(paragraph) %></p><% end %>
+<% table = variant[:table] %>
+<% if table.present? && table[:rows].present? %>
+  <table class="forms">
+    <caption class="vh"><%= t("ui.rule.table_caption") %></caption>
+    <% if table[:headers].present? %>
+      <thead><tr><% table[:headers].each do |header| %><th scope="col"><%= header.presence || content_tag(:span, t("ui.rule.table_corner"), class: "vh") %></th><% end %></tr></thead>
+    <% end %>
+    <tbody>
+      <% table[:rows].each do |row| %>
+        <tr><% row.each_with_index do |cell, i| %><%= content_tag(i.zero? ? :th : :td, inline_markup(cell), scope: (i.zero? ? "row" : nil)) %><% end %></tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+<% if variant[:examples].present? %>
+  <h2><%= t("ui.rule.examples") %></h2>
+  <% variant[:examples].each do |example| %><div class="example" lang="de"><%= inline_markup(example) %></div><% end %>
+<% end %>
+<% if variant[:mistake].present? %>
+  <h2><%= t("ui.rule.mistake") %></h2><p><%= inline_markup(variant[:mistake]) %></p>
+<% end %>
+<% if variant[:hook].present? %>
+  <h2><%= t("ui.rule.remember") %></h2><p><%= inline_markup(variant[:hook]) %></p>
+<% end %>
+<% if card[:see_also].present? %>
+  <h2><%= card[:kind] == "government" ? t("ui.rule.see_also") : t("ui.rule.why_case") %></h2>
+  <ul class="plain">
+    <% card[:see_also].each do |other| %><li class="list-item"><%= link_to other[:title], rule_card_path(other[:id]) %></li><% end %>
+  </ul>
+<% end %>
+<% if s.practice %>
+  <%= button_to t("ui.rule.practice"), rounds_path, class: "btn btn--primary btn--block btn--lg" %>
+<% end %>

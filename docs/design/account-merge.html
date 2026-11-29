@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortschritt zusammenführen - Lücke Wireframe</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<div class="wf-bar"><a href="index.html">&larr; Übersicht</a><span class="sp"></span><span>Wireframe, 360 px zuerst</span><button type="button" data-toggle-theme>Hell / Dunkel</button></div>
+<div class="wf-head"><h1>Fortschritt zusammenführen</h1><p>Bestätigung, wenn sich ein Gast bei einem Konto mit eigenem Fortschritt anmeldet. Route <code>GET /konto/zusammenfuehren</code>.</p></div>
+<div class="frames">
+<section class="frame"><h2>1. Bestätigung nach Login mit vorhandenem Gast-Fortschritt (AC-42)</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><h1 class="topbar__title">Konto</h1></header><main class="main" id="main"><h1>Fortschritt zusammenführen?</h1><p>Du hast als Gast schon geübt. Dein Konto hat auch Fortschritt.</p>
+<div class="stats"><div class="stat"><span class="stat__num">142</span><span class="stat__label">Punkte als Gast</span></div><div class="stat"><span class="stat__num">560</span><span class="stat__label">Punkte im Konto</span></div></div>
+<p class="panel" style="background:var(--c-surface)"><b>Zusammen: 702 Punkte.</b><br><span class="muted small">Alle Antworten und deine Stärken kommen zusammen. Nichts wird doppelt gezählt.</span></p>
+<form action="home.html" method="get" class="stack"><button class="btn btn--primary btn--block btn--lg" type="submit">Ja, zusammenführen</button>
+<a class="btn btn--block" href="home.html">Nein, nur anmelden</a></form>
+<p class="small muted" style="margin-top:var(--s-4)">Bei „Nein“ bleibt der Gast-Fortschritt getrennt und du übst mit dem Konto weiter.</p></main><footer class="footer-legal"><a href="legal.html#impressum">Impressum</a><a href="legal.html#datenschutz">Datenschutz</a></footer><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html" aria-current="page"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot">Nur nötig, wenn <u>beide</u> Seiten Fortschritt haben. Beim Registrieren (neues Konto) wird ohne Rückfrage übernommen (AC-41). Der Server rechnet idempotent: ein zweiter Klick ändert nichts. Fokus auf der Überschrift.</p></section>
+<section class="frame"><h2>2. Erfolg</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><h1 class="topbar__title">Konto</h1></header><main class="main" id="main"><div class="empty"><span class="ico" aria-hidden="true">&#10003;</span><h1>Fertig!</h1><p>Dein Fortschritt ist jetzt im Konto: <b>702 Punkte</b>.</p><a class="btn btn--primary btn--block btn--lg" href="home.html">Üben</a></div></main><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html" aria-current="page"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot">Bestätigung per <code>role="status"</code> + Fokus auf Überschrift.</p></section>
+<section class="frame"><h2>3. Fehler</h2><div class="device"><div class="app"><a class="skip" href="#main">Zum Inhalt springen</a><header class="topbar"><a class="brand" href="home.html">Lücke</a><h1 class="topbar__title">Konto</h1></header><main class="main" id="main"><h1>Zusammenführen hat nicht geklappt.</h1><div class="banner banner--bad" role="alert"><span class="ico" aria-hidden="true">&#9888;</span><div class="banner__body"><p>Dein Fortschritt ist nicht verloren. Versuche es noch einmal.</p></div></div><div class="stack" style="margin-top:var(--s-4)"><a class="btn btn--primary btn--block" href="account-merge.html">Nochmal versuchen</a><a class="btn btn--block" href="home.html">Später</a></div></main><nav class="tabbar" aria-label="Hauptmenü"><a href="home.html"><span class="ico" aria-hidden="true">&#9998;</span>Üben</a><a href="mastery.html"><span class="ico" aria-hidden="true">&#9650;</span>Stärken</a><a href="leaderboard.html"><span class="ico" aria-hidden="true">&#9733;</span>Rangliste</a><a href="account-settings.html" aria-current="page"><span class="ico" aria-hidden="true">&#9786;</span>Konto</a></nav></div></div><p class="annot">Transaktion: alles oder nichts; darum ist „nochmal versuchen“ gefahrlos.</p></section>
+</div>
+<script>
+/* wireframe-only theme switch (the real app follows the OS and settings) */
+(function(){var r=document.documentElement;try{var t=localStorage.getItem('wf-theme');if(t)r.setAttribute('data-theme',t);}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-toggle-theme]');if(!b)return;
+var dark=r.getAttribute('data-theme')==='dark'||(!r.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+var n=dark?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('wf-theme',n);}catch(e){}});})();
+</script>
+
+</body>
+</html>

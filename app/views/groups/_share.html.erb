@@ -1,0 +1,11 @@
+<%# Share/copy buttons for a group's invite. Buttons are JS only (hidden or inert without it) but the code stays selectable. %>
+<% url = group[:invite_url] || group_invite_url(group[:invite_code].to_s.delete("-")) %>
+<% if local_assigns.fetch(:share, true) %>
+  <button class="btn btn--primary btn--block" type="button" hidden data-controller="share" data-action="share#share"
+          data-share-url-value="<%= url %>" data-share-title-value="<%= group[:name] %>" data-share-text-value="<%= group[:name] %>"><%= t("ui.groups.share_link") %></button>
+<% end %>
+<button class="btn btn--block" type="button" data-controller="copy" data-action="copy#copy" data-copy-text-value="<%= url %>"
+        data-copy-done-value="<%= t("ui.groups.link_copied") %>" data-copy-failed-value="<%= t("ui.groups.copy_failed") %>"><%= t("ui.groups.copy_link") %></button>
+<button class="btn btn--block" type="button" data-controller="copy" data-action="copy#copy" data-copy-text-value="<%= group[:invite_code] %>"
+        data-copy-done-value="<%= t("ui.groups.code_copied") %>" data-copy-failed-value="<%= t("ui.groups.copy_failed") %>"><%= t("ui.groups.copy_code") %></button>
+<div role="status" class="small center muted" data-copy-status></div>

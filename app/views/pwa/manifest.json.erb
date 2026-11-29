@@ -1,0 +1,24 @@
+<%# Web app manifest (docs/02-architecture.md ADR-11, docs/03-ux.md section 11). Colours = tokens.css light values. %>
+<%= raw JSON.pretty_generate(
+  id: "/",
+  name: t("ui.pwa.name"),
+  short_name: t("ui.app_name"),
+  description: t("ui.pwa.description"),
+  lang: "de",
+  dir: "ltr",
+  start_url: "/?source=pwa",
+  scope: "/",
+  display: "standalone",
+  orientation: "portrait-primary",
+  background_color: "#FBFAF7",
+  theme_color: "#1C4EA6",
+  categories: %w[education],
+  icons: [
+    { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+    { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+    { src: "/icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
+  ],
+  shortcuts: [
+    { name: t("ui.nav.practice"), short_name: t("ui.nav.practice"), url: "/?source=shortcut", icons: [ { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" } ] }
+  ]
+) %>

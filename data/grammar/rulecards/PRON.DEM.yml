@@ -1,0 +1,76 @@
+version: 1
+id: PRON.DEM
+covers:
+- PRON.DEM.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: 'Demonstrativpronomen: der, die, das allein'
+variants:
+- cefr_min: A1
+  rule_de: '„Der, die, das“ stehen manchmal ohne Nomen. Sie stehen für ein Nomen: Ich kenne den Mann. Den kenne ich. Das Wort sieht aus wie der Artikel.'
+  table:
+    headers:
+    - ''
+    - maskulin
+    - feminin
+    - neutral
+    - Plural
+    rows:
+    - - Nominativ
+      - der
+      - die
+      - das
+      - die
+    - - Akkusativ
+      - den
+      - die
+      - das
+      - die
+    - - Dativ
+      - dem
+      - der
+      - dem
+      - denen
+  mistake_de: 'Fehler: Den Mann? Der kenne ich. Richtig: Den Mann? Den kenne ich.'
+  hook_de: 'Das Wort sieht aus wie der Artikel: der, die, das, den, dem.'
+- cefr_min: B1
+  rule_de: Das Demonstrativpronomen zeigt auf eine Person oder Sache, über die man schon spricht. Es hat die Formen des Artikels. Nur im Dativ Plural heißt es „denen“ (nicht „den“).
+  examples:
+  - de: Kennst du den neuen Kollegen? – Ja, **der** ist sehr nett.
+  - de: Das Angebot? **Das** nehmen wir.
+  - de: Das Telefon? Mit **dem** gibt es immer Probleme.
+  mistake_de: 'Fehler: Die Kunden? Mit den arbeite ich gern. Richtig: Die Kunden? Mit denen arbeite ich gern.'
+  hook_de: 'Dativ Plural allein: denen.'
+- cefr_min: B2
+  rule_de: 'Im Genitiv heißt das Pronomen dessen (maskulin, neutral) oder deren (feminin, Plural). Es zeigt auf das zuletzt genannte Nomen. „Sein“ und „ihr“ zeigen dagegen auf das Subjekt. Beispiel: Der Chef lobt den Kollegen und dessen Arbeit.'
+  examples:
+  - de: Herr Weber und **dessen** Team sind heute nicht da.
+  - de: Frau Weber und **deren** Team sind heute nicht da.
+  mistake_de: 'Unklar: Der Chef lobt den Kollegen und seine Arbeit (die Arbeit des Chefs). Klar: Der Chef lobt den Kollegen und dessen Arbeit.'
+  hook_de: 'dessen: m, n. deren: f, Plural.'
+error_patterns:
+- id: case_dem
+  when:
+    expected:
+      word_class: pron
+      pron_type: demonstrative
+    given:
+      word_class: pron
+      pron_type: demonstrative
+  note_de: 'Das Bezugswort ist {gn_de}. Hier braucht man den {case_expected_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Falscher Kasus oder falsches Genus
+- id: art_for_dem
+  when:
+    expected:
+      word_class: pron
+      pron_type: demonstrative
+    given:
+      word_class: art
+  note_de: '„{given}“ passt, wenn danach ein Nomen kommt. Hier steht das Wort aber ohne Nomen. Richtig: „{expected}“.'
+  cause_de: Artikelform statt Pronomenform
+see_also:
+- GOV.ERKENNEN
+- GOV.VERB.AKK
+- GOV.VERB.DAT
+- GOV.PREP.WECHSEL

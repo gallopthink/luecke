@@ -1,0 +1,17 @@
+<%# Calm dead end / empty state (EmptyState): icon, h1 with focus, one sentence, one primary action. %>
+<%# locals: icon, title, body, action, path, secondary_action (optional), secondary_path, method %>
+<div class="empty">
+  <%= icon(icon) %>
+  <h1 class="h-lg" tabindex="-1" data-controller="focus" data-autofocus><%= title %></h1>
+  <p class="muted"><%= body %></p>
+  <% if local_assigns[:action] %>
+    <% if local_assigns[:post] %>
+      <%= button_to action, path, class: "btn btn--primary btn--block" %>
+    <% else %>
+      <%= link_to action, path, class: "btn btn--primary btn--block" %>
+    <% end %>
+  <% end %>
+  <% if local_assigns[:secondary_action] %>
+    <p class="mt-3"><%= link_to local_assigns[:secondary_action], local_assigns[:secondary_path] %></p>
+  <% end %>
+</div>

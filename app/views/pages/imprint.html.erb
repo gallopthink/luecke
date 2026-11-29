@@ -1,0 +1,15 @@
+<% page_title t("ui.legal.imprint_title") %>
+<% chrome(topbar: :back, title: t("ui.legal.imprint_title"), tabs: false) %>
+<div class="legal">
+  <%= render "pages/placeholder" %>
+  <h1 id="impressum"><%= t("ui.legal.imprint_title") %></h1>
+  <h2><%= t("ui.legal.imprint_section") %></h2>
+  <dl class="kv">
+    <dt><%= t("ui.legal.name") %></dt><dd><%= t("ui.legal.name_value") %></dd>
+    <dt><%= t("ui.legal.address") %></dt><dd><%= t("ui.legal.address_value") %></dd>
+    <dt><%= t("ui.legal.email") %></dt><dd><%= t("ui.legal.email_value") %></dd>
+  </dl>
+  <h2><%= t("ui.legal.sources_title") %></h2>
+  <p class="small"><%= t("ui.legal.sources_tatoeba") %></p>
+  <p class="muted small"><%= t("ui.legal.free") %></p>
+</div>

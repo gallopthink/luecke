@@ -1,0 +1,297 @@
+module Learning
+  # The word drills: a round of single-word cards, no case sentences. Two kinds:
+  #   "ndecl"   "Hat dieses Wort die n-Deklination?" and, the further the learner has come, "Welches von diesen vier Wörtern hat sie?"
+  #   "verb" / "prep"  "Welchen Fall verlangt dieses Verb / diese Präposition?" (CaseWords, CaseDrillBuilder)
+  #   "gender"  "Welcher Artikel passt: der, die oder das?" for the nouns the learner keeps getting the gender of wrong
+  #   "plural"  "Wie lautet der Plural?" for the nouns whose plural the learner got wrong in the sentences (PluralWords)
+  # A drill opens from the normal "Üben" button when WordDrillTrigger says so. Every card feeds the per-word memory (WordTracker);
+  # a wrong word comes back later in the same drill, spaced out, until it has been answered correctly. Words come from the learner's recent
+  # sentences (prefer_recent).
+  module WordDrillPlay
+    RESUME_HOURS = 24
+    RETRY_GAP = 3 # a missed word comes back after at least this many other cards (fewer only when the round has no more left)
+    ARTICLES = %w[der die das].freeze
+    Result = Struct.new(:correct, :card, keyword_init: true)
+
+    module_function
+
+    # The drill the next "Üben" should open, or nil for a normal round: an unfinished drill first, then a new one when the trigger says so
+    # (only when no normal round is open: that one is finished first).
+    def next_for(user, at: Time.current)
+      open = user.word_drills.in_progress.where("started_at > ?", at - RESUME_HOURS.hours).order(:id).last
+      return open if open
+      return nil if Session.current(user, now: at)
+
+      kind, reason = WordDrillTrigger.call(user, at: at)
+      kind && start(user, kind: kind, reason: reason, at: at)
+    end
+
+    KINDS = %w[ndecl gender plural verb prep].freeze
+    MIXED = "mixed"
+    MIXED_SIZE = 10
+
+    def start(user, reason:, kind: MIXED, at: Time.current)
+      return start_mixed(user, reason: reason, at: at) if kind == MIXED
+
+      done = user.word_drills.completed.where(kind: [ kind, MIXED ]).count
+      seed = Zlib.crc32("#{user.public_id}:#{kind}:#{done}:#{at.to_i}")
+      cards, learned = cards_for(user, kind, at: at, seed: seed, done: done)
+      return nil if cards.empty?
+
+      WordDrill.create!(user: user, kind: kind, cards: cards, size: cards.size, learned_before: learned, reason: reason.to_s, started_at: at)
+    end
+
+    # The usual drill: ONE mixed drill of the kinds that have something to practise (WordDrillTrigger.due_kinds; all four when the learner
+    # opens it by hand). The goal is the sentences, not rote learning: a short round on the words behind the learner's recent mistakes in Lücke,
+    # n-Deklination, gender, verbs and prepositions interleaved (one kind after the other, the most urgent word of each first), then back to
+    # the sentences. Every card carries its own kind ("drill_kind").
+    def start_mixed(user, reason:, at:)
+      kinds = WordDrillTrigger.due_kinds(user, at: at).map(&:first)
+      kinds = KINDS if kinds.empty?
+      seed = Zlib.crc32("#{user.public_id}:#{MIXED}:#{user.word_drills.count}:#{at.to_i}")
+      queues = {}
+      learned = 0
+      kinds.each do |k|
+        done = user.word_drills.completed.where(kind: [ k, MIXED ]).count
+        cards, learned_k = cards_for(user, k, at: at, seed: seed, done: done)
+        learned += learned_k
+        stats = WordTracker.stats_for(user, kind: stats_kind_for(k))
+        queues[k] = cards.each_with_index.sort_by { |c, i| [ -WordMemory.priority(stats[lemma_of(c)], at), i ] }.map { |c, _| c.merge("drill_kind" => k) }
+      end
+      cards = []
+      while cards.size < MIXED_SIZE && queues.values.any?(&:any?)
+        queues.each_value { |q| cards << q.shift if q.any? && cards.size < MIXED_SIZE }
+      end
+      return nil if cards.empty?
+
+      WordDrill.create!(user: user, kind: MIXED, cards: cards, size: cards.size, learned_before: learned, reason: reason.to_s, started_at: at)
+    end
+
+    # [cards, learned count] of one kind.
+    def cards_for(user, kind, at:, seed:, done:)
+      if CaseWords::CLASSES.key?(kind)
+        WordTracker.backfill_case!(user, kind)
+        stats = WordTracker.stats_for(user, kind: kind)
+        words = trained_words(kind, user)
+        chosen = prefer_recent(words, recent_trigger_lemmas(user, kind), stats, at)
+        [ CaseDrillBuilder.build(words: chosen, stats: stats, at: at, seed: seed, size: [ CaseDrillBuilder::SIZE, chosen.size ].min, pool: words),
+          WordTracker.learned_count(stats, words) ]
+      elsif kind == "plural"
+        WordTracker.backfill_plural!(user)
+        stats = WordTracker.stats_for(user, kind: "plural")
+        pwords = noun_words(PluralWords.all, user)
+        chosen = prefer_recent(pwords, recent_nouns(user, pwords), stats, at)
+        [ PluralDrillBuilder.build(words: chosen, stats: stats, at: at, seed: seed, size: [ PluralDrillBuilder::SIZE, chosen.size ].min),
+          WordTracker.learned_count(stats, pwords) ]
+      elsif kind == "gender"
+        WordTracker.backfill_gender!(user)
+        stats = WordTracker.stats_for(user, kind: "gender")
+        gwords = noun_words(GenderWords.all, user)
+        chosen = prefer_recent(gwords, recent_nouns(user, gwords), stats, at)
+        [ GenderDrillBuilder.build(words: chosen, stats: stats, at: at, seed: seed, size: [ GenderDrillBuilder::SIZE, chosen.size ].min),
+          WordTracker.learned_count(stats, gwords) ]
+      else
+        stats = WordTracker.stats_for(user)
+        nwords = noun_words(NDeclWords.all, user)
+        chosen = prefer_recent(nwords, recent_nouns(user, nwords), stats, at)
+        [ WordDrillBuilder.build(words: chosen, stats: stats, at: at, drills_done: done, seed: seed, size: [ WordDrillBuilder::SIZE, chosen.size ].min),
+          WordTracker.learned_count(stats, nwords) ]
+      end
+    end
+
+    def learned_for(user, kind)
+      stats = WordTracker.stats_for(user, kind: stats_kind_for(kind))
+      if CaseWords::CLASSES.key?(kind) then WordTracker.learned_count(stats, trained_words(kind, user))
+      elsif kind == "gender" then WordTracker.learned_count(stats, noun_words(GenderWords.all, user))
+      elsif kind == "plural" then WordTracker.learned_count(stats, noun_words(PluralWords.all, user))
+      else WordTracker.learned_count(stats)
+      end
+    end
+
+    # The kind of one card: its own in a mixed drill, else the drill's.
+    def card_kind(drill, card) = card["drill_kind"] || drill.kind
+
+    LEVELS = %w[A1 A2 B1 B2 C1].freeze
+    RECENT_ATTEMPTS = 150 # "recent Lücke exercises": the learner's last this many answers in the sentence rounds
+    FILLERS = 2           # words from outside them a drill may add
+    MIN_RECENT = 5        # fewer recent words than this (a new learner): the whole list as before
+
+    # A drill practises what the learner met in Lücke lately: the words of their recent sentences, every word they last got wrong (so a
+    # word missed a moment ago is always in, "Nachbar"), and at most FILLERS others (the most urgent by word memory). The builders then rank
+    # inside that set (missed and due first). Replaces the old "a round under 90 % is repeated with the same words": that kept a just-missed
+    # word out of the next drill and made every other press on "Üben" a drill.
+    def prefer_recent(words, recent, stats, at)
+      missed = words.select { |w| (s = stats[w.lemma]) && s.last_result == false }
+      core = (words.select { |w| recent.include?(w.lemma) } + missed).uniq
+      return words if core.size < MIN_RECENT
+
+      fillers = (words - core).sort_by { |w| [ -WordMemory.priority(stats[w.lemma], at), w.lemma ] }.first(FILLERS)
+      core + fillers
+    end
+
+    def recent_exercises(user)
+      Exercise.where(id: Attempt.where(user_id: user.id).order(answered_at: :desc).limit(RECENT_ATTEMPTS).select(:exercise_id))
+    end
+
+    def recent_trigger_lemmas(user, kind)
+      recent_exercises(user).where("trigger_key LIKE ?", "#{kind}:%").distinct.pluck(:trigger_key).map { |k| k.split(":", 2).last }.to_set
+    end
+
+    def recent_nouns(user, words)
+      tokens = recent_exercises(user).pluck(:sentence_before, :sentence_after, :answers, :lemmas).flatten.compact.join(" ")
+                                     .scan(Content::Glossary::TOKEN).map(&:downcase).to_set
+      words.select { |w| tokens.any? { |t| t.start_with?(w.lemma.downcase) && t.size <= w.lemma.size + 3 } }.map(&:lemma).to_set
+    end
+
+    # Only verbs / prepositions that Lücke itself practises with this learner: some sentence exercise is built around the word, at a level
+    # the learner can reach (their level + 1, the same reach the rule selection uses). A C1 word like "mithilfe" stays out for a B1 learner
+    # until the sentences come into reach. (An empty exercise table, as in a fresh test database, falls back to the whole list.)
+    def trained_words(kind, user = nil)
+      words = CaseWords.all(kind)
+      seen = user ? Exercise.joins(:attempts).where(attempts: { user_id: user.id }).where("exercises.trigger_key LIKE ?", "#{kind}:%").distinct.pluck(:trigger_key).map { |k| k.split(":", 2).last }.to_set : Set.new
+      return words.select { |w| seen.include?(w.lemma) } if seen.size >= MIN_SEEN
+      # Too little history yet: words with exercises at the learner's own level or below (no reach beyond it).
+      levels = LEVELS.first(LEVELS.index(user&.level_estimate.presence || "A2").to_i + 1)
+      lemmas = Exercise.where("trigger_key LIKE ?", "#{kind}:%").where(cefr: levels).distinct.pluck(:trigger_key).map { |k| k.split(":", 2).last }.to_set
+      lemmas.empty? ? words : words.select { |w| lemmas.include?(w.lemma) }
+    end
+
+    # The nouns of the gender and n-Deklination drills: only words that Lücke itself shows in sentences this learner has had or can reach
+    # (sentences they answered, else sentences at their level or below). A short list (fresh database) falls back to the whole bank.
+    def noun_words(words, user)
+      tokens = noun_tokens(user)
+      found = words.select { |w| tokens.any? { |t| t.start_with?(w.lemma.downcase) && t.size <= w.lemma.size + 3 } }
+      found.size >= MIN_NOUNS ? found : words
+    end
+
+    def noun_tokens(user)
+      scope = Exercise.where(status: "active")
+      seen = user ? scope.where(id: Attempt.where(user_id: user.id).select(:exercise_id)) : scope.none
+      rows = seen.pluck(:sentence_before, :sentence_after, :answers, :lemmas)
+      if rows.size < 40
+        levels = LEVELS.first(LEVELS.index(user&.level_estimate.presence || "A2").to_i + 1)
+        rows += scope.where(cefr: levels).pluck(:sentence_before, :sentence_after, :answers, :lemmas)
+      end
+      rows.flatten.compact.join(" ").scan(Content::Glossary::TOKEN).map(&:downcase).to_set
+    end
+
+    def stats_kind_for(kind) = %w[gender plural verb prep].include?(kind) ? kind : "word"
+
+    # Grades card `card_index` (must be the current one, so a double submit does nothing). Returns a Result, or nil for an answer that does not
+    # belong to the card or a card that is not the current one.
+    def answer!(drill, answer:, card_index:, at: Time.current)
+      drill.with_lock do
+        return nil unless drill.in_progress? && card_index == drill.position
+
+        cards = drill.cards.map(&:dup)
+        card = cards[drill.position]
+        graded = grade(card, answer) or return nil
+        correct, touched = graded
+        card["answer"] = answer
+        card["result"] = correct
+        touched.each { |lemma, ok| WordTracker.record!(drill.user, lemma, ok, at: at, kind: stats_kind_for(card_kind(drill, card))) }
+
+        drill.position += 1
+        drill.correct_count += 1 if correct && !card["retry"]
+        if !correct
+          retry_card = retry_card_for(drill, card)
+          if retry_card
+            cards.insert([ drill.position + RETRY_GAP, cards.size ].min, retry_card)
+            drill.size += 1
+          end
+        end
+        drill.cards = cards
+        finish(drill, at) if drill.position >= drill.size
+        drill.save!
+        Result.new(correct: correct, card: card)
+      end
+    end
+
+    MIN_SEEN = 8
+
+    MIN_NOUNS = 24
+
+    def lemma_of(card) = card["format"] == "pick4" ? card["target"] : card["lemma"]
+
+    def retry_card_for(drill, card)
+      lemma = lemma_of(card)
+      kind = card_kind(drill, card)
+      again = { "new" => false, "retry" => true, "result" => nil, "answer" => nil }
+      again["drill_kind"] = kind if card["drill_kind"]
+      if CaseWords::CLASSES.key?(kind)
+        word = CaseWords.find(kind, lemma) or return nil
+        return nil unless trained_words(kind, drill.user).any? { |w| w.lemma == lemma }
+        CaseWords.card_for(word).merge(again)
+      elsif kind == "plural"
+        word = PluralWords.find(lemma) or return nil
+        word.to_card(seed: drill.cards.size).merge(again) # other wrong plurals than the first time
+      elsif kind == "gender"
+        word = GenderWords.find(lemma) or return nil
+        word.to_card.merge(again)
+      else
+        word = NDeclWords.find(lemma) or return nil
+        word.to_card.merge("format" => "yn").merge(again)
+      end
+    end
+
+    # [correct, { lemma => right? }] or nil for an invalid answer. A wrong pick of a look-alike marks that look-alike as missed too.
+    def grade(card, answer)
+      case card["format"]
+      when "yn"
+        return nil unless %w[yes no].include?(answer)
+
+        correct = (answer == "yes") == card["n_decl"]
+        [ correct, { card["lemma"] => correct } ]
+      when "case"
+        return nil unless card["options"].include?(answer)
+
+        correct = answer == card["klass"]
+        [ correct, { card["lemma"] => correct } ]
+      when "plural"
+        return nil unless card["options"].include?(answer)
+
+        correct = answer == card["plural"]
+        [ correct, { card["lemma"] => correct } ]
+      when "gender"
+        return nil unless ARTICLES.include?(answer)
+
+        correct = answer == card["article"]
+        [ correct, { card["lemma"] => correct } ]
+      else
+        option = card["options"].find { |o| o["lemma"] == answer } or return nil
+        correct = answer == card["target"]
+        touched = { card["target"] => correct }
+        touched[option["lemma"]] = false unless correct
+        [ correct, touched ]
+      end
+    end
+
+    def finish(drill, at)
+      drill.status = "completed"
+      drill.completed_at = at
+      kinds = drill.kind == MIXED ? drill.cards.map { |c| c["drill_kind"] }.compact.uniq : [ drill.kind ]
+      drill.learned_after = kinds.sum { |k| learned_for(drill.user, k) }
+    end
+
+    # Everything the end screen shows.
+    def recap(drill)
+      firsts = drill.cards.reject { |c| c["retry"] }
+      # [kind, lemma] of every word missed (a wrong pick of a look-alike counts for the look-alike too)
+      missed_items = firsts.reject { |c| c["result"] }.flat_map do |c|
+        k = card_kind(drill, c)
+        [ [ k, lemma_of(c) ], ([ k, c["answer"] ] if c["format"] == "pick4") ]
+      end.compact.uniq
+      stats = Hash.new { |h, k| h[k] = WordTracker.stats_for(drill.user, kind: stats_kind_for(k)) }
+      newly = firsts.map { |c| [ card_kind(drill, c), lemma_of(c) ] }.uniq.filter_map do |k, l|
+        s = stats[k][l]
+        l if s && WordMemory.learned?(s) && s.streak == WordMemory::LEARNED_STREAK
+      end
+      missed = missed_items.map(&:last).uniq
+      after = drill.learned_after || drill.learned_before
+      before = [ drill.learned_before, after ].min # a word can be forgotten again: the counter then simply shows where the learner stands
+      { segments: firsts.map { |c| c["result"] ? "ok" : "bad" }, correct: drill.correct_count, of: firsts.size, missed: missed, missed_items: missed_items,
+        newly_learned: newly, learned_before: before, learned_after: after,
+        retries: drill.cards.count { |c| c["retry"] } }
+    end
+  end
+end

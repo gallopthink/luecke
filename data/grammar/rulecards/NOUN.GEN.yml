@@ -1,0 +1,58 @@
+version: 1
+id: NOUN.GEN
+covers:
+- NOUN.GEN.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Nomen im Genitiv Singular
+variants:
+- cefr_min: A1
+  rule_de: 'Im Genitiv bekommen maskuline und neutrale Nomen oft ein -s oder -es. Beispiele: das Auto des Chefs, das Zimmer des Kindes. Bei feminin und im Plural gibt es kein -s.'
+  table:
+    headers:
+    - Nominativ
+    - Genitiv
+    rows:
+    - - der Chef
+      - des Chefs
+    - - das Kind
+      - des Kindes
+    - - das Zimmer
+      - des Zimmers
+    - - die Frau
+      - der Frau
+    - - die Kinder
+      - der Kinder
+  mistake_de: 'Fehler: das Auto des Chef. Richtig: das Auto des Chefs.'
+  hook_de: 'Genitiv: des Chefs, des Kindes.'
+- cefr_min: B1
+  rule_de: 'Nach -s, -ß, -x und -z steht immer -es: des Hauses, des Platzes. Bei einsilbigen Nomen steht oft -es (des Tages, des Mannes). Bei mehrsilbigen Nomen steht meistens -s (des Computers, des Büros). Nomen auf -er, -el und -en bekommen nur -s.'
+  examples:
+  - de: Die Größe **des Büros** ist ideal.
+  - de: Der Anfang **des Studiums** ist schwer.
+  - de: Das Passwort **des Benutzers** ist abgelaufen.
+  mistake_de: 'Fehler: die Größe des Hauss. Richtig: die Größe des Hauses.'
+  hook_de: '-s, -ß, -x, -z: immer -es. Lange Nomen: -s.'
+- cefr_min: B2
+  rule_de: Manche Nomen haben im Genitiv nur eine Form (des Datums, des Praktikums). Bei n-Nomen steht -n oder -en statt -s (des Kunden, des Studenten).
+  examples:
+  - de: Die Angabe **des Datums** fehlt.
+  - de: Die Aufgabe **des Praktikanten** ist einfach.
+  mistake_de: 'Fehler: der Termin des Kunds. Richtig: der Termin des Kunden (n-Deklination).'
+  hook_de: 'Personen auf -e oder -ent: -n, nicht -s.'
+error_patterns:
+- id: gen_without_s
+  when:
+    expected:
+      word_class: noun
+      phenomenon: gen_sg_s
+    given:
+      word_class: noun
+      typed: gen_without_s
+  note_de: 'Im Genitiv bekommt das Nomen hier -s oder -es: „{expected}“.'
+  cause_de: Genitiv-s vergessen
+see_also:
+- GOV.PREP.GEN
+- GOV.VERB.GEN
+- GOV.ERKENNEN

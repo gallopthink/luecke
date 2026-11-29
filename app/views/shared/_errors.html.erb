@@ -1,0 +1,16 @@
+<%# Error summary of a form: role=alert, one <li> per message; messages with a known field link to it. %>
+<% if messages.present? %>
+  <% fields = @field_errors.presence || {} %>
+  <% field_for = {} %>
+  <% fields.each { |field, list| Array(list).each { |msg| field_for[msg] = field } } %>
+  <%= banner(:bad, role: "alert", id: "error-summary", tabindex: -1) do %>
+    <p class="banner__title"><%= t("ui.forms.problems", count: messages.size) %></p>
+    <ul>
+      <% messages.each do |message| %>
+        <% target = field_for[message] %>
+        <li><%= target ? link_to(message, "##{target}") : message %></li>
+      <% end %>
+    </ul>
+  <% end %>
+  <div class="mb-4"></div>
+<% end %>

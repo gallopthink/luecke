@@ -1,0 +1,89 @@
+version: 1
+id: PRON.REFL.AKK
+covers:
+- PRON.REFL.AKK.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Reflexivpronomen im Akkusativ
+variants:
+- cefr_min: A1
+  rule_de: 'Einige Verben brauchen ein kleines Wort: mich, dich, sich, uns, euch. Das Wort zeigt auf die Person, die etwas macht.'
+  table:
+    headers:
+    - ''
+    - Reflexivpronomen
+    rows:
+    - - ich freue
+      - mich
+    - - du freust
+      - dich
+    - - er / sie / es freut
+      - sich
+    - - wir freuen
+      - uns
+    - - ihr freut
+      - euch
+    - - sie / Sie freuen
+      - sich
+  examples:
+  - de: Ich freue **mich** auf das Wochenende.
+  - de: Wir treffen **uns** um zehn Uhr.
+  mistake_de: 'Fehler: Ich freue dich. Richtig: Ich freue mich.'
+  hook_de: ich → mich, du → dich, er/sie/es → sich, wir → uns, ihr → euch.
+- cefr_min: A2
+  rule_de: Bei reflexiven Verben (sich freuen, sich beeilen, sich treffen, sich anmelden, sich kümmern, sich bewerben) steht das Pronomen im Akkusativ. In der 3. Person und bei „Sie“ heißt es immer „sich“.
+  examples:
+  - de: Der Chef freut **sich** über den Erfolg.
+  - de: Ich muss **mich** beeilen.
+  - de: Haben Sie **sich** schon angemeldet?
+  mistake_de: 'Fehler: Der Chef freut ihn über den Erfolg. Richtig: Der Chef freut sich über den Erfolg.'
+  hook_de: '3. Person und Sie: immer „sich“.'
+- cefr_min: B1
+  rule_de: 'Viele reflexive Verben haben eine feste Präposition: sich freuen auf oder über, sich ärgern über, sich kümmern um, sich bewerben um, sich beschweren über, sich entscheiden für. Das Reflexivpronomen bezieht sich immer auf das Subjekt des Satzes.'
+  examples:
+  - de: Die Kunden beschweren **sich** über die Lieferung.
+  - de: Ich kümmere **mich** morgen um die Rechnung.
+  - de: Ihr solltet **euch** nach der Arbeit entspannen.
+  mistake_de: 'Fehler: Du kümmerst mir um die Rechnung. Richtig: Du kümmerst dich um die Rechnung.'
+  hook_de: 'Wer macht es? Wer ist auch das Objekt? Dann: mich, dich, sich.'
+error_patterns:
+- id: pers_for_refl
+  when:
+    expected:
+      word_class: pron
+      pron_type: reflexive
+      case: akk
+    given:
+      word_class: pron
+      pron_type: personal
+      case: akk
+  note_de: „{given}“ ist ein Personalpronomen. Dieses Verb ist reflexiv. Dann braucht man „{expected}“.
+  cause_de: Personalpronomen statt Reflexivpronomen
+- id: dat_for_refl_akk
+  when:
+    expected:
+      word_class: pron
+      pron_type: reflexive
+      case: akk
+    given:
+      word_class: pron
+      pron_type: reflexive
+      case: dat
+  note_de: '„{given}“ ist Dativ. Bei diesem Verb steht der Akkusativ: „{expected}“.'
+  cause_de: Dativ statt Akkusativ
+- id: wrong_person_refl
+  when:
+    expected:
+      word_class: pron
+      pron_type: reflexive
+      case: akk
+    given:
+      word_class: pron
+      pron_type: reflexive
+      case: akk
+  note_de: Das Reflexivpronomen muss zum Subjekt passen. Hier braucht man „{expected}“.
+  cause_de: Falsche Person
+see_also:
+- GOV.VERB.AKK
+- GOV.VERB.FEST

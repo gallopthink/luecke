@@ -1,0 +1,120 @@
+version: 1
+id: ART.DAT
+covers:
+- ART.DAT.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: 'Der Dativ: Artikel'
+variants:
+- cefr_min: A1
+  rule_de: 'Wem gebe ich etwas? Wem helfe ich? Die Person steht im Dativ. Der Artikel ändert sich: der wird dem, die wird der, das wird dem.'
+  table:
+    headers:
+    - ''
+    - Nominativ
+    - Dativ
+    rows:
+    - - maskulin
+      - der Mann
+      - dem Mann
+    - - maskulin
+      - ein Mann
+      - einem Mann
+    - - feminin
+      - die Frau
+      - der Frau
+    - - feminin
+      - eine Frau
+      - einer Frau
+    - - neutral
+      - das Kind
+      - dem Kind
+    - - Plural
+      - die Kinder
+      - den Kindern
+  examples:
+  - de: Ich gebe **dem Mann** ein Buch.
+  - de: Ich helfe **der Frau**.
+  mistake_de: 'Fehler: Ich helfe den Mann. Richtig: Ich helfe dem Mann.'
+  hook_de: 'Wem? Dann: dem, der, dem, den.'
+- cefr_min: A2
+  rule_de: Der Dativ steht nach Verben wie helfen, danken, gehören, gefallen, schmecken, geben, schicken und zeigen. Er steht auch nach den Präpositionen aus, bei, mit, nach, seit, von und zu. Im Plural endet auch das Nomen meistens auf -n.
+  table:
+    headers:
+    - ''
+    - Nominativ
+    - Dativ
+    rows:
+    - - maskulin
+      - der / ein / mein Chef
+      - dem / einem / meinem Chef
+    - - feminin
+      - die / eine / meine Chefin
+      - der / einer / meiner Chefin
+    - - neutral
+      - das / ein / mein Team
+      - dem / einem / meinem Team
+    - - Plural
+      - die / – / meine Chefs
+      - den / – / meinen Chefs
+  examples:
+  - de: Die Jacke gehört **meiner Kollegin**.
+  - de: Wir fahren mit **dem Zug**.
+  - de: Der Vorschlag gefällt **dem Team**.
+  mistake_de: 'Fehler: Wir sprechen mit den Chef. Richtig: Wir sprechen mit dem Chef.'
+  hook_de: 'aus, bei, mit, nach, seit, von, zu: immer Dativ.'
+- cefr_min: B1
+  rule_de: Die Wechselpräpositionen (an, auf, in, vor, hinter, neben, über, unter, zwischen) verlangen bei der Frage „Wo?“ den Dativ. Bei „Wohin?“ steht der Akkusativ.
+  examples:
+  - de: Das Buch liegt auf **dem Tisch**.
+  - de: Wir arbeiten in **der Küche**.
+  - de: Der Drucker steht neben **dem Schrank**.
+  mistake_de: 'Fehler: Das Buch liegt auf den Tisch. Richtig: auf dem Tisch (Wo? Dann Dativ).'
+  hook_de: Wo? Dativ. Wohin? Akkusativ.
+error_patterns:
+- id: nom_for_dat
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“ ({gn_de}).'
+  cause_de: Nominativ statt Dativ
+- id: akk_for_dat
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: akk
+  note_de: '„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“ ({gn_de}).'
+  cause_de: Akkusativ statt Dativ
+- id: gen_for_dat
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: gen
+  note_de: '„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“ ({gn_de}).'
+  cause_de: Genitiv statt Dativ
+- id: wrong_gender_dat
+  when:
+    expected:
+      word_class: art
+      case: dat
+    given:
+      word_class: art
+      case: dat
+  note_de: 'Der Kasus stimmt: Dativ. Aber das Wort „{word}“ ist {gn_de}. Dann ist es „{expected}“.'
+  cause_de: Genus verwechselt
+see_also:
+- GOV.VERB.DAT
+- GOV.VERB.DATAKK
+- GOV.PREP.DAT
+- GOV.PREP.WECHSEL

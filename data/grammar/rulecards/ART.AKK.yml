@@ -1,0 +1,116 @@
+version: 1
+id: ART.AKK
+covers:
+- ART.AKK.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: 'Der Akkusativ: Artikel'
+variants:
+- cefr_min: A1
+  rule_de: 'Wen oder was? Dieses Wort steht oft nach dem Verb. Nur das Maskulin ändert sich: der wird den, ein wird einen.'
+  table:
+    headers:
+    - ''
+    - Nominativ
+    - Akkusativ
+    rows:
+    - - maskulin
+      - der Mann
+      - den Mann
+    - - maskulin
+      - ein Mann
+      - einen Mann
+    - - feminin
+      - die Frau
+      - die Frau
+    - - neutral
+      - das Kind
+      - das Kind
+    - - Plural
+      - die Kinder
+      - die Kinder
+  examples:
+  - de: Ich sehe **den Mann**.
+  - de: Wir kaufen **einen Tisch**.
+  mistake_de: 'Fehler: Ich sehe der Mann. Richtig: Ich sehe den Mann.'
+  hook_de: 'Wen? Was? Nur maskulin: den, einen.'
+- cefr_min: A2
+  rule_de: 'Der Akkusativ steht nach vielen Verben (haben, sehen, brauchen, kaufen, suchen) und nach den Präpositionen durch, für, gegen, ohne und um. Nur das Maskulin ändert sich: der wird den, ein wird einen, kein wird keinen, mein wird meinen, dieser wird diesen.'
+  table:
+    headers:
+    - ''
+    - Nominativ
+    - Akkusativ
+    rows:
+    - - maskulin
+      - der / ein / mein Chef
+      - den / einen / meinen Chef
+    - - feminin
+      - die / eine / meine Chefin
+      - die / eine / meine Chefin
+    - - neutral
+      - das / ein / mein Team
+      - das / ein / mein Team
+    - - Plural
+      - die / – / meine Chefs
+      - die / – / meine Chefs
+  examples:
+  - de: Wir brauchen **einen Termin**.
+  - de: Das Geschenk ist für **meinen Chef**.
+  - de: Ohne **diesen Vertrag** geht es nicht.
+  mistake_de: 'Fehler: Ich suche ein Mitarbeiter. Richtig: Ich suche einen Mitarbeiter.'
+  hook_de: 'durch, für, gegen, ohne, um: immer Akkusativ.'
+- cefr_min: B1
+  rule_de: Auch „es gibt“ und viele Zeitangaben haben den Akkusativ. Die Wechselpräpositionen (an, auf, in, vor, hinter, neben, über, unter, zwischen) verlangen bei der Frage „Wohin?“ den Akkusativ.
+  examples:
+  - de: Es gibt **einen Aufzug** im Gebäude.
+  - de: Wir treffen uns **jeden Montag**.
+  - de: Ich lege den Bericht auf **den Tisch**.
+  mistake_de: 'Fehler: Ich lege den Bericht auf dem Tisch. Richtig: auf den Tisch (Wohin? Dann Akkusativ).'
+  hook_de: Wohin? Akkusativ. Wo? Dativ.
+error_patterns:
+- id: nom_for_akk
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: nom
+  note_de: '„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“ ({gn_de}).'
+  cause_de: Nominativ statt Akkusativ
+- id: dat_for_akk
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: dat
+  note_de: '„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“ ({gn_de}).'
+  cause_de: Dativ statt Akkusativ
+- id: gen_for_akk
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: gen
+  note_de: '„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“ ({gn_de}).'
+  cause_de: Genitiv statt Akkusativ
+- id: wrong_gender_akk
+  when:
+    expected:
+      word_class: art
+      case: akk
+    given:
+      word_class: art
+      case: akk
+  note_de: 'Der Kasus stimmt: Akkusativ. Aber das Wort „{word}“ ist {gn_de}. Dann ist es „{expected}“.'
+  cause_de: Genus verwechselt
+see_also:
+- GOV.VERB.AKK
+- GOV.PREP.AKK
+- GOV.ERKENNEN

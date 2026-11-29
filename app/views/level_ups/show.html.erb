@@ -1,0 +1,34 @@
+<% page_title t("ui.level_up.title", level: @level) %>
+<% chrome(topbar: :brand, title: t("ui.level_up.title", level: @level), tab: :practice) %>
+<% media = celebration_media(@level) %>
+
+<section class="levelup" aria-labelledby="levelup-h" data-controller="celebrate">
+  <% if media %>
+    <h1 id="levelup-h" class="levelup__hello" tabindex="-1" data-controller="focus" data-autofocus><%= t("ui.level_up.congrats") %></h1>
+    <p class="levelup__lead"><%= t("ui.level_up.congrats_sub", level: @level) %></p>
+    <figure class="levelup__stage">
+      <% if media[:video] %>
+        <video class="levelup__img" autoplay muted loop playsinline preload="auto" poster="/celebrations/<%= media[:file] %>" aria-hidden="true">
+          <source src="/celebrations/<%= media[:video] %>.webm" type="video/webm">
+          <source src="/celebrations/<%= media[:video] %>.mp4" type="video/mp4">
+        </video>
+      <% else %>
+        <%= image_tag "/celebrations/#{media[:file]}", alt: "", class: "levelup__img#{" levelup__img--gif" if media[:file].end_with?(".gif")}", loading: "eager" %>
+      <% end %>
+      <figcaption class="levelup__sub" lang="de"><%= celebration_subtitle(@level) %></figcaption>
+    </figure>
+    <p class="small levelup__credit"><%= link_to t("ui.level_up.context"), media[:source], rel: "noopener", target: "_blank" %></p>
+  <% else %>
+    <p class="levelup__badge" aria-hidden="true"><%= @level %></p>
+    <h1 id="levelup-h" tabindex="-1" data-controller="focus" data-autofocus><%= t("ui.level_up.congrats") %></h1>
+  <% end %>
+
+  <% if @path && !@path[:done] %>
+    <p class="small muted mt-4"><%= t("ui.level_up.next", next: @path[:next_level], rules: @path[:rcs_total]) %></p>
+  <% end %>
+  <div data-controller="shortcut">
+    <%= button_to rounds_path, class: "btn btn--primary btn--block btn--lg mt-4", data: { shortcut_target: "next" }, "aria-keyshortcuts": "Enter Space" do %>
+      <%= t("ui.level_up.continue") %> <kbd class="key" aria-hidden="true">&crarr;</kbd>
+    <% end %>
+  </div>
+</section>

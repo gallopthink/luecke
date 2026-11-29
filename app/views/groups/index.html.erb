@@ -1,0 +1,44 @@
+<% s = @screen %>
+<% page_title t("ui.groups.title") %>
+<% chrome(topbar: :brand, title: t("ui.leaderboard.title"), tab: :leaderboard) %>
+
+<h1><%= t("ui.groups.title") %></h1>
+<%= render "leaderboards/tabs", tab: :friends %>
+
+<% if s.groups.empty? %>
+  <%= empty_state :person, t("ui.groups.empty_title"), t("ui.groups.empty_body") %>
+<% else %>
+  <h2 class="vh"><%= t("ui.groups.my_groups") %></h2>
+  <ul class="plain">
+    <% s.groups.each do |group| %>
+      <li class="list-item">
+        <%= link_to group[:name], group_path(group[:id]) %>
+        <span class="muted small"><%= group[:member_count].to_i == 1 ? t("ui.groups.people_one") : t("ui.groups.people", count: group[:member_count]) %><%= " · #{t("ui.groups.you_lead")}" if group[:role] == "owner" %></span>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<% if s.needs_name %>
+  <section class="mt-5" aria-labelledby="name-step">
+    <p class="eyebrow"><%= t("ui.groups.step1") %></p>
+    <h2 id="name-step"><%= t("ui.groups.name_step_title") %></h2>
+    <p><%= t("ui.groups.name_step_body") %></p>
+    <%= render "shared/name_form", value: s.name_value, error: s.name_error, return_to: "gruppen", submit: t("ui.groups.name_step_next"), large: true %>
+  </section>
+<% else %>
+  <section class="mt-5" aria-labelledby="create-h">
+    <h2 id="create-h"><%= t("ui.groups.create") %></h2>
+    <%= form_with url: groups_path, method: :post, html: { novalidate: true } do %>
+      <%= form_field :name, id: "group-name", label: t("ui.groups.create_name_label"), value: s.create_value, hint: t("ui.groups.create_name_hint"), error: s.create_error, maxlength: 40 %>
+      <button class="btn btn--primary btn--block btn--lg" type="submit"><%= t("ui.groups.create") %></button>
+    <% end %>
+  </section>
+  <section class="mt-5" aria-labelledby="join-h">
+    <h2 id="join-h"><%= t("ui.groups.join") %></h2>
+    <%= form_with url: join_group_path, method: :post, html: { novalidate: true } do %>
+      <%= form_field :code, id: "join-code", label: t("ui.groups.join_label"), value: s.join_value, error: s.join_error, autocapitalize: "characters", autocomplete: "off" %>
+      <button class="btn btn--block btn--lg" type="submit"><%= t("ui.groups.join_submit") %></button>
+    <% end %>
+  </section>
+<% end %>

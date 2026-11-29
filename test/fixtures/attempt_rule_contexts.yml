@@ -1,0 +1,8 @@
+<% { "g1" => ["g1", "art_akk_m_def", true], "g2" => ["g2", "art_dat_m_def", true], "g3" => ["g3", "art_dat_m_def", false],
+     "m1" => ["m1", "art_dat_m_def", true], "m2" => ["m2", "art_dat_m_def", true], "m3" => ["m3", "art_akk_m_def", true], "m4" => ["m4", "art_dat_m_def", false] }.each do |label, (attempt, rc, ok)| %>
+<%= label %>:
+  attempt: <%= attempt %>
+  rule_context: <%= rc %>
+  correct: <%= ok %>
+  weight: 1.0
+<% end %>

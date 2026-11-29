@@ -1,0 +1,7 @@
+<%# Name prompt / name step. locals: value, error, heading_id, return_to (optional "weiter_zu"), submit (label) %>
+<%= form_with url: account_name_path, method: :patch, html: { novalidate: true } do %>
+  <% if local_assigns[:return_to] %><%= hidden_field_tag :weiter_zu, return_to, id: nil %><% end %>
+  <%= form_field :display_name, id: "display-name", label: t("ui.leaderboard.name_label"), value: value, hint: t("ui.leaderboard.name_hint"),
+                 error: error, maxlength: 20, autocomplete: "nickname", class: nil %>
+  <button class="btn btn--primary btn--block<%= " btn--lg" if local_assigns[:large] %>" type="submit"><%= local_assigns[:submit] || t("ui.leaderboard.name_save") %></button>
+<% end %>

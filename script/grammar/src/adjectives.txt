@@ -1,0 +1,276 @@
+# Format: lemma cefr sem_fit(comma|any) [d=dom,dom] [stem=X] [r=inf]   ; group line: ## d=... r=...
+# sem codes as in nouns; "any" = no restriction
+## d=alltag r=inf
+klein A1 any
+groß A1 any
+neu A1 any d=alltag,arbeit_projekt
+alt A1 any
+jung A1 per,rol,org,ani
+gut A1 any d=alltag,arbeit_feedback
+schlecht A1 any
+schön A1 any
+hübsch A2 per,obj,plc,doc
+nett A1 per,rol d=alltag,arbeit_team
+freundlich A1 per,rol,org,srv d=alltag,arbeit_kunden
+höflich A2 per,rol,msg d=arbeit_kunden,alltag
+wichtig A1 any d=arbeit_projekt,alltag
+einfach A1 any
+schwierig A2 abs,evt,prc,doc,per,rol d=arbeit_projekt,alltag
+schnell A1 veh,dev,sw,srv,abs,msg,evt,prc d=alltag,arbeit_it
+langsam A1 veh,dev,sw,srv,abs,msg,evt,prc d=alltag,arbeit_it
+lang A1 evt,tim,doc,plc,obj,msg,abs d=alltag,arbeit_meeting
+kurz A1 evt,tim,doc,plc,obj,msg,abs d=alltag,arbeit_meeting
+günstig A2 obj,dev,veh,food,doc,srv,sw,plc,abs d=einkauf,geld
+billig A2 obj,dev,veh,food,srv d=einkauf,geld
+teuer A2 obj,dev,veh,srv,plc,food stem=teur d=einkauf,geld
+hoch A2 abs,mon,plc,obj stem=hoh d=geld,alltag
+niedrig B1 abs,mon d=geld,arbeit_finanzen
+stark A2 abs,nat,food,dev,veh,body d=alltag,gesundheit
+schwach A2 abs,nat,body,per d=alltag,gesundheit
+leicht A2 obj,dev,abs,evt,prc,doc,food d=alltag,arbeit_projekt
+schwer A2 obj,abs,evt,prc,doc d=alltag,arbeit_projekt
+interessant A1 any d=kultur,alltag
+langweilig A1 doc,evt,prc,tim,abs,msg,plc d=freizeit,alltag,langeweile
+modern A2 obj,dev,plc,sw,doc,abs,org d=alltag,tech
+aktuell A2 doc,abs,msg,sw,evt,srv,prc d=medien,arbeit_projekt
+richtig A1 abs,doc,msg d=bildung,alltag
+falsch A1 abs,doc,msg,obj d=bildung,alltag
+frei A2 plc,tim,abs,srv,per d=alltag,freizeit
+voll A1 plc,obj,evt d=alltag
+leer A1 plc,obj d=alltag
+sauber A2 plc,obj,dev d=wohnen,alltag
+sicher A2 abs,plc,sw,srv,veh d=alltag,arbeit_it
+praktisch A2 obj,dev,sw,srv,abs d=alltag,tech
+nützlich B1 obj,dev,sw,doc,abs,srv d=alltag,tech
+ruhig A2 plc,per,tim,nat d=wohnen,alltag
+laut A2 plc,dev,nat,per d=wohnen,stadt
+leise A2 dev,per,nat stem=leis d=wohnen,stadt
+hell A2 plc,obj,nat d=wohnen
+dunkel A2 plc,obj,nat stem=dunkl d=wohnen
+breit A2 plc,obj d=stadt,wohnen
+eng A2 plc,obj d=stadt,wohnen
+weit A2 plc,abs d=stadt,reisen
+nah A2 plc,abs d=stadt,reisen
+früh A1 tim,evt d=alltag
+spät A1 tim,evt d=alltag
+bequem A2 obj,veh,plc d=wohnen,reisen
+gemütlich A2 plc,obj d=wohnen,freizeit
+praktisch A2 obj d=alltag
+rot A1 obj,veh,nat,food,body d=alltag
+blau A1 obj,veh,nat,food,body d=alltag
+grün A1 obj,veh,nat,food,plc d=natur,alltag
+gelb A1 obj,veh,nat,food d=alltag
+schwarz A1 obj,veh,food,dev d=alltag
+weiß A1 obj,veh,food,dev,nat d=alltag
+grau A1 obj,veh,dev,nat d=alltag
+braun A1 obj,food,nat d=alltag
+frisch A1 food,nat,abs d=essen,alltag
+warm A1 food,nat,plc,obj d=essen,alltag
+kalt A1 food,nat,plc,obj d=essen,alltag
+heiß A1 food,nat,plc,obj d=essen,alltag
+süß A1 food d=essen
+lecker A1 food d=essen
+gesund A2 food,abs,per d=essen,gesundheit
+ungesund B1 food,abs d=essen,gesundheit
+scharf A2 food d=essen
+mild B1 food,nat,abs d=essen,natur
+müde A1 per,rol stem=müd d=alltag,gesundheit
+glücklich A2 per,rol d=alltag,familie
+traurig A1 per,rol,msg,evt,abs,doc d=alltag,familie,gefuehle
+krank A1 per,rol d=gesundheit
+fleißig A2 per,rol d=bildung,arbeit_team
+klug A2 per,rol d=bildung
+sympathisch A2 per,rol d=alltag,arbeit_team
+lustig A2 per,rol,evt,doc d=freizeit,familie
+ruhig A2 per d=alltag
+## d=arbeit_team r=nf
+ehrlich A2 per,rol,abs,msg d=arbeit_team,arbeit_feedback
+zuverlässig B1 per,rol,dev,sw,srv d=arbeit_team,arbeit_kunden
+pünktlich A2 per,rol d=arbeit_team,mobilitaet
+geduldig B1 per,rol d=arbeit_team,arbeit_kunden
+neugierig B1 per,rol d=bildung,arbeit_team
+kreativ B1 per,rol,abs,doc d=arbeit_projekt,kultur
+motiviert B1 per,rol,org d=arbeit_team,arbeit_bewerbung
+erfahren B1 per,rol d=arbeit_bewerbung,arbeit_team
+kompetent B1 per,rol,org d=arbeit_bewerbung,arbeit_kunden
+qualifiziert B2 per,rol d=arbeit_bewerbung
+engagiert B2 per,rol,org d=arbeit_team,gesellschaft
+selbstständig B1 per,rol d=arbeit_team,arbeit_bewerbung
+hilfsbereit B1 per,rol d=arbeit_team,familie
+aufmerksam B1 per,rol d=arbeit_team,bildung
+teamfähig B2 per,rol d=arbeit_bewerbung
+ehrgeizig B2 per,rol d=arbeit_bewerbung,arbeit_feedback
+belastbar B2 per,rol d=arbeit_bewerbung,arbeit_gesundheit
+verantwortungsvoll B2 per,rol,abs d=arbeit_team,arbeit_feedback
+gelassen C1 per,rol d=arbeit_gesundheit,arbeit_feedback
+## d=arbeit_projekt r=nf
+flexibel B1 abs,evt,rol,srv,prc,doc stem=flexibl d=arbeit_homeoffice,arbeit_projekt
+effizient B2 abs,prc,dev,sw,srv d=arbeit_projekt,arbeit_it
+nachhaltig B2 abs,prc,obj,srv,org d=arbeit_nachhaltigkeit,umwelt
+transparent B2 abs,prc,doc,org d=arbeit_projekt,arbeit_finanzen
+komplex B2 abs,prc,doc,sw d=arbeit_projekt,arbeit_it
+realistisch B2 abs,doc,evt,prc d=arbeit_projekt,arbeit_finanzen
+technisch B1 abs,prc,srv,evt,doc d=arbeit_it,tech
+finanziell B2 abs,prc,evt d=arbeit_finanzen,geld
+wirtschaftlich B2 abs,prc,org d=arbeit_finanzen
+digital B1 abs,srv,doc,dev,prc d=arbeit_it,tech
+ökologisch B2 abs,prc,srv,obj d=umwelt,arbeit_nachhaltigkeit
+relevant B2 abs,doc,msg d=arbeit_projekt,wissenschaft
+konkret B1 abs,doc,msg,prc d=arbeit_projekt,arbeit_meeting
+offiziell B1 doc,msg,evt,abs d=behoerde,arbeit_recht
+detailliert B2 doc,msg,abs d=arbeit_projekt,arbeit_meeting
+verbindlich B2 doc,abs,msg d=arbeit_recht,arbeit_kunden
+vertraulich B2 doc,msg,abs d=arbeit_recht,arbeit_it
+kritisch B1 abs,msg,doc,evt d=arbeit_feedback,medien
+strategisch B2 abs,prc,doc d=arbeit_finanzen,arbeit_projekt
+rechtlich B2 abs,doc,prc d=arbeit_recht
+gesetzlich B2 abs,doc d=arbeit_recht,behoerde
+zusätzlich B1 abs,mon,doc,srv,evt d=arbeit_projekt,arbeit_finanzen
+wöchentlich B1 evt,doc,tim d=arbeit_meeting,arbeit_projekt
+monatlich B1 evt,doc,mon d=arbeit_finanzen,geld
+täglich A2 evt,tim,doc d=alltag,arbeit_team
+jährlich B1 evt,doc,mon d=arbeit_finanzen,geld
+mündlich B1 doc,msg,abs d=bildung,arbeit_recht
+schriftlich B1 doc,msg,abs d=bildung,arbeit_recht
+persönlich A2 msg,evt,abs,doc d=arbeit_kunden,alltag
+beruflich B1 abs,evt,prc d=arbeit_bewerbung
+privat A2 abs,plc,evt,msg,dev d=alltag,arbeit_homeoffice
+öffentlich B1 abs,plc,srv,org,evt d=gesellschaft,behoerde
+international B1 org,evt,abs,srv d=arbeit_kunden,reisen
+regional B1 org,abs,food,srv d=handel,gesellschaft
+lokal B1 org,abs,srv,evt d=stadt,gesellschaft
+zentral B1 plc,abs,sw d=stadt,arbeit_it
+individuell B2 abs,srv,doc,prc d=arbeit_kunden,bildung
+rechtzeitig B1 msg,abs,evt d=arbeit_projekt
+vorläufig B2 abs,doc,msg d=arbeit_projekt,behoerde
+endgültig B2 abs,doc,msg,evt d=arbeit_projekt,behoerde
+dringend B1 abs,msg,evt,doc d=arbeit_projekt,gesundheit
+sorgfältig B2 abs,prc,doc d=arbeit_projekt
+gründlich B2 abs,prc,doc d=arbeit_projekt,wissenschaft
+übersichtlich B2 doc,sw,abs d=arbeit_it,arbeit_projekt
+verständlich B1 doc,msg,abs d=bildung,arbeit_kunden
+kostenlos A2 srv,doc,sw,evt,obj d=einkauf,tech
+kostenpflichtig B2 srv,doc,sw d=einkauf,tech
+kurzfristig B2 abs,evt,msg d=arbeit_projekt
+langfristig B2 abs,prc,doc d=arbeit_projekt,arbeit_finanzen
+hochwertig B2 obj,dev,srv,food,doc d=handel,einkauf
+umfangreich B2 doc,abs,srv d=arbeit_projekt
+aussagekräftig C1 doc,abs d=arbeit_bewerbung,wissenschaft
+konstruktiv B2 abs,msg,evt d=arbeit_feedback
+befristet B2 doc,abs d=arbeit_bewerbung,arbeit_recht
+unbefristet B2 doc,abs d=arbeit_bewerbung,arbeit_recht
+mangelhaft B2 obj,srv,abs d=handel,arbeit_kunden
+fehlerhaft B2 doc,sw,obj,abs d=arbeit_it,arbeit_kunden
+defekt B1 dev,obj,veh d=tech,handel
+kaputt A2 dev,obj,veh d=alltag,tech
+veraltet B2 sw,dev,doc,abs d=arbeit_it,tech
+kompatibel B2 sw,dev stem=kompatibl d=arbeit_it,tech
+stabil B2 sw,abs,dev,obj d=arbeit_it,tech
+anonym C1 doc,msg,abs d=arbeit_recht,arbeit_it
+umweltfreundlich B2 obj,veh,srv,prc d=umwelt,arbeit_nachhaltigkeit
+klimaneutral C1 prc,srv,org,veh d=umwelt,arbeit_nachhaltigkeit
+erneuerbar C1 abs,nat d=umwelt,arbeit_nachhaltigkeit
+## d=gesellschaft r=nf
+gesellschaftlich B2 abs,prc d=gesellschaft
+politisch B1 abs,evt,org,per d=gesellschaft
+kulturell B2 abs,evt d=kultur,gesellschaft
+historisch B2 abs,evt,plc,doc d=kultur,wissenschaft
+wissenschaftlich B2 abs,doc,prc d=wissenschaft
+künstlerisch C1 abs,doc d=kultur
+bekannt B1 per,rol,org,doc,plc d=kultur,medien
+berühmt B1 per,rol,plc,doc d=kultur,reisen
+beliebt B1 per,rol,plc,srv,sw,food d=freizeit,medien
+umstritten C1 abs,doc,evt d=gesellschaft,medien
+wirksam B2 abs,prc,obj d=gesundheit,umwelt
+gerecht B2 abs,prc d=gesellschaft
+sozial B1 abs,prc,org d=gesellschaft
+demokratisch C1 abs,prc,org d=gesellschaft
+## d=reisen r=inf
+ausgebucht B1 evt,plc d=reisen
+gebucht B1 evt,plc,doc d=reisen
+verspätet B1 veh,evt,msg d=mobilitaet,reisen
+überfüllt B1 veh,plc d=mobilitaet,stadt
+elektrisch B1 veh,dev d=mobilitaet,tech
+## d=arbeit_team r=nf
+knapp B2 abs,tim,mon,org d=arbeit_team,arbeit_finanzen
+## d=gefuehle,alltag r=inf
+# feelings and moods of people (A1 starter: sauer, hungrig, durstig; traurig/langweilig/müde above)
+sauer A1 per,rol stem=saur d=gefuehle,familie_streit
+hungrig A1 per,rol d=gefuehle,familie_streit,essen
+durstig A1 per,rol d=gefuehle,party
+wütend A2 per,rol d=gefuehle,familie_streit
+genervt B1 per,rol d=gefuehle,familie_streit,nachbarn r=i
+enttäuscht B1 per,rol d=gefuehle,freunde
+eifersüchtig B2 per,rol d=gefuehle,freunde
+gestresst B1 per,rol d=gefuehle,alltag,arbeit_gesundheit
+nervös B1 per,rol d=gefuehle,alltag
+ängstlich B2 per,rol d=gefuehle
+besorgt B2 per,rol d=gefuehle,familie_streit
+verärgert B2 per,rol d=gefuehle,nachbarn
+beleidigt B2 per,rol d=familie_streit,freunde
+gelangweilt B1 per,rol d=langeweile,gefuehle
+erschöpft B2 per,rol d=gefuehle,urlaub
+aufgeregt B1 per,rol d=gefuehle,party
+überrascht B1 per,rol d=gefuehle,freunde
+stolz B1 per,rol d=gefuehle,familie_streit
+neidisch B2 per,rol d=gefuehle,freunde
+einsam B1 per,tim,plc d=gefuehle,langeweile
+stur B2 per,rol d=familie_streit,nachbarn r=i
+verkatert B2 per,rol d=party,gefuehle r=i
+## d=freunde,familie_streit r=inf
+lieb A1 per,rol,msg
+frech B1 msg,abs d=familie_streit
+streng B1 per,rol,abs,doc d=familie_streit,arbeit_team
+locker B1 per,evt,abs d=freunde,party r=i
+unhöflich B1 per,rol,msg,abs d=nachbarn,alltag
+witzig A2 per,rol,msg,evt,abs d=freunde,party
+herzlich A2 msg,evt,abs
+schnoddrig C1 msg,abs d=berlin,freunde r=i
+direkt B1 msg,abs,prc d=berlin,freunde
+## d=party,langeweile,alltag r=inf
+toll A1 per,rol,obj,dev,evt,plc,veh,food,abs,msg,tim,srv,doc
+cool A2 per,rol,obj,dev,evt,plc,abs,food r=i
+spannend A2 evt,doc,abs,prc,tim d=langeweile,freunde
+komisch A2 abs,evt,obj,msg,per d=freunde,alltag
+seltsam B1 abs,evt,obj,msg d=alltag,freunde
+verrückt B1 abs,evt,obj,tim d=freunde,party r=i
+schräg B2 obj,evt,abs d=party,berlin r=i
+altmodisch B2 obj,per,abs,dev d=familie_streit,alltag
+bunt A2 obj,plc,evt,food d=koeln,party
+ausgelassen B2 evt,abs d=party,koeln
+spontan B1 evt,abs,msg d=freunde,party
+entspannt B1 per,evt,tim,plc,abs d=langeweile,urlaub
+chaotisch B2 evt,plc,tim,abs,prc d=urlaub,familie_streit
+typisch B1 abs,evt,food,plc,msg,tim,obj d=berlin,koeln,regionen
+traditionell B1 evt,food,obj,abs d=koeln,regionen
+## d=gefuehle,nachbarn,familie_streit r=inf
+# annoying, embarrassing, stressful ... : colloquial evaluation in standard spelling; never used for people as insults
+nervig A2 per,rol,obj,dev,sw,evt,abs,msg,srv,prc,nat,con d=gefuehle,nachbarn,familie_streit,social_media
+peinlich B1 abs,evt,msg,con d=freunde,gefuehle
+stressig A2 evt,tim,prc,abs,srv d=urlaub,familie_streit,arbeit_gesundheit
+blöd A2 abs,evt,nat,obj,tim,prc,con,msg d=alltag,familie_streit r=i
+mies B1 abs,evt,nat,tim,srv,prc,obj,fee d=alltag,urlaub r=i
+unfair B1 abs,evt,prc,con d=familie_streit,freunde
+gemein B1 msg,abs,evt,con d=familie_streit,freunde
+fies B2 msg,abs,nat,evt d=familie_streit,urlaub r=i
+ätzend B2 evt,prc,abs,tim,obj,srv,con d=alltag,urlaub r=i
+mühsam B2 prc,abs,evt,tim d=urlaub,alltag
+anstrengend B1 evt,prc,tim,abs,per,rol d=familie_streit,urlaub
+lästig B2 abs,prc,obj,srv,con d=nachbarn,alltag
+umständlich B2 prc,abs,srv,doc d=alltag,social_media
+ärgerlich B2 con,abs,evt,prc d=urlaub,alltag
+## d=urlaub,langeweile r=inf
+sonnig A2 nat,tim,plc
+regnerisch B1 nat,tim
+stürmisch B2 nat,tim
+gesperrt B1 plc,obj d=urlaub,stadt,mobilitaet
+## d=gefuehle,familie_streit,urlaub r=inf
+# intensity and degree for feelings and conflicts ("große Angst", "tiefe Trauer", "ständiger Streit")
+riesig B1 fee,con,abs,evt,obj,plc
+tief B1 fee,abs
+echt A2 fee,abs,per,rol,food,obj
+schlimm A2 con,fee,evt,abs
+ständig B1 con,abs,evt,nat
+plötzlich B1 con,evt,abs,nat
+unnötig B1 con,abs,evt,prc
+komplett B1 con,abs,evt,fee
