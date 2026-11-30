@@ -229,10 +229,11 @@ module Grammar
       when "interrogative"
         [ @paradigms.pronoun(:interrogative, "wer", kase), "wer", { "word_class" => "pron", "pron_type" => "interrogative", "case" => kase } ]
       when "indefinite"
+        # einer / keiner: the chip is the bare article word (ein, kein), like "mein" for the possessive. The nominative form would give the answer away.
         gendered = %w[einer keiner].include?(spec.lemma)
         facet = { "word_class" => "pron", "pron_type" => "indefinite", "case" => kase, "phenomenon" => Data::INDEF_GROUPS.fetch(spec.lemma) }
         facet["gn"] = spec.gn if gendered
-        [ @paradigms.pronoun(:indefinite, spec.lemma, kase, spec.gn), gendered ? @paradigms.pronoun(:indefinite, spec.lemma, "nom", spec.gn).first : spec.lemma, facet ]
+        [ @paradigms.pronoun(:indefinite, spec.lemma, kase, spec.gn), gendered ? spec.lemma.delete_suffix("er") : spec.lemma, facet ]
       end
       raise InflectionError, "no #{spec.pron_type} pronoun form for #{spec.to_h}" if forms.nil? || forms.empty? || chip.nil?
 

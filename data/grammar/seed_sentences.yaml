@@ -13150,7 +13150,7 @@ sentences:
     sentence: "Hast du einen Stift? – Ja, ich habe ___."
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: einer, gn: m}
     answers: [einen]
-    chips: [einer]
+    chips: [ein]
     rc: [PRON.INDEF.EINER.AKK]
     primary: PRON.INDEF.EINER.AKK
     trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche. Hier ist es das Objekt: Akkusativ."}
@@ -13164,7 +13164,7 @@ sentences:
     sentence: "Hast du einen Stift? – Nein, ich habe ___."
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: keiner, gn: m}
     answers: [keinen]
-    chips: [keiner]
+    chips: [kein]
     rc: [PRON.INDEF.EINER.AKK]
     primary: PRON.INDEF.EINER.AKK
     trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine. Hier ist es das Objekt: Akkusativ."}
@@ -13178,7 +13178,7 @@ sentences:
     sentence: "Ich habe zwei Brüder und wohne bei ___."
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: einer, gn: m}
     answers: [einem]
-    chips: [einer]
+    chips: [ein]
     rc: [PRON.INDEF.EINER.DAT]
     primary: PRON.INDEF.EINER.DAT
     trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem. Hier verlangen Präposition oder Verb den Dativ."}
@@ -13192,7 +13192,7 @@ sentences:
     sentence: "Mit welchem Kollegen hast du gesprochen? – Mit ___."
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: keiner, gn: m}
     answers: [keinem]
-    chips: [keiner]
+    chips: [kein]
     rc: [PRON.INDEF.EINER.DAT]
     primary: PRON.INDEF.EINER.DAT
     trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem. Hier verlangen Präposition oder Verb den Dativ."}
@@ -13206,7 +13206,7 @@ sentences:
     sentence: "Ist hier irgendwo ein Supermarkt? – Ja, da vorne ist ___."
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: einer, gn: m}
     answers: [einer]
-    chips: [einer]
+    chips: [ein]
     rc: [PRON.INDEF.EINER.NOM]
     primary: PRON.INDEF.EINER.NOM
     trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche. Hier ist es das Subjekt: Nominativ."}
@@ -13220,7 +13220,7 @@ sentences:
     sentence: "Liegt da noch ein Stift? – Nein, da liegt ___."
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: keiner, gn: m}
     answers: [keiner]
-    chips: [keiner]
+    chips: [kein]
     rc: [PRON.INDEF.EINER.NOM]
     primary: PRON.INDEF.EINER.NOM
     trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine. Hier ist es das Subjekt: Nominativ."}

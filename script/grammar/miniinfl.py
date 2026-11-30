@@ -91,7 +91,7 @@ def inflect(g):
         if pt == "indefinite":
             lem = g["lemma"]; cell = PAR["pronouns"]["indefinite"][lem][c]
             if isinstance(cell, dict):
-                f = cell[g["gn"]]; chip = as_list(PAR["pronouns"]["indefinite"][lem]["nom"][g["gn"]])[0]
+                f = cell[g["gn"]]; chip = lem[:-2]  # ein / kein: the nominative form would give the answer away
             else:
                 f = cell; chip = lem
             fac = dict(word_class="pron", pron_type="indefinite", case=c, phenomenon=INDEF_GROUP[lem])

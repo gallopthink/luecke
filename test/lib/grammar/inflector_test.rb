@@ -100,7 +100,8 @@ class GrammarInflectorTest < Minitest::Test
     assert_equal %w[eins eines].sort, infl(i.("einer", "akk", "n")).variants.sort
     assert_equal [ "welche" ], infl(i.("einer", "akk", "pl")).variants
     assert_equal [ "keinen" ], infl(i.("keiner", "dat", "pl")).variants
-    assert_equal [ "keine" ], infl(i.("keiner", "akk", "f")).chips, "chip = nominative of the noun's gender"
+    assert_equal [ "kein" ], infl(i.("keiner", "akk", "f")).chips, "chip = bare article word, never the answer"
+    assert_equal [ "ein" ], infl(i.("einer", "nom", "m")).chips
     assert_equal [ "PRON.INDEF.EINER.AKK" ], inflector.rc_codes(i.("keiner", "akk", "m"))[:codes]
     assert_raises(StandardError) { infl(i.("einer", "akk")) } # einer / keiner need the gender of the noun they stand for
   end
