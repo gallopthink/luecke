@@ -122,7 +122,7 @@ card("ADJ.MIXED", ["ADJ.*.MIXED"], "Adjektivendungen nach ein, kein, mein", [
    examples=["Das ist **kein guter** Vorschlag.", "Dort steht **unser altes** Büro.", "Ich habe **meinen alten** Laptop dabei."]),
 ], [
  P("weak_for_mixed", dict(word_class="adj", decl="mixed"), dict(word_class="adj", decl="weak"),
-   "Nach „ein“, „kein“ oder „mein“ hat der Artikel hier keine Endung. Dann zeigt das Adjektiv sie: „{expected}“.", "-e statt -er/-es"),
+   "Nach „ein“, „kein“ oder „mein“ hat der Artikel hier keine Endung. Dann zeigt das Adjektiv das Genus. Wie bei „der“: -er (ein freundlicher Kollege). Wie bei „das“: -es (ein neues Handy). Richtig: „{expected}“.", "-e statt -er/-es"),
  P("bare_adj_mixed", dict(word_class="adj", decl="mixed"), dict(word_class="adj", typed="bare_adjective"),
    "Das Adjektiv braucht eine Endung. Richtig: „{expected}“ ({case_expected_de}, {gn_de}).", "Endung fehlt"),
  P("strong_for_mixed", dict(word_class="adj", decl="mixed"), dict(word_class="adj", decl="strong"),

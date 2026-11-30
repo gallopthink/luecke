@@ -337,6 +337,11 @@ module Grammar
         end
         err("frame #{f.id}", "no tail for some noun gender (#{genders.join(',')})") if sentences.size < genders.size
         sentences.each do |sentence, gn|
+          if f.number_cue["kind"] == "label" # the number is shown under the gap: the sentence only must not contradict it
+            adm = cue.admits(sentence, case: f.kase, gender: gn)
+            err("frame #{f.id}", "number label #{f.number} contradicted [#{gn}]: admits #{adm.to_a.sort}") unless adm.include?(f.number)
+            next
+          end
           res = cue.check(sentence, case: f.kase, number: f.number, gender: gn)
           res.errors.each { |e| err("frame #{f.id}", "number reading [#{gn}]: #{e}") }
         end

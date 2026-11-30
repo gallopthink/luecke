@@ -46,7 +46,7 @@ error_patterns:
     given:
       word_class: adj
       decl: weak
-  note_de: 'Nach „ein“, „kein“ oder „mein“ hat der Artikel hier keine Endung. Dann zeigt das Adjektiv sie: „{expected}“.'
+  note_de: 'Nach „ein“, „kein“ oder „mein“ hat der Artikel hier keine Endung. Dann zeigt das Adjektiv das Genus. Wie bei „der“: -er (ein freundlicher Kollege). Wie bei „das“: -es (ein neues Handy). Richtig: „{expected}“.'
   cause_de: -e statt -er/-es
 - id: bare_adj_mixed
   when:

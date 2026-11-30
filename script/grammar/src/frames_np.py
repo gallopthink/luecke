@@ -531,6 +531,8 @@ STD3 = [
  ("dat.zuhoeren.weak", "dat", "Im Seminar hören wir ___ aufmerksam zu.", None, TV("zuhören", "dat"), WEAK_, "B1", ["bildung", "arbeit_meeting"], "neutral"),
  ("akk.besprechen.irregulaer", "akk", "Im Meeting besprechen wir ___ .", None, TV("besprechen", "akk", OBJA("besprechen")), "Thema Museum Firma Praxis Zentrum Ergebnis Konto Datum Praktikum Material", "A2", ["arbeit_meeting", "arbeit_projekt"], "neutral"),
  ("akk.suchen.irregulaer", "akk", "Im Internet suchen wir ___ .", None, TV("suchen", "akk"), "Thema Museum Firma Praxis Zentrum Konto Praktikum Café", "A2", ["arbeit_bewerbung", "reisen", "alltag"], "neutral"),
+ ("akk.vergleichen.irregulaer", "akk", "Vor der Entscheidung vergleichen wir ___ .", None, TV("vergleichen", "akk"), "Thema Museum Firma Praxis Zentrum Konto Praktikum Studium", "A2", ["arbeit_bewerbung", "bildung", "geld"], "neutral"),
+ ("akk.empfehlen.irregulaer", "akk", "Die Beraterin empfiehlt uns ___ .", None, TV("empfehlen", "akk"), "Thema Museum Firma Praxis Zentrum Konto Praktikum Studium", "A2", ["arbeit_bewerbung", "geld", "bildung"], "neutral"),
 
  ("nom.arbeiten.firma", "nom", "Seit Mai {v} ___ bei uns.", ("arbeitet", "arbeiten"), SUBJ, WORKP2, "B1", ["arbeit_team", "arbeit_bewerbung"], "neutral"),
  ("nom.sprechen.konferenz", "nom", "Auf der Konferenz {v} ___ zum Thema Klima.", ("spricht", "sprechen"), SUBJ, WORKP2 + " Experte Expertin", "B1", ["arbeit_meeting", "bildung", "umwelt"], "neutral"),

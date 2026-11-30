@@ -19,7 +19,8 @@ def poolsem(f):
 def conforms(seed, f):
     g, fg = seed["gap"], f["gap"]
     if tkey(seed["trigger"]) != tkey(f["trigger"]) or g["case"] != fg["case"] or g["type"] != fg["type"]: return False
-    if (seed.get("number_forced_by") or {}).get("kind") != f["number_cue"]["kind"]: return False
+    # a frame whose number is shown as a label under the gap admits a seed with any textual number cue (the label is shown anyway)
+    if f["number_cue"]["kind"] != "label" and (seed.get("number_forced_by") or {}).get("kind") != f["number_cue"]["kind"]: return False
     if g["type"] == "np":
         if g["number"] != fg["number"] or g["det"]["type"] not in fg["det"] or len(g["adj"]) not in fg["adj_count"]: return False
         # shape: the noun is in the frame's pool, or belongs to a semantic class the pool covers (mass-noun pools only cover mass nouns)

@@ -1,6 +1,7 @@
 require "test_helper"
 
-# AC-71 (docs/02-architecture.md 13.1): every seed and every frame admits exactly ONE number reading.
+# AC-71 (docs/02-architecture.md 13.1): every seed and every frame admits exactly ONE number reading, unless the number is shown as a label
+# under the gap (kind label, owner decision 2026-11-30): then the sentence only must not contradict it.
 class ContentNumberReadingTest < Minitest::Test
   include GrammarSupport
 
@@ -22,6 +23,11 @@ class ContentNumberReadingTest < Minitest::Test
       end
       count += 1
       gender = gender_for(g)
+      if s.number_forced_by["kind"] == "label" # the number is shown under the gap: the sentence only must not contradict it
+        failures << "#{s.id}: label #{g['number']} contradicted" unless cue.admits(s.sentence, case: g["case"], gender: gender).include?(g["number"])
+        failures << "#{s.id}: forces != gap.number" unless s.number_forced_by["forces"] == g["number"]
+        next
+      end
       res = cue.check(s.sentence, case: g["case"], number: g["number"], gender: gender, declared: s.number_forced_by)
       failures << "#{s.id}: #{res.errors}" unless res.ok?
       other = g["number"] == "sg" ? "pl" : "sg"
@@ -36,6 +42,7 @@ class ContentNumberReadingTest < Minitest::Test
     registry.seeds.all.each do |s|
       g = s.gap
       next unless g["type"] == "np"
+      next if s.number_forced_by["kind"] == "label" # the label decides, the text may admit both
 
       other = g["number"] == "sg" ? "pl" : "sg"
       other_gender = other == "pl" ? "pl" : registry.lexicon.noun(g["noun"]).gender
@@ -44,6 +51,7 @@ class ContentNumberReadingTest < Minitest::Test
     end
   end
 
+  # Frames with a label cue (the number is shown under the gap) only must not contradict it.
   def test_every_np_frame_forces_its_number_for_every_noun_gender
     failures = []
     registry.frames.all.select(&:np?).each do |f|
@@ -59,6 +67,10 @@ class ContentNumberReadingTest < Minitest::Test
       end
       failures << "#{f.id}: no sentence for genders #{genders}" if sentences.empty?
       sentences.each do |sentence, gn|
+        if cue_def["kind"] == "label"
+          failures << "#{f.id} [#{gn}] #{sentence}: label contradicted" unless cue.admits(sentence, case: gap["case"], gender: gn).include?(gap["number"])
+          next
+        end
         res = cue.check(sentence, case: gap["case"], number: gap["number"], gender: gn)
         failures << "#{f.id} [#{gn}] #{sentence}: #{res.errors}" unless res.ok?
       end

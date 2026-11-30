@@ -73,7 +73,19 @@ module Learning
 
         in_reach?(info, est, params) && est.effective(code, state.now) < th.mastered
       end
-      candidates.min_by { |code, i| [ counts[code], i, code ] }&.first
+      # One rule behind several rule-contexts (Learning::RuleFamilies): a miss also brings its siblings into the same round, side by side.
+      siblings = {}
+      candidates.to_a.each do |code, i|
+        next unless state.states[code].consecutive_correct.zero? # a miss, not a first meeting
+
+        RuleFamilies.siblings(code).each do |sib|
+          next if counts.key?(sib) || candidates.key?(sib) || !state.catalog[sib] || !in_reach?(state.catalog[sib], est, params)
+
+          siblings[sib] = i
+        end
+      end
+      # the missed rule-context and its unseen siblings: least seen this round first, then the weakest sibling
+      candidates.merge(siblings).min_by { |code, i| [ counts[code], i, est.effective(code, state.now), code ] }&.first
     end
 
     def drill(est, state, session, rng, params)

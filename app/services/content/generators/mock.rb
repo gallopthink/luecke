@@ -83,6 +83,8 @@ module Content
           next false if g["type"] == "np" && (banned.include?(g["noun"]) || (allowed_ids && !allowed_ids.include?(g["noun"])))
 
           next false if g["type"] == "np" && @rules.determiner_problem(g, frame)
+          # "kein + Adjektiv" only where the sentence says why (TailAudit.negated_adjective_problem): the frame text has to carry the cue
+          next false if g["type"] == "np" && g.dig("det", "type") == "neg" && Array(g["adj"]).any? && !frame.text.to_s.match?(TailAudit::NEGATION_CUE)
           next false if g["type"] == "np" && g["noun"] && Plausibility.noun_repeated?(g["noun"], frame.text.to_s.sub("___", " "))
 
           spec.gap_shape.nil? || spec.gap_shape.all? { |k, v| Array(v).map(&:to_s).include?(g[k.to_s].is_a?(Hash) ? g[k.to_s]["type"] : g[k.to_s].to_s) }

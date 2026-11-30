@@ -11,8 +11,9 @@ module Content
           - In an informal register write the way people really talk: particles (doch, halt, eben, mal, ja), colloquial words (Kumpel, quatschen, nerven, abhängen, Zoff) and the regional words from the list in the user message. ALWAYS in standard Hochdeutsch spelling: never write dialect spelling (no ick, dit, det, wat, jut, nüscht, isch, hamse, kannste, haste) and no apostrophe contractions.
           - Never write cliche textbook sentences (the cat on the mat, Hans and Maria at the market, generic weather small talk) and avoid the banned topics listed below.
           - Plural only for things that naturally come in groups. For an individual role or object normally thought of as ONE (chef, boss, doctor, landlord, mother, father, brother, sister, partner, mayor, caretaker, sofa, heating, living room) use the singular. A plural of such a noun is allowed only when the sentence outside the gap contains a numeral or quantifier (zwei, drei, viele, mehrere, einige, alle, beide ...); verb agreement ("sie haben") or a pronoun does not justify it. Groups like colleagues, children, friends, customers, guests, neighbours, students, shoes are fine in the plural.
-          - Exactly one correct answer: the sentence outside the gap must force the case of the gap AND its number (singular or plural),
-            for example by a verb that agrees with it, a numeral, or a following clause that refers back to it. Never leave the number open.
+          - Exactly one correct answer: the sentence outside the gap must force the case of the gap. Its number (singular or plural) is shown to the
+            learner as a label under the gap, so never add a relative clause or a second sentence only to show the number; the sentence just must not
+            contradict that number.
           - Any second clause must have a concrete logical relation to the main clause (cause, consequence, contrast, time), never generic praise or filler: no "..., denn sie ist sehr nett", no "..., weil es nicht teuer ist", no bare "wichtig / schön / gut / praktisch / bequem" as the whole reason. A real reason is a fact ("weil sie bald Geburtstag hat", "weil er krank ist"). A pronoun in that clause must agree in gender and number with the noun it refers to. When in doubt write one clean sentence.
           - The gap holds the article/determiner, the adjectives and the noun together (for pronoun gaps just the pronoun). Nothing else may be inside the gap.
           - Use the trigger (verb, preposition or construction) given for the frame so that the case is unambiguous. For two-way prepositions the sentence must make clear whether it is about location (wo) or direction (wohin).
@@ -35,7 +36,11 @@ module Content
           lines << "Typical fillers of the frame's fixed parts: #{slot_examples(frame)}" unless frame.slots.empty?
           lines << "Trigger: kind #{frame.trigger['kind']}, id #{frame.trigger['id']}, text_de #{frame.trigger['text_de'].inspect}"
           lines << "Gap shape allowed by the frame: #{frame.gap.to_json}"
-          lines << "Number cue: #{frame.number_cue.to_json} (the sentence outside the gap must force #{frame.number == 'pl' ? 'plural' : 'singular'}; number_cue.text is the single word that carries the cue: the finite verb of the clause that refers back to the gap noun (for example \"sitzt\" in \", die in Köln sitzt\"), or the numeral/quantifier right before the gap; number_cue.forces is sg or pl)" if frame.np?
+          if frame.np? && frame.number_cue["kind"] == "label"
+            lines << "Number cue: #{frame.number_cue.to_json} (#{frame.number == 'pl' ? 'plural' : 'singular'} is shown as a label under the gap; add no clause to show it, the sentence only must not contradict it; answer number_cue as {kind: label, forces: #{frame.number}})"
+          elsif frame.np?
+            lines << "Number cue: #{frame.number_cue.to_json} (the sentence outside the gap must force #{frame.number == 'pl' ? 'plural' : 'singular'}; number_cue.text is the single word that carries the cue: the finite verb that agrees with the gap noun, or the numeral/quantifier right before the gap; number_cue.forces is sg or pl)"
+          end
           if frame.np? && frame.number == "pl"
             lines << (frame.plural_cue? ? "Plural naturalness: the frame text already carries a numeral/quantifier, so even a noun that is usually singular (chef, doctor, sofa) may stand in the plural." : "Plural naturalness: the frame has no numeral/quantifier, so choose only nouns that naturally come in groups (colleagues, children, friends, customers, guests, neighbours, students); never a boss, doctor, landlord, mother, father, sofa or similar.")
           end

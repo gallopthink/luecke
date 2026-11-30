@@ -46,6 +46,18 @@ for f in F:
         keep = [x for x in g["nouns"] if _AFF.get(x) != "low"]
         if len(keep) < 5: print("SMALL", f["id"], f["text"], keep, "was", g["nouns"])
         PRUNED += len(g["nouns"]) - len(keep); g["nouns"] = keep
+# No tail clauses (", der schon lange im Team arbeitet,"): their only job was to force singular/plural, and every noun-phrase gap now shows its number
+# as a label under the gap. The owner found them pointless (2026-11-30), so the number cue of these frames is the label.
+for f in F:
+    sl = f.get("slots") or {}
+    if "tail" in sl:
+        f["text"] = f["text"].replace("{tail}", "")
+        rest = {k: v for k, v in sl.items() if k != "tail"}
+        if rest: f["slots"] = rest
+        else: f.pop("slots")
+        if f["number_cue"].get("slot") == "tail":
+            f["number_cue"] = {"kind": "label", "forces": f["gap"]["number"]}
+F = [order(f) for f in F]
 ids = [f["id"] for f in F]
 assert len(ids) == len(set(ids)), [i for i, c in collections.Counter(ids).items() if c > 1]
 OUT = "../../data/grammar/frames.yaml"

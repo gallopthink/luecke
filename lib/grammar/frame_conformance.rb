@@ -11,7 +11,8 @@ module Grammar
       t = item["trigger"] || {}
       return false unless t["kind"] == frame.trigger["kind"] && t["id"] == frame.trigger["id"]
       return false unless g["case"] == fg["case"] && g["type"] == fg["type"]
-      return false unless item["cue_kind"] == frame.number_cue["kind"]
+      # a frame whose number is shown as a label under the gap admits an item with any textual number cue (the label is shown anyway)
+      return false unless frame.number_cue["kind"] == "label" || item["cue_kind"] == frame.number_cue["kind"]
 
       if g["type"] == "np"
         np_conforms?(g, frame, lexicon)

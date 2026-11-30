@@ -8,11 +8,11 @@ class Content::ClaudeGeneratorTest < ActiveSupport::TestCase
 
   def spec(**kw) = Content::Spec.new(rc_codes: [ RC ], cefr: "A2", domain: "arbeit_kunden", register: "neutral", frame_id: FRAME, count: 2, seed: 3, **kw)
 
-  def item(answer: "der Kollegin", noun: "Kollegin", after: ", die neu hier ist, heute das Angebot.", **over)
+  def item(answer: "der Kollegin", noun: "Kollegin", after: "heute das Angebot.", **over)
     { "frame_id" => FRAME, "sentence_before" => "Wir schicken", "sentence_after" => after,
       "gap" => { "type" => "np", "case" => "dat", "number" => "sg", "det" => { "type" => "def" }, "adj" => [], "noun" => noun },
       "answer" => answer, "trigger" => { "kind" => "verb", "id" => "schicken", "text_de" => "Bei „schicken“ steht die Person im Dativ." },
-      "number_cue" => { "kind" => "antecedent", "text" => "ist", "forces" => "sg" }, "lemmas" => [ "schicken", noun, "Angebot" ],
+      "number_cue" => { "kind" => "label", "forces" => "sg" }, "lemmas" => [ "schicken", noun, "Angebot" ],
       "domain" => "arbeit_kunden", "register" => "neutral", "cefr" => "A2" }.merge(over)
   end
 
@@ -30,7 +30,7 @@ class Content::ClaudeGeneratorTest < ActiveSupport::TestCase
       user = user.map { |b| b["text"] }.join if user.is_a?(Array)
       sys = body["system"].is_a?(Array) ? body["system"].map { |b| b["text"] }.join : body["system"].to_s
       body["tool_choice"] == { "type" => "tool", "name" => "submit_sentences" } &&
-        user.include?("Wir schicken ___{tail} heute das Angebot") && user.include?("schicken") && user.include?("level A2") && user.include?(RC) &&
+        user.include?("Wir schicken ___ heute das Angebot") && user.include?("shown as a label under the gap") && user.include?("schicken") && user.include?("level A2") && user.include?(RC) &&
         user.include?("Avoid these topics and cliches") && user.include?("Number cue") && user.include?("arbeit_kunden") &&
         sys.include?("Never write cliche textbook sentences") && sys.include?("Real life dominates") && sys.include?("concrete logical relation")
     }.to_return(status: 200, body: generation(item))

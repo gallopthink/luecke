@@ -43,6 +43,13 @@ def numcheck_frame(f, gap, nouns):
                 sent = f["text"].replace("{tail}", t)
                 e, c = nc.check_item(sent, case, num, g)
                 for x in e: E(i, f"number[{g}] {t!r}: {x}")
+    elif cue.get("kind") == "label":
+        # the number is shown under the gap (Singular / Plural); the sentence only must not contradict it
+        if cue.get("forces") != num: E(i, "label cue forces must equal the gap number")
+        for n_ in nouns[:1] or [None]:
+            g = None if n_ is None else (n_["gender"] if num == "sg" else "pl")
+            adm, _c, probs = nc.admitted(f["text"], case, g)
+            if num not in adm: E(i, f"label {num} contradicted by the sentence (admits {sorted(adm)})")
     else: E(i, "unknown number_cue kind " + str(cue.get("kind")))
 
 for f in FR:

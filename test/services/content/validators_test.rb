@@ -41,7 +41,7 @@ class Content::ValidatorsTest < ActiveSupport::TestCase
     assert_equal cand.frame_id, ok.derived[:frame_id]
 
     odd = cand.dup
-    odd.number_cue = { "kind" => "numeral", "text" => "zwei", "forces" => odd.gap["number"] }
+    odd.trigger = odd.trigger.merge("id" => "danken") # no frame has this sentence with "danken": the candidate deviates
     report = Content::Validators::Pipeline.run(odd, ctx(spec: spec))
     assert_equal "llm:#{odd.trigger['kind']}:#{odd.trigger['id']}:dat", report.derived[:frame_id]
     assert_equal false, report.results.find { |r| r.name == "frame_conformance" }.details[:conforming]

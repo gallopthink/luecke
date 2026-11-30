@@ -43,7 +43,7 @@ class Content::CorpusTest < ActiveSupport::TestCase
     assert_equal "„sehen“ verlangt immer den Akkusativ: Das Objekt steht im Akkusativ.", @extractor.extract("Wir sehen den Hund im Garten.").first.trigger["text_de"]
   end
 
-  test "label cue is accepted for corpus only and must not be contradicted" do
+  test "label cue is accepted for every source (the number is shown under the gap) and must not be contradicted" do
     imp = Content::Corpus::Importer.new
     hit = @extractor.extract("Ich habe kein Geld für Lebensmittel.").first
     cand = imp.send(:candidate_for, hit, "1")
@@ -51,7 +51,7 @@ class Content::CorpusTest < ActiveSupport::TestCase
     corpus = Content::Validators::Context.new(registry: Grammar::Registry.current, source: :corpus, view: Content::PoolView.new)
     assert Content::Validators::Pipeline.run(cand, corpus).ok?
     mock = Content::Validators::Context.new(registry: Grammar::Registry.current, source: :mock, view: Content::PoolView.new)
-    refute Content::Validators::Pipeline.run(cand, mock).ok?
+    assert Content::Validators::Pipeline.run(cand, mock).ok?
   end
 
   test "served corpus exercise carries the number label, others do not" do

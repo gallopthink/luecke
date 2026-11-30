@@ -38,6 +38,15 @@ class BurstPickTest < ActiveSupport::TestCase
     assert_nil pick(%w[P1 A1 A2 A3], { "P1" => seen(consecutive_correct: 0, n: 4, minutes_ago: 120) })
   end
 
+  test "a miss on one cell of the ein-word rule brings its sibling cells into the same round" do
+    codes = %w[ADJ.NOM.M.MIXED ADJ.NOM.N.MIXED ADJ.AKK.N.MIXED A1 A2 A3]
+    catalog = Learning::Catalog.from_rows(codes.map { |c| { code: c, rule_code: "ADJ.MIXED", topic: "adj", cefr: "A1" } })
+    state = Struct.new(:catalog, :states, :now).new(catalog, { "ADJ.NOM.M.MIXED" => seen(consecutive_correct: 0, n: 30) }, NOW)
+    session = Struct.new(:items).new(%w[ADJ.NOM.M.MIXED A1 A2 A3].map { |c| Item.new(c) })
+    pick = Learning::TargetPicker.burst_pick(Est.new(0), state, session, Learning::Params.default.with(burst: { repeats: 2 }))
+    assert_includes %w[ADJ.NOM.N.MIXED ADJ.AKK.N.MIXED], pick, "a sibling not yet seen this round comes first"
+  end
+
   test "off by default (the strict simulation parameters)" do
     assert_nil pick(%w[P1 A1 A2 A3], { "P1" => seen(consecutive_correct: 0, n: 4) }, Learning::Params.default)
   end

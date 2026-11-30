@@ -56,14 +56,20 @@ module Learning
       trigger_counts(user.level_estimate).to_h { |key, total| [ key, [ total - served.fetch(key, 0), 0 ].max ] }
     end
 
+    # A right answer that is also right in another case ("gegenüber der Kollegin": Dativ and Genitiv look the same) proves nothing about the
+    # trigger: it counts half and breaks a "learned" streak, so the word stays in focus and comes back within the next rounds.
     def trigger_stats(user)
       stats = {}
+      inflector = Grammar::Registry.current.inflector
+      ambiguous = Hash.new { |h, (id, gap)| h[[ id, gap ]] = Content::CaseEvidence.ambiguous?(gap, inflector) }
       Attempt.where(user_id: user.id, counts_for_mastery: true).joins(:exercise).where(TRIGGER_LIKE).order(answered_at: :desc, id: :desc).limit(3_000)
-             .pluck("exercises.trigger_key", :correct, :answered_at).each do |key, correct, at|
+             .pluck("exercises.trigger_key", :correct, :answered_at, "exercises.id", "exercises.gap").each do |key, correct, at, ex_id, gap|
         s = (stats[key] ||= { n: 0, correct: 0, last_at: at, recent: [] })
+        gap = JSON.parse(gap) if gap.is_a?(String)
+        weak = correct && ambiguous[[ ex_id, gap ]]
         s[:n] += 1
-        s[:correct] += 1 if correct
-        s[:recent] << correct
+        s[:correct] += weak ? 0.5 : (correct ? 1 : 0)
+        s[:recent] << (weak ? nil : correct)
       end
       stats
     end

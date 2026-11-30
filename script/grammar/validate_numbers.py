@@ -40,6 +40,11 @@ for s in S:
     gender = n["gender"] if g["number"] == "sg" else "pl"
     if cue["kind"] == "fixed": E(s["id"], "np gap cannot use kind fixed"); continue
     if cue.get("forces") != g["number"]: E(s["id"], "number_forced_by.forces != gap.number")
+    if cue["kind"] == "label":
+        # the number is shown under the gap (Singular / Plural): the sentence only must not contradict it
+        adm, _, _ = nc.admitted(s["sentence"], g["case"], gender)
+        if g["number"] not in adm: E(s["id"], f"label {g['number']} contradicted by the sentence (admits {sorted(adm)})")
+        continue
     e, cues = nc.check_item(s["sentence"], g["case"], g["number"], gender, declared=cue)
     for x in e: E(s["id"], "number: " + x)
     alt = "pl" if g["number"] == "sg" else "sg"

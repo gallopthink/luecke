@@ -110,8 +110,9 @@ module Content
         (retire!(e, now: now) && (retired += 1); next) unless frame # the frame was renamed or removed
         literals = frame.text.to_s.gsub("___", "\u0000").split(/\{[^}]*\}|\u0000/).map(&:strip).reject(&:empty?)
         text = [ e.sentence_before, Array(e.answers).first, e.sentence_after ].join(" ")
-        # rows from before the tail audit ("…, denn er ist sehr schön" next to "keinen Stuhl") are retired too
-        next if literals.all? { |l| text.include?(l) } && !TailAudit.bland_problem(text) && !negated_praise?(e)
+        # rows from before the tail audit ("…, denn er ist sehr schön" next to "keinen Stuhl") are retired too, and so are rows that still carry a
+        # tail clause their frame no longer has (", die schon lange im Team arbeitet,": removed 2026-11-30, the number is shown as a label)
+        next if literals.all? { |l| text.include?(l) } && !TailAudit.bland_problem(text) && !negated_praise?(e) && !dropped_tail?(frame, text, registry)
 
         retire!(e, now: now) && (retired += 1)
       end
@@ -206,6 +207,14 @@ module Content
     def trigger_text(candidate)
       text = candidate.trigger["id"].to_s == "genitivattribut" ? Corpus::Importer.genitive_text(candidate.sentence_before) : nil
       (text || candidate.trigger["text_de"].to_s)[0, 200].presence
+    end
+
+    # The sentence has a tail clause that is no longer part of its frame's template.
+    def dropped_tail?(frame, text, registry)
+      return false if frame.slots.key?("tail")
+
+      clause = registry.tails.find_in(text) or return false
+      clause.phrases.none? { |ph| frame.text.include?(ph) }
     end
 
     def negated_praise?(exercise)

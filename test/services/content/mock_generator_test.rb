@@ -90,7 +90,8 @@ class Content::MockGeneratorTest < ActiveSupport::TestCase
     gen = Content::Generators::Mock.new
     np = gen.generate(spec("ART.DAT.F.DEF")).candidates.first
     assert_equal np.gap["number"], np.number_cue["forces"]
-    assert np.number_cue["text"].present?
+    # the number is either carried by a word of the sentence or shown as a label under the gap (frames without the old tail clauses)
+    assert np.number_cue["text"].present? || np.number_cue["kind"] == "label"
     pron = gen.generate(spec("PRON.PERS.DAT.1SG")).candidates.first
     assert_equal({ "kind" => "fixed" }, pron.number_cue)
   end
@@ -122,7 +123,7 @@ class Content::MockGeneratorTest < ActiveSupport::TestCase
     assert_equal sentences, Exercise.where(source: "mock").order(:id).pluck(:sentence_before, :sentence_after)
   end
 
-  test "every stored mock exercise has exactly one number reading (flip test)" do
+  test "every stored mock exercise has exactly one number reading (flip test), or shows its number as a label" do
     Content::MockFiller.new(per_rc: 8, seed: 5).call(rc_codes: %w[ART.GEN.M.DEF ART.NOM.PL.DEF ADJ.DAT.F.WEAK])
     cue = Content::NumberCue.default
     Exercise.where(source: "mock").find_each do |e|
@@ -132,8 +133,10 @@ class Content::MockGeneratorTest < ActiveSupport::TestCase
       sentence = "#{e.sentence_before} ___ #{e.sentence_after}".squish.gsub(/\s+([.,!?;:])/, '\1')
       flipped = e.gap["number"] == "sg" ? "pl" : "sg"
       gender = e.gap["number"] == "pl" ? "pl" : noun.gender
-      assert_equal Set[e.gap["number"]], cue.admits(sentence, case: e.gap["case"], gender: gender), sentence
-      assert_not_includes cue.admits(sentence, case: e.gap["case"], gender: gender), flipped
+      admitted = cue.admits(sentence, case: e.gap["case"], gender: gender)
+      assert_includes admitted, e.gap["number"], sentence
+      # a label cue shows the number under the gap; otherwise the sentence alone must exclude the other number
+      assert_not_includes admitted, flipped, sentence unless e.validator_results.to_h.dig("number_cue", "kind") == "label"
     end
   end
 end

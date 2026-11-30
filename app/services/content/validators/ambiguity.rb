@@ -16,9 +16,8 @@ module Content
           return Validators.fail!(NAME, "number_cue_missing") unless c.number_cue.is_a?(Hash) && c.number_cue["kind"].to_s != ""
           return Validators.fail!(NAME, "number_cue_wrong_number", declared: c.number_cue["forces"]) if c.number_cue["forces"] && c.number_cue["forces"] != c.gap["number"]
 
-          if c.number_cue["kind"] == "label" # real-world sentence: the number is shown to the learner as a label, so it only must not be contradicted
-            return Validators.fail!(NAME, "number_label_not_allowed") unless ctx.source == :corpus
-
+          # the number is shown to the learner as a label under the gap (every noun-phrase gap has one), so it only must not be contradicted
+          if c.number_cue["kind"] == "label"
             adm = NumberCue.default.admits(c.sentence_with_gap, case: c.gap["case"], gender: gender)
             return Validators.fail!(NAME, "number_label_contradicted", admitted: adm.to_a.sort) unless adm.include?(c.gap["number"])
 
