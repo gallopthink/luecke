@@ -1,800 +1,800 @@
 # German lemma => short gloss in fr. Source lists: data/translations/src/*.txt (lemma|en|fr), built into this file.
-Abend: soir
-Abendessen: dîner
-Abschleppwagen: dépanneuse
-Absturz: plantage / chute
-Abteilung: service / département
-Adresse: adresse
-Akku: batterie
-Altstadt: vieille ville
-Amt: administration / service public
-Anerkennung: reconnaissance
-Anforderung: exigence
-Anfrage: demande
-Angeber: frimeur
-Angebot: offre
-Anmeldung: inscription
-Antrag: demande
-Antwort: réponse
-App: appli
-Arbeit: travail
-Arbeitsbelastung: charge de travail
-Arbeitszeit: temps de travail
-Armut: pauvreté
-Artikel: article
-Arzt: médecin (m.)
-Assistent: assistant
-Assistentin: assistante
-Aufgabe: tâche
-Auftrag: commande / mission
-Ausflug: excursion
-Ausstellung: exposition
-Auto: voiture
-Autopanne: panne de voiture
-Azubi: apprenti
-Baby: bébé
-Bahn: train / chemin de fer
-Bahnhof: gare
-Bahnsteig: quai
-Bahnstreik: grève des trains
-Bank: banc / banque
-Baum: arbre
-Baustelle: chantier
-Beamer: vidéoprojecteur
-Beitrag: contribution / article
-Benutzer: utilisateur
-Berater: conseiller
-Beraterin: conseillère
-Bericht: rapport
-Berliner: Berlinois
-Berlinerin: Berlinoise
-Beschwerde: réclamation
-Besprechung: réunion
-Besprechungsraum: salle de réunion
-Besserwisser: je-sais-tout
-Bestellung: commande
-Besuch: visite
-Bett: lit
-Bewerber: candidat (à un poste)
-Bewerberin: candidate (à un poste)
-Bewerbung: candidature
-Bibliothek: bibliothèque
-Bier: bière
-Biergarten: jardin à bière
-Bild: image
-Bildschirm: écran
-Bildung: éducation
-Bohrmaschine: perceuse
-Brauhaus: brasserie
-Brezel: bretzel
-Brief: lettre
-Brille: lunettes
-Brot: pain
-Bruder: frère
-Brötchen: petit pain
-Brücke: pont
-Buch: livre
-Bus: bus
-Bürger: citoyen
-Bürgerin: citoyenne
-Büro: bureau
-Bürostuhl: chaise de bureau
-Chaos: chaos
-Chef: chef
-Chefin: cheffe
-Cloud: cloud
-Cocktail: cocktail
-Computer: ordinateur
-Cousin: cousin
-Cousine: cousine
-Currywurst: saucisse au curry
-Datei: fichier
-Datenbank: base de données
-Datenschutz: protection des données
-Datum: date
-Dickkopf: tête de mule
-Dienstwagen: voiture de fonction
-Dokument: document
-Dozent: chargé de cours
-Drucker: imprimante
-Döner: kebab
-Einkauf: achat / courses
-Eis: glace
-Elektroauto: voiture électrique
-Ende: fin
-Engagement: engagement
-Enkel: petit-fils
-Entscheidung: décision
-Entwickler: développeur
-Entwicklerin: développeuse
-Entwurf: brouillon / projet
-Erfahrung: expérience
-Ergebnis: résultat
-Erholung: repos / détente
-Erkältung: rhume
-Essen: nourriture / repas
-Experiment: expérience (scientifique)
-Experte: expert
-Expertin: experte
-Fahrrad: vélo
-Familie: famille
-Familienfeier: fête de famille
-Fan: fan
-Feedback: retour (feedback)
-Fehler: erreur
-Feier: fête
-Fenster: fenêtre
-Ferienwohnung: location de vacances
-Fernseher: télévision
-Fest: fête
-Festival: festival
-Fete: fête
-Fieber: fièvre
-Filiale: succursale
-Film: film
-Firma: entreprise
-Fischbrötchen: sandwich au poisson
-Flohmarkt: marché aux puces
-Flug: vol
-Flughafen: aéroport
-Flugverspätung: retard de vol
-Fluss: rivière / fleuve
-Formular: formulaire
-Forschung: recherche
-Foto: photo
-Frage: question
-Frau: femme
-Freund: ami
-Freundin: amie / copine
-Frist: délai
-Frühstück: petit-déjeuner
-Fähre: ferry
-Garten: jardin
-Gast: invité
-Gastgeber: hôte
-Geburtstag: anniversaire
-Geburtstagskind: héros / héroïne de l'anniversaire
-Gebäude: bâtiment
-Gefallen: service (faveur)
-Gehalt: salaire
-Geld: argent
-Gemüse: légumes
-Gerät: appareil
-Geschenk: cadeau
-Geschäft: magasin / affaire
-Geschäftsführer: directeur général
-Geschäftsführerin: directrice générale
-Gesellschaft: société
-Gespräch: conversation / entretien
-Gesundheit: santé
-Glas: verre
-Glück: chance / bonheur
-Grillabend: soirée barbecue
-Grippe: grippe
-Großmutter: grand-mère
-Großvater: grand-père
-Gruppe: groupe
-Haftung: responsabilité
-Haltestelle: arrêt
-Handy: portable
-Haus: maison
-Hausmeister: concierge / gardien
-Headset: casque-micro
-Heft: cahier
-Heizung: chauffage
-Herr: monsieur
-Hilfe: aide
-Hitze: chaleur
-Hochzeit: mariage
-Homeoffice: télétravail
-Hotel: hôtel
-Hunger: faim
-Händler: commerçant
-Händlerin: commerçante
-Idee: idée
-Imbiss: snack
-Innenstadt: centre-ville
-Internet: internet
-Internetverbindung: connexion internet
-Jacke: veste
-Jahr: année
-Journalistin: journaliste (f.)
-Junge: garçon
-Kaffee: café
-Kaffeemaschine: machine à café
-Kamera: caméra / appareil photo
-Kandidat: candidat
-Kandidatin: candidate
-Kantine: cantine
-Karte: carte / billet
-Kind: enfant
-Kino: cinéma
-Klasse: classe
-Klimaschutz: protection du climat
-Klimawandel: changement climatique
-Klingel: sonnette
-Kneipe: bistrot
-Kneipentour: tournée des bars
-Koffer: valise
-Kollege: collègue (m.)
-Kollegin: collègue (f.)
-Kommunikation: communication
-Konferenz: conférence
-Konto: compte
-Konzept: concept
-Konzert: concert
-Kopfhörer: casque
-Kostüm: costume / déguisement
-Krach: vacarme
-Krankenhaus: hôpital
-Kritik: critique
-Kuchen: gâteau
-Kultur: culture
-Kunde: client
-Kundenberater: conseiller clientèle
-Kundenberaterin: conseillère clientèle
-Kundin: cliente
-Kurs: cours
-Kälte: froid
-Käse: fromage
-Kölner: habitant de Cologne
-Kölnerin: habitante de Cologne
-Küche: cuisine
-Kühlschrank: réfrigérateur
-Ladegerät: chargeur
-Ladekabel: câble de chargement
-Laden: magasin
-Lage: situation / emplacement
-Lager: entrepôt / camp
-Lampe: lampe
-Landschaft: paysage
-Langeweile: ennui
-Laptop: ordinateur portable
-Laune: humeur
-Lautsprecher: haut-parleur
-Lehrer: enseignant / professeur
-Lehrerin: enseignante / professeure
-Leiter: responsable / directeur
-Leiterin: responsable / directrice
-Lieferant: fournisseur
-Lob: éloge
-Lärm: bruit
-Lösung: solution
-Mama: maman
-Mann: homme / mari
-Mantel: manteau
-Maus: souris
-Meeting: réunion
-Meinung: opinion / avis
-Mensch: être humain / personne
-Mieter: locataire (m.)
-Mieterin: locataire (f.)
-Mietwagen: voiture de location
-Mikrofon: microphone
-Milch: lait
-Mitarbeiter: employé
-Mitarbeitergespräch: entretien annuel
-Mitarbeiterin: employée
-Mitbewohner: colocataire (m.)
-Mitbewohnerin: colocataire (f.)
-Mitglied: membre
-Moment: moment
-Monat: mois
-Morgen: matin
-Museum: musée
-Musik: musique
-Musikanlage: chaîne hi-fi
-Mutter: mère
-Mädchen: fille
-Müll: déchets / ordures
-Nachbar: voisin
-Nachbarin: voisine
-Nachfrage: demande
-Nachhaltigkeit: durabilité
-Nachricht: message / nouvelle
-Nacht: nuit
-Nachtbus: bus de nuit
-Name: nom
-Natur: nature
-Neffe: neveu
-Nervensäge: casse-pieds
-Nervosität: nervosité
-Netzwerk: réseau
-Nichte: nièce
-Nähe: proximité
-Obst: fruits
-Oma: mamie
-Onkel: oncle
-Opa: papi
-Ordner: dossier / classeur
-Ort: lieu
-Paket: colis
-Panne: panne
-Papa: papa
-Papier: papier
-Park: parc
-Parkplatz: parking / place de parking
-Partner: partenaire
-Partnerin: partenaire (f.)
-Party: fête
-Passwort: mot de passe
-Patient: patient
-Patientin: patiente
-Pause: pause
-Peinlichkeit: gêne
-Person: personne
-Personal: personnel
-Pflanze: plante
-Pflege: soins
-Plan: plan
-Planung: planification
-Plastik: plastique
-Plattform: plateforme
-Platz: place
-Playlist: playlist
-Praktikant: stagiaire (m.)
-Praktikantin: stagiaire (f.)
-Praxis: cabinet / pratique
-Preis: prix
-Probezeit: période d'essai
-Problem: problème
-Professorin: professeure
-Programm: programme
-Projekt: projet
-Protokoll: procès-verbal / protocole
-Präsentation: présentation
-Prüfung: examen
-Radio: radio
-Radtour: balade à vélo
-Radweg: piste cyclable
-Rathaus: mairie
-Rechnung: facture
-Recht: droit
-Referent: conférencier / chargé de mission
-Referentin: conférencière / chargée de mission
-Regal: étagère
-Regelung: réglementation
-Regen: pluie
-Region: région
-Reifenpanne: crevaison
-Reis: riz
-Reise: voyage
-Reiseleiterin: guide (f.)
-Restaurant: restaurant
-Richtung: direction
-Roller: trottinette / scooter
-Rucksack: sac à dos
-Ruhe: calme
-Ruhestörung: tapage
-Sachbearbeiter: chargé de dossier
-Sachbearbeiterin: chargée de dossier
-Saft: jus
-Salat: salade
-Schiff: bateau
-Schlaf: sommeil
-Schlüssel: clé
-Schnee: neige
-Schrank: armoire
-Schreibtisch: bureau (meuble)
-Schule: école
-Schulfreund: ami d'école
-Schulfreundin: amie d'école
-Schulung: formation
-Schwester: sœur
-Schüler: élève (m.)
-Schülerin: élève (f.)
-Screenshot: capture d'écran
-See: lac
-Selfie: selfie
-Seminar: séminaire
-Serie: série
-Server: serveur
-Sicherheitslücke: faille de sécurité
-Sitzung: séance / réunion
-Sofa: canapé
-Software: logiciel
-Sohn: fils
-Sommer: été
-Sonne: soleil
-Spezialist: spécialiste
-Spiel: jeu
-Spieleabend: soirée jeux
-Spielverderber: rabat-joie
-Sport: sport
-Stadion: stade
-Stadt: ville
-Stammtisch: table d'habitués
-Stau: embouteillage
-Staubsauger: aspirateur
-Stelle: poste
-Stift: stylo
-Stimmung: ambiance / humeur
-Strand: plage
-Straße: rue
-Straßenbahn: tramway
-Streik: grève
-Streit: dispute
-Stress: stress
-Strom: électricité
-Student: étudiant
-Studentin: étudiante
-Studie: étude
-Studium: études
-Stuhl: chaise
-Stulle: tartine
-Stunde: heure
-Suche: recherche
-Suppe: soupe
-Tablet: tablette
-Tag: jour
-Tante: tante
-Tasche: sac / poche
-Tasse: tasse
-Tastatur: clavier
-Taxi: taxi
-Team: équipe
-Teamleiter: chef d'équipe
-Teamleiterin: cheffe d'équipe
-Technik: technique
-Tee: thé
-Teenager: adolescent
-Teilnehmer: participant
-Teilnehmerin: participante
-Telefon: téléphone
-Termin: rendez-vous
-Text: texte
-Theater: théâtre
-Thema: sujet
-Tisch: table
-Tochter: fille
-Torte: tarte / gâteau
-Tourist: touriste
-Touristin: touriste (f.)
-Training: entraînement
-Treffen: rencontre
-Treppenhaus: cage d'escalier
-Tür: porte
-Uhr: horloge / heure
-Umwelt: environnement
-Umzug: déménagement
-Unterlage: document
-Unternehmen: entreprise
-Unterschrift: signature
-Unterstützung: soutien
-Update: mise à jour
-Urlaub: vacances
-Vater: père
-Veranstaltung: événement
-Verantwortung: responsabilité
-Verein: association
-Verkehr: circulation
-Verkäufer: vendeur
-Vermieter: propriétaire (bailleur)
-Vermieterin: propriétaire (bailleresse)
-Versprechen: promesse
-Verspätung: retard
-Vertrag: contrat
-Vertrauen: confiance
-Vertreter: représentant
-Vertreterin: représentante
-Verzögerung: retard
-Video: vidéo
-Videokonferenz: visioconférence
-Vogel: oiseau
-Vorlesung: cours magistral
-Vorschlag: proposition
-Vorstellungsgespräch: entretien d'embauche
-Wahl: choix / élection
-Wald: forêt
-Wand: mur
-Wanderung: randonnée
-Wasser: eau
-Wecker: réveil
-Weg: chemin
-Weihnachtsmarkt: marché de Noël
-Weiterbildung: formation continue
-Wetter: météo / temps
-Whiteboard: tableau blanc
-Wissen: savoir / connaissances
-Woche: semaine
-Wochenende: week-end
-Wohnmobil: camping-car
-Wohnung: appartement
-Wohnzimmer: salon
-Workshop: atelier
-Wurst: saucisse
-Yoga: yoga
-Zahl: nombre / chiffre
-Zeit: temps
-Zeitplan: calendrier
-Zeitung: journal
-Zelt: tente
-Ziel: but / destination
-Zimmer: chambre / pièce
-Zug: train
-Zugausfall: train supprimé
-Zukunft: avenir
-Zusammenarbeit: collaboration
-absagen: annuler / décommander
-aktuell: actuel
-alt: vieux
-anbieten: proposer
-angesichts: face à
-anklagen: accuser (en justice)
-anlässlich: à l'occasion de
-anrufen: appeler
-anstrengend: fatigant
-antworten: répondre
-auffallen: se remarquer
-aufgrund: en raison de
-aufmerksam: attentif
-ausfüllen: remplir
-ausgebucht: complet
-außer: sauf
-außerhalb: en dehors de
-beantragen: demander (officiellement)
-bearbeiten: traiter / éditer
-bedürfen: nécessiter
-befristet: à durée déterminée
-begegnen: rencontrer
-begleiten: accompagner
-bekannt: connu
-beliebt: apprécié
-beneiden: envier
-bequem: confortable
-beschuldigen: accuser
-besorgt: inquiet
-bestellen: commander
-besuchen: rendre visite à
-bewerten: évaluer
-bezüglich: concernant
-billig: bon marché
-binnen: dans un délai de
-bis: jusqu'à
-bleiben: rester
-brauchen: avoir besoin de
-breit: large
-bringen: apporter
-buchen: réserver
-bunt: coloré
-danken: remercier
-direkt: direct
-dringend: urgent
-dunkel: sombre
-echt: vrai
-effizient: efficace
-ehrlich: honnête
-einfach: simple
-einladen: inviter
-einstellen: embaucher / régler
-empfehlen: recommander
-engagiert: engagé
-entlang: le long de
-entspannt: détendu
-entsprechen: correspondre à
-enttäuschen: décevoir
-enttäuscht: déçu
-entwickeln: développer
-erklären: expliquer
-erlauben: permettre
-erledigen: s'occuper de
-erneuerbar: renouvelable
-erschöpft: épuisé
-erstellen: établir / créer
-erzählen: raconter
-falsch: faux
-fehlen: manquer
-feiern: fêter
-finden: trouver
-fleißig: travailleur
-folgen: suivre
-frei: libre
-freundlich: aimable
-frisch: frais
-früh: tôt
-geben: donner
-gedenken: commémorer
-geduldig: patient
-gefallen: plaire
-gegenüber: en face de / envers
-gehören: appartenir
-gelingen: réussir
-gemütlich: confortable / cosy
-genervt: agacé
-gerecht: juste
-gesperrt: fermé / bloqué
-gestresst: stressé
-gesund: en bonne santé
-glauben: croire
-gratulieren: féliciter
-groß: grand
-grün: vert
-gründlich: minutieux
-günstig: avantageux
-haben: avoir
-heiß: très chaud
-helfen: aider
-hell: clair / lumineux
-herzlich: chaleureux
-hilfsbereit: serviable
-hinsichtlich: en ce qui concerne
-hoch: haut
-hören: entendre
-imponieren: impressionner
-infolge: à la suite de
-informieren: informer
-innerhalb: à l'intérieur de / dans un délai de
-interessant: intéressant
-international: international
-jung: jeune
-kalt: froid
-kaputt: cassé
-kaufen: acheter
-kennen: connaître
-klein: petit
-knapp: juste / serré
-komplett: complet
-konstruktiv: constructif
-kostenlos: gratuit
-krank: malade
-kreativ: créatif
-kritisch: critique
-kurz: court
-kurzfristig: à court terme
-lang: long
-langsam: lent
-langweilen: ennuyer
-langweilig: ennuyeux
-laut: bruyant
-lecker: délicieux
-leer: vide
-leicht: léger / facile
-leihen: prêter / emprunter
-leiten: diriger
-lesen: lire
-lieb: cher / gentil
-liefern: livrer
-lokal: local
-lustig: drôle
-lösen: résoudre
-mithilfe: à l'aide de
-mitteilen: communiquer
-mittels: au moyen de
-modern: moderne
-motiviert: motivé
-mögen: aimer
-müde: fatigué
-nachhaltig: durable
-nah: proche
-nehmen: prendre
-nerven: énerver
-nervig: agaçant
-nett: gentil
-neu: nouveau
-niedrig: bas
-nutzen: utiliser
-nützen: servir
-nützlich: utile
-offiziell: officiel
-organisieren: organiser
-packen: emballer / faire ses valises
-passen: aller / convenir
-peinlich: gênant
-persönlich: personnel
-planen: planifier
-praktisch: pratique
-prüfen: vérifier
-pünktlich: ponctuel
-qualifiziert: qualifié
-raten: conseiller / deviner
-rechtzeitig: à temps
-richtig: correct
-riesig: énorme
-rot: rouge
-ruhig: calme
-sauber: propre
-sauer: fâché / acide
-schaden: nuire
-schenken: offrir
-schicken: envoyer
-schlecht: mauvais
-schlimm: grave
-schmecken: avoir bon goût
-schnell: rapide
-schreiben: écrire
-schriftlich: écrit
-schwarz: noir
-schwer: lourd / difficile
-schwierig: difficile
-schön: beau
-schützen: protéger
-sehen: voir
-sein: être
-sicher: sûr
-spannend: passionnant
-spät: tard
-stark: fort
-statt: au lieu de
-stur: têtu
-ständig: constant
-stören: déranger
-suchen: chercher
-süß: doux / mignon
-technisch: technique
-teuer: cher
-traurig: triste
-trinken: boire
-trotz: malgré
-trösten: consoler
-täglich: quotidien
-umarmen: serrer dans ses bras
-ungesund: malsain
-unhöflich: impoli
-unnötig: inutile
-unterschreiben: signer
-veraltet: dépassé
-verantwortungsvoll: responsable
-verbieten: interdire
-verbindlich: ferme / contraignant
-verdächtigen: soupçonner
-vergleichen: comparer
-verkatert: ayant la gueule de bois
-verkaufen: vendre
-verlängern: prolonger
-vermeiden: éviter
-vermissen: manquer à / regretter
-verpassen: rater
-verrückt: fou
-versprechen: promettre
-verspätet: en retard
-verständlich: compréhensible
-vertrauen: faire confiance
-vertraulich: confidentiel
-verzeihen: pardonner
-verärgert: irrité
-voll: plein
-vorbereiten: préparer
-vorläufig: provisoire
-vorschlagen: proposer
-vorwerfen: reprocher
-warm: chaud
-weit: loin / large
-weiß: blanc
-werden: devenir
-wichtig: important
-widersprechen: contredire
-wirksam: efficace
-wirtschaftlich: économique
-wissenschaftlich: scientifique
-witzig: drôle
-wöchentlich: hebdomadaire
-wütend: furieux
-zeigen: montrer
-zentral: central
-zugunsten: en faveur de
-zuhören: écouter
-zustimmen: approuver
-zusätzlich: supplémentaire
-zuverlässig: fiable
-zwischen: entre
-Änderung: changement
-Ärger: ennui / colère
-Ärztin: médecin (f.)
-Überraschung: surprise
-ängstlich: craintif
-ärgerlich: contrariant
-ärgern: agacer
-ätzend: pénible / infect
-öffentlich: public
-öffnen: ouvrir
-ökologisch: écologique
-überfüllt: bondé
-überprüfen: contrôler
-überraschen: surprendre
-überrascht: surpris
-übersichtlich: clair
-überweisen: virer
-überzeugen: convaincre
+Abend: "soir"
+Abendessen: "dîner"
+Abschleppwagen: "dépanneuse"
+Absturz: "plantage / chute"
+Abteilung: "service / département"
+Adresse: "adresse"
+Akku: "batterie"
+Altstadt: "vieille ville"
+Amt: "administration / service public"
+Anerkennung: "reconnaissance"
+Anforderung: "exigence"
+Anfrage: "demande"
+Angeber: "frimeur"
+Angebot: "offre"
+Anmeldung: "inscription"
+Antrag: "demande"
+Antwort: "réponse"
+App: "appli"
+Arbeit: "travail"
+Arbeitsbelastung: "charge de travail"
+Arbeitszeit: "temps de travail"
+Armut: "pauvreté"
+Artikel: "article"
+Arzt: "médecin (m.)"
+Assistent: "assistant"
+Assistentin: "assistante"
+Aufgabe: "tâche"
+Auftrag: "commande / mission"
+Ausflug: "excursion"
+Ausstellung: "exposition"
+Auto: "voiture"
+Autopanne: "panne de voiture"
+Azubi: "apprenti"
+Baby: "bébé"
+Bahn: "train / chemin de fer"
+Bahnhof: "gare"
+Bahnsteig: "quai"
+Bahnstreik: "grève des trains"
+Bank: "banc / banque"
+Baum: "arbre"
+Baustelle: "chantier"
+Beamer: "vidéoprojecteur"
+Beitrag: "contribution / article"
+Benutzer: "utilisateur"
+Berater: "conseiller"
+Beraterin: "conseillère"
+Bericht: "rapport"
+Berliner: "Berlinois"
+Berlinerin: "Berlinoise"
+Beschwerde: "réclamation"
+Besprechung: "réunion"
+Besprechungsraum: "salle de réunion"
+Besserwisser: "je-sais-tout"
+Bestellung: "commande"
+Besuch: "visite"
+Bett: "lit"
+Bewerber: "candidat (à un poste)"
+Bewerberin: "candidate (à un poste)"
+Bewerbung: "candidature"
+Bibliothek: "bibliothèque"
+Bier: "bière"
+Biergarten: "jardin à bière"
+Bild: "image"
+Bildschirm: "écran"
+Bildung: "éducation"
+Bohrmaschine: "perceuse"
+Brauhaus: "brasserie"
+Brezel: "bretzel"
+Brief: "lettre"
+Brille: "lunettes"
+Brot: "pain"
+Bruder: "frère"
+Brötchen: "petit pain"
+Brücke: "pont"
+Buch: "livre"
+Bus: "bus"
+Bürger: "citoyen"
+Bürgerin: "citoyenne"
+Büro: "bureau"
+Bürostuhl: "chaise de bureau"
+Chaos: "chaos"
+Chef: "chef"
+Chefin: "cheffe"
+Cloud: "cloud"
+Cocktail: "cocktail"
+Computer: "ordinateur"
+Cousin: "cousin"
+Cousine: "cousine"
+Currywurst: "saucisse au curry"
+Datei: "fichier"
+Datenbank: "base de données"
+Datenschutz: "protection des données"
+Datum: "date"
+Dickkopf: "tête de mule"
+Dienstwagen: "voiture de fonction"
+Dokument: "document"
+Dozent: "chargé de cours"
+Drucker: "imprimante"
+Döner: "kebab"
+Einkauf: "achat / courses"
+Eis: "glace"
+Elektroauto: "voiture électrique"
+Ende: "fin"
+Engagement: "engagement"
+Enkel: "petit-fils"
+Entscheidung: "décision"
+Entwickler: "développeur"
+Entwicklerin: "développeuse"
+Entwurf: "brouillon / projet"
+Erfahrung: "expérience"
+Ergebnis: "résultat"
+Erholung: "repos / détente"
+Erkältung: "rhume"
+Essen: "repas"
+Experiment: "expérience (scientifique)"
+Experte: "expert"
+Expertin: "experte"
+Fahrrad: "vélo"
+Familie: "famille"
+Familienfeier: "fête de famille"
+Fan: "fan"
+Feedback: "retour (feedback)"
+Fehler: "erreur"
+Feier: "fête"
+Fenster: "fenêtre"
+Ferienwohnung: "location de vacances"
+Fernseher: "télévision"
+Fest: "fête"
+Festival: "festival"
+Fete: "fête"
+Fieber: "fièvre"
+Filiale: "succursale"
+Film: "film"
+Firma: "entreprise"
+Fischbrötchen: "sandwich au poisson"
+Flohmarkt: "marché aux puces"
+Flug: "vol"
+Flughafen: "aéroport"
+Flugverspätung: "retard de vol"
+Fluss: "rivière / fleuve"
+Formular: "formulaire"
+Forschung: "recherche"
+Foto: "photo"
+Frage: "question"
+Frau: "femme"
+Freund: "ami"
+Freundin: "amie / copine"
+Frist: "délai"
+Frühstück: "petit-déjeuner"
+Fähre: "ferry"
+Garten: "jardin"
+Gast: "invité"
+Gastgeber: "hôte"
+Geburtstag: "anniversaire"
+Geburtstagskind: "héros / héroïne de l'anniversaire"
+Gebäude: "bâtiment"
+Gefallen: "service (faveur)"
+Gehalt: "salaire"
+Geld: "argent"
+Gemüse: "légumes"
+Gerät: "appareil"
+Geschenk: "cadeau"
+Geschäft: "magasin / affaire"
+Geschäftsführer: "directeur général"
+Geschäftsführerin: "directrice générale"
+Gesellschaft: "société"
+Gespräch: "conversation / entretien"
+Gesundheit: "santé"
+Glas: "verre"
+Glück: "chance / bonheur"
+Grillabend: "soirée barbecue"
+Grippe: "grippe"
+Großmutter: "grand-mère"
+Großvater: "grand-père"
+Gruppe: "groupe"
+Haftung: "responsabilité"
+Haltestelle: "arrêt"
+Handy: "portable"
+Haus: "maison"
+Hausmeister: "concierge / gardien"
+Headset: "casque-micro"
+Heft: "cahier"
+Heizung: "chauffage"
+Herr: "monsieur"
+Hilfe: "aide"
+Hitze: "chaleur"
+Hochzeit: "mariage"
+Homeoffice: "télétravail"
+Hotel: "hôtel"
+Hunger: "faim"
+Händler: "commerçant"
+Händlerin: "commerçante"
+Idee: "idée"
+Imbiss: "snack"
+Innenstadt: "centre-ville"
+Internet: "internet"
+Internetverbindung: "connexion internet"
+Jacke: "veste"
+Jahr: "année"
+Journalistin: "journaliste (f.)"
+Junge: "garçon"
+Kaffee: "café"
+Kaffeemaschine: "machine à café"
+Kamera: "caméra / appareil photo"
+Kandidat: "candidat"
+Kandidatin: "candidate"
+Kantine: "cantine"
+Karte: "carte / billet"
+Kind: "enfant"
+Kino: "cinéma"
+Klasse: "classe"
+Klimaschutz: "protection du climat"
+Klimawandel: "changement climatique"
+Klingel: "sonnette"
+Kneipe: "bistrot"
+Kneipentour: "tournée des bars"
+Koffer: "valise"
+Kollege: "collègue (m.)"
+Kollegin: "collègue (f.)"
+Kommunikation: "communication"
+Konferenz: "conférence"
+Konto: "compte"
+Konzept: "concept"
+Konzert: "concert"
+Kopfhörer: "casque"
+Kostüm: "costume / déguisement"
+Krach: "vacarme"
+Krankenhaus: "hôpital"
+Kritik: "critique"
+Kuchen: "gâteau"
+Kultur: "culture"
+Kunde: "client"
+Kundenberater: "conseiller clientèle"
+Kundenberaterin: "conseillère clientèle"
+Kundin: "cliente"
+Kurs: "cours"
+Kälte: "froid"
+Käse: "fromage"
+Kölner: "habitant de Cologne"
+Kölnerin: "habitante de Cologne"
+Küche: "cuisine"
+Kühlschrank: "réfrigérateur"
+Ladegerät: "chargeur"
+Ladekabel: "câble de chargement"
+Laden: "magasin"
+Lage: "situation / emplacement"
+Lager: "entrepôt / camp"
+Lampe: "lampe"
+Landschaft: "paysage"
+Langeweile: "ennui"
+Laptop: "ordinateur portable"
+Laune: "humeur"
+Lautsprecher: "haut-parleur"
+Lehrer: "enseignant / professeur"
+Lehrerin: "enseignante / professeure"
+Leiter: "responsable / directeur"
+Leiterin: "responsable / directrice"
+Lieferant: "fournisseur"
+Lob: "éloge"
+Lärm: "bruit"
+Lösung: "solution"
+Mama: "maman"
+Mann: "homme / mari"
+Mantel: "manteau"
+Maus: "souris"
+Meeting: "réunion"
+Meinung: "opinion / avis"
+Mensch: "être humain / personne"
+Mieter: "locataire (m.)"
+Mieterin: "locataire (f.)"
+Mietwagen: "voiture de location"
+Mikrofon: "microphone"
+Milch: "lait"
+Mitarbeiter: "employé"
+Mitarbeitergespräch: "entretien annuel"
+Mitarbeiterin: "employée"
+Mitbewohner: "colocataire (m.)"
+Mitbewohnerin: "colocataire (f.)"
+Mitglied: "membre"
+Moment: "moment"
+Monat: "mois"
+Morgen: "matin"
+Museum: "musée"
+Musik: "musique"
+Musikanlage: "chaîne hi-fi"
+Mutter: "mère"
+Mädchen: "fille"
+Müll: "déchets / ordures"
+Nachbar: "voisin"
+Nachbarin: "voisine"
+Nachfrage: "demande"
+Nachhaltigkeit: "durabilité"
+Nachricht: "message / nouvelle"
+Nacht: "nuit"
+Nachtbus: "bus de nuit"
+Name: "nom"
+Natur: "nature"
+Neffe: "neveu"
+Nervensäge: "casse-pieds"
+Nervosität: "nervosité"
+Netzwerk: "réseau"
+Nichte: "nièce"
+Nähe: "proximité"
+Obst: "fruits"
+Oma: "mamie"
+Onkel: "oncle"
+Opa: "papi"
+Ordner: "dossier / classeur"
+Ort: "lieu"
+Paket: "colis"
+Panne: "panne"
+Papa: "papa"
+Papier: "papier"
+Park: "parc"
+Parkplatz: "parking / place de parking"
+Partner: "partenaire"
+Partnerin: "partenaire (f.)"
+Party: "fête"
+Passwort: "mot de passe"
+Patient: "patient"
+Patientin: "patiente"
+Pause: "pause"
+Peinlichkeit: "gêne"
+Person: "personne"
+Personal: "personnel"
+Pflanze: "plante"
+Pflege: "soins"
+Plan: "plan"
+Planung: "planification"
+Plastik: "plastique"
+Plattform: "plateforme"
+Platz: "place"
+Playlist: "playlist"
+Praktikant: "stagiaire (m.)"
+Praktikantin: "stagiaire (f.)"
+Praxis: "cabinet / pratique"
+Preis: "prix"
+Probezeit: "période d'essai"
+Problem: "problème"
+Professorin: "professeure"
+Programm: "programme"
+Projekt: "projet"
+Protokoll: "procès-verbal / protocole"
+Präsentation: "présentation"
+Prüfung: "examen"
+Radio: "radio"
+Radtour: "balade à vélo"
+Radweg: "piste cyclable"
+Rathaus: "mairie"
+Rechnung: "facture"
+Recht: "droit"
+Referent: "conférencier / chargé de mission"
+Referentin: "conférencière / chargée de mission"
+Regal: "étagère"
+Regelung: "réglementation"
+Regen: "pluie"
+Region: "région"
+Reifenpanne: "crevaison"
+Reis: "riz"
+Reise: "voyage"
+Reiseleiterin: "guide (f.)"
+Restaurant: "restaurant"
+Richtung: "direction"
+Roller: "trottinette / scooter"
+Rucksack: "sac à dos"
+Ruhe: "calme"
+Ruhestörung: "tapage"
+Sachbearbeiter: "chargé de dossier"
+Sachbearbeiterin: "chargée de dossier"
+Saft: "jus"
+Salat: "salade"
+Schiff: "bateau"
+Schlaf: "sommeil"
+Schlüssel: "clé"
+Schnee: "neige"
+Schrank: "armoire"
+Schreibtisch: "bureau (meuble)"
+Schule: "école"
+Schulfreund: "ami d'école"
+Schulfreundin: "amie d'école"
+Schulung: "formation"
+Schwester: "sœur"
+Schüler: "élève (m.)"
+Schülerin: "élève (f.)"
+Screenshot: "capture d'écran"
+See: "lac"
+Selfie: "selfie"
+Seminar: "séminaire"
+Serie: "série"
+Server: "serveur"
+Sicherheitslücke: "faille de sécurité"
+Sitzung: "séance / réunion"
+Sofa: "canapé"
+Software: "logiciel"
+Sohn: "fils"
+Sommer: "été"
+Sonne: "soleil"
+Spezialist: "spécialiste"
+Spiel: "jeu"
+Spieleabend: "soirée jeux"
+Spielverderber: "rabat-joie"
+Sport: "sport"
+Stadion: "stade"
+Stadt: "ville"
+Stammtisch: "table d'habitués"
+Stau: "embouteillage"
+Staubsauger: "aspirateur"
+Stelle: "poste"
+Stift: "stylo"
+Stimmung: "ambiance / humeur"
+Strand: "plage"
+Straße: "rue"
+Straßenbahn: "tramway"
+Streik: "grève"
+Streit: "dispute"
+Stress: "stress"
+Strom: "électricité"
+Student: "étudiant"
+Studentin: "étudiante"
+Studie: "étude"
+Studium: "études"
+Stuhl: "chaise"
+Stulle: "tartine"
+Stunde: "heure"
+Suche: "recherche"
+Suppe: "soupe"
+Tablet: "tablette"
+Tag: "jour"
+Tante: "tante"
+Tasche: "sac / poche"
+Tasse: "tasse"
+Tastatur: "clavier"
+Taxi: "taxi"
+Team: "équipe"
+Teamleiter: "chef d'équipe"
+Teamleiterin: "cheffe d'équipe"
+Technik: "technique"
+Tee: "thé"
+Teenager: "adolescent"
+Teilnehmer: "participant"
+Teilnehmerin: "participante"
+Telefon: "téléphone"
+Termin: "rendez-vous"
+Text: "texte"
+Theater: "théâtre"
+Thema: "sujet"
+Tisch: "table"
+Tochter: "fille"
+Torte: "tarte / gâteau"
+Tourist: "touriste"
+Touristin: "touriste (f.)"
+Training: "entraînement"
+Treffen: "rencontre"
+Treppenhaus: "cage d'escalier"
+Tür: "porte"
+Uhr: "horloge / heure"
+Umwelt: "environnement"
+Umzug: "déménagement"
+Unterlage: "document"
+Unternehmen: "entreprise"
+Unterschrift: "signature"
+Unterstützung: "soutien"
+Update: "mise à jour"
+Urlaub: "vacances"
+Vater: "père"
+Veranstaltung: "événement"
+Verantwortung: "responsabilité"
+Verein: "association"
+Verkehr: "circulation"
+Verkäufer: "vendeur"
+Vermieter: "propriétaire (bailleur)"
+Vermieterin: "propriétaire (bailleresse)"
+Versprechen: "promesse"
+Verspätung: "retard"
+Vertrag: "contrat"
+Vertrauen: "confiance"
+Vertreter: "représentant"
+Vertreterin: "représentante"
+Verzögerung: "retard"
+Video: "vidéo"
+Videokonferenz: "visioconférence"
+Vogel: "oiseau"
+Vorlesung: "cours magistral"
+Vorschlag: "proposition"
+Vorstellungsgespräch: "entretien d'embauche"
+Wahl: "choix / élection"
+Wald: "forêt"
+Wand: "mur"
+Wanderung: "randonnée"
+Wasser: "eau"
+Wecker: "réveil"
+Weg: "chemin"
+Weihnachtsmarkt: "marché de Noël"
+Weiterbildung: "formation continue"
+Wetter: "météo / temps"
+Whiteboard: "tableau blanc"
+Wissen: "savoir"
+Woche: "semaine"
+Wochenende: "week-end"
+Wohnmobil: "camping-car"
+Wohnung: "appartement"
+Wohnzimmer: "salon"
+Workshop: "atelier"
+Wurst: "saucisse"
+Yoga: "yoga"
+Zahl: "nombre / chiffre"
+Zeit: "temps"
+Zeitplan: "calendrier"
+Zeitung: "journal"
+Zelt: "tente"
+Ziel: "but / destination"
+Zimmer: "chambre / pièce"
+Zug: "train"
+Zugausfall: "train supprimé"
+Zukunft: "avenir"
+Zusammenarbeit: "collaboration"
+absagen: "annuler / décommander"
+aktuell: "actuel"
+alt: "vieux"
+anbieten: "proposer"
+angesichts: "face à"
+anklagen: "accuser (en justice)"
+anlässlich: "à l'occasion de"
+anrufen: "appeler"
+anstrengend: "fatigant"
+antworten: "répondre"
+auffallen: "se remarquer"
+aufgrund: "en raison de"
+aufmerksam: "attentif"
+ausfüllen: "remplir"
+ausgebucht: "complet"
+außer: "sauf"
+außerhalb: "en dehors de"
+beantragen: "demander (officiellement)"
+bearbeiten: "traiter / éditer"
+bedürfen: "nécessiter"
+befristet: "à durée déterminée"
+begegnen: "rencontrer"
+begleiten: "accompagner"
+bekannt: "connu"
+beliebt: "apprécié"
+beneiden: "envier"
+bequem: "confortable"
+beschuldigen: "accuser"
+besorgt: "inquiet"
+bestellen: "commander"
+besuchen: "rendre visite à"
+bewerten: "évaluer"
+bezüglich: "concernant"
+billig: "bon marché"
+binnen: "dans un délai de"
+bis: "jusqu'à"
+bleiben: "rester"
+brauchen: "avoir besoin de"
+breit: "large"
+bringen: "apporter"
+buchen: "réserver"
+bunt: "coloré"
+danken: "remercier"
+direkt: "direct"
+dringend: "urgent"
+dunkel: "sombre"
+echt: "vrai"
+effizient: "efficace"
+ehrlich: "honnête"
+einfach: "simple"
+einladen: "inviter"
+einstellen: "embaucher / régler"
+empfehlen: "recommander"
+engagiert: "engagé"
+entlang: "le long de"
+entspannt: "détendu"
+entsprechen: "correspondre à"
+enttäuschen: "décevoir"
+enttäuscht: "déçu"
+entwickeln: "développer"
+erklären: "expliquer"
+erlauben: "permettre"
+erledigen: "s'occuper de"
+erneuerbar: "renouvelable"
+erschöpft: "épuisé"
+erstellen: "établir / créer"
+erzählen: "raconter"
+falsch: "faux"
+fehlen: "manquer"
+feiern: "fêter"
+finden: "trouver"
+fleißig: "travailleur"
+folgen: "suivre"
+frei: "libre"
+freundlich: "aimable"
+frisch: "frais"
+früh: "tôt"
+geben: "donner"
+gedenken: "commémorer"
+geduldig: "patient"
+gefallen: "plaire"
+gegenüber: "en face de / envers"
+gehören: "appartenir"
+gelingen: "réussir"
+gemütlich: "confortable / cosy"
+genervt: "agacé"
+gerecht: "juste"
+gesperrt: "fermé / bloqué"
+gestresst: "stressé"
+gesund: "en bonne santé"
+glauben: "croire"
+gratulieren: "féliciter"
+groß: "grand"
+grün: "vert"
+gründlich: "minutieux"
+günstig: "avantageux"
+haben: "avoir"
+heiß: "très chaud"
+helfen: "aider"
+hell: "clair / lumineux"
+herzlich: "chaleureux"
+hilfsbereit: "serviable"
+hinsichtlich: "en ce qui concerne"
+hoch: "haut"
+hören: "entendre"
+imponieren: "impressionner"
+infolge: "à la suite de"
+informieren: "informer"
+innerhalb: "à l'intérieur de / dans un délai de"
+interessant: "intéressant"
+international: "international"
+jung: "jeune"
+kalt: "froid"
+kaputt: "cassé"
+kaufen: "acheter"
+kennen: "connaître"
+klein: "petit"
+knapp: "juste / serré"
+komplett: "complet"
+konstruktiv: "constructif"
+kostenlos: "gratuit"
+krank: "malade"
+kreativ: "créatif"
+kritisch: "critique"
+kurz: "court"
+kurzfristig: "à court terme"
+lang: "long"
+langsam: "lent"
+langweilen: "ennuyer"
+langweilig: "ennuyeux"
+laut: "bruyant"
+lecker: "délicieux"
+leer: "vide"
+leicht: "léger / facile"
+leihen: "prêter / emprunter"
+leiten: "diriger"
+lesen: "lire"
+lieb: "cher / gentil"
+liefern: "livrer"
+lokal: "local"
+lustig: "drôle"
+lösen: "résoudre"
+mithilfe: "à l'aide de"
+mitteilen: "communiquer"
+mittels: "au moyen de"
+modern: "moderne"
+motiviert: "motivé"
+mögen: "aimer"
+müde: "fatigué"
+nachhaltig: "durable"
+nah: "proche"
+nehmen: "prendre"
+nerven: "énerver"
+nervig: "agaçant"
+nett: "gentil"
+neu: "nouveau"
+niedrig: "bas"
+nutzen: "utiliser"
+nützen: "servir"
+nützlich: "utile"
+offiziell: "officiel"
+organisieren: "organiser"
+packen: "emballer / faire ses valises"
+passen: "aller / convenir"
+peinlich: "gênant"
+persönlich: "personnel"
+planen: "planifier"
+praktisch: "pratique"
+prüfen: "vérifier"
+pünktlich: "ponctuel"
+qualifiziert: "qualifié"
+raten: "conseiller / deviner"
+rechtzeitig: "à temps"
+richtig: "correct"
+riesig: "énorme"
+rot: "rouge"
+ruhig: "calme"
+sauber: "propre"
+sauer: "fâché / acide"
+schaden: "nuire"
+schenken: "offrir"
+schicken: "envoyer"
+schlecht: "mauvais"
+schlimm: "grave"
+schmecken: "avoir bon goût"
+schnell: "rapide"
+schreiben: "écrire"
+schriftlich: "écrit"
+schwarz: "noir"
+schwer: "lourd / difficile"
+schwierig: "difficile"
+schön: "beau"
+schützen: "protéger"
+sehen: "voir"
+sein: "être / son"
+sicher: "sûr"
+spannend: "passionnant"
+spät: "tard"
+stark: "fort"
+statt: "au lieu de"
+stur: "têtu"
+ständig: "constant"
+stören: "déranger"
+suchen: "chercher"
+süß: "doux / mignon"
+technisch: "technique"
+teuer: "cher"
+traurig: "triste"
+trinken: "boire"
+trotz: "malgré"
+trösten: "consoler"
+täglich: "quotidien"
+umarmen: "serrer dans ses bras"
+ungesund: "malsain"
+unhöflich: "impoli"
+unnötig: "inutile"
+unterschreiben: "signer"
+veraltet: "dépassé"
+verantwortungsvoll: "responsable"
+verbieten: "interdire"
+verbindlich: "ferme / contraignant"
+verdächtigen: "soupçonner"
+vergleichen: "comparer"
+verkatert: "ayant la gueule de bois"
+verkaufen: "vendre"
+verlängern: "prolonger"
+vermeiden: "éviter"
+vermissen: "manquer à / regretter"
+verpassen: "rater"
+verrückt: "fou"
+versprechen: "promettre"
+verspätet: "en retard"
+verständlich: "compréhensible"
+vertrauen: "faire confiance"
+vertraulich: "confidentiel"
+verzeihen: "pardonner"
+verärgert: "irrité"
+voll: "plein"
+vorbereiten: "préparer"
+vorläufig: "provisoire"
+vorschlagen: "proposer"
+vorwerfen: "reprocher"
+warm: "chaud"
+weit: "loin / large"
+weiß: "blanc"
+werden: "devenir"
+wichtig: "important"
+widersprechen: "contredire"
+wirksam: "efficace"
+wirtschaftlich: "économique"
+wissenschaftlich: "scientifique"
+witzig: "drôle"
+wöchentlich: "hebdomadaire"
+wütend: "furieux"
+zeigen: "montrer"
+zentral: "central"
+zugunsten: "en faveur de"
+zuhören: "écouter"
+zustimmen: "approuver"
+zusätzlich: "supplémentaire"
+zuverlässig: "fiable"
+zwischen: "entre"
+Änderung: "changement"
+Ärger: "ennui / colère"
+Ärztin: "médecin (f.)"
+Überraschung: "surprise"
+ängstlich: "craintif"
+ärgerlich: "contrariant"
+ärgern: "agacer"
+ätzend: "pénible / infect"
+öffentlich: "public"
+öffnen: "ouvrir"
+ökologisch: "écologique"
+überfüllt: "bondé"
+überprüfen: "contrôler"
+überraschen: "surprendre"
+überrascht: "surpris"
+übersichtlich: "clair"
+überweisen: "virer"
+überzeugen: "convaincre"
 wegen: "à cause de"
 während: "pendant"
 durch: "par, à travers"
@@ -813,24 +813,18 @@ ungeachtet: "malgré"
 vorbehaltlich: "sous réserve de"
 zwecks: "afin de"
 abfinden: "se résigner"
-abflug: "départ (vol)"
 abgebrochen: "interrompu"
 abgelaufen: "expiré"
 abgerissen: "démoli"
 abgesagt: "annulé"
 ablegen: "déposer"
-abschied: "adieu"
-abschluss: "clôture / diplôme"
 achtzig: "quatre-vingts"
 aktiv: "actif"
 allein: "seul"
-alltag: "quotidien"
-altbau: "immeuble ancien"
 ampel: "feu de signalisation"
 andere: "autre"
 anderer: "autre"
 anders: "différemment"
-anfang: "début"
 anfängt: "commence"
 angefangen: "commencé"
 angekommen: "arrivé"
@@ -840,40 +834,25 @@ angerufen: "appelé"
 angesagt: "à la mode"
 angesprochen: "abordé"
 angezeigt: "affiché"
-angst: "peur"
-anhält: "s'arrête"
+anhält: "s’arrête / dure"
 ankommen: "arriver"
-anlage: "installation"
 annehmen: "accepter"
 anruft: "appelle"
 ansah: "regardait"
-ansicht: "avis"
-anwältin: "avocate"
-anzug: "costume"
-apfel: "pomme"
-apotheke: "pharmacie"
 arbeitest: "travailles"
 arbeiteten: "travaillaient"
-arbeitsplatz: "poste de travail"
 arbeitsplätze: "postes de travail"
-argumenten: "arguments"
-arm: "bras / pauvre"
-art: "sorte / manière"
+arm: "pauvre"
 aufmacht: "ouvre"
 aufzubrechen: "partir"
 aufzuschreiben: "noter"
-augen: "yeux"
 ausgeschaltet: "éteint"
 ausgeschrieben: "mis au concours"
 ausgezeichnet: "excellent"
 auslaufen: "fuir / appareiller"
-ausweis: "pièce d'identité"
 auswendig: "par cœur"
-autobahn: "autoroute"
-bad: "bain / salle de bain"
 bald: "bientôt"
-ball: "ballon"
-bar: "bar / espèces"
+bar: "en espèces"
 bauen: "construire"
 baute: "construisait"
 beantwortet: "répondu"
@@ -881,7 +860,6 @@ beeil: "dépêche-toi"
 beeilen: "se dépêcher"
 beeilt: "se dépêche"
 befindet: "se trouve"
-beförderung: "promotion"
 begann: "commençait"
 begegnet: "rencontre"
 beginnen: "commencer"
@@ -894,7 +872,6 @@ behandelt: "traite"
 beheben: "résoudre"
 beide: "les deux"
 beiden: "les deux"
-beispiel: "exemple"
 bekomme: "reçois"
 bekommen: "recevoir"
 bekommt: "reçoit"
@@ -912,7 +889,6 @@ bereiten: "préparer"
 bereitest: "prépares"
 bereitet: "prépare"
 bereits: "déjà"
-berg: "montagne"
 bergen: "sauver"
 beschlossen: "décidé"
 beschwere: "me plains"
@@ -932,31 +908,21 @@ besten: "meilleur"
 bestimmt: "sûrement"
 beten: "prier"
 betrachtet: "considère"
-betrieb: "entreprise / exploitation"
 betrieben: "exploité"
 beträgt: "s'élève à"
 bevor: "avant que"
 bewegen: "bouger"
-bewegung: "mouvement / exercice"
 bewundere: "admire"
 bezahlt: "payé"
-beziehung: "relation"
-beziehungen: "relations"
 bietet: "offre"
-bildern: "images"
 bisschen: "un peu"
 blauen: "bleu"
 bleibe: "reste"
 bleibt: "reste"
-bleistift: "crayon"
 blind: "aveugle"
-blitz: "éclair"
-blumen: "fleurs"
 blumenreiche: "fleuri"
-blätter: "feuilles"
 blöde: "bête"
 blühen: "fleurir"
-boot: "bateau"
 brauche: "ai besoin de"
 brauchst: "as besoin de"
 braucht: "a besoin de"
@@ -964,16 +930,8 @@ brauchte: "avait besoin de"
 bricht: "casse"
 bringe: "apporte"
 bringt: "apporte"
-brüder: "frères"
-buchhaltung: "comptabilité"
 bussen: "bus"
-bären: "ours"
-bäume: "arbres"
 böses: "mal"
-bücher: "livres"
-büchern: "livres"
-bürgermeisters: "du maire"
-charakter: "caractère"
 chefinnen: "cheffes"
 coole: "cool"
 coolen: "cool"
@@ -983,29 +941,21 @@ danach: "ensuite"
 dankbar: "reconnaissant"
 darauf: "dessus / après"
 darfst: "peux (permission)"
-daten: "données"
 dauern: "durer"
 dauert: "dure"
 dauerte: "durait"
-decke: "couverture / plafond"
-decken: "couvrir"
+decken: "couvrir / mettre (la table)"
 definiert: "défini"
 denke: "pense"
 deren: "dont"
 dessen: "dont"
 deutlich: "clair"
 dichte: "dense"
-dienstag: "mardi"
 dies: "ceci"
 dieselben: "les mêmes"
 digitale: "numérique"
-dinge: "choses"
-dingen: "choses"
 diplomatischen: "diplomatique"
-doktor: "docteur"
-dollar: "dollar"
 donnerte: "tonnait"
-dorf: "village"
 dorfes: "du village"
 dorthin: "là-bas"
 drang: "pénétrait"
@@ -1020,31 +970,23 @@ dunklen: "sombre"
 dunkler: "plus sombre"
 durchgefallen: "raté"
 durchzulesen: "lire en entier"
-durst: "soif"
 dürfen: "avoir le droit"
 e-mail: "e-mail"
 e-mails: "e-mails"
-ecke: "coin"
-ehemann: "mari"
 eiern: "œufs"
 eigen: "propre"
 eigene: "propre"
 eigenes: "propre"
 eigentlich: "en fait"
-eingang: "entrée"
 eingeladen: "invité"
 eingezogen: "emménagé"
 einig: "d'accord"
 einige: "quelques"
-einladung: "invitation"
 einmal: "une fois"
 eins: "un"
 einverstanden: "d'accord"
 einzige: "seul"
 einzuladen: "inviter"
-elefanten: "éléphants"
-eltern: "parents"
-empfang: "accueil"
 empfindlich: "sensible"
 empfohlen: "recommandé"
 endlich: "enfin"
@@ -1059,8 +1001,6 @@ entwickelt: "développe"
 entwicklerinnen: "développeuses"
 erblindete: "devenait aveugle"
 erdbebens: "du séisme"
-erde: "terre"
-erfolg: "succès"
 ergebnissen: "résultats"
 ergebnisses: "du résultat"
 erhalten: "recevoir"
@@ -1085,59 +1025,43 @@ erzähle: "raconte"
 erzählt: "raconte"
 esse: "mange"
 etwas: "quelque chose"
-euro: "euro"
 ewig: "éternel"
 ewigen: "éternel"
 existiert: "existe"
 fahre: "conduis / vais"
 fahren: "conduire / aller"
-fahrer: "conducteur"
 fahrrädern: "vélos"
-fall: "cas / chute"
 falls: "au cas où"
 fand: "trouvait"
 fanden: "trouvaient"
-farben: "couleurs"
 fast: "presque"
 fehlt: "manque"
 fehlte: "manquait"
-ferien: "vacances"
 fern: "lointain"
-fernsehen: "télévision"
+fernsehen: "regarder la télé"
 fertig: "fini"
-feuer: "feu"
 finde: "trouve"
 findest: "trouves"
 findet: "trouve"
-finger: "doigt"
-firmen: "entreprises"
-fische: "poissons"
-flasche: "bouteille"
 flegelhaft: "grossier"
 fliegt: "vole"
 flog: "volait"
 flughäfen: "aéroports"
-flugzeug: "avion"
-flur: "couloir"
 flüchtig: "furtif / rapide"
 flüge: "vols"
-folge: "conséquence / épisode"
+folge: "suis"
 folgst: "suis"
 folgt: "suit"
 folgte: "suivait"
-follower: "abonné(s)"
 fotografieren: "photographier"
 fragt: "demande"
-freitag: "vendredi"
 freue: "me réjouis"
 freuen: "se réjouir"
 freundinnen: "amies"
 freust: "te réjouis"
 freut: "se réjouit"
-frühling: "printemps"
 funktionieren: "fonctionner"
 funktioniert: "fonctionne"
-fähigkeiten: "compétences"
 fährt: "conduit / va"
 fällt: "tombe"
 fängt: "commence"
@@ -1147,8 +1071,6 @@ führte: "menait"
 fünf: "cinq"
 fünfzig: "cinquante"
 fürchte: "crains"
-füße: "pieds"
-füßen: "pieds"
 ganz: "entier / tout à fait"
 ganze: "entier"
 ganzen: "entier"
@@ -1159,8 +1081,6 @@ gebildet: "formé / cultivé"
 gefalle: "plais"
 gefror: "gelait"
 gefällt: "plaît"
-gefühl: "sentiment"
-gefühle: "sentiments"
 geführt: "mené"
 geheiratet: "marié"
 gehe: "vais"
@@ -1173,7 +1093,6 @@ geklappt: "a marché"
 gekocht: "cuisiné"
 gelang: "réussissait"
 gelber: "jaune"
-geldbeutel: "portefeuille"
 geleistet: "accompli"
 gelesen: "lu"
 geliefert: "livré"
@@ -1188,8 +1107,6 @@ gern: "volontiers"
 gerne: "volontiers"
 geräumt: "dégagé"
 geschafft: "réussi"
-geschichte: "histoire"
-geschichten: "histoires"
 geschickt: "envoyé / habile"
 geschlafen: "dormi"
 geschlossen: "fermé"
@@ -1197,7 +1114,6 @@ geschrieben: "écrit"
 geschäftlich: "professionnel"
 gesehen: "vu"
 gesendet: "envoyé"
-gesicht: "visage"
 gespalten: "divisé"
 gesprochen: "parlé"
 gestellt: "posé"
@@ -1205,8 +1121,6 @@ gestern: "hier"
 gestoppt: "arrêté"
 gesungen: "chanté"
 getroffen: "rencontré"
-getränk: "boisson"
-getränken: "boissons"
 gewesen: "été"
 gewonnen: "gagné"
 gewöhnlich: "habituel"
@@ -1223,7 +1137,6 @@ gleich: "même / tout de suite"
 gleichgültig: "indifférent"
 glitt: "glissait"
 glockentöne: "sons de cloche"
-gläser: "verres"
 gratis: "gratuit"
 gratuliere: "félicite"
 gratuliert: "félicite"
@@ -1231,10 +1144,8 @@ gratulierten: "félicitaient"
 graue: "gris"
 grillen: "faire un barbecue"
 großzügig: "généreux"
-grund: "raison"
 größer: "plus grand"
 größtenteils: "en grande partie"
-gründe: "raisons"
 gründen: "fonder"
 gut: "bon"
 gute: "bon"
@@ -1243,25 +1154,20 @@ guten: "bon"
 guter: "bon"
 gutes: "bon"
 gähnt: "bâille"
-gäste: "invités"
-gästeliste: "liste d'invités"
 gästen: "invités"
 gönne: "m'offre"
 gönnen: "s'offrir"
 gültig: "valable"
 habt: "avez"
-hafen: "port"
 half: "aidait"
 hallo: "bonjour"
 hart: "dur"
 harter: "dur"
 hast: "as"
-hausaufgaben: "devoirs"
 heiratete: "épousait"
 heizen: "chauffer"
 helfe: "aide"
 heraus: "dehors"
-herbst: "automne"
 herrliche: "magnifique"
 herrscht: "règne"
 herum: "autour"
@@ -1270,25 +1176,17 @@ herzergreifend: "déchirant"
 heute: "aujourd'hui"
 hilfreich: "utile"
 hilft: "aide"
-himmel: "ciel"
 hinaus: "dehors"
 hinausschauen: "regarder dehors"
 hinein: "dedans"
-hobby: "loisir"
 hoffe: "espère"
 hoffentlich: "j'espère"
 hole: "vais chercher"
 holen: "aller chercher"
 holst: "vas chercher"
 holt: "va chercher"
-hund: "chien"
-hunde: "chiens"
 hungrig: "affamé"
-hut: "chapeau"
-hälfte: "moitié"
 hält: "tient"
-hände: "mains"
-händen: "mains"
 hänge: "accroche"
 hängen: "accrocher"
 hängst: "accroches"
@@ -1311,88 +1209,60 @@ inzwischen: "entre-temps"
 irre: "dingue"
 irren: "se tromper"
 jagt: "chasse"
-jahreswechsel: "passage à la nouvelle année"
 jedem: "chaque"
 jemand: "quelqu'un"
 jene: "ce"
 jener: "ce"
 jenes: "ce"
 jetzt: "maintenant"
-job: "travail"
 jünger: "plus jeune"
-kalender: "calendrier"
 kam: "venait"
 kandidiere: "me présente"
 kannst: "peux"
 kartenspiele: "jeux de cartes"
-katze: "chat"
-katzen: "chats"
 kaufe: "achète"
 kaufst: "achètes"
 kauft: "achète"
 kaufte: "achetait"
 kaum: "à peine"
-keller: "cave"
-kellner: "serveur"
 kenne: "connais"
 kennenlernte: "rencontrait"
 kennt: "connaît"
-kerl: "type"
-kindern: "enfants"
-kirche: "église"
-kisten: "caisses"
 klar: "clair"
-klausel: "clause"
-kleidern: "robes"
-kleidung: "vêtements"
 klingt: "sonne"
 klug: "intelligent"
 kluge: "intelligent"
 klugen: "intelligent"
 knopfes: "du bouton"
 kochen: "cuisiner"
-kolleginnen: "collègues"
 komme: "viens"
 kommen: "venir"
-kommentar: "commentaire"
 kommst: "viens"
 kommt: "vient"
 kommunizieren: "communiquer"
 kompetenten: "compétent"
-kompetenz: "compétence"
 konkurrierten: "rivalisaient"
 konnten: "pouvaient"
 kontaktieren: "contacter"
 kontaktiert: "contacté"
 konten: "comptes"
 kontrolliert: "contrôle"
-kopf: "tête"
-kopfschmerzen: "mal de tête"
-kosten: "coûter / coûts"
+kosten: "coûter"
 kostet: "coûte"
-krankheit: "maladie"
-krawatte: "cravate"
 krimi: "polar"
-kummer: "chagrin"
 kundinnen: "clientes"
-kurzurlaub: "court séjour"
 kämpft: "se bat"
 kölnerinnen: "Colonaises"
-kölsch: "kölsch (bière/dialecte)"
-könig: "roi"
 könnt: "pouvez"
 kümmern: "s'occuper"
 kündigen: "démissionner / résilier"
 kündigte: "résiliait"
-labor: "laboratoire"
 lade: "charge / invite"
 lag: "était couché"
-land: "pays"
-landes: "du pays"
 las: "lisait"
 lasen: "lisaient"
 laufen: "courir / marcher"
-leben: "vie / vivre"
+leben: "vivre"
 lege: "pose"
 legst: "poses"
 lehnte: "appuyait / refusait"
@@ -1413,24 +1283,13 @@ letzter: "dernier"
 letztes: "dernier"
 leuchtenden: "brillant"
 leute: "gens"
-licht: "lumière"
-lichter: "lumières"
 liebevoll: "avec amour"
-lieblingsessen: "plat préféré"
-lieblingsorte: "endroits préférés"
 liebsten: "préféré"
-lied: "chanson"
-lieferantin: "fournisseuse"
-lieferung: "livraison"
 liegen: "être situé"
 liegt: "est situé"
 liest: "lit"
-liste: "liste"
-lohn: "salaire"
 losgehen: "commencer"
-luft: "air"
 lächeln: "sourire"
-läden: "magasins"
 lädt: "charge / invite"
 läuft: "court"
 lügt: "ment"
@@ -1440,56 +1299,33 @@ machst: "fais"
 macht: "fait"
 machte: "faisait"
 machtlos: "impuissant"
-mai: "mai"
-mail: "e-mail"
-mails: "e-mails"
-mal: "fois"
+mal: "donc / une fois"
 manchen: "certains"
 manchmal: "parfois"
-mappe: "dossier"
 mayonnaise: "mayonnaise"
-media: "médias"
-medikament: "médicament"
-medikamente: "médicaments"
-meer: "mer"
 mehrere: "plusieurs"
 mehrfach: "à plusieurs reprises"
 meinst: "veux dire"
 melde: "signale"
 melden: "signaler"
 meldet: "signale"
-menge: "quantité"
 merke: "remarque"
 merkt: "remarque"
 milder: "plus doux"
-minute: "minute"
-minuten: "minutes"
-mitarbeiterinnen: "employées"
 mitgebracht: "apporté"
 mitgliedern: "membres"
 mitnehmen: "emporter"
 mittags: "à midi"
-mittel: "moyen"
 mitten: "au milieu"
-mitternacht: "minuit"
 mochte: "aimait"
-montag: "lundi"
-mund: "bouche"
 mundes: "de la bouche"
 museen: "musées"
 musst: "dois"
 mussten: "devaient"
-mut: "courage"
-muttertag: "fête des mères"
 mutti: "maman"
-männer: "hommes"
-männern: "hommes"
 mäntel: "manteaux"
-mäuse: "souris"
-mäusen: "souris"
 möchten: "voudraient"
 möchtet: "voudriez"
-möglichkeiten: "possibilités"
 müder: "plus fatigué"
 müsst: "devez"
 mütter: "mères"
@@ -1499,22 +1335,16 @@ nachmittag: "après-midi"
 nackt: "nu"
 nahm: "prenait"
 nahmen: "prenaient"
-nase: "nez"
 navi: "GPS"
-nebel: "brouillard"
 nehme: "prends"
 nehmt: "prenez"
-nerv: "nerf"
 nervt: "énerve"
 neugierigen: "curieux"
 neugieriger: "curieux"
-newsletter: "newsletter"
 nichts: "rien"
 nie: "jamais"
 niemand: "personne"
 nimmt: "prend"
-note: "note"
-noten: "notes"
 notiere: "note"
 notieren: "noter"
 notiert: "note"
@@ -1526,34 +1356,24 @@ obwohl: "bien que"
 offen: "ouvert"
 oft: "souvent"
 organisiert: "organisé"
-paar: "paire / quelques"
+paar: "quelques"
 packe: "emballe"
 packte: "emballait"
 packten: "emballaient"
-panik: "panique"
 passiert: "arrive"
 passt: "convient"
 passwörter: "mots de passe"
 patientinnen: "patientes"
-pausenraum: "salle de pause"
 per: "par"
-personalabteilung: "service du personnel"
 pferden: "chevaux"
 pflaumen: "prunes"
-pizza: "pizza"
-pläne: "projets"
 plätze: "places"
 plötzlich: "soudain"
 pochen: "frapper / battre"
 podcasts: "podcasts"
-post: "courrier"
 poste: "publie"
 praktikantinnen: "stagiaires"
-professor: "professeur"
-prämie: "prime"
 prüft: "vérifie"
-publikum: "public"
-pullover: "pull"
 punktes: "du point"
 quatsch: "bêtises"
 quer: "en travers"
@@ -1562,45 +1382,28 @@ rausgegangen: "sorti"
 reden: "parler"
 redet: "parle"
 regelmäßig: "régulièrement"
-regierung: "gouvernement"
 reibungslos: "sans accroc"
-rente: "retraite"
 repariert: "réparé"
 retten: "sauver"
-rezept: "recette / ordonnance"
 richtet: "dirige / aménage"
 rief: "appelait"
 riet: "conseillait"
 rieten: "conseillaient"
 rings: "tout autour"
-rolle: "rôle"
-rosenmontag: "lundi des roses (carnaval)"
 rufe: "appelle"
 rufen: "appeler"
 ruft: "appelle"
 rugby: "rugby"
-ruhestand: "retraite"
 rät: "conseille"
-räume: "pièces"
-rücken: "dos"
-rückenschmerzen: "mal de dos"
-saal: "salle"
-sache: "chose"
-sachen: "choses"
 sage: "dis"
 sagen: "dire"
 sagte: "disait"
 sah: "voyait"
 sahen: "voyaient"
-samstag: "samedi"
-samstagabend: "samedi soir"
-satz: "phrase"
 saß: "était assis"
-schachtel: "boîte"
 schaffen: "réussir"
 scharfe: "tranchant / épicé"
 scharfen: "tranchant / épicé"
-schatten: "ombre"
 schau: "regarde"
 schaute: "regardait"
 scheint: "semble / brille"
@@ -1616,21 +1419,17 @@ schlief: "dormait"
 schliefen: "dormaient"
 schläft: "dort"
 schmeckt: "a bon goût"
-schmerzen: "douleurs"
+schmerzen: "faire mal"
 schmückte: "décorait"
 schnaubten: "s'ébrouaient"
 schreibe: "écris"
 schreibt: "écrit"
 schritt: "pas"
-schritte: "pas"
-schritten: "pas"
 schräg: "de travers"
 schränke: "armoires"
-schuhe: "chaussures"
 schwachen: "faible"
 schwatzen: "bavarder"
 schwieg: "se taisait"
-schwiegermutter: "belle-mère"
 schwimmen: "nager"
 schwärmt: "s'enthousiasme"
 schätzen: "apprécier"
@@ -1649,26 +1448,18 @@ sinkt: "baisse"
 sitze: "suis assis"
 sitzen: "être assis"
 sitzt: "est assis"
-social: "social"
 sofort: "tout de suite"
 sogar: "même"
 sondern: "mais"
-sonntag: "dimanche"
-sonntagabend: "dimanche soir"
 sonntags: "le dimanche"
-sorgen: "soucis"
+sorgen: "veiller à"
 sorgt: "s'occupe"
 sparen: "économiser"
 spart: "économise"
 spazierengehen: "se promener"
-spaziergang: "promenade"
 speichern: "enregistrer"
-spiegel: "miroir"
 spontan: "spontané"
-sprache: "langue"
-sprachen: "langues"
-sprachkurs: "cours de langue"
-sprachnachricht: "message vocal"
+sprachen: "parlaient"
 spreche: "parle"
 sprecht: "parlez"
 späti: "supérette de nuit"
@@ -1682,43 +1473,28 @@ steht: "est debout"
 steigen: "monter"
 stellst: "poses"
 stellt: "pose"
-sterne: "étoiles"
 stiehlt: "vole"
 still: "calme"
-stimme: "voix"
-stimmen: "voix / être juste"
-stock: "étage"
+stimme: "suis d’accord / vote"
+stimmen: "être exact / être d’accord"
 strahlend: "radieux"
-straßenrand: "bord de la route"
 studieren: "étudier"
 stundenlang: "pendant des heures"
-sturmes: "de la tempête"
-städte: "villes"
 stöhnte: "gémissait"
 stört: "dérange"
-stühle: "chaises"
 suchst: "cherches"
 sucht: "cherche"
-supermarkt: "supermarché"
-support: "assistance"
 sympathische: "sympathique"
 sympathischen: "sympathique"
-system: "système"
 säfte: "jus"
 sätzen: "phrases"
-söhne: "fils"
 söhnen: "fils"
-süden: "sud"
-tanzfläche: "piste de danse"
 tanzt: "danse"
 tat: "faisait"
 taten: "faisaient"
 taub: "sourd"
 tausende: "des milliers"
-teammitglied: "membre de l'équipe"
-technologie: "technologie"
-teeküche: "coin-cuisine"
-teil: "partie"
+teil: "part (teilnehmen : participer)"
 teilen: "partager"
 telefoniere: "téléphone"
 telegrafiere: "télégraphie"
@@ -1728,21 +1504,14 @@ teure: "cher"
 teurem: "cher"
 teures: "cher"
 themen: "thèmes"
-tickets: "billets"
 tief: "profond"
 tiefe: "profond"
-tier: "animal"
-tiere: "animaux"
-tieren: "animaux"
-tod: "mort"
 tolle: "super"
 tollen: "super"
 tolles: "super"
-tor: "portail / but"
 total: "totalement"
 tragen: "porter"
 trank: "buvait"
-traum: "rêve"
 treffe: "rencontre"
 trefft: "rencontrez"
 triffst: "rencontres"
@@ -1765,11 +1534,9 @@ umgeben: "entouré"
 umzüge: "déménagements"
 unbestritten: "incontesté"
 unerfahren: "inexpérimenté"
-unfall: "accident"
 unfalls: "de l'accident"
 ungeduldig: "impatient"
 ungeeignet: "inadapté"
-unordnung: "désordre"
 unsicher: "incertain"
 unten: "en bas"
 unterhalten: "divertir / discuter"
@@ -1779,7 +1546,6 @@ unterscheidet: "distingue"
 unterschrieben: "signé"
 unterstützen: "soutenir"
 untersucht: "examine"
-untersuchung: "examen"
 unterwegs: "en route"
 unverschämt: "insolent"
 unvorstellbar: "inimaginable"
@@ -1794,12 +1560,10 @@ verdienen: "gagner"
 verehrt: "vénère"
 vergessen: "oublier"
 verglichen: "comparé"
-verhalten: "comportement"
 verkauft: "vend"
 verlangte: "exigeait"
 verletzen: "blesser"
 verletzt: "blessé"
-verlust: "perte"
 verlässt: "quitte"
 vermisse: "me manque"
 vermisst: "manque à"
@@ -1835,69 +1599,51 @@ voranzubringen: "faire avancer"
 vorbei: "passé / fini"
 vorkommt: "se produit"
 vorne: "devant"
-vorsicht: "prudence"
 vorstellt: "présente"
-vortrag: "exposé"
 väter: "pères"
 vätern: "pères"
-vögel: "oiseaux"
 völlig: "complètement"
 wachte: "se réveillait"
-wagen: "voiture"
-wagens: "de la voiture"
 warte: "attends"
 warten: "attendre"
 wartet: "attend"
-wartezimmer: "salle d'attente"
 warum: "pourquoi"
 was: "quoi"
 wasche: "lave"
 wascht: "lavez"
 weh: "douloureux"
 weiche: "doux"
-wein: "vin"
 weine: "pleure"
 weinen: "pleurer"
 weint: "pleure"
 weinte: "pleurait"
 welcher: "quel"
 welches: "quel"
-welt: "monde"
 wenig: "peu"
 wer: "qui"
 werde: "vais / deviens"
 werdet: "allez / devenez"
 wieder: "encore"
-wiesen: "prés"
 willst: "veux"
-winter: "hiver"
 wirklich: "vraiment"
 wirkt: "paraît / agit"
 wirst: "vas / deviens"
-witze: "blagues"
 wo: "où"
 wohin: "où (direction)"
 wohnen: "habiter"
 wohnt: "habite"
-wolke: "nuage"
-wolken: "nuages"
 wollen: "vouloir"
 wollt: "voulez"
-wort: "mot"
 wunderschöner: "magnifique"
 wurdest: "devenais"
 wächst: "grandit"
 wählen: "choisir / voter"
 wählte: "choisissait"
 wählten: "choisissaient"
-wälder: "forêts"
-wände: "murs"
 wäre: "serait"
 wären: "seraient"
 wäschst: "laves"
 wäscht: "lave"
-wörterbuch: "dictionnaire"
-wörtern: "mots"
 wünsche: "souhaite"
 wünschen: "souhaiter"
 wünschst: "souhaites"
@@ -1906,16 +1652,13 @@ würde: "ferait"
 würden: "feraient"
 würdest: "ferais"
 würdet: "feriez"
-zahnarzt: "dentiste"
 zehn: "dix"
 zeige: "montre"
 zeigt: "montre"
 zeigte: "montrait"
 zerstört: "détruit"
 ziemlich: "assez"
-zucker: "sucre"
 zufrieden: "satisfait"
-zugang: "accès"
 zuhause: "à la maison"
 zuhört: "écoute"
 zumute: "d'humeur"
@@ -1924,11 +1667,8 @@ zurückhalten: "retenir"
 zusammen: "ensemble"
 zwanzig: "vingt"
 zwei: "deux"
-zähne: "dents"
-züge: "trains"
 ändern: "changer"
 äpfeln: "pommes"
-ärzte: "médecins"
 öffne: "ouvre"
 öffnete: "ouvrait"
 öfter: "plus souvent"
@@ -1945,3 +1685,332 @@ züge: "trains"
 übernachtet: "a passé la nuit"
 übersetzt: "traduit"
 überzeugt: "convaincu"
+Abflug: "départ (vol)"
+Abschied: "adieu"
+Abschluss: "clôture / diplôme"
+Alltag: "quotidien"
+Altbau: "immeuble ancien"
+Anfang: "début"
+Angst: "peur"
+Anlage: "installation"
+Ansicht: "avis"
+Anwältin: "avocate"
+Anzug: "costume"
+Apfel: "pomme"
+Apotheke: "pharmacie"
+Arbeitsplatz: "poste de travail"
+Argumenten: "arguments"
+Art: "sorte / manière"
+Augen: "yeux"
+Ausweis: "pièce d'identité"
+Autobahn: "autoroute"
+Bad: "bain / salle de bain"
+Ball: "ballon"
+Beförderung: "promotion"
+Beispiel: "exemple"
+Berg: "montagne"
+Betrieb: "entreprise / exploitation"
+Bewegung: "mouvement / exercice"
+Beziehung: "relation"
+Beziehungen: "relations"
+Bildern: "images"
+Bleistift: "crayon"
+Blitz: "éclair"
+Blumen: "fleurs"
+Blätter: "feuilles"
+Boot: "bateau"
+Brüder: "frères"
+Buchhaltung: "comptabilité"
+Bären: "ours"
+Bäume: "arbres"
+Bücher: "livres"
+Büchern: "livres"
+Bürgermeisters: "du maire"
+Charakter: "caractère"
+Daten: "données"
+Decke: "couverture / plafond"
+Dienstag: "mardi"
+Dinge: "choses"
+Dingen: "choses"
+Doktor: "docteur"
+Dollar: "dollar"
+Dorf: "village"
+Durst: "soif"
+Ecke: "coin"
+Ehemann: "mari"
+Eingang: "entrée"
+Einladung: "invitation"
+Elefanten: "éléphants"
+Eltern: "parents"
+Empfang: "accueil"
+Erde: "terre"
+Erfolg: "succès"
+Euro: "euro"
+Fahrer: "conducteur"
+Fall: "cas / chute"
+Farben: "couleurs"
+Ferien: "vacances"
+Feuer: "feu"
+Finger: "doigt"
+Firmen: "entreprises"
+Fische: "poissons"
+Flasche: "bouteille"
+Flugzeug: "avion"
+Flur: "couloir"
+Follower: "abonné(s)"
+Freitag: "vendredi"
+Frühling: "printemps"
+Fähigkeiten: "compétences"
+Füße: "pieds"
+Füßen: "pieds"
+Gefühl: "sentiment"
+Gefühle: "sentiments"
+Geldbeutel: "portefeuille"
+Geschichte: "histoire"
+Geschichten: "histoires"
+Gesicht: "visage"
+Getränk: "boisson"
+Getränken: "boissons"
+Gläser: "verres"
+Grund: "raison"
+Gründe: "raisons"
+Gäste: "invités"
+Gästeliste: "liste d'invités"
+Hafen: "port"
+Hausaufgaben: "devoirs"
+Herbst: "automne"
+Himmel: "ciel"
+Hobby: "loisir"
+Hund: "chien"
+Hunde: "chiens"
+Hut: "chapeau"
+Hälfte: "moitié"
+Hände: "mains"
+Händen: "mains"
+Jahreswechsel: "passage à la nouvelle année"
+Job: "travail"
+Kalender: "calendrier"
+Katze: "chat"
+Katzen: "chats"
+Keller: "cave"
+Kellner: "serveur"
+Kerl: "type"
+Kindern: "enfants"
+Kirche: "église"
+Kisten: "caisses"
+Klausel: "clause"
+Kleidern: "robes"
+Kleidung: "vêtements"
+Kolleginnen: "collègues"
+Kommentar: "commentaire"
+Kompetenz: "compétence"
+Kopf: "tête"
+Kopfschmerzen: "mal de tête"
+Krankheit: "maladie"
+Krawatte: "cravate"
+Kummer: "chagrin"
+Kurzurlaub: "court séjour"
+Kölsch: "kölsch (bière/dialecte)"
+König: "roi"
+Labor: "laboratoire"
+Land: "pays"
+Landes: "du pays"
+Licht: "lumière"
+Lichter: "lumières"
+Lieblingsessen: "plat préféré"
+Lieblingsorte: "endroits préférés"
+Lied: "chanson"
+Lieferantin: "fournisseuse"
+Lieferung: "livraison"
+Liste: "liste"
+Lohn: "salaire"
+Luft: "air"
+Läden: "magasins"
+Mai: "mai"
+Mail: "e-mail"
+Mails: "e-mails"
+Mappe: "dossier"
+Media: "médias"
+Medikament: "médicament"
+Medikamente: "médicaments"
+Meer: "mer"
+Menge: "quantité"
+Minute: "minute"
+Minuten: "minutes"
+Mitarbeiterinnen: "employées"
+Mittel: "moyen"
+Mitternacht: "minuit"
+Montag: "lundi"
+Mund: "bouche"
+Mut: "courage"
+Muttertag: "fête des mères"
+Männer: "hommes"
+Männern: "hommes"
+Mäuse: "souris"
+Mäusen: "souris"
+Möglichkeiten: "possibilités"
+Nase: "nez"
+Nebel: "brouillard"
+Nerv: "nerf"
+Newsletter: "newsletter"
+Note: "note"
+Noten: "notes"
+Panik: "panique"
+Pausenraum: "salle de pause"
+Personalabteilung: "service du personnel"
+Pizza: "pizza"
+Pläne: "projets"
+Post: "courrier"
+Professor: "professeur"
+Prämie: "prime"
+Publikum: "public"
+Pullover: "pull"
+Regierung: "gouvernement"
+Rente: "retraite"
+Rezept: "recette / ordonnance"
+Rolle: "rôle"
+Rosenmontag: "lundi des roses (carnaval)"
+Ruhestand: "retraite"
+Räume: "pièces"
+Rücken: "dos"
+Rückenschmerzen: "mal de dos"
+Saal: "salle"
+Sache: "chose"
+Sachen: "choses"
+Samstag: "samedi"
+Samstagabend: "samedi soir"
+Satz: "phrase"
+Schachtel: "boîte"
+Schatten: "ombre"
+Schritte: "pas"
+Schritten: "pas"
+Schuhe: "chaussures"
+Schwiegermutter: "belle-mère"
+Social: "social"
+Sonntag: "dimanche"
+Sonntagabend: "dimanche soir"
+Spaziergang: "promenade"
+Spiegel: "miroir"
+Sprache: "langue"
+Sprachkurs: "cours de langue"
+Sprachnachricht: "message vocal"
+Sterne: "étoiles"
+Stock: "étage"
+Straßenrand: "bord de la route"
+Sturmes: "de la tempête"
+Städte: "villes"
+Stühle: "chaises"
+Supermarkt: "supermarché"
+Support: "assistance"
+System: "système"
+Söhne: "fils"
+Süden: "sud"
+Tanzfläche: "piste de danse"
+Teammitglied: "membre de l'équipe"
+Technologie: "technologie"
+Teeküche: "coin-cuisine"
+Tickets: "billets"
+Tier: "animal"
+Tiere: "animaux"
+Tieren: "animaux"
+Tod: "mort"
+Tor: "portail / but"
+Traum: "rêve"
+Unfall: "accident"
+Unordnung: "désordre"
+Untersuchung: "examen"
+Verhalten: "comportement"
+Verlust: "perte"
+Vorsicht: "prudence"
+Vortrag: "exposé"
+Vögel: "oiseaux"
+Wagen: "voiture"
+Wagens: "de la voiture"
+Wartezimmer: "salle d'attente"
+Wein: "vin"
+Welt: "monde"
+Wiesen: "prés"
+Winter: "hiver"
+Witze: "blagues"
+Wolke: "nuage"
+Wolken: "nuages"
+Wort: "mot"
+Wälder: "forêts"
+Wände: "murs"
+Wörterbuch: "dictionnaire"
+Wörtern: "mots"
+Zahnarzt: "dentiste"
+Zucker: "sucre"
+Zugang: "accès"
+Zähne: "dents"
+Züge: "trains"
+Ärzte: "médecins"
+Lokal: "bistrot / restaurant"
+Bergen: "montagnes"
+Antworten: "réponses"
+Folgen: "conséquences"
+Kaufen: "achat"
+Nerven: "nerfs"
+Schaden: "dommage"
+Wegen: "à cause de"
+Arm: "bras"
+Bar: "bar"
+Decken: "couvertures / plafonds"
+Fernsehen: "télévision"
+Folge: "conséquence / épisode"
+Grillen: "barbecue"
+Gründen: "raisons"
+Kochen: "cuisine"
+Kosten: "coûts"
+Leben: "vie"
+Leute: "gens"
+Lächeln: "sourire"
+Mal: "fois"
+Nachmittag: "après-midi"
+Paar: "couple / paire"
+Reden: "discours"
+Schmerzen: "douleurs"
+Schritt: "pas"
+Sitzen: "position assise"
+Sorgen: "soucis"
+Spazierengehen: "promenade"
+Sprachen: "langues"
+Stimme: "voix"
+Stimmen: "voix"
+Teil: "partie"
+Träumen: "rêves"
+Warten: "attente"
+Weine: "vins"
+Weinen: "pleurs"
+Wünsche: "souhaits"
+Wünschen: "souhaits"
+Zuhause: "chez-soi"
+fest: "ferme / fixe"
+morgen: "demain"
+weg: "parti / loin"
+wissen: "savoir"
+essen: "manger"
+fragen: "demander"
+spielen: "jouer"
+stellen: "poser / mettre"
+stelle: "pose / mets"
+treffen: "rencontrer"
+klingeln: "sonner"
+laden: "charger / inviter"
+enden: "finir"
+suche: "cherche"
+Liebe: "amour"
+seine: "son / sa / ses"
+seinen: "son / ses"
+seinem: "son / sa"
+seiner: "sa / son"
+seines: "de son"
+Arbeiter: "ouvrier"
+Hause: "maison (nach / zu Hause)"
+Tablette: "comprimé"
+Nachts: "la nuit"
+nachts: "la nuit"
+abends: "le soir"
+arbeiten: "travailler"
+recht: "juste / assez"
+rechten: "droit (côté)"

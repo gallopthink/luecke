@@ -18,21 +18,48 @@ module Content
       end
     end
 
-    # Translation of one word, or nil.
+    # Translation of one word, or nil. Word class follows the spelling: a capitalised word is looked up as a noun first ("Bergen" -> Berg,
+    # mountains, not "bergen", to rescue), a lower-case word never takes a noun entry ("morgen" is tomorrow, not "Morgen"; "junge" is young,
+    # not "Junge"). Owner check 2026-11-30.
     def lookup(word, lang)
       dict = entries(lang)
       return nil if dict.empty?
 
       w = word.to_s
-      return dict[w] || dict[w.downcase] || dict[w.capitalize] if dict.key?(w) || dict.key?(w.downcase) || dict.key?(w.capitalize)
+      return dict[w] if dict.key?(w)
 
-      lemma = lemmas(w).find { |l| dict.key?(l) }
-      return dict[lemma] if lemma
+      analyses = analyses(w)
+      if w.match?(/\A[[:upper:]]/)
+        # the word's own entry first ("museen"), unless it is the verb spelled the same ("bergen", to rescue, for "Bergen")
+        own = dict[w.downcase]
+        return own if own && !own.to_s.start_with?("to ") && !verb_gloss_fr?(own, lang)
 
-      return nil unless w.match?(/\A[[:upper:]]/) # a plain ending strip only for nouns: it turns "wegen" into "Weg"
+        nouns = analyses.select { |a| a.role == :noun }.map(&:lemma)
+        key = nouns.find { |l| dict.key?(l) } || nouns.map(&:downcase).find { |l| dict.key?(l) }
+        return dict[key] if key
+        return own if own
 
-      stem = ENDINGS.sort_by { |e| -e.size }.filter_map { |e| w.delete_suffix(e) if w.end_with?(e) && w.size - e.size >= 3 }.find { |s| dict.key?(s) || dict.key?(s.capitalize) }
-      stem && (dict[stem] || dict[stem.capitalize])
+        key = analyses.map(&:lemma).find { |l| dict.key?(l) }
+        return dict[key] if key
+
+        # a plain ending strip only for nouns: it would turn "wegen" into "Weg"
+        stem = ENDINGS.sort_by { |e| -e.size }.filter_map { |e| w.delete_suffix(e) if w.end_with?(e) && w.size - e.size >= 3 }.find { |s| dict.key?(s) }
+        stem && dict[stem]
+      else
+        key = analyses.reject { |a| a.role == :noun }.map(&:lemma).find { |l| dict.key?(l) && l.match?(/\A[[:lower:]]/) }
+        key && dict[key]
+      end
+    end
+
+    # French verb glosses are infinitives (-er, -ir, -re, -oir): the same check as "to " in English, through the English entry of the word.
+    def verb_gloss_fr?(gloss, lang)
+      lang == "fr" && gloss.to_s.match?(/\A[[:alpha:]’'-]+(er|ir|re|oir)\z/)
+    end
+
+    def analyses(word)
+      Grammar::Registry.current.inflector.analyze(word)
+    rescue StandardError
+      []
     end
 
     def lemmas(word)
