@@ -26,8 +26,15 @@ module Learning
     def all(raw = nil)
       return build(raw) if raw
 
-      @all ||= build(Grammar::Data.load("lexicon"))
+      @all ||= begin
+        lex = build(Grammar::Data.load("lexicon"))
+        known = lex.map(&:lemma).to_set
+        (lex + build(Grammar::Data.load("extra_gender_nouns")).reject { |w| known.include?(w.lemma) }).freeze
+      end
     end
+
+    # Drill-only nouns (data/grammar/extra_gender_nouns.yaml): they never appear in a sentence, so they join a drill through a miss only.
+    def extra_lemmas = (@extra_lemmas ||= Array(Grammar::Data.load("extra_gender_nouns")["nouns"]).map { |n| n["lemma"] }.to_set)
 
     def build(raw)
       Array(raw["nouns"]).filter_map do |n|

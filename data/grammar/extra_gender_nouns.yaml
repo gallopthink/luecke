@@ -1,0 +1,41 @@
+# Nouns for the gender drill only (not used in sentences): the work and app vocabulary the owner writes every day and keeps getting the
+# gender of wrong (correction history, June to November 2026). A word of this list joins a learner's gender drill once there is a gender
+# miss for it (for the owner: db/migrate/20261130190000_seed_owner_gender_misses.rb). Loanwords take the gender German uses for them.
+version: 1
+nouns:
+  - {lemma: Meldung, gender: f, cefr: B1}
+  - {lemma: Mail, gender: f, cefr: A2}
+  - {lemma: Legende, gender: f, cefr: B2}
+  - {lemma: Schicht, gender: f, cefr: B1}
+  - {lemma: Trainingsschicht, gender: f, cefr: B2}
+  - {lemma: Onboardingschicht, gender: f, cefr: B2}
+  - {lemma: Limit, gender: "n", cefr: B1}
+  - {lemma: Feature, gender: "n", cefr: B2}
+  - {lemma: UI, gender: f, cefr: B2}
+  - {lemma: Screen, gender: m, cefr: B2}
+  - {lemma: Onboarding, gender: "n", cefr: B2}
+  - {lemma: Soll, gender: "n", cefr: B2}
+  - {lemma: Roadmap, gender: f, cefr: B2}
+  - {lemma: Elternzeit, gender: f, cefr: B1}
+  - {lemma: Squad, gender: m, cefr: B2}
+  - {lemma: Hinweis, gender: m, cefr: B1}
+  - {lemma: Input, gender: m, cefr: B2}
+  - {lemma: Reminder, gender: m, cefr: B2}
+  - {lemma: Bedarf, gender: m, cefr: B1}
+  - {lemma: Matching, gender: "n", cefr: B2}
+  - {lemma: Icon, gender: "n", cefr: B1}
+  - {lemma: Filter, gender: m, cefr: B1}
+  - {lemma: Seite, gender: f, cefr: A1}
+  - {lemma: Probe, gender: f, cefr: B1}
+  - {lemma: Effekt, gender: m, cefr: B1}
+  - {lemma: Stand, gender: m, cefr: B1}
+  - {lemma: Kriterium, gender: "n", cefr: B2}
+  - {lemma: Anfahrtszeit, gender: f, cefr: B2}
+  - {lemma: Priorisierung, gender: f, cefr: B2}
+  - {lemma: Beschreibung, gender: f, cefr: B1}
+  - {lemma: Funktionalität, gender: f, cefr: B2}
+  - {lemma: Nutzung, gender: f, cefr: B1}
+  - {lemma: Kundenportal, gender: "n", cefr: B2}
+  - {lemma: Sicherheitsschuh, gender: m, cefr: B2}
+  - {lemma: Ablauf, gender: m, cefr: B1}
+  - {lemma: Anforderung, gender: f, cefr: B1}

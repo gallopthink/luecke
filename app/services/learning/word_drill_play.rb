@@ -100,6 +100,8 @@ module Learning
         WordTracker.backfill_gender!(user)
         stats = WordTracker.stats_for(user, kind: "gender")
         gwords = noun_words(GenderWords.all, user)
+        # drill-only nouns (the owner's work words) come in through a recorded gender miss: they are never in a sentence
+        gwords |= GenderWords.all.select { |w| GenderWords.extra_lemmas.include?(w.lemma) && stats.key?(w.lemma) }
         chosen = prefer_recent(gwords, recent_nouns(user, gwords), stats, at)
         [ GenderDrillBuilder.build(words: chosen, stats: stats, at: at, seed: seed, size: [ GenderDrillBuilder::SIZE, chosen.size ].min),
           WordTracker.learned_count(stats, gwords) ]
