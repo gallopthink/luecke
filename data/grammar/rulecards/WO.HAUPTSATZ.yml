@@ -1,0 +1,59 @@
+version: 1
+id: WO.HAUPTSATZ
+covers:
+- WO.V2.*
+- WO.KLAMMER
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: 'Hauptsatz: Das Verb an zweiter Stelle'
+variants:
+- cefr_min: A1
+  rule_de: Das Verb steht immer auf Platz zwei. Heute trinke ich Kaffee. Das Subjekt kommt dann nach dem Verb.
+  examples:
+  - de: Heute **trinke** ich Kaffee.
+  - de: Morgen **arbeite** ich.
+  mistake_de: 'Fehler: Heute ich trinke Kaffee. Richtig: Heute trinke ich Kaffee.'
+  hook_de: Das Verb ist immer auf Platz zwei.
+- cefr_min: B1
+  rule_de: 'Das konjugierte Verb steht an zweiter Stelle, auch nach einem ganzen Nebensatz am Anfang: Wenn es regnet, bleiben wir zu Hause. Der zweite Teil des Verbs steht ganz am Ende (Satzklammer): die Vorsilbe (Ich rufe dich an), der Infinitiv nach einem Modalverb (Wir müssen die Schicht verschieben) oder das Partizip im Perfekt (Wir haben den Auftrag storniert).'
+  table:
+    headers:
+    - Platz 1
+    - Verb (Platz 2)
+    - Mitte
+    - Ende
+    rows:
+    - - Wenn es regnet,
+      - bleiben
+      - wir zu Hause
+      - ''
+    - - Wir
+      - fangen
+      - morgen
+      - an
+    - - Wir
+      - müssen
+      - die Schicht
+      - verschieben
+    - - Wir
+      - haben
+      - den Auftrag
+      - storniert
+  examples:
+  - de: Wenn es regnet, **bleiben** wir zu Hause.
+  - de: Wir **fangen** morgen **an**.
+  - de: Wir **haben** den Auftrag **storniert**.
+  mistake_de: 'Fehler: Wenn es regnet, wir bleiben zu Hause. Richtig: Wenn es regnet, bleiben wir zu Hause.'
+  hook_de: Verb auf Platz 2, Vorsilbe, Infinitiv, Partizip ans Ende.
+error_patterns:
+- id: order_wrong
+  when:
+    expected:
+      word_class: syntax
+    given:
+      word_class: syntax
+  note_de: 'Die Wörter stehen nicht richtig. Richtig: „{expected}“.'
+  cause_de: Falsche Wortstellung
+see_also:
+- GOV.ERKENNEN

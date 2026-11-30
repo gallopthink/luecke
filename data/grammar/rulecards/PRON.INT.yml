@@ -27,14 +27,21 @@ variants:
   mistake_de: 'Fehler: Wer siehst du? Richtig: Wen siehst du? („sehen“ braucht den Akkusativ.)'
   hook_de: 'Wie beim Artikel: der → wer, den → wen, dem → wem.'
 - cefr_min: B1
-  rule_de: '„wer“ fragt nach dem Subjekt, „wen“ nach dem Akkusativobjekt, „wem“ nach dem Dativobjekt. Nach einer Präposition steht der Kasus der Präposition: für wen, mit wem. „wessen“ fragt nach dem Besitzer und steht direkt vor dem Nomen: Wessen Jacke ist das?'
+  rule_de: '„wer“ fragt nach dem Subjekt, „wen“ nach dem Akkusativobjekt, „wem“ nach dem Dativobjekt. Nach einer Präposition steht der Kasus der Präposition: für wen, mit wem. Nach dem Besitzer fragt man im Alltag mit „wem“: Wem gehört die Jacke?'
   examples:
   - de: '**Wer** hat angerufen?'
   - de: '**Wen** lädst du ein?'
   - de: Mit **wem** sprichst du?
-  - de: '**Wessen** Idee war das?'
+  - de: '**Wem** gehört die Jacke?'
   mistake_de: 'Fehler: Mit wen fährst du? Richtig: Mit wem fährst du? („mit“ verlangt immer den Dativ.)'
   hook_de: 'Antworte im Kopf mit „der/den/dem Kollege(n)“: Die Endung des Artikels ist die Endung des Fragewortes.'
+- cefr_min: C1
+  rule_de: '„wessen“ ist der Genitiv von „wer“ und fragt nach dem Besitzer. Man findet es vor allem in geschriebener, formeller Sprache (Behörden, Nachrichten). Im Alltag sagt man: Wem gehört …?'
+  examples:
+  - de: Die Polizei will wissen, **wessen** Auto vor der Einfahrt steht.
+  - de: Die Jury entscheidet, **wessen** Film den Preis bekommt.
+  mistake_de: 'Fehler: Die Polizei will wissen, wem Auto vor der Einfahrt steht. Richtig: …, wessen Auto vor der Einfahrt steht.'
+  hook_de: wessen + Nomen = wem gehört …?
 error_patterns:
 - id: case_int
   when:

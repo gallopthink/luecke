@@ -63,6 +63,7 @@ module Content
 
     # One explanation per wrong word, in sentence order (Content::WordExplainer). Never raises; a failure leaves the list empty and the note stands.
     def word_explanations
+      return [] if @exercise.gap.is_a?(Hash) && @exercise.gap["type"] == "order" # word order: no single word is wrong, the order is
       WordExplainer.call(exercise: @exercise, errors: @diagnosis[:errors], learner_level: @level, registry: @registry)
     rescue StandardError => e
       Rails.logger.warn("word explanations failed: #{e.class}: #{e.message}") if defined?(Rails)

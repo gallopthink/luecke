@@ -80,7 +80,7 @@ class GrammarGovernmentTest < Minitest::Test
 
   def test_every_seed_and_frame_trigger_resolves_to_a_government_card
     ids = registry.rule_cards.government_cards.map(&:id)
-    (registry.seeds.all.reject { |s| s.gap["type"] == "verb" }.map { |s| [ s.id, s.trigger, s.gap["case"] ] } + registry.frames.all.map { |f| [ f.id, f.trigger, f.gap["case"] ] }).each do |id, t, kase|
+    (registry.seeds.all.reject { |s| %w[verb order].include?(s.gap["type"]) }.map { |s| [ s.id, s.trigger, s.gap["case"] ] } + registry.frames.all.map { |f| [ f.id, f.trigger, f.gap["case"] ] }).each do |id, t, kase|
       found = resolve(t["kind"], t["id"], kase)
       assert_includes ids, found, "#{id}: #{t['kind']}:#{t['id']} (#{kase}) -> #{found.inspect}"
     end

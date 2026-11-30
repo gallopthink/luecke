@@ -204,6 +204,28 @@ card("PRON.PERS.GEN", ["PRON.PERS.GEN.*"], "Personalpronomen im Genitiv", [
 ], pron_case_patterns("personal", "gen", ["akk", "dat"]))
 
 
+# ------------------------------------------------------------------ WO.NEBENSATZ / WO.HAUPTSATZ (word order; the whole clause is right or wrong,
+# so the patterns are never matched by a word: the feedback shows the right order and the card's rule)
+WO_P = [P("order_wrong", dict(word_class="syntax"), dict(word_class="syntax"), "Die Wörter stehen nicht richtig. Richtig: „{expected}“.", "Falsche Wortstellung")]
+card("WO.NEBENSATZ", ["WO.NS.*"], "Nebensatz: Das Verb steht am Ende", [
+ V("A1", "Nach „weil“, „dass“ und „wenn“ steht das Verb am Ende. Ich bin müde, weil ich krank bin.",
+   "Fehler: …, weil ich bin krank. Richtig: …, weil ich krank bin.", "weil, dass, wenn: das Verb am Ende.",
+   examples=["Ich glaube, dass das richtig **ist**.", "Ich trinke Kaffee, wenn ich müde **bin**."]),
+ V("B1", "Ein Nebensatz beginnt mit einer Konjunktion (dass, weil, wenn, ob, obwohl, bis, damit, sobald) oder mit einem Fragewort (warum, wie, wann, wo, was, wer). Das konjugierte Verb steht ganz am Ende. Gibt es zwei Verben (Modalverb, Perfekt, Passiv), steht das konjugierte Verb nach dem Infinitiv oder Partizip: …, dass wir das ändern müssen. …, weil er gelöscht wurde.",
+   "Fehler: Ich weiß nicht, warum benutzen wir das. Richtig: Ich weiß nicht, warum wir das benutzen.", "Nebensatz: Subjekt gleich nach dem Einleitewort, das konjugierte Verb ganz hinten.",
+   table=[["Einleitung", "Subjekt", "Mitte", "Verb(en) am Ende"], ["weil", "ich", "krank", "bin"], ["warum", "wir", "das überhaupt", "benutzen"], ["dass", "wir", "das", "ändern müssen"], ["ob", "der Student", "", "eingebucht wurde"]],
+   examples=["Ich weiß nicht, warum wir das überhaupt **benutzen**.", "Er sagt, dass er den Termin vergessen **hat**.", "Wir prüfen, ob der Student eingebucht **wurde**."]),
+], WO_P)
+card("WO.HAUPTSATZ", ["WO.V2.*", "WO.KLAMMER"], "Hauptsatz: Das Verb an zweiter Stelle", [
+ V("A1", "Das Verb steht immer auf Platz zwei. Heute trinke ich Kaffee. Das Subjekt kommt dann nach dem Verb.",
+   "Fehler: Heute ich trinke Kaffee. Richtig: Heute trinke ich Kaffee.", "Das Verb ist immer auf Platz zwei.",
+   examples=["Heute **trinke** ich Kaffee.", "Morgen **arbeite** ich."]),
+ V("B1", "Das konjugierte Verb steht an zweiter Stelle, auch nach einem ganzen Nebensatz am Anfang: Wenn es regnet, bleiben wir zu Hause. Der zweite Teil des Verbs steht ganz am Ende (Satzklammer): die Vorsilbe (Ich rufe dich an), der Infinitiv nach einem Modalverb (Wir müssen die Schicht verschieben) oder das Partizip im Perfekt (Wir haben den Auftrag storniert).",
+   "Fehler: Wenn es regnet, wir bleiben zu Hause. Richtig: Wenn es regnet, bleiben wir zu Hause.", "Verb auf Platz 2, Vorsilbe, Infinitiv, Partizip ans Ende.",
+   table=[["Platz 1", "Verb (Platz 2)", "Mitte", "Ende"], ["Wenn es regnet,", "bleiben", "wir zu Hause", ""], ["Wir", "fangen", "morgen", "an"], ["Wir", "müssen", "die Schicht", "verschieben"], ["Wir", "haben", "den Auftrag", "storniert"]],
+   examples=["Wenn es regnet, **bleiben** wir zu Hause.", "Wir **fangen** morgen **an**.", "Wir **haben** den Auftrag **storniert**."]),
+], WO_P)
+
 # ------------------------------------------------------------------ VERB.WERDEN
 FORM_DE = dict(praes="Präsens", praet="Präteritum", konj2="Konjunktiv II", part_voll="das Partizip von „werden“ als Vollverb", part_passiv="das Partizip im Passiv")
 def werden_patterns():
@@ -337,9 +359,12 @@ card("PRON.INT", ["PRON.INT.*"], "Fragewort wer: wer, wen, wem, wessen", [
  V("A1", "„wer“ ist die Frage nach einer Person. Die Form ändert sich wie beim Artikel: wer (Subjekt, Nominativ), wen (Akkusativ), wem (Dativ). Was braucht das Verb oder die Präposition?",
    "Fehler: Wer siehst du? Richtig: Wen siehst du? („sehen“ braucht den Akkusativ.)", "Wie beim Artikel: der → wer, den → wen, dem → wem.",
    table=[["Kasus", "Frage", "Antwort"], ["Nominativ", "wer", "der Kollege"], ["Akkusativ", "wen", "den Kollegen"], ["Dativ", "wem", "dem Kollegen"]]),
- V("B1", "„wer“ fragt nach dem Subjekt, „wen“ nach dem Akkusativobjekt, „wem“ nach dem Dativobjekt. Nach einer Präposition steht der Kasus der Präposition: für wen, mit wem. „wessen“ fragt nach dem Besitzer und steht direkt vor dem Nomen: Wessen Jacke ist das?",
+ V("B1", "„wer“ fragt nach dem Subjekt, „wen“ nach dem Akkusativobjekt, „wem“ nach dem Dativobjekt. Nach einer Präposition steht der Kasus der Präposition: für wen, mit wem. Nach dem Besitzer fragt man im Alltag mit „wem“: Wem gehört die Jacke?",
    "Fehler: Mit wen fährst du? Richtig: Mit wem fährst du? („mit“ verlangt immer den Dativ.)", "Antworte im Kopf mit „der/den/dem Kollege(n)“: Die Endung des Artikels ist die Endung des Fragewortes.",
-   examples=["**Wer** hat angerufen?", "**Wen** lädst du ein?", "Mit **wem** sprichst du?", "**Wessen** Idee war das?"]),
+   examples=["**Wer** hat angerufen?", "**Wen** lädst du ein?", "Mit **wem** sprichst du?", "**Wem** gehört die Jacke?"]),
+ V("C1", "„wessen“ ist der Genitiv von „wer“ und fragt nach dem Besitzer. Man findet es vor allem in geschriebener, formeller Sprache (Behörden, Nachrichten). Im Alltag sagt man: Wem gehört …?",
+   "Fehler: Die Polizei will wissen, wem Auto vor der Einfahrt steht. Richtig: …, wessen Auto vor der Einfahrt steht.", "wessen + Nomen = wem gehört …?",
+   examples=["Die Polizei will wissen, **wessen** Auto vor der Einfahrt steht.", "Die Jury entscheidet, **wessen** Film den Preis bekommt."]),
 ], [
  P("case_int", dict(word_class="pron", pron_type="interrogative"), dict(word_class="pron", pron_type="interrogative"),
    "„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“.", "Falscher Kasus"),

@@ -144,8 +144,8 @@ for f in FR:
             add(f, rcs)
     except KeyError as e:
         E(i, "KeyError " + str(e))
-# the verb drill (werden) is seed-only: its rule-contexts have no frames and are not part of the frame coverage
-allrc = [r["code"] for r in m.TAX["rule_contexts"] if r.get("active", True) is not False and r["attrs"].get("word_class") != "verb"]
+# the verb drill (werden) and word order (Satzbau) are seed-only: its rule-contexts have no frames and are not part of the frame coverage
+allrc = [r["code"] for r in m.TAX["rule_contexts"] if r.get("active", True) is not False and r["attrs"].get("word_class") not in ("verb", "syntax")]
 thin = []
 for r in allrc:
     fr_ = cover.get(r, {})

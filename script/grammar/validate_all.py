@@ -152,7 +152,7 @@ for s in seeds:
     lv_cov[s["cefr"]] += 1
 for sent, ans in sent_answers.items():
     pass
-for s in yaml.safe_load(open(os.path.join(D, "verb_seeds.yaml"), encoding="utf-8"))["sentences"]:   # the verb drill is seed-only; the Ruby engine recomputes these (grammar:check)
+for s in yaml.safe_load(open(os.path.join(D, "verb_seeds.yaml"), encoding="utf-8"))["sentences"] + yaml.safe_load(open(os.path.join(D, "order_seeds.yaml"), encoding="utf-8"))["sentences"]:   # the verb drill is seed-only; the Ruby engine recomputes these (grammar:check)
     for r in s["rc"]: cov[r] += 1; cov_frames[r].add(s["frame"])
 active = [c for c, r in RCS.items() if r.get("active", True) is not False]
 thin = [c for c in active if len(cov_frames[c]) < 2]

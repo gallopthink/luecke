@@ -18,8 +18,13 @@ module Learning
       result = verdict.result.to_s
       diag = result == "incorrect" ? diagnose(verdict, exercise) : {}
       rc_slots = exercise.exercise_rule_contexts.includes(:rule_context).to_h { |e| [ e.rule_context.code, e.slots ] }
-      outcomes = Attribution.outcomes(verdict: result, rc_slots: rc_slots, slot_outcomes: diag[:slot_outcomes] || [],
-                                      unattributable: unattributable?(verdict))
+      outcomes = if exercise.gap.is_a?(Hash) && exercise.gap["type"] == "order"
+        # word order: the clause is right or wrong as a whole, and a wrong order IS the mistake (full weight, not the 0.5 of an unclear error)
+        ok = Attribution::CORRECT.include?(result)
+        rc_slots.keys.map { |c| Attribution::Outcome.new(c, ok, 1.0) }
+      else
+        Attribution.outcomes(verdict: result, rc_slots: rc_slots, slot_outcomes: diag[:slot_outcomes] || [], unattributable: unattributable?(verdict))
+      end
       Grading.build(verdict: result, outcomes: outcomes, normalized: verdict.normalized, matched_variant: verdict.matched_variant,
                     diagnosis: { token_diff: verdict.token_diff, errors: diag[:errors] }, hint: verdict.hint,
                     spelling_note: verdict.respond_to?(:spelling_note) ? verdict.spelling_note : nil, record: !format_hint?(verdict.hint))

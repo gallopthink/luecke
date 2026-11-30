@@ -11,11 +11,12 @@ module Grammar
 
     attr_reader :seeds
 
-    # The main bank plus the verb drill's seeds (data/grammar/verb_seeds.yaml, written by script/grammar/verb_seeds.py).
+    # The main bank plus the verb drill's seeds (data/grammar/verb_seeds.yaml, written by script/grammar/verb_seeds.py) and the word-order seeds.
     def self.load(dir: nil)
       raw = Data.load("seed_sentences", dir: dir)
       verbs = Data.load("verb_seeds", dir: dir)
-      new(raw.merge("sentences" => Array(raw["sentences"]) + Array(verbs["sentences"])))
+      order = (Data.load("order_seeds", dir: dir) rescue { "sentences" => [] }) # word order (Satzbau), script/grammar/order_seeds.py
+      new(raw.merge("sentences" => Array(raw["sentences"]) + Array(verbs["sentences"]) + Array(order["sentences"])))
     end
 
     def initialize(raw)

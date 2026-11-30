@@ -241,6 +241,7 @@ de:
       why: Warum?
       why_case: Warum dieser Kasus?
       why_form: Warum diese Form?
+      why_order: Warum diese Reihenfolge?
       table_given: Dein Wort
       table_unmatched: "✗ „%{given}“ gibt es in dieser Tabelle nicht."
       table_given_sr: "(dein Wort)"

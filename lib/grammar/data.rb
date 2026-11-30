@@ -10,6 +10,8 @@ module Grammar
     GNS = %w[m f n pl].freeze
     DET_TYPES = %w[def indef neg poss dem none].freeze
     DECLS = %w[weak strong mixed].freeze
+    # Word order (Satzbau): verb last after a conjunction / a question word / in a verb group, verb second after a fronted element, verb bracket.
+    ORDER_KINDS = %w[ns_konj ns_w ns_gruppe v2 klammer].freeze
     PRON_TYPES = %w[personal reflexive relative possessive demonstrative interrogative indefinite].freeze
     # indefinite pronouns and the rule-context group (taxonomy attr "phenomenon") each belongs to
     INDEF_GROUPS = { "man" => "indef_man", "jemand" => "indef_jemand", "niemand" => "indef_jemand", "einer" => "indef_einer", "keiner" => "indef_einer" }.freeze

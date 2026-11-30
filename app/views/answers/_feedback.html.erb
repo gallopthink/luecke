@@ -37,7 +37,7 @@
     <% government = fb[:government_card] %>
     <% if trigger_text.present? %>
       <div class="note note--case">
-        <p class="note__title"><%= t(fb.dig(:trigger, :id).to_s.start_with?("werden_") ? "ui.feedback.why_form" : "ui.feedback.why_case") %></p>
+        <p class="note__title"><%= t(fb.dig(:trigger, :id).to_s.start_with?("werden_") ? "ui.feedback.why_form" : (fb.dig(:trigger, :id).to_s.start_with?("wortstellung_") ? "ui.feedback.why_order" : "ui.feedback.why_case")) %></p>
         <p lang="de"><%= highlight_cases(trigger_text) %></p>
       </div>
     <% end %>

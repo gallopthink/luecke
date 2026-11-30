@@ -1,0 +1,58 @@
+version: 1
+id: WO.NEBENSATZ
+covers:
+- WO.NS.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: 'Nebensatz: Das Verb steht am Ende'
+variants:
+- cefr_min: A1
+  rule_de: Nach „weil“, „dass“ und „wenn“ steht das Verb am Ende. Ich bin müde, weil ich krank bin.
+  examples:
+  - de: Ich glaube, dass das richtig **ist**.
+  - de: Ich trinke Kaffee, wenn ich müde **bin**.
+  mistake_de: 'Fehler: …, weil ich bin krank. Richtig: …, weil ich krank bin.'
+  hook_de: 'weil, dass, wenn: das Verb am Ende.'
+- cefr_min: B1
+  rule_de: 'Ein Nebensatz beginnt mit einer Konjunktion (dass, weil, wenn, ob, obwohl, bis, damit, sobald) oder mit einem Fragewort (warum, wie, wann, wo, was, wer). Das konjugierte Verb steht ganz am Ende. Gibt es zwei Verben (Modalverb, Perfekt, Passiv), steht das konjugierte Verb nach dem Infinitiv oder Partizip: …, dass wir das ändern müssen. …, weil er gelöscht wurde.'
+  table:
+    headers:
+    - Einleitung
+    - Subjekt
+    - Mitte
+    - Verb(en) am Ende
+    rows:
+    - - weil
+      - ich
+      - krank
+      - bin
+    - - warum
+      - wir
+      - das überhaupt
+      - benutzen
+    - - dass
+      - wir
+      - das
+      - ändern müssen
+    - - ob
+      - der Student
+      - ''
+      - eingebucht wurde
+  examples:
+  - de: Ich weiß nicht, warum wir das überhaupt **benutzen**.
+  - de: Er sagt, dass er den Termin vergessen **hat**.
+  - de: Wir prüfen, ob der Student eingebucht **wurde**.
+  mistake_de: 'Fehler: Ich weiß nicht, warum benutzen wir das. Richtig: Ich weiß nicht, warum wir das benutzen.'
+  hook_de: 'Nebensatz: Subjekt gleich nach dem Einleitewort, das konjugierte Verb ganz hinten.'
+error_patterns:
+- id: order_wrong
+  when:
+    expected:
+      word_class: syntax
+    given:
+      word_class: syntax
+  note_de: 'Die Wörter stehen nicht richtig. Richtig: „{expected}“.'
+  cause_de: Falsche Wortstellung
+see_also:
+- GOV.ERKENNEN

@@ -13,7 +13,7 @@ class GrammarLoadersTest < Minitest::Test
     assert_operator r.taxonomy.rcs.size, :>=, 150
     assert_operator r.frames.size, :>=, 500
     assert_operator r.seeds.all.size, :>=, 700
-    assert_equal 23, r.rule_cards.rule_context_cards.size
+    assert_equal 25, r.rule_cards.rule_context_cards.size
     assert_equal 10, r.rule_cards.government_cards.size
     assert_operator r.blocklist.entries.size, :>, 50
     assert_equal "ART.DAT", r.taxonomy.rc("ART.DAT.M.DEF").rule
@@ -92,7 +92,7 @@ class GrammarLoadersTest < Minitest::Test
 
   def test_frames_reach_every_rule_context
     fr = registry.frames
-    framed = registry.taxonomy.rcs.reject { |rc| rc.attrs["word_class"] == "verb" } # the verb drill (werden) is seed-only
+    framed = registry.taxonomy.rcs.reject { |rc| %w[verb syntax].include?(rc.attrs["word_class"]) } # werden and word order are seed-only
     framed.each { |rc| assert_operator fr.for_rc(rc.code).size, :>=, 12, "#{rc.code} has fewer than 12 frames" }
     cov = registry.frame_coverage
     framed.each { |rc| assert_equal cov.fetch(rc.code)["frames_total"], fr.for_rc(rc.code).size, "#{rc.code} disagrees with frame_coverage.yaml" }

@@ -118,6 +118,8 @@ module Grammar
     end
 
     def build(spec)
+      return order_inflected(spec) if spec.order?
+
       tokens = if spec.verb? then verb_tokens(spec)
       elsif spec.np? then np_tokens(spec)
       else pron_tokens(spec)
@@ -126,6 +128,18 @@ module Grammar
       chips = tokens.map(&:chip_text)
       Inflected.new(gap: spec, tokens: tokens, variants: variants, chips: chips, facets: tokens.flat_map(&:facets),
                     trap: false, head_lemma: spec.np? ? spec.noun : tokens.first.lemma)
+    end
+
+    # Word order: one token per word, the chip is the word itself (nothing to inflect, the order is the task). The rule-context facet sits on
+    # the first word; alternative orders that are just as correct are extra answer variants.
+    def order_inflected(spec)
+      tokens = spec.words.each_with_index.map do |w, i|
+        facets = i.zero? ? [ { "word_class" => "syntax", "phenomenon" => "wo_#{spec.order_kind}" } ] : []
+        Token.new(role: :word, lemma: w, chip: w, forms: [ w ], stem_len_fold: Content::TextNormalizer.fold(w).length, facets: facets)
+      end
+      variants = ([ spec.words.join(" ") ] + spec.alts.map { |a| a.join(" ") }).uniq
+      Inflected.new(gap: spec, tokens: tokens, variants: variants, chips: spec.words.dup, facets: tokens.flat_map(&:facets),
+                    trap: false, head_lemma: "Satzbau")
     end
 
     # werden: one token; the chip is the infinitive (it gives no form away), the facets carry the verb form for the rule-context.
@@ -249,7 +263,7 @@ module Grammar
 
     # docs/02-architecture.md 6.4: n-declension noun in an oblique case, umlaut plural class, or the same answer for >= 2 cases.
     def compute_trap(spec, inflected)
-      return false if spec.verb?
+      return false if spec.verb? || spec.order?
 
       return true if spec.np? && inflected.tokens.last.facets.any? { |f| f["phenomenon"] == "n_declension" }
       return true if spec.plural? && %w[umlaut_e umlaut_er umlaut].include?(inflected.tokens.last.facets.first&.fetch("plural_class", nil))

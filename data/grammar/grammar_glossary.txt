@@ -84,3 +84,6 @@ niemanden
 niemandem
 eins
 keins
+# word order (Satzbau cards)
+nebensatz
+hauptsatz

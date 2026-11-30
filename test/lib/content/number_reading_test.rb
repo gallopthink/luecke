@@ -16,7 +16,7 @@ class ContentNumberReadingTest < Minitest::Test
     count = 0
     registry.seeds.all.each do |s|
       g = s.gap
-      next if g["type"] == "verb" # the werden drill has no number reading
+      next if %w[verb order].include?(g["type"]) # the werden drill and word order have no number reading
       if g["type"] == "pron"
         failures << "#{s.id}: pronoun seed must use kind fixed" unless s.number_forced_by["kind"] == "fixed"
         next

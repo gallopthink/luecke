@@ -3,7 +3,7 @@ module Grammar
   class GapSpec
     class Invalid < StandardError; end
 
-    attr_reader :type, :verb_form, :kase, :number, :det_type, :det_lemma, :adj, :noun, :pron_type, :person, :gn, :lemma
+    attr_reader :type, :verb_form, :kase, :number, :det_type, :det_lemma, :adj, :noun, :pron_type, :person, :gn, :lemma, :order_kind, :words, :alts
 
     def self.parse(input)
       return input if input.is_a?(GapSpec)
@@ -15,10 +15,12 @@ module Grammar
     def initialize(h)
       @type = h["type"].to_s
       @kase = h["case"].to_s
-      raise Invalid, "gap.type must be np, pron or verb (got #{h['type'].inspect})" unless %w[np pron verb].include?(@type)
+      raise Invalid, "gap.type must be np, pron, verb or order (got #{h['type'].inspect})" unless %w[np pron verb order].include?(@type)
 
       if verb?
         parse_verb(h)
+      elsif order?
+        parse_order(h)
       else
         raise Invalid, "gap.case must be one of #{Data::CASES.join('/')} (got #{h['case'].inspect})" unless Data::CASES.include?(@kase)
 
@@ -33,6 +35,9 @@ module Grammar
 
     def verb? = type == "verb"
 
+    # Word order (Satzbau): the gap is a whole clause, its words are the chips, the learner puts them in order.
+    def order? = type == "order"
+
     def plural? = np? && number == "pl"
 
     def with(**changes)
@@ -43,6 +48,10 @@ module Grammar
       if verb?
         h = { "type" => "verb", "lemma" => lemma, "verb_form" => verb_form }
         h["person"] = person if person
+        h
+      elsif order?
+        h = { "type" => "order", "kind" => order_kind, "words" => words }
+        h["alts"] = alts unless alts.empty?
         h
       elsif np?
         det = { "type" => det_type }
@@ -82,6 +91,18 @@ module Grammar
 
       @noun = h["noun"]&.to_s
       raise Invalid, "np gap needs a noun" if @noun.nil? || @noun.empty?
+    end
+
+    def parse_order(h)
+      @order_kind = h["kind"].to_s
+      raise Invalid, "order gap.kind must be one of #{Data::ORDER_KINDS.join('/')}" unless Data::ORDER_KINDS.include?(@order_kind)
+
+      @words = Array(h["words"]).map(&:to_s).freeze
+      raise Invalid, "order gap needs 2 to 8 words" unless (2..8).cover?(@words.size) && @words.none?(&:empty?)
+
+      @alts = Array(h["alts"]).map { |a| Array(a).map(&:to_s).freeze }.freeze
+      @alts.each { |a| raise Invalid, "order gap alternative must use the same words" unless a.sort == @words.sort }
+      @kase = ""
     end
 
     def parse_verb(h)

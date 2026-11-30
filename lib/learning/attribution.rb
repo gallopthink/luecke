@@ -5,13 +5,14 @@ module Learning
   # transliteration count as correct everywhere.
   module Attribution
     Outcome = Data.define(:rc_code, :correct, :weight)
+    CORRECT = %w[correct correct_typo correct_transliterated].freeze
 
     module_function
 
     # rc_slots: {rc_code => [slot indexes]}; slot_outcomes: [{slot:, correct:}] (as returned by Content::Diagnosis).
     def outcomes(verdict:, rc_slots:, slot_outcomes: [], unattributable: false)
       verdict = verdict.to_s
-      return rc_slots.keys.map { |c| Outcome.new(c, true, 1.0) } if %w[correct correct_typo correct_transliterated].include?(verdict)
+      return rc_slots.keys.map { |c| Outcome.new(c, true, 1.0) } if CORRECT.include?(verdict)
       return rc_slots.keys.map { |c| Outcome.new(c, false, 0.5) } if unattributable || slot_outcomes.empty?
 
       wrong_slots = slot_outcomes.reject { |s| s[:correct] }.map { |s| s[:slot] }

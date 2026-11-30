@@ -1,0 +1,1682 @@
+version: 1
+sentences:
+  - id: wort.001
+    sentence: "Ich bleibe heute zu Hause, ___."
+    gap: {type: order, kind: ns_konj, words: [weil, ich, krank, bin]}
+    answers: [weil ich krank bin]
+    chips: [weil, ich, krank, bin]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „weil“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: gesundheit
+    register: neutral
+    frame: wort.001
+    lemmas: []
+  - id: wort.002
+    sentence: "Ich glaube, ___."
+    gap: {type: order, kind: ns_konj, words: [dass, das, Ticket, fertig, ist]}
+    answers: [dass das Ticket fertig ist]
+    chips: [dass, das, Ticket, fertig, ist]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „dass“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_it
+    register: neutral
+    frame: wort.002
+    lemmas: []
+  - id: wort.003
+    sentence: "Sag mir bitte Bescheid, ___."
+    gap: {type: order, kind: ns_konj, words: [wenn, die, Schicht, beginnt]}
+    answers: [wenn die Schicht beginnt]
+    chips: [wenn, die, Schicht, beginnt]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „wenn“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.003
+    lemmas: []
+  - id: wort.004
+    sentence: "Wir fragen den Kunden, ___."
+    gap: {type: order, kind: ns_konj, words: [ob, er, den, Termin, braucht]}
+    answers: [ob er den Termin braucht]
+    chips: [ob, er, den, Termin, braucht]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „ob“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_kunden
+    register: neutral
+    frame: wort.004
+    lemmas: []
+  - id: wort.005
+    sentence: "Ich weiß, ___."
+    gap: {type: order, kind: ns_konj, words: [dass, du, viel, Arbeit, hast]}
+    answers: [dass du viel Arbeit hast]
+    chips: [dass, du, viel, Arbeit, hast]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „dass“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.005
+    lemmas: []
+  - id: wort.006
+    sentence: "Wir gehen spazieren, ___."
+    gap: {type: order, kind: ns_konj, words: [obwohl, es, regnet]}
+    answers: [obwohl es regnet]
+    chips: [obwohl, es, regnet]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „obwohl“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freizeit
+    register: neutral
+    frame: wort.006
+    lemmas: []
+  - id: wort.007
+    sentence: "Ruf mich an, ___."
+    gap: {type: order, kind: ns_konj, words: [wenn, du, Zeit, hast]}
+    answers: [wenn du Zeit hast]
+    chips: [wenn, du, Zeit, hast]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „wenn“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freunde
+    register: informal
+    frame: wort.007
+    lemmas: []
+  - id: wort.008
+    sentence: "Ich bin müde, ___."
+    gap: {type: order, kind: ns_konj, words: [weil, die, Nacht, kurz, war]}
+    answers: [weil die Nacht kurz war]
+    chips: [weil, die, Nacht, kurz, war]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „weil“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: alltag
+    register: neutral
+    frame: wort.008
+    lemmas: []
+  - id: wort.009
+    sentence: "Es ist schön, ___."
+    gap: {type: order, kind: ns_konj, words: [dass, ihr, heute, kommt]}
+    answers: [dass ihr heute kommt]
+    chips: [dass, ihr, heute, kommt]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „dass“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: party
+    register: neutral
+    frame: wort.009
+    lemmas: []
+  - id: wort.010
+    sentence: "Die Kollegin fragt, ___."
+    gap: {type: order, kind: ns_konj, words: [ob, die, App, funktioniert]}
+    answers: [ob die App funktioniert]
+    chips: [ob, die, App, funktioniert]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „ob“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_it
+    register: neutral
+    frame: wort.010
+    lemmas: []
+  - id: wort.011
+    sentence: "Wir brauchen mehr Studenten, ___."
+    gap: {type: order, kind: ns_konj, words: [weil, viele, Aufträge, kommen]}
+    answers: [weil viele Aufträge kommen]
+    chips: [weil, viele, Aufträge, kommen]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „weil“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.011
+    lemmas: []
+  - id: wort.012
+    sentence: "Ich freue mich, ___."
+    gap: {type: order, kind: ns_konj, words: [dass, das, Feature, gut, funktioniert]}
+    answers: [dass das Feature gut funktioniert]
+    chips: [dass, das, Feature, gut, funktioniert]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „dass“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.012
+    lemmas: []
+  - id: wort.013
+    sentence: "Er kommt nicht zur Party, ___."
+    gap: {type: order, kind: ns_konj, words: [weil, er, morgen, arbeitet]}
+    answers: [weil er morgen arbeitet]
+    chips: [weil, er, morgen, arbeitet]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „weil“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: party
+    register: neutral
+    frame: wort.013
+    lemmas: []
+  - id: wort.014
+    sentence: "Ich schreibe dir, ___."
+    gap: {type: order, kind: ns_konj, words: [sobald, ich, Neuigkeiten, habe]}
+    answers: [sobald ich Neuigkeiten habe]
+    chips: [sobald, ich, Neuigkeiten, habe]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „sobald“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freunde
+    register: informal
+    frame: wort.014
+    lemmas: []
+  - id: wort.015
+    sentence: "Kannst du prüfen, ___?"
+    gap: {type: order, kind: ns_konj, words: [ob, der, Server, läuft]}
+    answers: [ob der Server läuft]
+    chips: [ob, der, Server, läuft]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „ob“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_it
+    register: neutral
+    frame: wort.015
+    lemmas: []
+  - id: wort.016
+    sentence: "Das Onboarding dauert länger, ___."
+    gap: {type: order, kind: ns_konj, words: [weil, die, Unterlagen, fehlen]}
+    answers: [weil die Unterlagen fehlen]
+    chips: [weil, die, Unterlagen, fehlen]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „weil“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_bewerbung
+    register: neutral
+    frame: wort.016
+    lemmas: []
+  - id: wort.017
+    sentence: "Ich hoffe, ___."
+    gap: {type: order, kind: ns_konj, words: [dass, du, bald, gesund, bist]}
+    answers: [dass du bald gesund bist]
+    chips: [dass, du, bald, gesund, bist]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „dass“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: gesundheit
+    register: neutral
+    frame: wort.017
+    lemmas: []
+  - id: wort.018
+    sentence: "Wir sagen dem Kunden Bescheid, ___."
+    gap: {type: order, kind: ns_konj, words: [wenn, der, Fahrer, losfährt]}
+    answers: [wenn der Fahrer losfährt]
+    chips: [wenn, der, Fahrer, losfährt]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „wenn“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_kunden
+    register: neutral
+    frame: wort.018
+    lemmas: []
+  - id: wort.019
+    sentence: "Mir ist egal, ___."
+    gap: {type: order, kind: ns_konj, words: [ob, es, teuer, ist]}
+    answers: [ob es teuer ist]
+    chips: [ob, es, teuer, ist]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „ob“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: einkauf
+    register: neutral
+    frame: wort.019
+    lemmas: []
+  - id: wort.020
+    sentence: "Wir öffnen eine zweite Schicht, ___."
+    gap: {type: order, kind: ns_konj, words: [damit, mehr, Studenten, kommen]}
+    answers: [damit mehr Studenten kommen]
+    chips: [damit, mehr, Studenten, kommen]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „damit“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.020
+    lemmas: []
+  - id: wort.021
+    sentence: "Ich nehme den Bus, ___."
+    gap: {type: order, kind: ns_konj, words: [weil, mein, Fahrrad, kaputt, ist]}
+    answers: [weil mein Fahrrad kaputt ist]
+    chips: [weil, mein, Fahrrad, kaputt, ist]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „weil“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: mobilitaet
+    register: neutral
+    frame: wort.021
+    lemmas: []
+  - id: wort.022
+    sentence: "Sie lacht, ___."
+    gap: {type: order, kind: ns_konj, words: [obwohl, sie, traurig, ist]}
+    answers: [obwohl sie traurig ist]
+    chips: [obwohl, sie, traurig, ist]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „obwohl“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: gefuehle
+    register: neutral
+    frame: wort.022
+    lemmas: []
+  - id: wort.023
+    sentence: "Es kann sein, ___."
+    gap: {type: order, kind: ns_konj, words: [dass, die, Mail, nicht, ankommt]}
+    answers: [dass die Mail nicht ankommt]
+    chips: [dass, die, Mail, nicht, ankommt]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „dass“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_buero
+    register: neutral
+    frame: wort.023
+    lemmas: []
+  - id: wort.024
+    sentence: "Wir warten, ___."
+    gap: {type: order, kind: ns_konj, words: [bis, der, Kunde, antwortet]}
+    answers: [bis der Kunde antwortet]
+    chips: [bis, der, Kunde, antwortet]
+    rc: [WO.NS.KONJ]
+    primary: WO.NS.KONJ
+    trigger: {kind: construction, id: wortstellung_ns_konj, text_de: "Nach „bis“ steht das konjugierte Verb am Ende des Nebensatzes."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_kunden
+    register: neutral
+    frame: wort.024
+    lemmas: []
+  - id: wort.025
+    sentence: "Ich weiß nicht, ___."
+    gap: {type: order, kind: ns_w, words: [warum, wir, das, überhaupt, benutzen], alts: [[warum, wir, überhaupt, das, benutzen]]}
+    answers: [warum wir das überhaupt benutzen, warum wir überhaupt das benutzen]
+    chips: [warum, wir, das, überhaupt, benutzen]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „warum“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_it
+    register: neutral
+    frame: wort.025
+    lemmas: []
+  - id: wort.026
+    sentence: "Kannst du mir sagen, ___?"
+    gap: {type: order, kind: ns_w, words: [wann, die, Schicht, anfängt]}
+    answers: [wann die Schicht anfängt]
+    chips: [wann, die, Schicht, anfängt]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „wann“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.026
+    lemmas: []
+  - id: wort.027
+    sentence: "Weißt du, ___?"
+    gap: {type: order, kind: ns_w, words: [wo, der, Schlüssel, liegt]}
+    answers: [wo der Schlüssel liegt]
+    chips: [wo, der, Schlüssel, liegt]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „wo“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: wohnen
+    register: neutral
+    frame: wort.027
+    lemmas: []
+  - id: wort.028
+    sentence: "Ich frage mich, ___."
+    gap: {type: order, kind: ns_w, words: [wie, das, funktioniert]}
+    answers: [wie das funktioniert]
+    chips: [wie, das, funktioniert]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „wie“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_it
+    register: neutral
+    frame: wort.028
+    lemmas: []
+  - id: wort.029
+    sentence: "Sag mir, ___."
+    gap: {type: order, kind: ns_w, words: [was, du, brauchst]}
+    answers: [was du brauchst]
+    chips: [was, du, brauchst]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „was“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: informal
+    frame: wort.029
+    lemmas: []
+  - id: wort.030
+    sentence: "Ich verstehe nicht, ___."
+    gap: {type: order, kind: ns_w, words: [warum, der, Auftrag, fehlt]}
+    answers: [warum der Auftrag fehlt]
+    chips: [warum, der, Auftrag, fehlt]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „warum“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_kunden
+    register: neutral
+    frame: wort.030
+    lemmas: []
+  - id: wort.031
+    sentence: "Weißt du eigentlich, ___?"
+    gap: {type: order, kind: ns_w, words: [wer, heute, Dienst, hat]}
+    answers: [wer heute Dienst hat]
+    chips: [wer, heute, Dienst, hat]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „wer“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.031
+    lemmas: []
+  - id: wort.032
+    sentence: "Wir prüfen, ___."
+    gap: {type: order, kind: ns_w, words: [wie, viele, Studenten, kommen]}
+    answers: [wie viele Studenten kommen]
+    chips: [wie, viele, Studenten, kommen]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „wie“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.032
+    lemmas: []
+  - id: wort.033
+    sentence: "Erklär mir bitte, ___."
+    gap: {type: order, kind: ns_w, words: [was, das, bedeutet]}
+    answers: [was das bedeutet]
+    chips: [was, das, bedeutet]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „was“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: bildung
+    register: informal
+    frame: wort.033
+    lemmas: []
+  - id: wort.034
+    sentence: "Ich weiß nicht mehr, ___."
+    gap: {type: order, kind: ns_w, words: [wo, mein, Handy, ist]}
+    answers: [wo mein Handy ist]
+    chips: [wo, mein, Handy, ist]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „wo“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: alltag
+    register: neutral
+    frame: wort.034
+    lemmas: []
+  - id: wort.035
+    sentence: "Kannst du nachsehen, ___?"
+    gap: {type: order, kind: ns_w, words: [wann, der, Zug, fährt]}
+    answers: [wann der Zug fährt]
+    chips: [wann, der, Zug, fährt]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „wann“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: reisen
+    register: neutral
+    frame: wort.035
+    lemmas: []
+  - id: wort.036
+    sentence: "Frag sie mal, ___."
+    gap: {type: order, kind: ns_w, words: [warum, sie, so, sauer, ist]}
+    answers: [warum sie so sauer ist]
+    chips: [warum, sie, so, sauer, ist]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „warum“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: familie_streit
+    register: informal
+    frame: wort.036
+    lemmas: []
+  - id: wort.037
+    sentence: "Ich habe keine Ahnung, ___."
+    gap: {type: order, kind: ns_w, words: [was, er, will]}
+    answers: [was er will]
+    chips: [was, er, will]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „was“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: gefuehle
+    register: neutral
+    frame: wort.037
+    lemmas: []
+  - id: wort.038
+    sentence: "Wir klären, ___."
+    gap: {type: order, kind: ns_w, words: [wer, die, Kosten, trägt]}
+    answers: [wer die Kosten trägt]
+    chips: [wer, die, Kosten, trägt]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „wer“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_finanzen
+    register: neutral
+    frame: wort.038
+    lemmas: []
+  - id: wort.039
+    sentence: "Hast du gesehen, ___?"
+    gap: {type: order, kind: ns_w, words: [wie, spät, es, ist]}
+    answers: [wie spät es ist]
+    chips: [wie, spät, es, ist]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „wie“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: alltag
+    register: neutral
+    frame: wort.039
+    lemmas: []
+  - id: wort.040
+    sentence: "Ich überlege, ___."
+    gap: {type: order, kind: ns_w, words: [welche, Lösung, besser, ist]}
+    answers: [welche Lösung besser ist]
+    chips: [welche, Lösung, besser, ist]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „welche“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.040
+    lemmas: []
+  - id: wort.041
+    sentence: "Sag Bescheid, ___."
+    gap: {type: order, kind: ns_w, words: [wie, lange, das, Meeting, dauert]}
+    answers: [wie lange das Meeting dauert]
+    chips: [wie, lange, das, Meeting, dauert]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „wie“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_meeting
+    register: neutral
+    frame: wort.041
+    lemmas: []
+  - id: wort.042
+    sentence: "Er fragt, ___."
+    gap: {type: order, kind: ns_w, words: [wohin, wir, am, Wochenende, fahren]}
+    answers: [wohin wir am Wochenende fahren]
+    chips: [wohin, wir, am, Wochenende, fahren]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „wohin“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: urlaub
+    register: neutral
+    frame: wort.042
+    lemmas: []
+  - id: wort.043
+    sentence: "Mich interessiert, ___."
+    gap: {type: order, kind: ns_w, words: [was, die, Kunden, sagen]}
+    answers: [was die Kunden sagen]
+    chips: [was, die, Kunden, sagen]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „was“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_kunden
+    register: neutral
+    frame: wort.043
+    lemmas: []
+  - id: wort.044
+    sentence: "Weißt du schon, ___?"
+    gap: {type: order, kind: ns_w, words: [wann, du, Urlaub, hast]}
+    answers: [wann du Urlaub hast]
+    chips: [wann, du, Urlaub, hast]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „wann“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.044
+    lemmas: []
+  - id: wort.045
+    sentence: "Ich frage den Chef, ___."
+    gap: {type: order, kind: ns_w, words: [wie, viel, das, kostet]}
+    answers: [wie viel das kostet]
+    chips: [wie, viel, das, kostet]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „wie“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_finanzen
+    register: neutral
+    frame: wort.045
+    lemmas: []
+  - id: wort.046
+    sentence: "Es ist unklar, ___."
+    gap: {type: order, kind: ns_w, words: [warum, die, App, abstürzt]}
+    answers: [warum die App abstürzt]
+    chips: [warum, die, App, abstürzt]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „warum“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_it
+    register: neutral
+    frame: wort.046
+    lemmas: []
+  - id: wort.047
+    sentence: "Wir besprechen morgen, ___."
+    gap: {type: order, kind: ns_w, words: [welches, Feature, zuerst, kommt]}
+    answers: [welches Feature zuerst kommt]
+    chips: [welches, Feature, zuerst, kommt]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „welches“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.047
+    lemmas: []
+  - id: wort.048
+    sentence: "Kannst du mir zeigen, ___?"
+    gap: {type: order, kind: ns_w, words: [wie, man, das, macht]}
+    answers: [wie man das macht]
+    chips: [wie, man, das, macht]
+    rc: [WO.NS.WFRAGE]
+    primary: WO.NS.WFRAGE
+    trigger: {kind: construction, id: wortstellung_ns_w, text_de: "Eine indirekte Frage mit „wie“ ist ein Nebensatz: Das konjugierte Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_buero
+    register: neutral
+    frame: wort.048
+    lemmas: []
+  - id: wort.049
+    sentence: "Ich glaube, ___."
+    gap: {type: order, kind: ns_gruppe, words: [dass, wir, das, ändern, müssen]}
+    answers: [dass wir das ändern müssen]
+    chips: [dass, wir, das, ändern, müssen]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „dass“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.049
+    lemmas: []
+  - id: wort.050
+    sentence: "Er sagt, ___."
+    gap: {type: order, kind: ns_gruppe, words: [dass, er, den, Termin, vergessen, hat]}
+    answers: [dass er den Termin vergessen hat]
+    chips: [dass, er, den, Termin, vergessen, hat]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „dass“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.050
+    lemmas: []
+  - id: wort.051
+    sentence: "Der Auftrag fehlt, ___."
+    gap: {type: order, kind: ns_gruppe, words: [weil, er, gelöscht, wurde]}
+    answers: [weil er gelöscht wurde]
+    chips: [weil, er, gelöscht, wurde]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „weil“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_kunden
+    register: neutral
+    frame: wort.051
+    lemmas: []
+  - id: wort.052
+    sentence: "Ich frage, ___."
+    gap: {type: order, kind: ns_gruppe, words: [ob, ich, früher, gehen, kann]}
+    answers: [ob ich früher gehen kann]
+    chips: [ob, ich, früher, gehen, kann]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „ob“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.052
+    lemmas: []
+  - id: wort.053
+    sentence: "Wir wissen nicht, ___."
+    gap: {type: order, kind: ns_gruppe, words: [warum, die, Schicht, storniert, wurde]}
+    answers: [warum die Schicht storniert wurde]
+    chips: [warum, die, Schicht, storniert, wurde]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „warum“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.053
+    lemmas: []
+  - id: wort.054
+    sentence: "Sie ist sauer, ___."
+    gap: {type: order, kind: ns_gruppe, words: [weil, niemand, angerufen, hat]}
+    answers: [weil niemand angerufen hat]
+    chips: [weil, niemand, angerufen, hat]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „weil“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: familie_streit
+    register: neutral
+    frame: wort.054
+    lemmas: []
+  - id: wort.055
+    sentence: "Sag Bescheid, ___."
+    gap: {type: order, kind: ns_gruppe, words: [wenn, du, früher, kommen, kannst]}
+    answers: [wenn du früher kommen kannst]
+    chips: [wenn, du, früher, kommen, kannst]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „wenn“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: informal
+    frame: wort.055
+    lemmas: []
+  - id: wort.056
+    sentence: "Es tut mir leid, ___."
+    gap: {type: order, kind: ns_gruppe, words: [dass, ich, nicht, kommen, konnte]}
+    answers: [dass ich nicht kommen konnte]
+    chips: [dass, ich, nicht, kommen, konnte]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „dass“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: party
+    register: neutral
+    frame: wort.056
+    lemmas: []
+  - id: wort.057
+    sentence: "Ich bin froh, ___."
+    gap: {type: order, kind: ns_gruppe, words: [dass, das, Problem, gelöst, wurde]}
+    answers: [dass das Problem gelöst wurde]
+    chips: [dass, das, Problem, gelöst, wurde]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „dass“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_it
+    register: neutral
+    frame: wort.057
+    lemmas: []
+  - id: wort.058
+    sentence: "Wir prüfen, ___."
+    gap: {type: order, kind: ns_gruppe, words: [ob, der, Student, eingebucht, wurde]}
+    answers: [ob der Student eingebucht wurde]
+    chips: [ob, der, Student, eingebucht, wurde]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „ob“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.058
+    lemmas: []
+  - id: wort.059
+    sentence: "Er ist müde, ___."
+    gap: {type: order, kind: ns_gruppe, words: [weil, er, schlecht, geschlafen, hat]}
+    answers: [weil er schlecht geschlafen hat]
+    chips: [weil, er, schlecht, geschlafen, hat]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „weil“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: gesundheit
+    register: neutral
+    frame: wort.059
+    lemmas: []
+  - id: wort.060
+    sentence: "Kannst du sagen, ___?"
+    gap: {type: order, kind: ns_gruppe, words: [wann, die, Mail, geschickt, wird]}
+    answers: [wann die Mail geschickt wird]
+    chips: [wann, die, Mail, geschickt, wird]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „wann“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_buero
+    register: neutral
+    frame: wort.060
+    lemmas: []
+  - id: wort.061
+    sentence: "Ich weiß, ___."
+    gap: {type: order, kind: ns_gruppe, words: [dass, ihr, viel, gearbeitet, habt]}
+    answers: [dass ihr viel gearbeitet habt]
+    chips: [dass, ihr, viel, gearbeitet, habt]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „dass“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.061
+    lemmas: []
+  - id: wort.062
+    sentence: "Das Feature bleibt, ___."
+    gap: {type: order, kind: ns_gruppe, words: [obwohl, es, kaum, genutzt, wird]}
+    answers: [obwohl es kaum genutzt wird]
+    chips: [obwohl, es, kaum, genutzt, wird]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „obwohl“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.062
+    lemmas: []
+  - id: wort.063
+    sentence: "Wir warten, ___."
+    gap: {type: order, kind: ns_gruppe, words: [bis, alle, unterschrieben, haben]}
+    answers: [bis alle unterschrieben haben]
+    chips: [bis, alle, unterschrieben, haben]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „bis“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_recht
+    register: neutral
+    frame: wort.063
+    lemmas: []
+  - id: wort.064
+    sentence: "Frag ihn, ___."
+    gap: {type: order, kind: ns_gruppe, words: [ob, er, mitkommen, will]}
+    answers: [ob er mitkommen will]
+    chips: [ob, er, mitkommen, will]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „ob“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: informal
+    frame: wort.064
+    lemmas: []
+  - id: wort.065
+    sentence: "Sie lernt Deutsch, ___."
+    gap: {type: order, kind: ns_gruppe, words: [weil, sie, in, Köln, arbeiten, möchte]}
+    answers: [weil sie in Köln arbeiten möchte]
+    chips: [weil, sie, in, Köln, arbeiten, möchte]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „weil“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: bildung
+    register: neutral
+    frame: wort.065
+    lemmas: []
+  - id: wort.066
+    sentence: "Ich hoffe, ___."
+    gap: {type: order, kind: ns_gruppe, words: [dass, wir, das, schaffen, werden]}
+    answers: [dass wir das schaffen werden]
+    chips: [dass, wir, das, schaffen, werden]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „dass“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.066
+    lemmas: []
+  - id: wort.067
+    sentence: "Es ist schade, ___."
+    gap: {type: order, kind: ns_gruppe, words: [dass, du, nicht, kommen, kannst]}
+    answers: [dass du nicht kommen kannst]
+    chips: [dass, du, nicht, kommen, kannst]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „dass“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: party
+    register: neutral
+    frame: wort.067
+    lemmas: []
+  - id: wort.068
+    sentence: "Wir wissen, ___."
+    gap: {type: order, kind: ns_gruppe, words: [dass, die, Daten, gespeichert, werden]}
+    answers: [dass die Daten gespeichert werden]
+    chips: [dass, die, Daten, gespeichert, werden]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „dass“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_it
+    register: neutral
+    frame: wort.068
+    lemmas: []
+  - id: wort.069
+    sentence: "Er hat angerufen, ___."
+    gap: {type: order, kind: ns_gruppe, words: [weil, er, den, Schlüssel, verloren, hat]}
+    answers: [weil er den Schlüssel verloren hat]
+    chips: [weil, er, den, Schlüssel, verloren, hat]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „weil“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: wohnen
+    register: neutral
+    frame: wort.069
+    lemmas: []
+  - id: wort.070
+    sentence: "Die Chefin fragt, ___."
+    gap: {type: order, kind: ns_gruppe, words: [warum, wir, so, lange, gebraucht, haben]}
+    answers: [warum wir so lange gebraucht haben]
+    chips: [warum, wir, so, lange, gebraucht, haben]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „warum“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.070
+    lemmas: []
+  - id: wort.071
+    sentence: "Ich bleibe hier, ___."
+    gap: {type: order, kind: ns_gruppe, words: [bis, die, Lieferung, angekommen, ist]}
+    answers: [bis die Lieferung angekommen ist]
+    chips: [bis, die, Lieferung, angekommen, ist]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „bis“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: einkauf
+    register: neutral
+    frame: wort.071
+    lemmas: []
+  - id: wort.072
+    sentence: "Sag mir, ___."
+    gap: {type: order, kind: ns_gruppe, words: [ob, ich, das, Formular, ausfüllen, muss]}
+    answers: [ob ich das Formular ausfüllen muss]
+    chips: [ob, ich, das, Formular, ausfüllen, muss]
+    rc: [WO.NS.VERBGRUPPE]
+    primary: WO.NS.VERBGRUPPE
+    trigger: {kind: construction, id: wortstellung_ns_gruppe, text_de: "Nebensatz mit „ob“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: behoerde
+    register: informal
+    frame: wort.072
+    lemmas: []
+  - id: wort.073
+    sentence: Am Montag ___.
+    gap: {type: order, kind: v2, words: [beginnt, die, neue, Schicht]}
+    answers: [beginnt die neue Schicht]
+    chips: [beginnt, die, neue, Schicht]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.073
+    lemmas: []
+  - id: wort.074
+    sentence: "Wenn es regnet, ___."
+    gap: {type: order, kind: v2, words: [bleiben, wir, zu, Hause]}
+    answers: [bleiben wir zu Hause]
+    chips: [bleiben, wir, zu, Hause]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freizeit
+    register: neutral
+    frame: wort.074
+    lemmas: []
+  - id: wort.075
+    sentence: Heute Abend ___.
+    gap: {type: order, kind: v2, words: [kocht, mein, Mann]}
+    answers: [kocht mein Mann]
+    chips: [kocht, mein, Mann]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: neutral
+    frame: wort.075
+    lemmas: []
+  - id: wort.076
+    sentence: Nach dem Meeting ___.
+    gap: {type: order, kind: v2, words: [schicke, ich, dir, die, Datei]}
+    answers: [schicke ich dir die Datei]
+    chips: [schicke, ich, dir, die, Datei]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_meeting
+    register: neutral
+    frame: wort.076
+    lemmas: []
+  - id: wort.077
+    sentence: "Weil der Bus zu spät war, ___."
+    gap: {type: order, kind: v2, words: [kam, ich, nicht, pünktlich]}
+    answers: [kam ich nicht pünktlich]
+    chips: [kam, ich, nicht, pünktlich]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: mobilitaet
+    register: neutral
+    frame: wort.077
+    lemmas: []
+  - id: wort.078
+    sentence: Leider ___.
+    gap: {type: order, kind: v2, words: [hat, der, Kunde, abgesagt]}
+    answers: [hat der Kunde abgesagt]
+    chips: [hat, der, Kunde, abgesagt]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_kunden
+    register: neutral
+    frame: wort.078
+    lemmas: []
+  - id: wort.079
+    sentence: Seit gestern ___.
+    gap: {type: order, kind: v2, words: [funktioniert, die, App, wieder]}
+    answers: [funktioniert die App wieder]
+    chips: [funktioniert, die, App, wieder]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_it
+    register: neutral
+    frame: wort.079
+    lemmas: []
+  - id: wort.080
+    sentence: "Wenn du willst, ___."
+    gap: {type: order, kind: v2, words: [helfe, ich, dir]}
+    answers: [helfe ich dir]
+    chips: [helfe, ich, dir]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freunde
+    register: informal
+    frame: wort.080
+    lemmas: []
+  - id: wort.081
+    sentence: Im Sommer ___.
+    gap: {type: order, kind: v2, words: [fahren, wir, nach, Italien]}
+    answers: [fahren wir nach Italien]
+    chips: [fahren, wir, nach, Italien]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: urlaub
+    register: neutral
+    frame: wort.081
+    lemmas: []
+  - id: wort.082
+    sentence: Zum Glück ___.
+    gap: {type: order, kind: v2, words: [war, das, Ticket, noch, offen]}
+    answers: [war das Ticket noch offen]
+    chips: [war, das, Ticket, noch, offen]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_it
+    register: neutral
+    frame: wort.082
+    lemmas: []
+  - id: wort.083
+    sentence: "Obwohl ich müde bin, ___."
+    gap: {type: order, kind: v2, words: [gehe, ich, joggen]}
+    answers: [gehe ich joggen]
+    chips: [gehe, ich, joggen]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freizeit
+    register: neutral
+    frame: wort.083
+    lemmas: []
+  - id: wort.084
+    sentence: Danach ___.
+    gap: {type: order, kind: v2, words: [gehen, wir, essen]}
+    answers: [gehen wir essen]
+    chips: [gehen, wir, essen]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: essen
+    register: neutral
+    frame: wort.084
+    lemmas: []
+  - id: wort.085
+    sentence: Ab morgen ___.
+    gap: {type: order, kind: v2, words: [gilt, die, neue, Regel]}
+    answers: [gilt die neue Regel]
+    chips: [gilt, die, neue, Regel]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.085
+    lemmas: []
+  - id: wort.086
+    sentence: "Sobald die Lieferung kommt, ___."
+    gap: {type: order, kind: v2, words: [rufe, ich, dich, an]}
+    answers: [rufe ich dich an]
+    chips: [rufe, ich, dich, an]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: einkauf
+    register: neutral
+    frame: wort.086
+    lemmas: []
+  - id: wort.087
+    sentence: Am Wochenende ___.
+    gap: {type: order, kind: v2, words: [besuche, ich, meine, Eltern]}
+    answers: [besuche ich meine Eltern]
+    chips: [besuche, ich, meine, Eltern]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: neutral
+    frame: wort.087
+    lemmas: []
+  - id: wort.088
+    sentence: Bei uns ___.
+    gap: {type: order, kind: v2, words: [arbeiten, viele, Studenten]}
+    answers: [arbeiten viele Studenten]
+    chips: [arbeiten, viele, Studenten]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.088
+    lemmas: []
+  - id: wort.089
+    sentence: Gestern ___.
+    gap: {type: order, kind: v2, words: [habe, ich, lange, geschlafen]}
+    answers: [habe ich lange geschlafen]
+    chips: [habe, ich, lange, geschlafen]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: alltag
+    register: neutral
+    frame: wort.089
+    lemmas: []
+  - id: wort.090
+    sentence: "Als ich ankam, ___."
+    gap: {type: order, kind: v2, words: [war, das, Büro, leer]}
+    answers: [war das Büro leer]
+    chips: [war, das, Büro, leer]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_buero
+    register: neutral
+    frame: wort.090
+    lemmas: []
+  - id: wort.091
+    sentence: In Köln ___.
+    gap: {type: order, kind: v2, words: [regnet, es, oft]}
+    answers: [regnet es oft]
+    chips: [regnet, es, oft]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: koeln
+    register: neutral
+    frame: wort.091
+    lemmas: []
+  - id: wort.092
+    sentence: "Wenn der Server ausfällt, ___."
+    gap: {type: order, kind: v2, words: [bekommen, wir, eine, Meldung]}
+    answers: [bekommen wir eine Meldung]
+    chips: [bekommen, wir, eine, Meldung]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_it
+    register: neutral
+    frame: wort.092
+    lemmas: []
+  - id: wort.093
+    sentence: Jeden Freitag ___.
+    gap: {type: order, kind: v2, words: [treffen, wir, uns]}
+    answers: [treffen wir uns]
+    chips: [treffen, wir, uns]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freunde
+    register: neutral
+    frame: wort.093
+    lemmas: []
+  - id: wort.094
+    sentence: Für die Party ___.
+    gap: {type: order, kind: v2, words: [brauchen, wir, noch, Getränke]}
+    answers: [brauchen wir noch Getränke]
+    chips: [brauchen, wir, noch, Getränke]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: party
+    register: neutral
+    frame: wort.094
+    lemmas: []
+  - id: wort.095
+    sentence: "Wenn alles klappt, ___."
+    gap: {type: order, kind: v2, words: [sind, wir, um, acht, fertig]}
+    answers: [sind wir um acht fertig]
+    chips: [sind, wir, um, acht, fertig]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.095
+    lemmas: []
+  - id: wort.096
+    sentence: Deshalb ___.
+    gap: {type: order, kind: v2, words: [brauchen, wir, mehr, Zeit]}
+    answers: [brauchen wir mehr Zeit]
+    chips: [brauchen, wir, mehr, Zeit]
+    rc: [WO.V2.VORFELD]
+    primary: WO.V2.VORFELD
+    trigger: {kind: construction, id: wortstellung_v2, text_de: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.096
+    lemmas: []
+  - id: wort.097
+    sentence: Der Plan steht. Wir ___.
+    gap: {type: order, kind: klammer, words: [fangen, morgen, an]}
+    answers: [fangen morgen an]
+    chips: [fangen, morgen, an]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.097
+    lemmas: []
+  - id: wort.098
+    sentence: Ich habe gerade keine Zeit. Ich ___.
+    gap: {type: order, kind: klammer, words: [rufe, dich, später, an]}
+    answers: [rufe dich später an]
+    chips: [rufe, dich, später, an]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freunde
+    register: informal
+    frame: wort.098
+    lemmas: []
+  - id: wort.099
+    sentence: Der Zug ___.
+    gap: {type: order, kind: klammer, words: [kommt, um, acht, an]}
+    answers: [kommt um acht an]
+    chips: [kommt, um, acht, an]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: reisen
+    register: neutral
+    frame: wort.099
+    lemmas: []
+  - id: wort.100
+    sentence: "Für den Ausweis gilt: Du ___."
+    gap: {type: order, kind: klammer, words: [musst, das, Formular, ausfüllen]}
+    answers: [musst das Formular ausfüllen]
+    chips: [musst, das, Formular, ausfüllen]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: behoerde
+    register: informal
+    frame: wort.100
+    lemmas: []
+  - id: wort.101
+    sentence: Der Kunde wollte nicht mehr. Wir ___.
+    gap: {type: order, kind: klammer, words: [haben, den, Auftrag, storniert]}
+    answers: [haben den Auftrag storniert]
+    chips: [haben, den, Auftrag, storniert]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_kunden
+    register: neutral
+    frame: wort.101
+    lemmas: []
+  - id: wort.102
+    sentence: Die Chefin ___.
+    gap: {type: order, kind: klammer, words: [lädt, das, Team, ein]}
+    answers: [lädt das Team ein]
+    chips: [lädt, das, Team, ein]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.102
+    lemmas: []
+  - id: wort.103
+    sentence: "Tut mir leid, ich bin krank. Ich ___."
+    gap: {type: order, kind: klammer, words: [kann, heute, nicht, kommen]}
+    answers: [kann heute nicht kommen]
+    chips: [kann, heute, nicht, kommen]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.103
+    lemmas: []
+  - id: wort.104
+    sentence: Er ___.
+    gap: {type: order, kind: klammer, words: [hat, die, Mail, gestern, geschickt], alts: [[hat, gestern, die, Mail, geschickt]]}
+    answers: [hat die Mail gestern geschickt, hat gestern die Mail geschickt]
+    chips: [hat, die, Mail, gestern, geschickt]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_buero
+    register: neutral
+    frame: wort.104
+    lemmas: []
+  - id: wort.105
+    sentence: Der Kunde braucht mehr Zeit. Wir ___.
+    gap: {type: order, kind: klammer, words: [müssen, die, Schicht, verschieben]}
+    answers: [müssen die Schicht verschieben]
+    chips: [müssen, die, Schicht, verschieben]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.105
+    lemmas: []
+  - id: wort.106
+    sentence: Sie ___.
+    gap: {type: order, kind: klammer, words: [macht, das, Fenster, zu]}
+    answers: [macht das Fenster zu]
+    chips: [macht, das, Fenster, zu]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: wohnen
+    register: neutral
+    frame: wort.106
+    lemmas: []
+  - id: wort.107
+    sentence: Ihr ___.
+    gap: {type: order, kind: klammer, words: [solltet, mehr, schlafen]}
+    answers: [solltet mehr schlafen]
+    chips: [solltet, mehr, schlafen]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: gesundheit
+    register: informal
+    frame: wort.107
+    lemmas: []
+  - id: wort.108
+    sentence: Der Kunde ___.
+    gap: {type: order, kind: klammer, words: [hat, nicht, geantwortet]}
+    answers: [hat nicht geantwortet]
+    chips: [hat, nicht, geantwortet]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_kunden
+    register: neutral
+    frame: wort.108
+    lemmas: []
+  - id: wort.109
+    sentence: Die App stürzt ab. Ich ___.
+    gap: {type: order, kind: klammer, words: [möchte, ein, Ticket, erstellen]}
+    answers: [möchte ein Ticket erstellen]
+    chips: [möchte, ein, Ticket, erstellen]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_it
+    register: neutral
+    frame: wort.109
+    lemmas: []
+  - id: wort.110
+    sentence: Das Meeting ___.
+    gap: {type: order, kind: klammer, words: [fällt, heute, aus]}
+    answers: [fällt heute aus]
+    chips: [fällt, heute, aus]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_meeting
+    register: neutral
+    frame: wort.110
+    lemmas: []
+  - id: wort.111
+    sentence: Die Reise war lang. Wir ___.
+    gap: {type: order, kind: klammer, words: [sind, gestern, angekommen]}
+    answers: [sind gestern angekommen]
+    chips: [sind, gestern, angekommen]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: reisen
+    register: neutral
+    frame: wort.111
+    lemmas: []
+  - id: wort.112
+    sentence: Das ist ganz einfach. Du ___.
+    gap: {type: order, kind: klammer, words: [kannst, die, App, herunterladen]}
+    answers: [kannst die App herunterladen]
+    chips: [kannst, die, App, herunterladen]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: tech
+    register: informal
+    frame: wort.112
+    lemmas: []
+  - id: wort.113
+    sentence: Die Schichten sind fertig. Ich ___.
+    gap: {type: order, kind: klammer, words: [schalte, das, Matching, ein]}
+    answers: [schalte das Matching ein]
+    chips: [schalte, das, Matching, ein]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_it
+    register: neutral
+    frame: wort.113
+    lemmas: []
+  - id: wort.114
+    sentence: Er ist unzufrieden. Er ___.
+    gap: {type: order, kind: klammer, words: [will, den, Vertrag, kündigen]}
+    answers: [will den Vertrag kündigen]
+    chips: [will, den, Vertrag, kündigen]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_recht
+    register: neutral
+    frame: wort.114
+    lemmas: []
+  - id: wort.115
+    sentence: Die Kinder ___.
+    gap: {type: order, kind: klammer, words: [räumen, ihr, Zimmer, auf]}
+    answers: [räumen ihr Zimmer auf]
+    chips: [räumen, ihr, Zimmer, auf]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie
+    register: neutral
+    frame: wort.115
+    lemmas: []
+  - id: wort.116
+    sentence: Keine Sorge. Wir ___.
+    gap: {type: order, kind: klammer, words: [werden, das, Problem, lösen]}
+    answers: [werden das Problem lösen]
+    chips: [werden, das, Problem, lösen]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.116
+    lemmas: []
+  - id: wort.117
+    sentence: Die Studentin ___.
+    gap: {type: order, kind: klammer, words: [hat, sich, nicht, eingebucht]}
+    answers: [hat sich nicht eingebucht]
+    chips: [hat, sich, nicht, eingebucht]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.117
+    lemmas: []
+  - id: wort.118
+    sentence: Die Präsentation ist fertig. Ich ___.
+    gap: {type: order, kind: klammer, words: [lade, die, Datei, hoch]}
+    answers: [lade die Datei hoch]
+    chips: [lade, die, Datei, hoch]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_it
+    register: neutral
+    frame: wort.118
+    lemmas: []
+  - id: wort.119
+    sentence: Der Laden ___.
+    gap: {type: order, kind: klammer, words: [macht, um, zehn, auf]}
+    answers: [macht um zehn auf]
+    chips: [macht, um, zehn, auf]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: einkauf
+    register: neutral
+    frame: wort.119
+    lemmas: []
+  - id: wort.120
+    sentence: "Achtung, Feuerwehrzufahrt! Ihr ___."
+    gap: {type: order, kind: klammer, words: [dürft, hier, nicht, parken]}
+    answers: [dürft hier nicht parken]
+    chips: [dürft, hier, nicht, parken]
+    rc: [WO.KLAMMER]
+    primary: WO.KLAMMER
+    trigger: {kind: construction, id: wortstellung_klammer, text_de: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: mobilitaet
+    register: informal
+    frame: wort.120
+    lemmas: []

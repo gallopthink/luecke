@@ -84,6 +84,17 @@ class GrammarInflectorTest < Minitest::Test
     assert_equal [ "derer", "deren" ].sort, infl("type" => "pron", "pron_type" => "demonstrative", "gn" => "pl", "case" => "gen").variants.sort
   end
 
+  def test_word_order_gap
+    g = { "type" => "order", "kind" => "ns_konj", "words" => %w[weil ich krank bin], "alts" => [] }
+    r = infl(g)
+    assert_equal [ "weil ich krank bin" ], r.variants
+    assert_equal %w[weil ich krank bin], r.chips
+    assert_equal [ "WO.NS.KONJ" ], inflector.rc_codes(r)[:codes]
+    alt = infl(g.merge("kind" => "klammer", "words" => %w[hat die Mail gestern geschickt], "alts" => [ %w[hat gestern die Mail geschickt] ]))
+    assert_equal [ "hat die Mail gestern geschickt", "hat gestern die Mail geschickt" ], alt.variants
+    assert_raises(Grammar::InflectionError) { infl(g.merge("alts" => [ %w[weil ich krank] ])) }
+  end
+
   def test_interrogative_and_indefinite_pronouns
     q = ->(c) { { "type" => "pron", "pron_type" => "interrogative", "case" => c } }
     assert_equal({ "nom" => ["wer"], "akk" => ["wen"], "dat" => ["wem"], "gen" => ["wessen"] }, %w[nom akk dat gen].to_h { |c| [ c, infl(q.(c)).variants ] })

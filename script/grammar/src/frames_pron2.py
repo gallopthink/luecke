@@ -532,17 +532,26 @@ for i, (t, v, d) in enumerate([
     ("Weißt du, ___ ich dafür danken muss?", "„danken“", ["arbeit_team", "familie"]), ("Sag mal, ___ schmeckt der Kuchen nicht?", "„schmecken“", ["essen", "party"])], 1):
     INT("dat", f"int.dat.{i:02d}", t, f"{v} verlangt den Dativ. Nach der Person fragt man darum mit „wem“.", "A2", d)
 WHOSE = "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"
-# The owner is asked about, and the follow-up names one: "Wessen Jacke ...? Deine?" (owner 2026-11-30: no "wessen Kinder", the possession must be clear)
-for i, (t, d) in enumerate([
-    ("Sag mal, ___ Jacke liegt hier auf dem Stuhl? Deine?", ["alltag", "arbeit_buero"]), ("Und ___ Idee war das? Deine oder Lenas?", ["arbeit_projekt", "arbeit_meeting"]),
-    ("Weißt du, ___ Auto vor der Tür steht? Das von den Nachbarn?", ["mobilitaet", "nachbarn"]), ("Sag mal, ___ Handy klingelt da die ganze Zeit? Deins?", ["arbeit_buero", "alltag"]),
-    ("Und ___ Schuld war das am Ende? Etwa meine?", ["familie_streit", "arbeit_team"]), ("Weißt du, ___ Schlüssel das ist? Er lag im Flur.", ["wohnen", "alltag"]),
-    ("Sag mal, ___ Fahrrad steht im Flur? Deins?", ["wohnen", "nachbarn"]), ("Und ___ Hund ist das? Der von Frau Weber?", ["nachbarn", "freizeit"]),
-    ("Sag mal, ___ Koffer steht da im Flur? Deiner?", ["reisen", "wohnen"]), ("Weißt du, ___ Laptop das ist? Er lag im Meetingraum.", ["arbeit_buero", "arbeit_it"]),
-    ("Und ___ Vorschlag nehmen wir am Ende? Deinen oder meinen?", ["arbeit_meeting", "arbeit_projekt"]), ("Weißt du, ___ Wohnung das ist? Die von Tom?", ["wohnen", "freunde"]),
-    ("Sag mal, ___ Mantel hängt da an der Garderobe? Deiner?", ["party", "arbeit_buero"]), ("Weißt du, ___ Tasse das hier ist? Meine ist blau.", ["arbeit_buero", "alltag"]),
-    ("Und ___ Brille liegt hier auf dem Tisch? Deine?", ["alltag", "familie"]), ("Sag mal, ___ Rucksack ist das? Deiner?", ["bildung", "freizeit"])], 1):
-    INT("gen", f"int.gen.{i:02d}", t, WHOSE, "B1", d)
+# "wessen" belongs to written and careful German (spoken: "Wem gehört ...?", drilled in PRON.INT.DAT): indirect questions in a neutral register,
+# the owner is what is asked about (owner feedback 2026-11-30: no casual follow-ups, no "wessen Kinder").
+for i, (t, x, d) in enumerate([
+    ("{x}, ___ Auto vor der Einfahrt steht.", ["Die Polizei will wissen", "Der Hausmeister fragt", "Die Nachbarin fragt"], ["mobilitaet", "nachbarn"]),
+    ("{x}, ___ Tasche das ist.", ["Im Fundbüro fragt man", "Die Polizei will wissen", "Niemand weiß"], ["alltag", "behoerde"]),
+    ("{x}, ___ Idee das neue Logo war.", ["Niemand weiß mehr", "Die Chefin fragt", "Im Team ist unklar"], ["arbeit_projekt", "arbeit_team"]),
+    ("{x}, ___ Fahrrad im Flur steht.", ["Der Hausmeister fragt", "Die Vermieterin will wissen", "Niemand weiß"], ["wohnen", "nachbarn"]),
+    ("{x}, ___ Handy im Unterricht geklingelt hat.", ["Die Lehrerin will wissen", "Der Lehrer fragt", "Niemand sagt"], ["bildung", "medien"]),
+    ("{x}, ___ Vorschlag das Team umsetzt.", ["Die Chefin entscheidet", "Morgen klären wir", "Im Meeting besprechen wir"], ["arbeit_meeting", "arbeit_projekt"]),
+    ("{x}, ___ Mantel noch an der Garderobe hängt.", ["Der Kellner fragt", "Die Gastgeberin fragt", "Niemand weiß"], ["party", "essen"]),
+    ("{x}, ___ Hund jede Nacht bellt.", ["Die Nachbarn fragen sich", "Der Hausmeister will wissen", "Niemand weiß"], ["nachbarn", "wohnen"]),
+    ("{x}, ___ Antrag angenommen wurde.", ["Im Protokoll steht nicht", "Die Behörde teilt mit", "Wir wissen noch nicht"], ["behoerde", "arbeit_recht"]),
+    ("{x}, ___ Laptop im Meetingraum liegt.", ["Die Kollegen fragen sich", "Die IT will wissen", "Niemand weiß"], ["arbeit_buero", "arbeit_it"]),
+    ("{x}, ___ Name auf dem Klingelschild fehlt.", ["Der Vermieter will wissen", "Die Post fragt", "Die Hausverwaltung prüft"], ["wohnen", "behoerde"]),
+    ("{x}, ___ Film den Preis bekommt.", ["Die Jury entscheidet", "Morgen erfahren wir", "Alle fragen sich"], ["kultur", "medien"]),
+    ("{x}, ___ Schlüssel das ist.", ["Im Fundbüro fragt man", "Der Hausmeister will wissen", "Niemand weiß"], ["wohnen", "alltag"]),
+    ("{x}, ___ Kind Fieber hat.", ["Die Ärztin fragt", "Die Erzieherin will wissen", "Die Schule fragt"], ["gesundheit", "familie"]),
+    ("{x}, ___ Unterschrift auf dem Vertrag fehlt.", ["Die Anwältin prüft", "Die Personalabteilung fragt", "Wir klären"], ["arbeit_recht", "arbeit_bewerbung"]),
+    ("{x}, ___ Koffer am Band liegen bleibt.", ["Am Flughafen fragt man", "Die Polizei will wissen", "Niemand weiß"], ["reisen", "urlaub"])], 1):
+    fr(f"int.gen.{i:02d}", t, IG("gen"), CONS("fragewort", WHOSE), "C1", d, slots={"x": x}, reg="formal")
 
 # ------------------------------------------------------------ indefinite pronouns: man (einen, einem), jemand / niemand, einer / keiner
 def NG(case, lemma, gn=None):

@@ -34,6 +34,10 @@ topics:
     title_de: "Verben: werden"
     position: 80
     board: true
+  - id: satzbau
+    title_de: "Satzbau: Wo steht das Verb?"
+    position: 90
+    board: true
 
 rules:
   - id: ART.NOM
@@ -174,6 +178,18 @@ rules:
     cefr: A2
     position: 810
     rulecard: VERB.WERDEN
+  - id: WO.NEBENSATZ
+    topic: satzbau
+    title_de: "Nebensatz: Das Verb steht am Ende"
+    cefr: A2
+    position: 910
+    rulecard: WO.NEBENSATZ
+  - id: WO.HAUPTSATZ
+    topic: satzbau
+    title_de: "Hauptsatz: Das Verb an zweiter Stelle, die Satzklammer"
+    cefr: A2
+    position: 920
+    rulecard: WO.HAUPTSATZ
 
 rule_contexts:
   - code: ART.NOM.M.DEF
@@ -1578,9 +1594,9 @@ rule_contexts:
     confusions: [PRON.INT.AKK, PRON.INT.GEN]
   - code: PRON.INT.GEN
     rule: PRON.INT
-    cefr: B1
+    cefr: C1
     title_de: "Fragewort nach Personen, Genitiv (wessen)"
-    difficulty_weight: 2.05
+    difficulty_weight: 2.95
     parent: PRON.INT
     prerequisites: [PRON.INT.DAT]
     attrs: {word_class: pron, pron_type: interrogative, case: gen}
@@ -1866,3 +1882,53 @@ rule_contexts:
     attrs: {word_class: verb, verb_form: part_passiv}
     triggers: ["construction:werden_part_passiv"]
     confusions: [VERB.WERDEN.PART_VOLL, VERB.WERDEN.PRAET]
+  - code: WO.NS.KONJ
+    rule: WO.NEBENSATZ
+    cefr: A2
+    title_de: "Verb am Ende nach dass, weil, wenn, ob, obwohl, bis …"
+    difficulty_weight: 1.4
+    parent: WO.NEBENSATZ
+    prerequisites: []
+    attrs: {word_class: syntax, phenomenon: wo_ns_konj}
+    triggers: ["construction:wortstellung_ns_konj"]
+    confusions: [WO.V2.VORFELD]
+  - code: WO.NS.WFRAGE
+    rule: WO.NEBENSATZ
+    cefr: B1
+    title_de: "Indirekte Frage: Verb am Ende nach warum, wie, wann, wo, was …"
+    difficulty_weight: 1.85
+    parent: WO.NEBENSATZ
+    prerequisites: [WO.NS.KONJ]
+    attrs: {word_class: syntax, phenomenon: wo_ns_w}
+    triggers: ["construction:wortstellung_ns_w"]
+    confusions: [WO.NS.KONJ]
+  - code: WO.NS.VERBGRUPPE
+    rule: WO.NEBENSATZ
+    cefr: B1
+    title_de: "Verbgruppe im Nebensatz: … ändern müssen, … vergessen hat, … gelöscht wurde"
+    difficulty_weight: 1.95
+    parent: WO.NEBENSATZ
+    prerequisites: [WO.NS.KONJ]
+    attrs: {word_class: syntax, phenomenon: wo_ns_gruppe}
+    triggers: ["construction:wortstellung_ns_gruppe"]
+    confusions: [WO.KLAMMER]
+  - code: WO.V2.VORFELD
+    rule: WO.HAUPTSATZ
+    cefr: A2
+    title_de: "Verb an zweiter Stelle nach Zeit, Ort oder Nebensatz am Anfang (Morgen fange ich an.)"
+    difficulty_weight: 1.4
+    parent: WO.HAUPTSATZ
+    prerequisites: []
+    attrs: {word_class: syntax, phenomenon: wo_v2}
+    triggers: ["construction:wortstellung_v2"]
+    confusions: [WO.NS.KONJ]
+  - code: WO.KLAMMER
+    rule: WO.HAUPTSATZ
+    cefr: A2
+    title_de: "Satzklammer: Vorsilbe, Infinitiv oder Partizip am Ende (Ich rufe dich an.)"
+    difficulty_weight: 1.35
+    parent: WO.HAUPTSATZ
+    prerequisites: []
+    attrs: {word_class: syntax, phenomenon: wo_klammer}
+    triggers: ["construction:wortstellung_klammer"]
+    confusions: [WO.NS.VERBGRUPPE]

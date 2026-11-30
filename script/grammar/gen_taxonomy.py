@@ -16,7 +16,7 @@ TRIG={"nom":["construction:subjekt","verb:sein","verb:werden","verb:bleiben"],
 CASE_CONF={"nom":["akk","dat"],"akk":["dat","nom"],"dat":["akk","gen"],"gen":["dat","akk"]}
 GN_PARTNER={"m":"n","n":"m","f":"pl","pl":"f"}
 topics=[("nominativ","Nominativ",10),("akkusativ","Akkusativ",20),("dativ","Dativ",30),("genitiv","Genitiv",40),
-        ("adjektivendungen","Adjektivendungen",50),("pronomen","Pronomen",60),("nomen","Nomen: Endungen und Plural",70),("verben","Verben: werden",80)]
+        ("adjektivendungen","Adjektivendungen",50),("pronomen","Pronomen",60),("nomen","Nomen: Endungen und Plural",70),("verben","Verben: werden",80),("satzbau","Satzbau: Wo steht das Verb?",90)]
 rules=[]; rcs=[]
 def rule(id_,topic,title,pos): rules.append(dict(id=id_,topic=topic,title_de=title,cefr=None,position=pos,rulecard=id_))
 def rc(code,rule_id,cefr,title,attrs,prereq=None,conf=None,trig=None,wadj=0.0):
@@ -122,7 +122,7 @@ for c in CASES:
 # interrogative pronoun "wer" (questions about a person)
 rule("PRON.INT","pronomen","Fragewort nach Personen (wer, wen, wem, wessen)",560)
 INT_F=PAR["pronouns"]["interrogative"]["wer"]
-LV_INT=dict(nom="A1",akk="A1",dat="A2",gen="B1")
+LV_INT=dict(nom="A1",akk="A1",dat="A2",gen="C1")  # wessen: written, formal German (owner 2026-11-30); spoken: "Wem gehört ...?"
 INT_PRE=dict(nom=[],akk=["PRON.INT.NOM"],dat=["PRON.INT.AKK"],gen=["PRON.INT.DAT"])
 for c in CASES:
     rc(f"PRON.INT.{c.upper()}","PRON.INT",LV_INT[c],f"Fragewort nach Personen, {CASE_DE[c]} ({INT_F[c]})",dict(word_class="pron",pron_type="interrogative",case=c),INT_PRE[c],[f"PRON.INT.{o.upper()}" for o in CASE_CONF[c]],["construction:fragewort"],{"nom":0.0,"akk":0.1,"dat":0.2,"gen":0.35}[c])
@@ -169,6 +169,16 @@ WERDEN=[("PRAES","praes","A2","werden im Präsens (ich werde, er wird, wir werde
         ("PART_PASSIV","part_passiv","B1","Partizip „worden“ im Passiv (Das Haus ist gebaut worden)",["VERB.WERDEN.PART_VOLL"],["VERB.WERDEN.PART_VOLL","VERB.WERDEN.PRAET"],0.2)]
 for code,vf,lv,title,pre,conf,w in WERDEN:
     rc(f"VERB.WERDEN.{code}","VERB.WERDEN",lv,title,dict(word_class="verb",verb_form=vf),pre,conf,[f"construction:werden_{vf}"],w)
+# ---------- WORD ORDER (Satzbau): the gap is a clause, the learner orders its words (seed-only, script/grammar/order_seeds.py)
+rule("WO.NEBENSATZ","satzbau","Nebensatz: Das Verb steht am Ende",910)
+rule("WO.HAUPTSATZ","satzbau","Hauptsatz: Das Verb an zweiter Stelle, die Satzklammer",920)
+WO=[("WO.NS.KONJ","WO.NEBENSATZ","ns_konj","A2","Verb am Ende nach dass, weil, wenn, ob, obwohl, bis …",[],["WO.V2.VORFELD"],0.1),
+    ("WO.NS.WFRAGE","WO.NEBENSATZ","ns_w","B1","Indirekte Frage: Verb am Ende nach warum, wie, wann, wo, was …",["WO.NS.KONJ"],["WO.NS.KONJ"],0.15),
+    ("WO.NS.VERBGRUPPE","WO.NEBENSATZ","ns_gruppe","B1","Verbgruppe im Nebensatz: … ändern müssen, … vergessen hat, … gelöscht wurde",["WO.NS.KONJ"],["WO.KLAMMER"],0.25),
+    ("WO.V2.VORFELD","WO.HAUPTSATZ","v2","A2","Verb an zweiter Stelle nach Zeit, Ort oder Nebensatz am Anfang (Morgen fange ich an.)",[],["WO.NS.KONJ"],0.1),
+    ("WO.KLAMMER","WO.HAUPTSATZ","klammer","A2","Satzklammer: Vorsilbe, Infinitiv oder Partizip am Ende (Ich rufe dich an.)",[],["WO.NS.VERBGRUPPE"],0.05)]
+for code,rule_id,kind,lv,title,pre,conf,w in WO:
+    rc(code,rule_id,lv,title,dict(word_class="syntax",phenomenon=f"wo_{kind}"),pre,conf,[f"construction:wortstellung_{kind}"],w)
 # ---------- finalize: cefr propagation, weights
 byc={r["code"]:r for r in rcs}
 changed=True

@@ -114,7 +114,7 @@ coverage:
   PRON.INDEF.MAN.DAT: {cefr: B1, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 32, capacity: 32}
   PRON.INT.AKK: {cefr: A1, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 48, capacity: 48}
   PRON.INT.DAT: {cefr: A2, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 48, capacity: 48}
-  PRON.INT.GEN: {cefr: B1, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 48, capacity: 48}
+  PRON.INT.GEN: {cefr: C1, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 48, capacity: 48}
   PRON.INT.NOM: {cefr: A1, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 48, capacity: 48}
   PRON.PERS.AKK.1PL: {cefr: A1, seeds: 3, frames_total: 40, frames_band: 29, window: 15, texts: 40, capacity: 40}
   PRON.PERS.AKK.1SG: {cefr: A1, seeds: 2, frames_total: 40, frames_band: 29, window: 15, texts: 40, capacity: 40}

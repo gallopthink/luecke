@@ -13399,7 +13399,7 @@ sentences:
     frame: int.dat.02
     lemmas: []
   - id: seed.0985
-    sentence: "Sag mal, ___ Jacke liegt hier auf dem Stuhl? Deine?"
+    sentence: "Die Polizei will wissen, ___ Auto vor der Einfahrt steht."
     gap: {type: pron, pron_type: interrogative, case: gen}
     answers: [wessen]
     chips: [wer]
@@ -13407,13 +13407,13 @@ sentences:
     primary: PRON.INT.GEN
     trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
     number_forced_by: {kind: fixed}
-    cefr: B1
+    cefr: C1
     domain: alltag
-    register: neutral
+    register: formal
     frame: int.gen.01
     lemmas: []
   - id: seed.0986
-    sentence: "Und ___ Idee war das? Deine oder Lenas?"
+    sentence: "Im Fundbüro fragt man, ___ Tasche das ist."
     gap: {type: pron, pron_type: interrogative, case: gen}
     answers: [wessen]
     chips: [wer]
@@ -13421,9 +13421,9 @@ sentences:
     primary: PRON.INT.GEN
     trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
     number_forced_by: {kind: fixed}
-    cefr: B1
+    cefr: C1
     domain: arbeit_projekt
-    register: neutral
+    register: formal
     frame: int.gen.02
     lemmas: []
   - id: seed.0987

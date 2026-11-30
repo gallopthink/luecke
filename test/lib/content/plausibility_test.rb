@@ -44,7 +44,7 @@ class Content::PlausibilityTest < ActiveSupport::TestCase
     gen = Content::Generators::Mock.new(registry: @reg)
     planner = Content::SpecPlanner.new(registry: @reg, view: Content::Validators::EmptyView.new)
     texts = []
-    @reg.taxonomy.rcs.reject { |rc| rc.attrs["word_class"] == "verb" }.map(&:code).shuffle(random: Random.new(5)).first(30).each_with_index do |code, i|
+    @reg.taxonomy.rcs.reject { |rc| %w[verb syntax].include?(rc.attrs["word_class"]) }.map(&:code).shuffle(random: Random.new(5)).first(30).each_with_index do |code, i|
       spec = planner.for_rc(code, specs: 1, count: 5, seed: 500 + i).first or next
       gen.generate(spec).candidates.each { |c| texts << "#{c.sentence_before} #{c.claimed_answers.first} #{c.sentence_after}" }
     end
