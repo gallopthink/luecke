@@ -302,8 +302,12 @@ module Grammar
       end
       noun = @r.lexicon.noun(g["noun"]) or return
       gender = g["number"] == "pl" ? "pl" : noun.gender
-      res = cue.check(s.sentence, case: g["case"], number: g["number"], gender: gender, declared: s.number_forced_by)
-      res.errors.each { |e| err(w, "number reading: #{e}") }
+      if s.number_forced_by["kind"] == "label" # shown under the gap: the sentence only must not contradict it
+        err(w, "number label #{g['number']} contradicted by the sentence") unless cue.admits(s.sentence, case: g["case"], gender: gender).include?(g["number"])
+      else
+        res = cue.check(s.sentence, case: g["case"], number: g["number"], gender: gender, declared: s.number_forced_by)
+        res.errors.each { |e| err(w, "number reading: #{e}") }
+      end
       err(w, "number_forced_by.forces must equal gap.number") unless s.number_forced_by["forces"] == g["number"]
     end
 
