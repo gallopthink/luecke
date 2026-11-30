@@ -1731,7 +1731,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.abholen.bahnhof.pl.01
-    text: Nachts holt Jonas ___ gern ab.
+    text: Nachts hole ich ___ gern ab.
     gap: {type: np, case: akk, number: pl, det: [def, neg, poss, dem, none], adj_count: [0, 1, 2], nouns: [Freund, Freundin, Schulfreund, Schulfreundin, Mitbewohner, Mitbewohnerin, Nachbar, Nachbarin, Cousin, Cousine, Kollege, Kollegin, Kind, Teenager, Sohn, Tochter, Neffe, Nichte, Junge, Mädchen, Enkel, Mitglied], adj_sem_ok: true}
     number_cue: {kind: label, forces: pl}
     trigger: {kind: construction, id: abholen, text_de: "„abholen“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
@@ -1741,7 +1741,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.abholen.bahnhof.sg.01
-    text: Nachts holt Jonas ___ gern ab.
+    text: Nachts hole ich ___ gern ab.
     gap: {type: np, case: akk, number: sg, det: [def, indef, neg, poss, dem], adj_count: [0, 1, 2], nouns: [Freund, Schulfreund, Mitbewohner, Nachbar, Cousin, Kollege, Teenager, Sohn, Bruder, Neffe, Junge, Enkel, Freundin, Schulfreundin, Mitbewohnerin, Nachbarin, Cousine, Kollegin, Tochter, Schwester, Nichte, Kind, Mädchen, Mitglied], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: abholen, text_de: "„abholen“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
@@ -2341,7 +2341,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.enttaeuschen.absage.pl.01
-    text: Leider enttäuscht Lena ___.
+    text: Leider enttäusche ich ___.
     gap: {type: np, case: akk, number: pl, det: [def, neg, poss, dem, none], adj_count: [0, 1, 2], nouns: [Freund, Freundin, Schulfreund, Schulfreundin, Mitbewohner, Mitbewohnerin, Nachbar, Nachbarin, Cousin, Cousine, Kollege, Kollegin, Onkel, Tante, Neffe, Nichte, Sohn, Tochter, Enkel, Mitglied, Kind], adj_sem_ok: true}
     number_cue: {kind: label, forces: pl}
     trigger: {kind: verb, id: enttäuschen, text_de: "„enttäuschen“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
@@ -2351,7 +2351,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.enttaeuschen.absage.sg.01
-    text: Leider enttäuscht Lena ___.
+    text: Leider enttäusche ich ___.
     gap: {type: np, case: akk, number: sg, det: [def, indef, neg, poss, dem], adj_count: [0, 1, 2], nouns: [Freund, Schulfreund, Mitbewohner, Nachbar, Cousin, Kollege, Vater, Papa, Opa, Onkel, Bruder, Großvater, Neffe, Sohn, Enkel, Freundin, Schulfreundin, Mitbewohnerin, Nachbarin, Cousine, Kollegin, Mutter, Mama, Oma, Tante, Schwester, Großmutter, Nichte, Tochter, Mitglied, Kind], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: verb, id: enttäuschen, text_de: "„enttäuschen“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
@@ -2821,7 +2821,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.langweilen.serie.pl.01
-    text: Nachmittags langweilt das ewige Warten ___.
+    text: Das ewige Warten langweilt ___ nachmittags.
     gap: {type: np, case: akk, number: pl, det: [def, neg, poss, dem, none], adj_count: [0, 1, 2], nouns: [Kind, Teenager, Sohn, Tochter, Neffe, Nichte, Junge, Mädchen, Enkel, Freund, Freundin, Schulfreund, Schulfreundin, Mitbewohner, Mitbewohnerin, Nachbar, Nachbarin, Cousin, Cousine, Kollege, Kollegin, Mitglied], adj_sem_ok: true}
     number_cue: {kind: label, forces: pl}
     trigger: {kind: verb, id: langweilen, text_de: "„langweilen“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
@@ -2831,8 +2831,8 @@ frames:
     case_locked: true
     direction: null
   - id: akk.langweilen.serie.sg.01
-    text: Nachmittags langweilt das ewige Warten ___.
-    gap: {type: np, case: akk, number: sg, det: [def, indef, neg, poss, dem], adj_count: [0, 1, 2], nouns: [Tochter, Schwester, Nichte, Freundin, Schulfreundin, Mitbewohnerin, Nachbarin, Cousine, Kollegin, Kind, Mädchen, Mitglied], adj_sem_ok: true}
+    text: Das ewige Warten langweilt ___ nachmittags.
+    gap: {type: np, case: akk, number: sg, det: [def, indef, neg, poss, dem], adj_count: [0, 1, 2], nouns: [Teenager, Sohn, Bruder, Neffe, Junge, Enkel, Freund, Schulfreund, Mitbewohner, Nachbar, Cousin, Kollege, Tochter, Schwester, Nichte, Freundin, Schulfreundin, Mitbewohnerin, Nachbarin, Cousine, Kollegin, Kind, Mädchen, Mitglied], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: verb, id: langweilen, text_de: "„langweilen“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
     cefr: B1
@@ -2921,7 +2921,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.meiden.party.pl.01
-    text: Meistens meidet Lena ___.
+    text: Meistens meide ich ___.
     gap: {type: np, case: akk, number: pl, det: [def, neg, poss, dem, none], adj_count: [0, 1, 2], nouns: [Nervensäge, Spielverderber, Besserwisser, Angeber, Dickkopf, Teenager, Nachbar, Nachbarin, Kind, Cousin], adj_sem_ok: true}
     number_cue: {kind: label, forces: pl}
     trigger: {kind: construction, id: meiden, text_de: "„meiden“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
@@ -2931,7 +2931,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.meiden.party.sg.01
-    text: Meistens meidet Lena ___.
+    text: Meistens meide ich ___.
     gap: {type: np, case: akk, number: sg, det: [def, indef, neg, poss, dem], adj_count: [0, 1, 2], nouns: [Spielverderber, Besserwisser, Angeber, Dickkopf, Teenager, Nachbar, Bruder, Cousin, Nervensäge, Nachbarin, Schwester, Kind], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: meiden, text_de: "„meiden“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
@@ -3111,7 +3111,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.nerven.tante.pl.01
-    text: Mit ihrem ewigen Gemeckere nervt Lena ___ schon lange.
+    text: Mit seinem ewigen Gemeckere nervt er ___ schon lange.
     gap: {type: np, case: akk, number: pl, det: [def, neg, poss, dem, none], adj_count: [0, 1, 2], nouns: [Kind, Teenager, Sohn, Tochter, Neffe, Nichte, Junge, Mädchen, Enkel, Freund, Freundin, Schulfreund, Schulfreundin, Mitbewohner, Mitbewohnerin, Nachbar, Nachbarin, Cousin, Cousine, Kollege, Kollegin, Mitglied], adj_sem_ok: true}
     number_cue: {kind: label, forces: pl}
     trigger: {kind: verb, id: nerven, text_de: "„nerven“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
@@ -3121,7 +3121,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.nerven.tante.sg.01
-    text: Mit ihrem ewigen Gemeckere nervt Lena ___ schon lange.
+    text: Mit seinem ewigen Gemeckere nervt er ___ schon lange.
     gap: {type: np, case: akk, number: sg, det: [def, indef, neg, poss, dem], adj_count: [0, 1, 2], nouns: [Teenager, Sohn, Bruder, Neffe, Junge, Enkel, Freund, Schulfreund, Mitbewohner, Nachbar, Cousin, Kollege, Tochter, Schwester, Nichte, Freundin, Schulfreundin, Mitbewohnerin, Nachbarin, Cousine, Kollegin, Kind, Mädchen, Mitglied], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: verb, id: nerven, text_de: "„nerven“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
@@ -3461,7 +3461,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.stoeren.laerm.pl.01
-    text: Samstags stört das laute Gelächter ___ besonders.
+    text: Das laute Gelächter stört ___ samstags besonders.
     gap: {type: np, case: akk, number: pl, det: [def, neg, poss, dem, none], adj_count: [0, 1, 2], nouns: [Nachbar, Nachbarin, Mitbewohner, Mitbewohnerin, Mieter, Mieterin, Onkel, Tante, Cousin, Cousine, Neffe, Nichte, Sohn, Tochter, Enkel, Kind], adj_sem_ok: true}
     number_cue: {kind: label, forces: pl}
     trigger: {kind: verb, id: stören, text_de: "„stören“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
@@ -3471,7 +3471,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.stoeren.laerm.sg.01
-    text: Samstags stört das laute Gelächter ___ besonders.
+    text: Das laute Gelächter stört ___ samstags besonders.
     gap: {type: np, case: akk, number: sg, det: [def, indef, neg, poss, dem], adj_count: [0, 1, 2], nouns: [Nachbar, Mitbewohner, Vermieter, Hausmeister, Mieter, Vater, Papa, Opa, Onkel, Bruder, Cousin, Großvater, Neffe, Sohn, Enkel, Nachbarin, Mitbewohnerin, Vermieterin, Mieterin, Mutter, Mama, Oma, Tante, Schwester, Cousine, Großmutter, Nichte, Tochter, Kind], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: verb, id: stören, text_de: "„stören“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
@@ -3611,7 +3611,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.troesten.streit.pl.01
-    text: Liebevoll tröstet Tim ___.
+    text: Liebevoll tröste ich ___.
     gap: {type: np, case: akk, number: pl, det: [def, neg, poss, dem, none], adj_count: [0, 1, 2], nouns: [Kind, Teenager, Sohn, Tochter, Neffe, Nichte, Junge, Mädchen, Enkel, Freund, Freundin], adj_sem_ok: true}
     number_cue: {kind: label, forces: pl}
     trigger: {kind: verb, id: trösten, text_de: "„trösten“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
@@ -3621,7 +3621,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.troesten.streit.sg.01
-    text: Liebevoll tröstet Tim ___.
+    text: Liebevoll tröste ich ___.
     gap: {type: np, case: akk, number: sg, det: [def, indef, neg, poss, dem], adj_count: [0, 1, 2], nouns: [Teenager, Sohn, Bruder, Neffe, Junge, Enkel, Freund, Tochter, Schwester, Nichte, Freundin, Kind, Mädchen], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: verb, id: trösten, text_de: "„trösten“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
@@ -3751,7 +3751,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.ueberzeugen.verkauf.pl.01
-    text: Die Verkäuferin wollte ___ vom Preis überzeugen.
+    text: Der Verkäufer wollte ___ vom Preis überzeugen.
     gap: {type: np, case: akk, number: pl, det: [def, neg, poss, dem, none], adj_count: [0, 1, 2], nouns: [Kollege, Kollegin, Mitarbeiter, Mitarbeiterin, Kunde, Kundin, Praktikant, Praktikantin, Berater, Beraterin, Assistent, Assistentin, Bewerber, Bewerberin, Kandidat, Kandidatin, Entwickler, Entwicklerin, Experte, Expertin, Referent, Referentin, Mitglied, Student, Studentin, Lieferant, Patient, Patientin, Nachbar, Nachbarin, Freund, Freundin, Kind], adj_sem_ok: true}
     number_cue: {kind: label, forces: pl}
     trigger: {kind: verb, id: überzeugen, text_de: "„überzeugen“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
@@ -3761,8 +3761,8 @@ frames:
     case_locked: true
     direction: null
   - id: akk.ueberzeugen.verkauf.sg.01
-    text: Die Verkäuferin wollte ___ vom Preis überzeugen.
-    gap: {type: np, case: akk, number: sg, det: [def, indef, neg, poss, dem], adj_count: [0, 1, 2], nouns: [Kollege, Mitarbeiter, Kunde, Praktikant, Chef, Teamleiter, Berater, Assistent, Bewerber, Kandidat, Entwickler, Experte, Referent, Student, Lieferant, Patient, Nachbar, Freund, Mitglied, Kind], adj_sem_ok: true}
+    text: Der Verkäufer wollte ___ vom Preis überzeugen.
+    gap: {type: np, case: akk, number: sg, det: [def, indef, neg, poss, dem], adj_count: [0, 1, 2], nouns: [Kollegin, Mitarbeiterin, Kundin, Praktikantin, Chefin, Teamleiterin, Beraterin, Assistentin, Bewerberin, Kandidatin, Entwicklerin, Expertin, Referentin, Studentin, Patientin, Nachbarin, Freundin, Mitglied, Kind], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: verb, id: überzeugen, text_de: "„überzeugen“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
     cefr: B1
@@ -3771,7 +3771,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.ueberzeugen.vortrag.pl.01
-    text: Mit ihrem Vortrag hat Lena ___ gestern überzeugt.
+    text: Mit seinem Vortrag hat er ___ gestern überzeugt.
     gap: {type: np, case: akk, number: pl, det: [def, neg, poss, dem, none], adj_count: [0, 1, 2], nouns: [Kollege, Kollegin, Mitarbeiter, Mitarbeiterin, Kunde, Kundin, Praktikant, Praktikantin, Berater, Beraterin, Assistent, Assistentin, Bewerber, Bewerberin, Kandidat, Kandidatin, Entwickler, Entwicklerin, Experte, Expertin, Referent, Referentin, Mitglied, Student, Studentin, Lieferant, Patient, Patientin, Nachbar, Nachbarin, Freund, Freundin, Kind], adj_sem_ok: true}
     number_cue: {kind: label, forces: pl}
     trigger: {kind: verb, id: überzeugen, text_de: "„überzeugen“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
@@ -3781,7 +3781,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.ueberzeugen.vortrag.sg.01
-    text: Mit ihrem Vortrag hat Lena ___ gestern überzeugt.
+    text: Mit seinem Vortrag hat er ___ gestern überzeugt.
     gap: {type: np, case: akk, number: sg, det: [def, indef, neg, poss, dem], adj_count: [0, 1, 2], nouns: [Kollege, Mitarbeiter, Kunde, Praktikant, Chef, Teamleiter, Berater, Assistent, Bewerber, Kandidat, Entwickler, Experte, Referent, Student, Lieferant, Patient, Nachbar, Freund, Kollegin, Mitarbeiterin, Kundin, Praktikantin, Chefin, Teamleiterin, Beraterin, Assistentin, Bewerberin, Kandidatin, Entwicklerin, Expertin, Referentin, Studentin, Patientin, Nachbarin, Freundin, Mitglied, Kind], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: verb, id: überzeugen, text_de: "„überzeugen“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
@@ -3831,7 +3831,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.umarmen.begruessung.pl.01
-    text: Strahlend umarmt Lena ___.
+    text: Strahlend umarme ich ___.
     gap: {type: np, case: akk, number: pl, det: [def, neg, poss, dem, none], adj_count: [0, 1, 2], nouns: [Kind, Teenager, Sohn, Tochter, Neffe, Nichte, Junge, Mädchen, Enkel, Onkel, Tante, Cousin, Cousine], adj_sem_ok: true}
     number_cue: {kind: label, forces: pl}
     trigger: {kind: verb, id: umarmen, text_de: "„umarmen“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
@@ -3841,7 +3841,7 @@ frames:
     case_locked: true
     direction: null
   - id: akk.umarmen.begruessung.sg.01
-    text: Strahlend umarmt Lena ___.
+    text: Strahlend umarme ich ___.
     gap: {type: np, case: akk, number: sg, det: [def, indef, neg, poss, dem], adj_count: [0, 1, 2], nouns: [Teenager, Sohn, Bruder, Neffe, Junge, Enkel, Vater, Papa, Opa, Onkel, Cousin, Großvater, Tochter, Schwester, Nichte, Mutter, Mama, Oma, Tante, Cousine, Großmutter, Kind, Mädchen], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: verb, id: umarmen, text_de: "„umarmen“ verlangt immer den Akkusativ: Die Person steht im Akkusativ."}
@@ -4951,7 +4951,7 @@ frames:
     case_locked: true
     direction: null
   - id: dat.gefallen.stadt.pl.01
-    text: In Berlin gefällt das Leben ___ sehr.
+    text: Das Leben in Berlin gefällt ___ sehr.
     gap: {type: np, case: dat, number: pl, det: [def, neg, poss, dem, none], adj_count: [0, 1, 2], nouns: [Tourist, Touristin, Berliner, Berlinerin, Kölner, Kölnerin, Fan, Gast, Kind, Teenager, Sohn, Tochter, Neffe, Nichte, Junge, Mädchen, Enkel], adj_sem_ok: true}
     number_cue: {kind: label, forces: pl}
     trigger: {kind: verb, id: gefallen, text_de: "„gefallen“ verlangt immer den Dativ: Die Person steht im Dativ."}
@@ -4961,7 +4961,7 @@ frames:
     case_locked: true
     direction: null
   - id: dat.gefallen.stadt.sg.01
-    text: In Berlin gefällt das Leben ___ sehr.
+    text: Das Leben in Berlin gefällt ___ sehr.
     gap: {type: np, case: dat, number: sg, det: [def, indef, neg, poss, dem], adj_count: [0, 1, 2], nouns: [Tourist, Reiseleiter, Berliner, Kölner, Fan, Gast, Teenager, Sohn, Bruder, Neffe, Junge, Enkel, Touristin, Reiseleiterin, Berlinerin, Kölnerin, Tochter, Schwester, Nichte], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: verb, id: gefallen, text_de: "„gefallen“ verlangt immer den Dativ: Die Person steht im Dativ."}

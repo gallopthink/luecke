@@ -1401,7 +1401,7 @@ sentences:
     frame: seed.0101
     lemmas: [groß]
   - id: seed.0103
-    sentence: "Ich gebe mein Passwort ___, weil sie nicht sicher ist."
+    sentence: "Ich gebe ___ mein Passwort nicht, weil sie nicht sicher ist."
     gap: {type: np, case: dat, number: sg, det: {type: neg}, adj: [], noun: Firma}
     answers: [keiner Firma]
     chips: [keine, Firma]
@@ -1667,7 +1667,7 @@ sentences:
     frame: dat.schenken.person.pl.01
     lemmas: [Buch]
   - id: seed.0122
-    sentence: "Im Büro gebe ich das Passwort ___, weil sie nur kurz hier sind."
+    sentence: "Im Büro gebe ich ___ das Passwort, weil sie nur kurz hier sind."
     gap: {type: np, case: dat, number: pl, det: {type: neg}, adj: [], noun: Gast}
     answers: [keinen Gästen]
     chips: [kein, Gast]
@@ -9157,7 +9157,7 @@ sentences:
     frame: refl.akk.kuemmern.finanzen.01
     lemmas: [Technik]
   - id: seed.0662
-    sentence: "Im Mitarbeitergespräch gibt der Chef ___ ehrliches Feedback."
+    sentence: "Der Chef gibt ___ im Mitarbeitergespräch ehrliches Feedback."
     gap: {type: np, case: dat, number: sg, det: {type: def}, adj: [], noun: Mitarbeiterin}
     answers: [der Mitarbeiterin]
     chips: [die, Mitarbeiterin]
@@ -10473,7 +10473,7 @@ sentences:
     frame: seed.0755
     lemmas: []
   - id: seed.0756
-    sentence: "Liebevoll tröstet Mama ___, denn er ist ein bisschen traurig."
+    sentence: "Liebevoll tröste ich ___, denn er ist ein bisschen traurig."
     gap: {type: np, case: akk, number: sg, det: {type: def}, adj: [], noun: Bruder}
     answers: [den Bruder]
     chips: [der, Bruder]
@@ -10557,7 +10557,7 @@ sentences:
     frame: dat.widersprechen.essen.sg.01
     lemmas: [Abendessen, ruhig]
   - id: seed.0762
-    sentence: "Irgendwann verzeiht die Mutter ___ sofort."
+    sentence: "Die Mutter verzeiht ___ irgendwann."
     gap: {type: np, case: dat, number: sg, det: {type: def}, adj: [], noun: Enkel}
     answers: [dem Enkel]
     chips: [der, Enkel]
@@ -10599,7 +10599,7 @@ sentences:
     frame: nom.wachsen.warten.01
     lemmas: []
   - id: seed.0765
-    sentence: "Mit ihren ewigen Geschichten nervt Lena ___."
+    sentence: "Mit seinen ewigen Geschichten nervt er ___."
     gap: {type: np, case: akk, number: sg, det: {type: def}, adj: [], noun: Neffe}
     answers: [den Neffen]
     chips: [der, Neffe]
@@ -11467,7 +11467,7 @@ sentences:
     frame: seed.0831
     lemmas: [Autobahn, Stau]
   - id: seed.0832
-    sentence: "Zu Beginn erklärt die Reiseleiterin ___ die Regeln."
+    sentence: "Die Reiseleiterin erklärt ___ zu Beginn die Regeln."
     gap: {type: np, case: dat, number: pl, det: {type: def}, adj: [], noun: Tourist}
     answers: [den Touristen]
     chips: [der, Tourist]

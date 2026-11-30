@@ -3,7 +3,7 @@
 version: 1
 coverage:
   ADJ.AKK.F.STRONG: {cefr: B1, seeds: 5, frames_total: 33, frames_band: 23, window: 15, texts: 33, capacity: 33}
-  ADJ.AKK.F.WEAK: {cefr: A2, seeds: 18, frames_total: 96, frames_band: 80, window: 15, texts: 95, capacity: 95}
+  ADJ.AKK.F.WEAK: {cefr: A2, seeds: 18, frames_total: 97, frames_band: 81, window: 15, texts: 96, capacity: 96}
   ADJ.AKK.M.STRONG: {cefr: B1, seeds: 5, frames_total: 39, frames_band: 25, window: 15, texts: 39, capacity: 39}
   ADJ.AKK.M.WEAK: {cefr: A2, seeds: 22, frames_total: 108, frames_band: 86, window: 15, texts: 107, capacity: 107}
   ADJ.AKK.N.MIXED: {cefr: A2, seeds: 8, frames_total: 110, frames_band: 88, window: 15, texts: 110, capacity: 110}
@@ -37,9 +37,9 @@ coverage:
   ADJ.NOM.N.WEAK: {cefr: A2, seeds: 2, frames_total: 65, frames_band: 47, window: 15, texts: 65, capacity: 65}
   ADJ.NOM.PL.STRONG: {cefr: B1, seeds: 3, frames_total: 67, frames_band: 20, window: 15, texts: 67, capacity: 67}
   ADJ.NOM.PL.WEAK: {cefr: A2, seeds: 2, frames_total: 67, frames_band: 50, window: 15, texts: 67, capacity: 67}
-  ART.AKK.F.DEF: {cefr: A1, seeds: 28, frames_total: 96, frames_band: 68, window: 15, texts: 95, capacity: 95}
-  ART.AKK.F.DEM: {cefr: A2, seeds: 3, frames_total: 96, frames_band: 80, window: 15, texts: 95, capacity: 95}
-  ART.AKK.F.EIN: {cefr: A1, seeds: 30, frames_total: 96, frames_band: 68, window: 15, texts: 95, capacity: 95}
+  ART.AKK.F.DEF: {cefr: A1, seeds: 28, frames_total: 97, frames_band: 68, window: 15, texts: 96, capacity: 96}
+  ART.AKK.F.DEM: {cefr: A2, seeds: 3, frames_total: 97, frames_band: 81, window: 15, texts: 96, capacity: 96}
+  ART.AKK.F.EIN: {cefr: A1, seeds: 30, frames_total: 97, frames_band: 68, window: 15, texts: 96, capacity: 96}
   ART.AKK.M.DEF: {cefr: A1, seeds: 41, frames_total: 108, frames_band: 70, window: 15, texts: 107, capacity: 107}
   ART.AKK.M.DEM: {cefr: A2, seeds: 3, frames_total: 108, frames_band: 86, window: 15, texts: 107, capacity: 107}
   ART.AKK.M.EIN: {cefr: A1, seeds: 24, frames_total: 108, frames_band: 70, window: 15, texts: 107, capacity: 107}
