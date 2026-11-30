@@ -531,12 +531,17 @@ for i, (t, v, d) in enumerate([
     ("Sag mal, bei ___ wohnst du gerade?", "die Präposition „bei“", ["wohnen", "familie"]), ("Und von ___ hast du das gehört?", "die Präposition „von“", ["arbeit_team", "freunde"]),
     ("Weißt du, ___ ich dafür danken muss?", "„danken“", ["arbeit_team", "familie"]), ("Sag mal, ___ schmeckt der Kuchen nicht?", "„schmecken“", ["essen", "party"])], 1):
     INT("dat", f"int.dat.{i:02d}", t, f"{v} verlangt den Dativ. Nach der Person fragt man darum mit „wem“.", "A2", d)
-WHOSE = "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."
+WHOSE = "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"
+# The owner is asked about, and the follow-up names one: "Wessen Jacke ...? Deine?" (owner 2026-11-30: no "wessen Kinder", the possession must be clear)
 for i, (t, d) in enumerate([
-    ("Sag mal, ___ Jacke liegt hier auf dem Stuhl?", ["alltag", "arbeit_buero"]), ("Und ___ Idee war das?", ["arbeit_projekt", "arbeit_meeting"]),
-    ("Weißt du, ___ Auto vor der Tür steht?", ["mobilitaet", "nachbarn"]), ("Sag mal, ___ Handy klingelt da die ganze Zeit?", ["arbeit_buero", "alltag"]),
-    ("Und ___ Geburtstag feiern wir am Freitag?", ["party", "arbeit_team"]), ("Weißt du, ___ Schlüssel das ist?", ["wohnen", "alltag"]),
-    ("Sag mal, ___ Fahrrad steht im Flur?", ["wohnen", "nachbarn"]), ("Und ___ Kinder spielen da im Garten?", ["familie", "nachbarn"])], 1):
+    ("Sag mal, ___ Jacke liegt hier auf dem Stuhl? Deine?", ["alltag", "arbeit_buero"]), ("Und ___ Idee war das? Deine oder Lenas?", ["arbeit_projekt", "arbeit_meeting"]),
+    ("Weißt du, ___ Auto vor der Tür steht? Das von den Nachbarn?", ["mobilitaet", "nachbarn"]), ("Sag mal, ___ Handy klingelt da die ganze Zeit? Deins?", ["arbeit_buero", "alltag"]),
+    ("Und ___ Schuld war das am Ende? Etwa meine?", ["familie_streit", "arbeit_team"]), ("Weißt du, ___ Schlüssel das ist? Er lag im Flur.", ["wohnen", "alltag"]),
+    ("Sag mal, ___ Fahrrad steht im Flur? Deins?", ["wohnen", "nachbarn"]), ("Und ___ Hund ist das? Der von Frau Weber?", ["nachbarn", "freizeit"]),
+    ("Sag mal, ___ Koffer steht da im Flur? Deiner?", ["reisen", "wohnen"]), ("Weißt du, ___ Laptop das ist? Er lag im Meetingraum.", ["arbeit_buero", "arbeit_it"]),
+    ("Und ___ Vorschlag nehmen wir am Ende? Deinen oder meinen?", ["arbeit_meeting", "arbeit_projekt"]), ("Weißt du, ___ Wohnung das ist? Die von Tom?", ["wohnen", "freunde"]),
+    ("Sag mal, ___ Mantel hängt da an der Garderobe? Deiner?", ["party", "arbeit_buero"]), ("Weißt du, ___ Tasse das hier ist? Meine ist blau.", ["arbeit_buero", "alltag"]),
+    ("Und ___ Brille liegt hier auf dem Tisch? Deine?", ["alltag", "familie"]), ("Sag mal, ___ Rucksack ist das? Deiner?", ["bildung", "freizeit"])], 1):
     INT("gen", f"int.gen.{i:02d}", t, WHOSE, "B1", d)
 
 # ------------------------------------------------------------ indefinite pronouns: man (einen, einem), jemand / niemand, einer / keiner
@@ -605,12 +610,6 @@ for i, (t, v, d) in enumerate([
     ("Sag mal, mit ___ hast du so lange telefoniert?", "die Präposition „mit“", ["familie", "freunde"]), ("Und ___ hast du zum Geburtstag gratuliert?", "„gratulieren“", ["party", "familie"]),
     ("Weißt du, ___ ich das Formular geben muss?", "„geben“ (jemandem etwas)", ["behoerde", "arbeit_buero"]), ("Sag mal, zu ___ gehst du heute Abend?", "die Präposition „zu“", ["freunde", "party"])], 11):
     INT("dat", f"int.dat.{i:02d}", t, f"{v} verlangt den Dativ. Nach der Person fragt man darum mit „wem“.", "A2", d)
-for i, (t, d) in enumerate([
-    ("Sag mal, ___ Koffer steht da im Flur?", ["reisen", "wohnen"]), ("Und ___ Hund bellt da die ganze Nacht?", ["nachbarn", "wohnen"]),
-    ("Weißt du, ___ Laptop das ist?", ["arbeit_buero", "arbeit_it"]), ("Und ___ Vorschlag nehmen wir am Ende?", ["arbeit_meeting", "arbeit_projekt"]),
-    ("Weißt du, ___ Name auf dem Klingelschild steht?", ["nachbarn", "wohnen"]), ("Sag mal, ___ Mantel hängt da an der Garderobe?", ["party", "arbeit_buero"]),
-    ("Weißt du, ___ Tasse das hier ist?", ["arbeit_buero", "alltag"]), ("Und ___ Brille liegt hier auf dem Tisch?", ["alltag", "familie"])], 9):
-    INT("gen", f"int.gen.{i:02d}", t, WHOSE, "B1", d)
 def LS(id_, text, lemma, case, why, cefr, doms, opts):
     IND(id_, text, NG(case, lemma), why, cefr, doms, slots={"x": opts})
 for i, (t, o, d) in enumerate([

@@ -16,6 +16,12 @@ class GenderCheckTest < Minitest::Test
     assert_equal :ok, verdict("das Auto", correct: true, case_: "akk", gn: "n")
   end
 
+  def test_a_right_article_shared_with_another_gender_proves_nothing
+    assert_nil verdict("dem Auto", correct: true, case_: "dat", gn: "n")    # dem is masculine too
+    assert_nil verdict("ein Auto", correct: true, case_: "nom", gn: "n", det_type: "indef", lemma: "ein") # ein is masculine too
+    assert_equal :ok, verdict("der Tisch", correct: true, case_: "nom", gn: "m")
+  end
+
   def test_the_article_of_another_gender_is_a_gender_mistake
     assert_equal :wrong, verdict("den Auto", case_: "akk", gn: "n")   # den = masculine accusative
     assert_equal :wrong, verdict("die Auto", case_: "nom", gn: "n")   # die = feminine

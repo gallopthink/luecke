@@ -75,6 +75,7 @@ de:
     pron_person: "„%{given}“ gehört zu %{owners}, nicht zu „%{subj}“."
     pron_indefinite: "„%{lemma}“, %{case} %{gn}"
     pron_interrogative: "„wer“ im %{case}"
+    pron_interrogative_welche: "„%{given}“ fragt, welche von mehreren gemeint ist (welche Jacke: die rote oder die blaue?). Hier ist der Besitzer gefragt (wem gehört das?): „%{expected}“, der Genitiv von „wer“."
     pron_personal: "%{case} von „%{lemma}“"
     pron_possessive: "„%{lemma}“, %{case} %{gn}"
     pron_reflexive: Reflexivpronomen im %{case}

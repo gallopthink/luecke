@@ -49,11 +49,14 @@ module Learning
 
       rows = Attempt.where(user_id: user.id, counts_for_mastery: true).joins(:exercise)
                     .where("exercises.trigger_key LIKE ?", "#{kind}:%")
-                    .order(:answered_at, :id).pluck("exercises.trigger_key", :correct, :answered_at)
+                    .order(:answered_at, :id).pluck("exercises.trigger_key", :correct, :answered_at, "exercises.gap")
       states = {}
-      rows.each do |key, correct, at|
+      inflector = Grammar::Registry.current.inflector
+      rows.each do |key, correct, at, gap|
         lemma = key.to_s.split(":", 2).last
         next if lemma.blank? || CaseWords.find(kind, lemma).nil?
+        # a right answer that is right in another case too ("gegenüber der Kollegin") says nothing about the word's case
+        next if correct && Content::CaseEvidence.ambiguous?(gap.is_a?(String) ? JSON.parse(gap) : gap, inflector)
 
         stat = (states[lemma] ||= WordStat.new(user_id: user.id, lemma: lemma.first(80), kind: kind))
         stat.assign_attributes(WordMemory.update(stat, correct: correct, on: at.to_date, at: at))

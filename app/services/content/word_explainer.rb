@@ -515,6 +515,10 @@ module Content
       ef = facet(info)
       type = ef["pron_type"]
       return person_pron_text(err, info, ef) if %w[personal reflexive].include?(type) && ef["person"]
+      # "welche Kinder" for "wessen Kinder": welch- asks which one, wessen asks whose
+      if type == "interrogative" && ef["case"] == "gen" && fold(err[:given]).start_with?("welch")
+        return say("pron_interrogative_welche", given: err[:given], expected: err[:expected])
+      end
 
       want = { case: ef["case"], gn: ef["gn"] }
       readings = err[:given_analyses].to_a.flat_map { |a| a.facets.select { |f| f["word_class"] == "pron" }.map { |f| [ a, f ] } }

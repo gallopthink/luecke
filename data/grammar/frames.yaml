@@ -13353,90 +13353,178 @@ frames:
     case_locked: true
     direction: null
   - id: int.gen.01
-    text: "{lead} ___ Jacke liegt hier auf dem Stuhl?"
+    text: "{lead} ___ Jacke liegt hier auf dem Stuhl? Deine?"
     slots: {lead: ["Sag mal,", Und, "Na,"]}
     gap: {type: pron, pron_type: interrogative, case: gen}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
     cefr: B1
     domains: [alltag, arbeit_buero]
     register: neutral
     case_locked: true
     direction: null
   - id: int.gen.02
-    text: "{lead} ___ Idee war das?"
+    text: "{lead} ___ Idee war das? Deine oder Lenas?"
     slots: {lead: ["Sag mal,", Und, "Na,"]}
     gap: {type: pron, pron_type: interrogative, case: gen}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
     cefr: B1
     domains: [arbeit_projekt, arbeit_meeting]
     register: neutral
     case_locked: true
     direction: null
   - id: int.gen.03
-    text: "{lead} ___ Auto vor der Tür steht?"
+    text: "{lead} ___ Auto vor der Tür steht? Das von den Nachbarn?"
     slots: {lead: ["Weißt du,", "Weißt du zufällig,", "Kannst du mir sagen,"]}
     gap: {type: pron, pron_type: interrogative, case: gen}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
     cefr: B1
     domains: [mobilitaet, nachbarn]
     register: neutral
     case_locked: true
     direction: null
   - id: int.gen.04
-    text: "{lead} ___ Handy klingelt da die ganze Zeit?"
+    text: "{lead} ___ Handy klingelt da die ganze Zeit? Deins?"
     slots: {lead: ["Sag mal,", Und, "Na,"]}
     gap: {type: pron, pron_type: interrogative, case: gen}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
     cefr: B1
     domains: [arbeit_buero, alltag]
     register: neutral
     case_locked: true
     direction: null
   - id: int.gen.05
-    text: "{lead} ___ Geburtstag feiern wir am Freitag?"
+    text: "{lead} ___ Schuld war das am Ende? Etwa meine?"
     slots: {lead: ["Sag mal,", Und, "Na,"]}
     gap: {type: pron, pron_type: interrogative, case: gen}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
     cefr: B1
-    domains: [party, arbeit_team]
+    domains: [familie_streit, arbeit_team]
     register: neutral
     case_locked: true
     direction: null
   - id: int.gen.06
-    text: "{lead} ___ Schlüssel das ist?"
+    text: "{lead} ___ Schlüssel das ist? Er lag im Flur."
     slots: {lead: ["Weißt du,", "Weißt du zufällig,", "Kannst du mir sagen,"]}
     gap: {type: pron, pron_type: interrogative, case: gen}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
     cefr: B1
     domains: [wohnen, alltag]
     register: neutral
     case_locked: true
     direction: null
   - id: int.gen.07
-    text: "{lead} ___ Fahrrad steht im Flur?"
+    text: "{lead} ___ Fahrrad steht im Flur? Deins?"
     slots: {lead: ["Sag mal,", Und, "Na,"]}
     gap: {type: pron, pron_type: interrogative, case: gen}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
     cefr: B1
     domains: [wohnen, nachbarn]
     register: neutral
     case_locked: true
     direction: null
   - id: int.gen.08
-    text: "{lead} ___ Kinder spielen da im Garten?"
+    text: "{lead} ___ Hund ist das? Der von Frau Weber?"
     slots: {lead: ["Sag mal,", Und, "Na,"]}
     gap: {type: pron, pron_type: interrogative, case: gen}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
     cefr: B1
-    domains: [familie, nachbarn]
+    domains: [nachbarn, freizeit]
+    register: neutral
+    case_locked: true
+    direction: null
+  - id: int.gen.09
+    text: "{lead} ___ Koffer steht da im Flur? Deiner?"
+    slots: {lead: ["Sag mal,", Und, "Na,"]}
+    gap: {type: pron, pron_type: interrogative, case: gen}
+    number_cue: {kind: fixed}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
+    cefr: B1
+    domains: [reisen, wohnen]
+    register: neutral
+    case_locked: true
+    direction: null
+  - id: int.gen.10
+    text: "{lead} ___ Laptop das ist? Er lag im Meetingraum."
+    slots: {lead: ["Weißt du,", "Weißt du zufällig,", "Kannst du mir sagen,"]}
+    gap: {type: pron, pron_type: interrogative, case: gen}
+    number_cue: {kind: fixed}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
+    cefr: B1
+    domains: [arbeit_buero, arbeit_it]
+    register: neutral
+    case_locked: true
+    direction: null
+  - id: int.gen.11
+    text: "{lead} ___ Vorschlag nehmen wir am Ende? Deinen oder meinen?"
+    slots: {lead: ["Sag mal,", Und, "Na,"]}
+    gap: {type: pron, pron_type: interrogative, case: gen}
+    number_cue: {kind: fixed}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
+    cefr: B1
+    domains: [arbeit_meeting, arbeit_projekt]
+    register: neutral
+    case_locked: true
+    direction: null
+  - id: int.gen.12
+    text: "{lead} ___ Wohnung das ist? Die von Tom?"
+    slots: {lead: ["Weißt du,", "Weißt du zufällig,", "Kannst du mir sagen,"]}
+    gap: {type: pron, pron_type: interrogative, case: gen}
+    number_cue: {kind: fixed}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
+    cefr: B1
+    domains: [wohnen, freunde]
+    register: neutral
+    case_locked: true
+    direction: null
+  - id: int.gen.13
+    text: "{lead} ___ Mantel hängt da an der Garderobe? Deiner?"
+    slots: {lead: ["Sag mal,", Und, "Na,"]}
+    gap: {type: pron, pron_type: interrogative, case: gen}
+    number_cue: {kind: fixed}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
+    cefr: B1
+    domains: [party, arbeit_buero]
+    register: neutral
+    case_locked: true
+    direction: null
+  - id: int.gen.14
+    text: "{lead} ___ Tasse das hier ist? Meine ist blau."
+    slots: {lead: ["Weißt du,", "Weißt du zufällig,", "Kannst du mir sagen,"]}
+    gap: {type: pron, pron_type: interrogative, case: gen}
+    number_cue: {kind: fixed}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
+    cefr: B1
+    domains: [arbeit_buero, alltag]
+    register: neutral
+    case_locked: true
+    direction: null
+  - id: int.gen.15
+    text: "{lead} ___ Brille liegt hier auf dem Tisch? Deine?"
+    slots: {lead: ["Sag mal,", Und, "Na,"]}
+    gap: {type: pron, pron_type: interrogative, case: gen}
+    number_cue: {kind: fixed}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
+    cefr: B1
+    domains: [alltag, familie]
+    register: neutral
+    case_locked: true
+    direction: null
+  - id: int.gen.16
+    text: "{lead} ___ Rucksack ist das? Deiner?"
+    slots: {lead: ["Sag mal,", Und, "Na,"]}
+    gap: {type: pron, pron_type: interrogative, case: gen}
+    number_cue: {kind: fixed}
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“. („welche“ fragt dagegen nach der Art: welche Jacke, die rote?)"}
+    cefr: B1
+    domains: [bildung, freizeit]
     register: neutral
     case_locked: true
     direction: null
@@ -13999,94 +14087,6 @@ frames:
     trigger: {kind: construction, id: fragewort, text_de: "die Präposition „zu“ verlangt den Dativ. Nach der Person fragt man darum mit „wem“."}
     cefr: A2
     domains: [freunde, party]
-    register: neutral
-    case_locked: true
-    direction: null
-  - id: int.gen.09
-    text: "{lead} ___ Koffer steht da im Flur?"
-    slots: {lead: ["Sag mal,", Und, "Na,"]}
-    gap: {type: pron, pron_type: interrogative, case: gen}
-    number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
-    cefr: B1
-    domains: [reisen, wohnen]
-    register: neutral
-    case_locked: true
-    direction: null
-  - id: int.gen.10
-    text: "{lead} ___ Hund bellt da die ganze Nacht?"
-    slots: {lead: ["Sag mal,", Und, "Na,"]}
-    gap: {type: pron, pron_type: interrogative, case: gen}
-    number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
-    cefr: B1
-    domains: [nachbarn, wohnen]
-    register: neutral
-    case_locked: true
-    direction: null
-  - id: int.gen.11
-    text: "{lead} ___ Laptop das ist?"
-    slots: {lead: ["Weißt du,", "Weißt du zufällig,", "Kannst du mir sagen,"]}
-    gap: {type: pron, pron_type: interrogative, case: gen}
-    number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
-    cefr: B1
-    domains: [arbeit_buero, arbeit_it]
-    register: neutral
-    case_locked: true
-    direction: null
-  - id: int.gen.12
-    text: "{lead} ___ Vorschlag nehmen wir am Ende?"
-    slots: {lead: ["Sag mal,", Und, "Na,"]}
-    gap: {type: pron, pron_type: interrogative, case: gen}
-    number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
-    cefr: B1
-    domains: [arbeit_meeting, arbeit_projekt]
-    register: neutral
-    case_locked: true
-    direction: null
-  - id: int.gen.13
-    text: "{lead} ___ Name auf dem Klingelschild steht?"
-    slots: {lead: ["Weißt du,", "Weißt du zufällig,", "Kannst du mir sagen,"]}
-    gap: {type: pron, pron_type: interrogative, case: gen}
-    number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
-    cefr: B1
-    domains: [nachbarn, wohnen]
-    register: neutral
-    case_locked: true
-    direction: null
-  - id: int.gen.14
-    text: "{lead} ___ Mantel hängt da an der Garderobe?"
-    slots: {lead: ["Sag mal,", Und, "Na,"]}
-    gap: {type: pron, pron_type: interrogative, case: gen}
-    number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
-    cefr: B1
-    domains: [party, arbeit_buero]
-    register: neutral
-    case_locked: true
-    direction: null
-  - id: int.gen.15
-    text: "{lead} ___ Tasse das hier ist?"
-    slots: {lead: ["Weißt du,", "Weißt du zufällig,", "Kannst du mir sagen,"]}
-    gap: {type: pron, pron_type: interrogative, case: gen}
-    number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
-    cefr: B1
-    domains: [arbeit_buero, alltag]
-    register: neutral
-    case_locked: true
-    direction: null
-  - id: int.gen.16
-    text: "{lead} ___ Brille liegt hier auf dem Tisch?"
-    slots: {lead: ["Sag mal,", Und, "Na,"]}
-    gap: {type: pron, pron_type: interrogative, case: gen}
-    number_cue: {kind: fixed}
-    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
-    cefr: B1
-    domains: [alltag, familie]
     register: neutral
     case_locked: true
     direction: null

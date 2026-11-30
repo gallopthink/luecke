@@ -219,8 +219,10 @@ class Content::WordExplainerTest < ActiveSupport::TestCase
 
   # The same slot in another case, the other number, and for adjectives and nouns the bare lemma.
   def typical_wrongs(inflector, spec, token, index, expected_form)
-    variants = (Grammar::Data::CASES - [ spec.kase ]).map { |c| spec.with(case: c) }
-    variants << spec.with(number: spec.number == "pl" ? "sg" : "pl") if spec.np?
+    with = ->(**ch) { spec.with(**ch) rescue nil } # e.g. nominative "jemand" is no gap
+    variants = (Grammar::Data::CASES - [ spec.kase ]).filter_map { |c| with.call(case: c) }
+    variants << with.call(number: spec.number == "pl" ? "sg" : "pl") if spec.np?
+    variants.compact!
     forms = variants.filter_map do |variant|
       inflector.inflect(variant, trap: false).tokens[index]&.forms&.first
     rescue Grammar::InflectionError
