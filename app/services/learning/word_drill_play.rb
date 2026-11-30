@@ -38,6 +38,7 @@ module Learning
       cards, learned = cards_for(user, kind, at: at, seed: seed, done: done)
       return nil if cards.empty?
 
+      cards = fresh_last(cards, user, at, kind)
       WordDrill.create!(user: user, kind: kind, cards: cards, size: cards.size, learned_before: learned, reason: reason.to_s, started_at: at)
     end
 
@@ -64,7 +65,19 @@ module Learning
       end
       return nil if cards.empty?
 
+      cards = fresh_last(cards, user, at, MIXED)
       WordDrill.create!(user: user, kind: MIXED, cards: cards, size: cards.size, learned_before: learned, reason: reason.to_s, started_at: at)
+    end
+
+    FRESH_MINUTES = 30
+
+    # A word the learner met a moment ago (a sentence missed in the round just before) is still in short-term memory: asked first, its
+    # card proves nothing. Such cards go to the end of the drill, the most recently met word last, so the most time has passed by then.
+    def fresh_last(cards, user, at, drill_kind)
+      seen_at = Hash.new { |h, k| h[k] = WordTracker.stats_for(user, kind: stats_kind_for(k)) }
+      last_seen = ->(c) { (k = c["drill_kind"] || drill_kind) && seen_at[k][lemma_of(c)]&.last_seen_at }
+      fresh, rest = cards.partition { |c| (t = last_seen.call(c)) && t > at - FRESH_MINUTES * 60 }
+      rest + fresh.sort_by { |c| last_seen.call(c) }
     end
 
     # [cards, learned count] of one kind.

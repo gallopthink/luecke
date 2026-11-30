@@ -12,7 +12,7 @@ module Content
             det: { type: "object", properties: { type: { type: "string", enum: %w[def indef neg poss dem none] }, lemma: { type: "string" } }, required: [ "type" ] },
             adj: { type: "array", items: { type: "string" }, description: "adjective base forms (lemmas), in sentence order" },
             noun: { type: "string", description: "noun lemma id, singular" },
-            pron_type: { type: "string", enum: %w[personal reflexive relative demonstrative possessive] },
+            pron_type: { type: "string", enum: %w[personal reflexive relative demonstrative possessive interrogative indefinite] },
             person: { type: "string" }, gn: { type: "string" }, lemma: { type: "string" }
           },
           required: %w[type case]

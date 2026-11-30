@@ -1,4 +1,5 @@
 require "test_helper"
+require "minitest/mock"
 
 class WordDrillPlayTest < Minitest::Test
   P = Learning::WordDrillPlay
@@ -48,5 +49,15 @@ class WordDrillPlayTest < Minitest::Test
     assert_equal "prep", P.card_kind(Struct.new(:kind).new("prep"), {})
     assert_equal "word", P.stats_kind_for("ndecl")
     assert_equal "verb", P.stats_kind_for("verb")
+  end
+
+  def test_a_word_met_a_moment_ago_goes_to_the_end_of_the_drill
+    at = Time.utc(2026, 11, 29, 21, 43)
+    stat = Struct.new(:last_seen_at)
+    stats = { "Neffe" => stat.new(at - 60), "Kunde" => stat.new(at - 600), "Planet" => stat.new(at - 3 * 86_400) }
+    cards = %w[Neffe Kunde Planet Held].map { |l| { "format" => "yn", "lemma" => l } }
+    Learning::WordTracker.stub(:stats_for, ->(_user, kind:) { stats }) do
+      assert_equal %w[Planet Held Kunde Neffe], P.fresh_last(cards, nil, at, "ndecl").map { |c| c["lemma"] }
+    end
   end
 end

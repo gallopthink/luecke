@@ -133,6 +133,16 @@ module Grammar
             next
           end
         end
+        facets.merge(inf.inflect({ "type" => "pron", "pron_type" => "interrogative", "case" => kase }, trap: false).facets)
+        Data::INDEF_GROUPS.each_key do |l|
+          (%w[einer keiner].include?(l) ? Data::GNS : [ nil ]).each do |gn|
+            gap = { "type" => "pron", "pron_type" => "indefinite", "lemma" => l, "case" => kase }
+            gap["gn"] = gn if gn
+            facets.merge(inf.inflect(gap, trap: false).facets)
+          rescue InflectionError
+            next
+          end
+        end
         Data::GNS.each do |gn|
           %w[relative demonstrative].each { |t| facets.merge(inf.inflect({ "type" => "pron", "pron_type" => t, "gn" => gn, "case" => kase }, trap: false).facets) }
           @r.paradigms.possessive_lemmas.each do |l|

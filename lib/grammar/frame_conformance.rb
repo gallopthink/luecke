@@ -18,7 +18,7 @@ module Grammar
       else
         return false unless g["pron_type"] == fg["pron_type"]
         return Array(fg["person"]).include?(g["person"]) if fg["person"]
-        return false unless Array(fg["gn"]).include?(g["gn"])
+        return false if fg["gn"] && !Array(fg["gn"]).include?(g["gn"]) # interrogative / man / jemand frames have no gender
 
         g["lemma"].nil? || Array(fg["lemma"]).empty? || Array(fg["lemma"]).include?(g["lemma"])
       end

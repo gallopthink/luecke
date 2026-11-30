@@ -46,12 +46,15 @@ module Grammar
 
     def pron_shapes(frame)
       gap = frame.gap
-      keys = gap["person"] ? [ [ "person", gap["person"] ] ] : [ [ "gn", gap["gn"] ] ]
-      key, values = keys.first
+      key, values = if gap["person"] then [ "person", Array(gap["person"]) ]
+      elsif gap["gn"] then [ "gn", Array(gap["gn"]) ]
+      else [ nil, [ nil ] ] # interrogative "wer", man, jemand: neither person nor gender
+      end
       lemmas = gap["lemma"] ? Array(gap["lemma"]) : [ nil ]
       values.flat_map do |v|
         lemmas.map do |l|
-          h = { "type" => "pron", "pron_type" => gap["pron_type"], "case" => gap["case"], key => v }
+          h = { "type" => "pron", "pron_type" => gap["pron_type"], "case" => gap["case"] }
+          h[key] = v if key
           h["lemma"] = l if l
           h
         end

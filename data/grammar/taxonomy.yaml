@@ -132,6 +132,18 @@ rules:
     cefr: B1
     position: 550
     rulecard: PRON.DEM
+  - id: PRON.INT
+    topic: pronomen
+    title_de: "Fragewort nach Personen (wer, wen, wem, wessen)"
+    cefr: A1
+    position: 560
+    rulecard: PRON.INT
+  - id: PRON.INDEF
+    topic: pronomen
+    title_de: "Indefinitpronomen (man, jemand, niemand, einer, keiner)"
+    cefr: A2
+    position: 570
+    rulecard: PRON.INDEF
   - id: NOUN.PL
     topic: nomen
     title_de: Pluralformen der Nomen
@@ -1534,6 +1546,116 @@ rule_contexts:
     attrs: {word_class: pron, pron_type: demonstrative, case: gen}
     triggers: ["construction:demonstrativ"]
     confusions: [PRON.DEM.DAT, PRON.DEM.AKK]
+  - code: PRON.INT.NOM
+    rule: PRON.INT
+    cefr: A1
+    title_de: "Fragewort nach Personen, Nominativ (wer)"
+    difficulty_weight: 1.0
+    parent: PRON.INT
+    prerequisites: []
+    attrs: {word_class: pron, pron_type: interrogative, case: nom}
+    triggers: ["construction:fragewort"]
+    confusions: [PRON.INT.AKK, PRON.INT.DAT]
+  - code: PRON.INT.AKK
+    rule: PRON.INT
+    cefr: A1
+    title_de: "Fragewort nach Personen, Akkusativ (wen)"
+    difficulty_weight: 1.1
+    parent: PRON.INT
+    prerequisites: [PRON.INT.NOM]
+    attrs: {word_class: pron, pron_type: interrogative, case: akk}
+    triggers: ["construction:fragewort"]
+    confusions: [PRON.INT.DAT, PRON.INT.NOM]
+  - code: PRON.INT.DAT
+    rule: PRON.INT
+    cefr: A2
+    title_de: "Fragewort nach Personen, Dativ (wem)"
+    difficulty_weight: 1.5
+    parent: PRON.INT
+    prerequisites: [PRON.INT.AKK]
+    attrs: {word_class: pron, pron_type: interrogative, case: dat}
+    triggers: ["construction:fragewort"]
+    confusions: [PRON.INT.AKK, PRON.INT.GEN]
+  - code: PRON.INT.GEN
+    rule: PRON.INT
+    cefr: B1
+    title_de: "Fragewort nach Personen, Genitiv (wessen)"
+    difficulty_weight: 2.05
+    parent: PRON.INT
+    prerequisites: [PRON.INT.DAT]
+    attrs: {word_class: pron, pron_type: interrogative, case: gen}
+    triggers: ["construction:fragewort"]
+    confusions: [PRON.INT.DAT, PRON.INT.AKK]
+  - code: PRON.INDEF.MAN.AKK
+    rule: PRON.INDEF
+    cefr: B1
+    title_de: "man im Akkusativ: einen (Das macht einen müde)"
+    difficulty_weight: 1.85
+    parent: PRON.INDEF
+    prerequisites: [PRON.PERS.AKK.3SG_M]
+    attrs: {word_class: pron, pron_type: indefinite, phenomenon: indef_man, case: akk}
+    triggers: ["construction:indefinitpronomen"]
+    confusions: [PRON.INDEF.MAN.DAT]
+  - code: PRON.INDEF.MAN.DAT
+    rule: PRON.INDEF
+    cefr: B1
+    title_de: "man im Dativ: einem (Das kann einem passieren)"
+    difficulty_weight: 1.9
+    parent: PRON.INDEF
+    prerequisites: [PRON.INDEF.MAN.AKK]
+    attrs: {word_class: pron, pron_type: indefinite, phenomenon: indef_man, case: dat}
+    triggers: ["construction:indefinitpronomen"]
+    confusions: [PRON.INDEF.MAN.AKK]
+  - code: PRON.INDEF.JEMAND.AKK
+    rule: PRON.INDEF
+    cefr: A2
+    title_de: "jemand, niemand im Akkusativ: jemanden, niemanden"
+    difficulty_weight: 1.35
+    parent: PRON.INDEF
+    prerequisites: []
+    attrs: {word_class: pron, pron_type: indefinite, phenomenon: indef_jemand, case: akk}
+    triggers: ["construction:indefinitpronomen"]
+    confusions: [PRON.INDEF.JEMAND.DAT]
+  - code: PRON.INDEF.JEMAND.DAT
+    rule: PRON.INDEF
+    cefr: B1
+    title_de: "jemand, niemand im Dativ: jemandem, niemandem"
+    difficulty_weight: 1.85
+    parent: PRON.INDEF
+    prerequisites: [PRON.INDEF.JEMAND.AKK]
+    attrs: {word_class: pron, pron_type: indefinite, phenomenon: indef_jemand, case: dat}
+    triggers: ["construction:indefinitpronomen"]
+    confusions: [PRON.INDEF.JEMAND.AKK]
+  - code: PRON.INDEF.EINER.NOM
+    rule: PRON.INDEF
+    cefr: A2
+    title_de: "einer, keiner allein stehend, Nominativ (einer, eine, eins, welche)"
+    difficulty_weight: 1.4
+    parent: PRON.INDEF
+    prerequisites: [ART.NOM.M.EIN]
+    attrs: {word_class: pron, pron_type: indefinite, phenomenon: indef_einer, case: nom}
+    triggers: ["construction:indefinitpronomen"]
+    confusions: [PRON.INDEF.EINER.AKK]
+  - code: PRON.INDEF.EINER.AKK
+    rule: PRON.INDEF
+    cefr: A2
+    title_de: "einer, keiner allein stehend, Akkusativ (einen, eine, eins, welche)"
+    difficulty_weight: 1.4
+    parent: PRON.INDEF
+    prerequisites: [ART.AKK.M.EIN]
+    attrs: {word_class: pron, pron_type: indefinite, phenomenon: indef_einer, case: akk}
+    triggers: ["construction:indefinitpronomen"]
+    confusions: [PRON.INDEF.EINER.NOM, PRON.INDEF.EINER.DAT]
+  - code: PRON.INDEF.EINER.DAT
+    rule: PRON.INDEF
+    cefr: B1
+    title_de: "einer, keiner allein stehend, Dativ (einem, einer, einem)"
+    difficulty_weight: 1.9
+    parent: PRON.INDEF
+    prerequisites: [PRON.INDEF.EINER.AKK]
+    attrs: {word_class: pron, pron_type: indefinite, phenomenon: indef_einer, case: dat}
+    triggers: ["construction:indefinitpronomen"]
+    confusions: [PRON.INDEF.EINER.AKK]
   - code: NOUN.PL.E
     rule: NOUN.PL
     cefr: A1

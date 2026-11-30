@@ -73,6 +73,8 @@ de:
     pron_other_reflexive: Das Pronomen bezieht sich auf das Subjekt zurück.
     pron_other_relative: Das Relativpronomen bezieht sich auf das Nomen davor.
     pron_person: "„%{given}“ gehört zu %{owners}, nicht zu „%{subj}“."
+    pron_indefinite: "„%{lemma}“, %{case} %{gn}"
+    pron_interrogative: "„wer“ im %{case}"
     pron_personal: "%{case} von „%{lemma}“"
     pron_possessive: "„%{lemma}“, %{case} %{gn}"
     pron_reflexive: Reflexivpronomen im %{case}

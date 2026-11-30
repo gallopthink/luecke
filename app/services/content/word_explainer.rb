@@ -189,11 +189,13 @@ module Content
         when "possessive" then @paradigms.pronoun("possessive", lemma, kase, gn).first
         when "demonstrative" then @paradigms.pronoun("demonstrative", gn, kase).first
         when "relative" then @paradigms.pronoun("relative", gn, kase).first
+        when "indefinite" then @paradigms.pronoun("indefinite", lemma, kase, gn).first
         end
       end
-      return nil unless %w[possessive demonstrative relative].include?(type)
+      return nil unless %w[possessive demonstrative relative].include?(type) || (type == "indefinite" && ef["gn"])
 
-      caption = { "possessive" => "Possessivpronomen", "demonstrative" => "Demonstrativpronomen", "relative" => "Relativpronomen" }.fetch(type)
+      caption = { "possessive" => "Possessivpronomen", "demonstrative" => "Demonstrativpronomen", "relative" => "Relativpronomen",
+                  "indefinite" => "Indefinitpronomen" }.fetch(type)
       grid(caption, cell, ef, err[:given], fold_match: true)
     end
 

@@ -112,6 +112,11 @@ module Grammar
         raise Invalid, "#{@pron_type} pronoun needs gn" unless Data::GNS.include?(@gn)
       when "possessive"
         raise Invalid, "possessive pronoun needs lemma and gn" unless @lemma && Data::GNS.include?(@gn)
+      when "indefinite"
+        raise Invalid, "indefinite pronoun needs a lemma (#{Data::INDEF_GROUPS.keys.join('/')})" unless Data::INDEF_GROUPS.key?(@lemma)
+        raise Invalid, "#{@lemma} needs gn" if %w[einer keiner].include?(@lemma) && !Data::GNS.include?(@gn)
+        # nominative man / jemand / niemand is the word itself: nothing to decide, so no rule-context and no gap
+        raise Invalid, "#{@lemma} has no gap in the nominative" if @kase == "nom" && %w[man jemand niemand].include?(@lemma)
       end
     end
   end

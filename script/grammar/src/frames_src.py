@@ -133,7 +133,7 @@ fr("gen.ausserhalb.homeoffice.01", "Außerhalb ___ antwortet niemand.", NPG("gen
 fr("gen.angesichts.finanzen.01", "Angesichts ___ steigen die Preise weiter.", NPG("gen", ["abstract", "process"]), T("prep", "angesichts", "gen"), "C1", ["arbeit_finanzen", "geld", "einkauf"], reg="formal")
 fr("gen.zugunsten.nachhaltig.01", "Zugunsten ___ verzichtet die Firma auf Gewinn.", NPG("gen", ["abstract"]), T("prep", "zugunsten", "gen"), "C1", ["arbeit_nachhaltigkeit", "umwelt"], reg="formal")
 fr("gen.hinsichtlich.recht.01", "Hinsichtlich ___ gibt es noch offene Fragen.", NPG("gen", ["abstract", "document"]), T("prep", "hinsichtlich", "gen"), "C1", ["arbeit_recht", "arbeit_projekt"], reg="formal")
-GENATTR = lambda: dict(kind="construction", id="genitivattribut", text_de="Das Genitivattribut (Besitzer) steht im Genitiv.")
+GENATTR = lambda: dict(kind="construction", id="genitivattribut", text_de="Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv.")
 fr("gen.attr.farbe.01", "Der Anstrich ___ gefällt mir nicht.", NPG("gen", ["object", "vehicle", "device", "place"]), GENATTR(), "B1", ["alltag", "mobilitaet", "wohnen"])
 fr("gen.attr.mitglieder.01", "Die Mitglieder ___ treffen sich am Montag.", NPG("gen", ["organisation"]), GENATTR(), "B1", ["arbeit_team", "gesellschaft"])
 fr("gen.attr.termin.01", "Der Termin ___ ist am Dienstag.", NPG("gen", ["person", "role"]), GENATTR(), "B1", ["arbeit_kunden", "arbeit_meeting", "arbeit_team"])

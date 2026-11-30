@@ -487,3 +487,208 @@ REL("dat", "rel.dat.abhelfen.01", "{ant}, ___ wir beim Umzug geholfen haben, {be
 REL("dat", "rel.dat.verbieten.01", "{ant}, ___ der Arzt Kaffee verboten hat, {v} jetzt Tee.", "B2", ["gesundheit", "essen"], ant=P1, v=VV("trinkt", "trinken"))
 REL("dat", "rel.dat.auffallen.01", "{ant}, ___ der Fehler aufgefallen ist, {v} sofort Bescheid.", "B2", ["arbeit_it", "arbeit_team"], ant=P6, v=VV("gibt", "geben"))
 
+
+# ------------------------------------------------------------ interrogative pronoun "wer" (questions about a person)
+# The gap never opens the sentence (the app has no sentence-initial gap): a lead-in ("Sag mal,", "Und", "Weißt du,") comes first.
+def IG(case): return dict(type="pron", pron_type="interrogative", case=case)
+# The lead-in is a slot: direct questions keep the verb second ("Sag mal, wer hat ..."), indirect ones put it last ("Weißt du, wer ... hat?").
+LEAD_DIRECT = ["Sag mal,", "Und", "Na,"]
+LEAD_INDIRECT = ["Weißt du,", "Weißt du zufällig,", "Kannst du mir sagen,"]
+def INT(case, id_, text, why, cefr, doms):
+    for pre, leads in (("Sag mal, ", LEAD_DIRECT), ("Und ", LEAD_DIRECT), ("Weißt du noch, ", LEAD_INDIRECT), ("Weißt du, ", LEAD_INDIRECT)):
+        if text.startswith(pre):
+            fr(id_, "{lead} " + text[len(pre):], IG(case), CONS("fragewort", why), cefr, doms, slots={"lead": leads}); return
+    raise ValueError(id_)
+WHO_NOM = "Die Frage ist: Welche Person macht etwas? Das ist das Subjekt: „wer“, Nominativ."
+for i, (t, d) in enumerate([
+    ("Sag mal, ___ hat das Fenster offen gelassen?", ["wohnen", "alltag"]), ("Und ___ kommt heute Abend zur Party?", ["party", "freunde"]),
+    ("Weißt du, ___ morgen die Präsentation hält?", ["arbeit_meeting", "arbeit_team"]), ("Sag mal, ___ hat den letzten Kaffee getrunken?", ["arbeit_buero", "alltag"]),
+    ("Und ___ bringt den Salat mit?", ["party", "essen"]), ("Weißt du, ___ am Wochenende Dienst hat?", ["arbeit_team", "gesundheit"]),
+    ("Sag mal, ___ wohnt in der Wohnung über uns?", ["wohnen", "nachbarn"]), ("Und ___ hat dir das erzählt?", ["freunde", "alltag"]),
+    ("Weißt du noch, ___ gestern angerufen hat?", ["alltag", "familie"]), ("Sag mal, ___ ist der neue Kollege?", ["arbeit_team", "arbeit_buero"])], 1):
+    INT("nom", f"int.nom.{i:02d}", t, WHO_NOM, "A1", d)
+for i, (t, d) in enumerate([
+    ("Und ___ kocht heute?", ["essen", "familie"]), ("Sag mal, ___ spielt da so laut Musik?", ["nachbarn", "wohnen"]),
+    ("Weißt du, ___ die Blumen gebracht hat?", ["arbeit_buero", "freunde"]), ("Und ___ fährt morgen zum Flughafen?", ["reisen", "familie"]),
+    ("Sag mal, ___ hat heute Geburtstag?", ["arbeit_team", "party"]), ("Weißt du, ___ hier am Wochenende putzt?", ["wohnen", "arbeit_buero"])], 11):
+    INT("nom", f"int.nom.{i:02d}", t, WHO_NOM, "A1", d)
+for i, (t, v, d) in enumerate([
+    ("Sag mal, ___ hast du gestern im Café getroffen?", "„treffen“", ["freunde", "alltag"]), ("Und ___ lädst du zur Hochzeit ein?", "„einladen“", ["familie", "party"]),
+    ("Weißt du, ___ der Chef morgen anruft?", "„anrufen“", ["arbeit_team", "arbeit_kunden"]), ("Sag mal, ___ besuchst du am Wochenende?", "„besuchen“", ["familie", "freizeit"]),
+    ("Und ___ fragst du, wenn du Hilfe brauchst?", "„fragen“", ["arbeit_team", "alltag"]), ("Weißt du, ___ sie geheiratet hat?", "„heiraten“", ["familie", "freunde"]),
+    ("Sag mal, ___ suchst du denn?", "„suchen“", ["alltag", "arbeit_buero"]), ("Und für ___ ist das Geschenk?", "die Präposition „für“", ["party", "einkauf"]),
+    ("Sag mal, ___ hast du am Bahnhof abgeholt?", "„abholen“", ["reisen", "familie"]), ("Weißt du, ___ die Firma einstellen will?", "„einstellen“", ["arbeit_team", "arbeit_buero"])], 1):
+    INT("akk", f"int.akk.{i:02d}", t, f"{v} braucht den Akkusativ. Die Frage nach der Person ist dann „wen“.", "A1", d)
+for i, (t, v, d) in enumerate([
+    ("Sag mal, ___ siehst du da auf dem Foto?", "„sehen“", ["freunde", "freizeit"]), ("Und ___ rufst du zuerst an?", "„anrufen“", ["familie", "alltag"]),
+    ("Weißt du, ___ sie morgen besucht?", "„besuchen“", ["familie", "freizeit"]), ("Sag mal, ___ magst du lieber, Anna oder Tom?", "„mögen“", ["freunde", "gefuehle"]),
+    ("Und ___ kennst du hier im Haus?", "„kennen“", ["nachbarn", "wohnen"]), ("Weißt du, ___ wir zum Essen einladen?", "„einladen“", ["essen", "party"])], 11):
+    INT("akk", f"int.akk.{i:02d}", t, f"{v} braucht den Akkusativ. Die Frage nach der Person ist dann „wen“.", "A1", d)
+for i, (t, v, d) in enumerate([
+    ("Sag mal, ___ gehört der Schlüssel?", "„gehören“", ["alltag", "wohnen"]), ("Und ___ hast du das Buch geliehen?", "„leihen“ (jemandem etwas)", ["freunde", "kultur"]),
+    ("Weißt du, ___ ich die Rechnung schicken soll?", "„schicken“ (jemandem etwas)", ["arbeit_kunden", "arbeit_buero"]), ("Sag mal, mit ___ fährst du in den Urlaub?", "die Präposition „mit“", ["urlaub", "freunde"]),
+    ("Und ___ hilfst du heute beim Umzug?", "„helfen“", ["wohnen", "freunde"]), ("Weißt du, ___ das Auto gehört?", "„gehören“", ["mobilitaet", "nachbarn"]),
+    ("Sag mal, bei ___ wohnst du gerade?", "die Präposition „bei“", ["wohnen", "familie"]), ("Und von ___ hast du das gehört?", "die Präposition „von“", ["arbeit_team", "freunde"]),
+    ("Weißt du, ___ ich dafür danken muss?", "„danken“", ["arbeit_team", "familie"]), ("Sag mal, ___ schmeckt der Kuchen nicht?", "„schmecken“", ["essen", "party"])], 1):
+    INT("dat", f"int.dat.{i:02d}", t, f"{v} verlangt den Dativ. Nach der Person fragt man darum mit „wem“.", "A2", d)
+WHOSE = "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."
+for i, (t, d) in enumerate([
+    ("Sag mal, ___ Jacke liegt hier auf dem Stuhl?", ["alltag", "arbeit_buero"]), ("Und ___ Idee war das?", ["arbeit_projekt", "arbeit_meeting"]),
+    ("Weißt du, ___ Auto vor der Tür steht?", ["mobilitaet", "nachbarn"]), ("Sag mal, ___ Handy klingelt da die ganze Zeit?", ["arbeit_buero", "alltag"]),
+    ("Und ___ Geburtstag feiern wir am Freitag?", ["party", "arbeit_team"]), ("Weißt du, ___ Schlüssel das ist?", ["wohnen", "alltag"]),
+    ("Sag mal, ___ Fahrrad steht im Flur?", ["wohnen", "nachbarn"]), ("Und ___ Kinder spielen da im Garten?", ["familie", "nachbarn"])], 1):
+    INT("gen", f"int.gen.{i:02d}", t, WHOSE, "B1", d)
+
+# ------------------------------------------------------------ indefinite pronouns: man (einen, einem), jemand / niemand, einer / keiner
+def NG(case, lemma, gn=None):
+    g = dict(type="pron", pron_type="indefinite", case=case, lemma=[lemma])
+    if gn: g["gn"] = list(gn)
+    return g
+def IND(id_, text, gap, why, cefr, doms, slots=None):
+    fr(id_, text, gap, CONS("indefinitpronomen", why), cefr, doms, slots=slots)
+MAN_AKK = "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."
+MAN_DAT = "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."
+for i, (t, d) in enumerate([
+    ("Das viele Sitzen macht ___ auf Dauer müde.", ["arbeit_buero", "gesundheit"]), ("So ein Lärm kann ___ wirklich nerven.", ["nachbarn", "wohnen"]),
+    ("Solche Nachrichten machen ___ traurig.", ["gefuehle", "alltag"]), ("Im Großraumbüro stört ___ jedes Telefonat.", ["arbeit_buero", "arbeit_team"]),
+    ("Diese Werbung soll ___ zum Kaufen bringen.", ["einkauf", "alltag"]), ("Gute Musik kann ___ sofort glücklich machen.", ["kultur", "gefuehle"]),
+    ("Lange Meetings langweilen ___ irgendwann.", ["arbeit_meeting", "gefuehle"]), ("In so einem kleinen Dorf kennt ___ sofort jeder.", ["wohnen", "nachbarn"])], 1):
+    IND(f"indef.man.akk.{i:02d}", t, NG("akk", "man"), MAN_AKK, "B1", d)
+for i, (t, d) in enumerate([
+    ("So ein Fehler kann ___ schon mal passieren.", ["arbeit_team", "alltag"]), ("Bei dieser Hitze wird ___ schnell schwindelig.", ["gesundheit", "urlaub"]),
+    ("In dieser Stadt hilft ___ niemand.", ["stadt", "alltag"]), ("Nach so einem Essen ist ___ oft schlecht.", ["essen", "gesundheit"]),
+    ("Der Chef sagt ___ nie, was er wirklich denkt.", ["arbeit_team", "arbeit_feedback"]), ("So eine Chance bietet sich ___ nicht oft.", ["arbeit_bewerbung", "gefuehle"]),
+    ("Bei diesem Lärm fällt ___ nichts mehr ein.", ["arbeit_buero", "nachbarn"]), ("Das schlechte Wetter verdirbt ___ die ganze Laune.", ["urlaub", "gefuehle"])], 1):
+    IND(f"indef.man.dat.{i:02d}", t, NG("dat", "man"), MAN_DAT, "B1", d)
+JEM_AKK = "Hier braucht man den Akkusativ. „jemand“ und „niemand“ bekommen im Akkusativ -en: jemanden, niemanden."
+JEM_DAT = "Hier braucht man den Dativ. „jemand“ und „niemand“ bekommen im Dativ -em: jemandem, niemandem."
+for i, (t, lem, d) in enumerate([
+    ("Kennst du hier ___, der Spanisch spricht?", "jemand", ["freunde", "reisen"]), ("Ich suche ___ für den Umzug am Samstag.", "jemand", ["wohnen", "freunde"]),
+    ("Hast du ___ im Treppenhaus gesehen?", "jemand", ["nachbarn", "wohnen"]), ("Wir brauchen dringend ___ für die Spätschicht.", "jemand", ["arbeit_team", "gesundheit"]),
+    ("Ich kenne in dieser Stadt noch ___.", "niemand", ["stadt", "gefuehle"]), ("Leider habe ich am Telefon ___ erreicht.", "niemand", ["arbeit_kunden", "behoerde"]),
+    ("Auf der Party habe ich ___ getroffen, den ich kenne.", "niemand", ["party", "freunde"]), ("Zum Glück hat der Hund ___ gebissen.", "niemand", ["nachbarn", "alltag"])], 1):
+    IND(f"indef.jemand.akk.{i:02d}", t, NG("akk", lem), JEM_AKK, "A2", d)
+for i, (t, lem, d) in enumerate([
+    ("Ich muss das unbedingt ___ erzählen.", "jemand", ["freunde", "gefuehle"]), ("Hast du das Geheimnis etwa ___ verraten?", "jemand", ["freunde", "familie"]),
+    ("Gib den Schlüssel bitte ___.", "niemand", ["wohnen", "alltag"]), ("Das Fahrrad gehört bestimmt ___ aus dem Haus.", "jemand", ["nachbarn", "wohnen"]),
+    ("Ich habe es ___ gesagt, versprochen.", "niemand", ["freunde", "gefuehle"]), ("Kannst du in der Firma ___ vertrauen?", "jemand", ["arbeit_team", "gefuehle"]),
+    ("Er hilft gern ___, der neu in der Stadt ist.", "jemand", ["stadt", "nachbarn"]), ("Sie hat ___ von ihrem Plan erzählt.", "niemand", ["familie", "arbeit_projekt"])], 1):
+    IND(f"indef.jemand.dat.{i:02d}", t, NG("dat", lem), JEM_DAT, "B1", d)
+EIN_RULE = "„{l}“ steht allein für das Nomen davor und hat dessen Genus: {forms}."
+EIN_CASE = {"nom": "Hier ist es das Subjekt: Nominativ.", "akk": "Hier ist es das Objekt: Akkusativ.", "dat": "Hier verlangen Präposition oder Verb den Dativ."}
+EIN_FORMS = {("einer", "nom"): "einer, eine, eins, Plural welche", ("keiner", "nom"): "keiner, keine, keins, Plural keine",
+             ("einer", "akk"): "einen, eine, eins, Plural welche", ("keiner", "akk"): "keinen, keine, keins, Plural keine",
+             ("einer", "dat"): "einem, einer, einem", ("keiner", "dat"): "keinem, keiner, keinem"}
+def EIN(case, id_, lemma, q, after, cefr, doms, gns=("m", "f", "n", "pl")):
+    why = EIN_RULE.format(l=lemma, forms=EIN_FORMS[(lemma, case)]) + " " + EIN_CASE[case]
+    IND(id_, "{q} ___" + after, NG(case, lemma, gns), why, cefr, doms, slots={"q": q})
+EIN("nom", "indef.einer.nom.01", "einer", K("Ist hier irgendwo ein Supermarkt? – Ja, da vorne ist", "Ist hier irgendwo eine Apotheke? – Ja, da vorne ist", "Ist hier irgendwo ein Café? – Ja, da vorne ist", "Gibt es hier Parkplätze? – Ja, da vorne sind"), ".", "A2", ["stadt", "einkauf"])
+EIN("nom", "indef.einer.nom.02", "keiner", K("Liegt da noch ein Stift? – Nein, da liegt", "Liegt da noch eine Schere? – Nein, da liegt", "Liegt da noch ein Heft? – Nein, da liegt", "Liegen da noch Briefe? – Nein, da liegen"), ".", "A2", ["arbeit_buero", "bildung"])
+EIN("nom", "indef.einer.nom.03", "einer", K("Fehlt noch ein Stuhl? – Ja, hier fehlt noch", "Fehlt noch eine Tasse? – Ja, hier fehlt noch", "Fehlt noch ein Glas? – Ja, hier fehlt noch", "Fehlen noch Gabeln? – Ja, hier fehlen noch"), ".", "A2", ["party", "essen"])
+EIN("nom", "indef.einer.nom.04", "keiner", K("Wartet da noch ein Kunde? – Nein, da wartet", "Wartet da noch eine Kundin? – Nein, da wartet", "Steht da noch ein Auto? – Nein, da steht", "Warten da noch Kunden? – Nein, da warten"), " mehr.", "A2", ["arbeit_kunden", "einkauf"])
+EIN("nom", "indef.einer.nom.05", "einer", K("Brauchst du einen Schirm? Hier liegt", "Brauchst du eine Jacke? Hier hängt", "Brauchst du ein Ladekabel? Hier liegt", "Brauchst du Taschentücher? Hier liegen"), ".", "A2", ["alltag", "wohnen"])
+EIN("nom", "indef.einer.nom.06", "keiner", K("Ist noch Käse da? – Nein, da ist", "Ist noch Milch da? – Nein, da ist", "Ist noch Brot da? – Nein, da ist", "Sind noch Eier da? – Nein, da sind"), " mehr.", "A2", ["essen", "einkauf"])
+EIN("akk", "indef.einer.akk.01", "einer", K("Hast du einen Stift? – Ja, ich habe", "Hast du eine Schere? – Ja, ich habe", "Hast du ein Ladekabel? – Ja, ich habe", "Hast du Briefmarken? – Ja, ich habe"), ".", "A2", ["arbeit_buero", "alltag"])
+EIN("akk", "indef.einer.akk.02", "keiner", K("Hast du einen Stift? – Nein, ich habe", "Hast du eine Schere? – Nein, ich habe", "Hast du ein Ladekabel? – Nein, ich habe", "Hast du Briefmarken? – Nein, ich habe"), ".", "A2", ["arbeit_buero", "alltag"])
+EIN("akk", "indef.einer.akk.03", "einer", K("Wir brauchen noch einen Tisch. – Kein Problem, ich bringe", "Wir brauchen noch eine Lampe. – Kein Problem, ich bringe", "Wir brauchen noch ein Kissen. – Kein Problem, ich bringe", "Wir brauchen noch Stühle. – Kein Problem, ich bringe"), " mit.", "A2", ["party", "wohnen"])
+EIN("akk", "indef.einer.akk.04", "keiner", K("Kaufst du dir einen Fernseher? – Nein, ich brauche", "Kaufst du dir eine Mikrowelle? – Nein, ich brauche", "Kaufst du dir ein Auto? – Nein, ich brauche", "Kaufst du dir neue Möbel? – Nein, ich brauche"), ".", "A2", ["einkauf", "wohnen"])
+EIN("akk", "indef.einer.akk.05", "einer", K("Möchtest du einen Apfel? – Ja, ich nehme gern", "Möchtest du eine Banane? – Ja, ich nehme gern", "Möchtest du ein Stück Kuchen? – Ja, ich nehme gern", "Möchtest du Kekse? – Ja, ich nehme gern"), ".", "A2", ["essen", "party"])
+EIN("akk", "indef.einer.akk.06", "keiner", K("Siehst du hier einen Parkplatz? – Nein, ich sehe", "Siehst du hier eine Tankstelle? – Nein, ich sehe", "Siehst du hier ein Taxi? – Nein, ich sehe", "Siehst du hier Schilder? – Nein, ich sehe"), ".", "A2", ["mobilitaet", "stadt"])
+EIN("dat", "indef.einer.dat.01", "einer", K("Ich habe zwei Brüder und wohne bei", "Ich habe zwei Schwestern und wohne bei", "Wir haben zwei Autos und fahren meistens mit", ""), ".", "B1", ["familie", "wohnen"], gns=("m", "f", "n"))
+EIN("dat", "indef.einer.dat.02", "keiner", K("Mit welchem Kollegen hast du gesprochen? – Mit", "Mit welcher Kollegin hast du gesprochen? – Mit", "Mit welchem Teammitglied hast du gesprochen? – Mit", ""), ".", "B1", ["arbeit_team", "arbeit_meeting"], gns=("m", "f", "n"))
+EIN("dat", "indef.einer.dat.03", "einer", K("Es gibt hier zwei Supermärkte. Ich gehe meistens zu", "Es gibt hier zwei Bäckereien. Ich gehe meistens zu", "Es gibt hier zwei Cafés. Ich gehe meistens zu", ""), ".", "B1", ["einkauf", "stadt"], gns=("m", "f", "n"))
+EIN("dat", "indef.einer.dat.04", "keiner", K("Hast du mit einem Nachbarn gesprochen? – Nein, mit", "Hast du mit einer Nachbarin gesprochen? – Nein, mit", "Hast du mit einem Teammitglied gesprochen? – Nein, mit", ""), ".", "B1", ["nachbarn", "arbeit_team"], gns=("m", "f", "n"))
+
+# ---- more frames so every new rule-context has >= 16 frames (validate_frames.py)
+for i, (t, v, d) in enumerate([
+    ("Sag mal, ___ hast du das Paket gegeben?", "„geben“ (jemandem etwas)", ["arbeit_buero", "einkauf"]), ("Und ___ gehört die Tasche hier?", "„gehören“", ["alltag", "reisen"]),
+    ("Sag mal, mit ___ hast du so lange telefoniert?", "die Präposition „mit“", ["familie", "freunde"]), ("Und ___ hast du zum Geburtstag gratuliert?", "„gratulieren“", ["party", "familie"]),
+    ("Weißt du, ___ ich das Formular geben muss?", "„geben“ (jemandem etwas)", ["behoerde", "arbeit_buero"]), ("Sag mal, zu ___ gehst du heute Abend?", "die Präposition „zu“", ["freunde", "party"])], 11):
+    INT("dat", f"int.dat.{i:02d}", t, f"{v} verlangt den Dativ. Nach der Person fragt man darum mit „wem“.", "A2", d)
+for i, (t, d) in enumerate([
+    ("Sag mal, ___ Koffer steht da im Flur?", ["reisen", "wohnen"]), ("Und ___ Hund bellt da die ganze Nacht?", ["nachbarn", "wohnen"]),
+    ("Weißt du, ___ Laptop das ist?", ["arbeit_buero", "arbeit_it"]), ("Und ___ Vorschlag nehmen wir am Ende?", ["arbeit_meeting", "arbeit_projekt"]),
+    ("Weißt du, ___ Name auf dem Klingelschild steht?", ["nachbarn", "wohnen"]), ("Sag mal, ___ Mantel hängt da an der Garderobe?", ["party", "arbeit_buero"]),
+    ("Weißt du, ___ Tasse das hier ist?", ["arbeit_buero", "alltag"]), ("Und ___ Brille liegt hier auf dem Tisch?", ["alltag", "familie"])], 9):
+    INT("gen", f"int.gen.{i:02d}", t, WHOSE, "B1", d)
+def LS(id_, text, lemma, case, why, cefr, doms, opts):
+    IND(id_, text, NG(case, lemma), why, cefr, doms, slots={"x": opts})
+for i, (t, o, d) in enumerate([
+    ("{x} macht ___ auf Dauer krank.", ["Zu viel Stress", "Schlechter Schlaf", "Ständiger Lärm"], ["gesundheit", "arbeit_gesundheit"]),
+    ("{x} kann ___ ganz schön nervös machen.", ["So eine Prüfung", "Ein Vorstellungsgespräch", "Der erste Arbeitstag"], ["arbeit_bewerbung", "bildung"]),
+    ("{x} bringt ___ immer wieder zum Lachen.", ["Dieser Film", "Mein Kollege", "Die Serie"], ["kultur", "arbeit_team"]),
+    ("{x} ärgert ___ einfach.", ["So eine Verspätung", "Dieses ewige Warten", "So ein unfreundlicher Ton"], ["mobilitaet", "behoerde"]),
+    ("{x} lässt ___ in dieser Firma nie in Ruhe.", ["Der Chef", "Die Arbeit", "Das Telefon"], ["arbeit_team", "arbeit_buero"]),
+    ("{x} überrascht ___ immer wieder.", ["Diese Stadt", "Das Wetter hier", "Berlin"], ["stadt", "reisen"]),
+    ("Bei {x} fragt ___ niemand nach der Meinung.", ["diesem Projekt", "solchen Entscheidungen", "uns im Team"], ["arbeit_projekt", "arbeit_team"]),
+    ("{x} hält ___ ganz schön auf Trab.", ["So ein kleines Kind", "Ein Hund", "Ein neuer Job"], ["familie", "alltag"])], 9):
+    LS(f"indef.man.akk.{i:02d}", t, "man", "akk", MAN_AKK, "B1", d, o)
+for i, (t, o, d) in enumerate([
+    ("{x} tut ___ richtig gut.", ["Ein Spaziergang am Abend", "Ein freier Tag", "Ein heißer Tee"], ["gesundheit", "freizeit"]),
+    ("{x} gibt ___ ein gutes Gefühl.", ["Ein Lob vom Chef", "Ein ordentlicher Schreibtisch", "Eine gute Vorbereitung"], ["arbeit_feedback", "arbeit_buero"]),
+    ("{x} fällt ___ am Anfang schwer.", ["Die neue Sprache", "So eine Umstellung", "Der Abschied"], ["bildung", "gefuehle"]),
+    ("{x} geht ___ irgendwann auf die Nerven.", ["Das ständige Klingeln", "Der Baulärm", "So ein Kollege"], ["nachbarn", "arbeit_buero"]),
+    ("{x} schmeckt ___ nach einem langen Tag besonders gut.", ["Ein kaltes Bier", "Eine warme Suppe", "Ein Stück Pizza"], ["essen", "freizeit"]),
+    ("Bei {x} wird ___ ganz warm ums Herz.", ["so einem Brief", "dieser Musik", "solchen Bildern"], ["gefuehle", "kultur"]),
+    ("{x} macht ___ die Arbeit leichter.", ["Ein guter Laptop", "Ein netter Chef", "Eine klare Struktur"], ["arbeit_it", "arbeit_team"]),
+    ("{x} bleibt ___ lange im Kopf.", ["So ein Satz", "Diese Melodie", "So ein Erlebnis"], ["kultur", "gefuehle"])], 9):
+    LS(f"indef.man.dat.{i:02d}", t, "man", "dat", MAN_DAT, "B1", d, o)
+for i, (t, lem, o, d) in enumerate([
+    ("Ich brauche ___ für {x}.", "jemand", ["den Umzug", "die Kinder am Freitag", "meinen Hund im Urlaub"], ["wohnen", "familie"]),
+    ("Hast du ___ {x} gesehen?", "jemand", ["im Garten", "vor der Tür", "im Büro"], ["nachbarn", "arbeit_buero"]),
+    ("Ich habe {x} ___ gesehen.", "niemand", ["heute", "den ganzen Tag", "im Treppenhaus"], ["nachbarn", "alltag"]),
+    ("Kennst du ___ {x}?", "jemand", ["bei der Stadtverwaltung", "in Köln", "mit einem Transporter"], ["behoerde", "wohnen"]),
+    ("Wir haben {x} ___ gefunden.", "niemand", ["für die Stelle", "für die Wohnung", "für das Projekt"], ["arbeit_bewerbung", "wohnen"]),
+    ("Ich frage mal ___ {x}.", "jemand", ["an der Information", "im Laden", "vom Team"], ["einkauf", "arbeit_team"]),
+    ("Sie lässt {x} ___ in ihre Wohnung.", "niemand", ["zurzeit", "seit Wochen", "nachts"], ["wohnen", "nachbarn"]),
+    ("Ruf doch ___ {x} an.", "jemand", ["vom Kundendienst", "aus der IT", "aus der Nachbarschaft"], ["arbeit_kunden", "arbeit_it"])], 9):
+    LS(f"indef.jemand.akk.{i:02d}", t, lem, "akk", JEM_AKK, "A2", d, o)
+for i, (t, lem, o, d) in enumerate([
+    ("Ich habe {x} ___ davon erzählt.", "niemand", ["bis jetzt", "noch", "im Büro"], ["freunde", "arbeit_buero"]),
+    ("Gib die Unterlagen bitte ___ {x}.", "jemand", ["aus der Buchhaltung", "am Empfang", "vom Team"], ["arbeit_finanzen", "arbeit_buero"]),
+    ("Ich möchte {x} ___ zur Last fallen.", "niemand", ["wirklich", "eigentlich", "im Alter"], ["familie", "gefuehle"]),
+    ("Das Handy gehört wohl ___ {x}.", "jemand", ["aus der Gruppe", "aus dem Kurs", "vom Nachbartisch"], ["bildung", "freizeit"]),
+    ("Er hat {x} ___ geholfen.", "niemand", ["beim Umzug", "in der Not", "im Projekt"], ["freunde", "arbeit_projekt"]),
+    ("Hast du das schon ___ {x} gezeigt?", "jemand", ["aus dem Team", "aus deiner Familie", "vom Fach"], ["arbeit_team", "familie"]),
+    ("Sie vertraut {x} ___ mehr.", "niemand", ["seitdem", "in dieser Firma", "nach dem Streit"], ["gefuehle", "arbeit_team"]),
+    ("Ich muss das {x} ___ sagen.", "jemand", ["dringend", "heute noch", "unbedingt"], ["arbeit_team", "freunde"])], 9):
+    LS(f"indef.jemand.dat.{i:02d}", t, lem, "dat", JEM_DAT, "B1", d, o)
+EIN_MORE = [
+ ("nom", "einer", K("Gibt es hier einen Briefkasten? – Ja, an der Ecke steht", "Gibt es hier eine Bushaltestelle? – Ja, an der Ecke ist", "Gibt es hier ein Hotel? – Ja, an der Ecke ist", "Gibt es hier Restaurants? – Ja, an der Ecke sind"), ".", ["stadt", "reisen"]),
+ ("nom", "keiner", K("Ist noch ein Platz frei? – Nein, hier ist", "Ist noch eine Kabine frei? – Nein, hier ist", "Ist noch ein Zimmer frei? – Nein, hier ist", "Sind noch Plätze frei? – Nein, hier sind"), " mehr frei.", ["reisen", "kultur"]),
+ ("nom", "einer", K("Mein Kuli ist leer. – Kein Problem, da liegt noch", "Meine Batterie ist leer. – Kein Problem, da liegt noch", "Mein Glas ist leer. – Kein Problem, da steht noch", "Meine Servietten sind alle. – Kein Problem, da liegen noch"), ".", ["arbeit_buero", "essen"]),
+ ("nom", "keiner", K("Kommt heute ein Techniker? – Nein, heute kommt", "Kommt heute eine Technikerin? – Nein, heute kommt", "Kommt heute ein Paket? – Nein, heute kommt", "Kommen heute Gäste? – Nein, heute kommen"), ".", ["wohnen", "arbeit_it"]),
+ ("nom", "einer", K("Fährt hier ein Bus in die Stadt? – Ja, gleich kommt", "Fährt hier eine Straßenbahn in die Stadt? – Ja, gleich kommt", "Fährt hier ein Zug in die Stadt? – Ja, gleich kommt", "Fahren hier Busse in die Stadt? – Ja, gleich kommen"), ".", ["mobilitaet", "stadt"]),
+ ("nom", "keiner", K("War ein Brief für mich in der Post? – Nein, da war", "War eine Karte für mich in der Post? – Nein, da war", "War ein Paket für mich in der Post? – Nein, da war", "Waren Briefe für mich in der Post? – Nein, da waren"), ".", ["wohnen", "alltag"]),
+ ("nom", "einer", K("Hängt hier irgendwo ein Spiegel? – Ja, im Bad hängt", "Hängt hier irgendwo eine Uhr? – Ja, in der Küche hängt", "Hängt hier irgendwo ein Bild? – Ja, im Flur hängt", "Hängen hier irgendwo Fotos? – Ja, im Flur hängen"), ".", ["wohnen", "alltag"]),
+ ("nom", "keiner", K("Hat jemand einen Vorschlag? – Nein, uns fällt", "Hat jemand eine Lösung? – Nein, uns fällt", "Hat jemand ein Thema? – Nein, uns fällt", "Hat jemand Ideen? – Nein, uns fallen"), " ein.", ["arbeit_meeting", "arbeit_projekt"]),
+ ("nom", "einer", K("Ist das dein einziger Hund? – Nein, zu Hause wartet noch", "Ist das deine einzige Katze? – Nein, zu Hause wartet noch", "Ist das dein einziges Kind? – Nein, zu Hause wartet noch", "Sind das deine einzigen Kinder? – Nein, zu Hause warten noch"), ".", ["familie", "freunde"]),
+ ("nom", "keiner", K("Funktioniert hier ein Drucker? – Nein, hier funktioniert", "Funktioniert hier eine Steckdose? – Nein, hier funktioniert", "Funktioniert hier ein Telefon? – Nein, hier funktioniert", "Funktionieren hier Lampen? – Nein, hier funktionieren"), ".", ["arbeit_it", "arbeit_buero"]),
+ ("akk", "einer", K("Du brauchst einen Kuli? – Warte, ich gebe dir", "Du brauchst eine Tüte? – Warte, ich gebe dir", "Du brauchst ein Handtuch? – Warte, ich gebe dir", "Du brauchst Servietten? – Warte, ich gebe dir"), ".", ["alltag", "einkauf"]),
+ ("akk", "keiner", K("Hast du einen Hund? – Nein, wir haben", "Hast du eine Katze? – Nein, wir haben", "Hast du ein Haustier? – Nein, wir haben", "Hast du Haustiere? – Nein, wir haben"), ".", ["familie", "wohnen"]),
+ ("akk", "einer", K("Suchst du einen Job? – Ja, ich suche dringend", "Suchst du eine Wohnung? – Ja, ich suche dringend", "Suchst du ein Zimmer? – Ja, ich suche dringend", "Suchst du Mitbewohner? – Ja, ich suche dringend"), ".", ["wohnen", "arbeit_bewerbung"]),
+ ("akk", "keiner", K("Kennst du einen guten Arzt hier? – Nein, ich kenne", "Kennst du eine gute Ärztin hier? – Nein, ich kenne", "Kennst du ein gutes Restaurant hier? – Nein, ich kenne", "Kennst du gute Friseure hier? – Nein, ich kenne"), ".", ["gesundheit", "stadt"]),
+ ("akk", "einer", K("Wo bekomme ich einen Fahrschein? – Am Automaten kannst du", "Wo bekomme ich eine Fahrkarte? – Am Automaten kannst du", "Wo bekomme ich ein Ticket? – Am Automaten kannst du", "Wo bekomme ich Briefmarken? – Am Automaten kannst du"), " kaufen.", ["mobilitaet", "reisen"]),
+ ("akk", "keiner", K("Hast du einen Termin bekommen? – Nein, ich habe", "Hast du eine Antwort bekommen? – Nein, ich habe", "Hast du ein Angebot bekommen? – Nein, ich habe", "Hast du Rückmeldungen bekommen? – Nein, ich habe"), " bekommen.", ["arbeit_bewerbung", "behoerde"]),
+ ("akk", "einer", K("Ich habe keinen Regenschirm dabei. – Ich leihe dir", "Ich habe keine Jacke dabei. – Ich leihe dir", "Ich habe kein Ladekabel dabei. – Ich leihe dir", "Ich habe keine Handschuhe dabei. – Ich leihe dir"), ".", ["freunde", "alltag"]),
+ ("akk", "keiner", K("Brauchst du einen Rat? – Nein danke, ich brauche", "Brauchst du eine Pause? – Nein danke, ich brauche", "Brauchst du ein Taxi? – Nein danke, ich brauche", "Brauchst du Tipps? – Nein danke, ich brauche"), ".", ["freunde", "arbeit_team"]),
+ ("akk", "einer", K("Habt ihr schon einen Weihnachtsbaum? – Nein, wir kaufen morgen", "Habt ihr schon eine Weihnachtskarte für Oma? – Nein, wir kaufen morgen", "Habt ihr schon ein Geschenk für Mama? – Nein, wir kaufen morgen", "Habt ihr schon Kerzen? – Nein, wir kaufen morgen"), ".", ["familie", "einkauf"]),
+ ("akk", "keiner", K("Siehst du einen Kellner? – Nein, ich sehe", "Siehst du eine Kellnerin? – Nein, ich sehe", "Siehst du ein freies Taxi? – Nein, ich sehe", "Siehst du freie Plätze? – Nein, ich sehe"), ".", ["essen", "stadt"]),
+ ("dat", "einer", K("Ich habe drei Brüder und telefoniere fast jeden Tag mit", "Ich habe drei Schwestern und telefoniere fast jeden Tag mit", "Ich habe zwei Patenkinder und telefoniere fast jeden Tag mit", ""), ".", ["familie", "alltag"]),
+ ("dat", "keiner", K("Mit welchem Nachbarn verstehst du dich gut? – Ehrlich gesagt, mit", "Mit welcher Nachbarin verstehst du dich gut? – Ehrlich gesagt, mit", "Mit welchem Teammitglied verstehst du dich gut? – Ehrlich gesagt, mit", ""), ".", ["nachbarn", "arbeit_team"]),
+ ("dat", "einer", K("Hier gibt es zwei Ärzte. Ich war schon bei", "Hier gibt es zwei Ärztinnen. Ich war schon bei", "Hier gibt es zwei Krankenhäuser. Ich war schon in", ""), ".", ["gesundheit", "stadt"]),
+ ("dat", "keiner", K("Von welchem Kunden kam die Beschwerde? – Von", "Von welcher Kundin kam die Beschwerde? – Von", "Von welchem Unternehmen kam die Beschwerde? – Von", ""), ".", ["arbeit_kunden", "handel"]),
+ ("dat", "einer", K("Wir haben zwei Hunde. Ich gehe gerade mit", "Ich habe zwei Nichten. Ich gehe gerade mit", "Ich habe zwei Patenkinder. Ich gehe gerade mit", ""), " spazieren.", ["familie", "freizeit"]),
+ ("dat", "keiner", K("Hast du mit einem Arzt gesprochen? – Nein, mit", "Hast du mit einer Ärztin gesprochen? – Nein, mit", "Hast du mit einem Mitglied des Vereins gesprochen? – Nein, mit", ""), ".", ["gesundheit", "freizeit"]),
+ ("dat", "einer", K("Zwei Kollegen sind krank. Ich habe gerade mit", "Zwei Kolleginnen sind krank. Ich habe gerade mit", "Zwei Teammitglieder sind krank. Ich habe gerade mit", ""), " telefoniert.", ["arbeit_team", "gesundheit"]),
+ ("dat", "keiner", K("Zu welchem Termin kommst du mit? – Zu", "Zu welcher Feier kommst du mit? – Zu", "Zu welchem Fest kommst du mit? – Zu", ""), ", ich habe keine Zeit.", ["party", "freunde"]),
+ ("dat", "einer", K("Ich habe zwei Laptops und arbeite meistens mit", "Ich habe zwei Tastaturen und arbeite meistens mit", "Ich habe zwei Handys und telefoniere meistens mit", ""), ".", ["arbeit_it", "tech"]),
+ ("dat", "keiner", K("Mit welchem Plan bist du zufrieden? – Ehrlich gesagt, mit", "Mit welcher Lösung bist du zufrieden? – Ehrlich gesagt, mit", "Mit welchem Angebot bist du zufrieden? – Ehrlich gesagt, mit", ""), ".", ["arbeit_projekt", "arbeit_kunden"]),
+ ("dat", "einer", K("Es gibt zwei Parks in der Nähe. Wir joggen oft in", "Es gibt zwei Sporthallen in der Nähe. Wir trainieren oft in", "Es gibt zwei Schwimmbäder in der Nähe. Wir schwimmen oft in", ""), ".", ["freizeit", "stadt"]),
+ ("dat", "keiner", K("In welchem Supermarkt kaufst du ein? – In", "In welcher Bäckerei kaufst du ein? – In", "In welchem Geschäft hier kaufst du ein? – In", ""), ", ich bestelle online.", ["einkauf", "alltag"]),
+]
+_n = {"nom": 6, "akk": 6, "dat": 4}
+for case, lem, q, after, d in EIN_MORE:
+    _n[case] += 1
+    lvl = "B1" if case == "dat" else "A2"
+    EIN(case, f"indef.einer.{case}.{_n[case]:02d}", lem, q, after, lvl, d, **({"gns": ("m", "f", "n")} if case == "dat" else {}))

@@ -72,3 +72,12 @@ prädikativ
 dativverb
 präpositionen
 objekte
+# indefinite pronoun forms (PRON.INDEF card)
+jemand
+jemanden
+jemandem
+niemand
+niemanden
+niemandem
+eins
+keins

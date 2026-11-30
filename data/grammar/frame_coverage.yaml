@@ -20,12 +20,12 @@ coverage:
   ADJ.DAT.PL.STRONG: {cefr: B1, seeds: 2, frames_total: 72, frames_band: 33, window: 15, texts: 263, capacity: 214}
   ADJ.DAT.PL.WEAK: {cefr: B1, seeds: 6, frames_total: 72, frames_band: 33, window: 15, texts: 263, capacity: 214}
   ADJ.GEN.F.STRONG: {cefr: C1, seeds: 3, frames_total: 27, frames_band: 16, window: 15, texts: 117, capacity: 73}
-  ADJ.GEN.F.WEAK: {cefr: B2, seeds: 15, frames_total: 54, frames_band: 27, window: 15, texts: 179, capacity: 160}
+  ADJ.GEN.F.WEAK: {cefr: B2, seeds: 16, frames_total: 54, frames_band: 27, window: 15, texts: 179, capacity: 160}
   ADJ.GEN.M.STRONG: {cefr: C1, seeds: 2, frames_total: 28, frames_band: 17, window: 15, texts: 121, capacity: 78}
-  ADJ.GEN.M.WEAK: {cefr: B2, seeds: 6, frames_total: 67, frames_band: 37, window: 15, texts: 210, capacity: 197}
+  ADJ.GEN.M.WEAK: {cefr: B2, seeds: 8, frames_total: 67, frames_band: 37, window: 15, texts: 210, capacity: 197}
   ADJ.GEN.N.STRONG: {cefr: C1, seeds: 2, frames_total: 26, frames_band: 16, window: 15, texts: 146, capacity: 75}
   ADJ.GEN.N.WEAK: {cefr: B2, seeds: 4, frames_total: 59, frames_band: 35, window: 15, texts: 189, capacity: 175}
-  ADJ.GEN.PL.STRONG: {cefr: C1, seeds: 2, frames_total: 78, frames_band: 16, window: 15, texts: 273, capacity: 229}
+  ADJ.GEN.PL.STRONG: {cefr: C1, seeds: 4, frames_total: 78, frames_band: 16, window: 15, texts: 273, capacity: 229}
   ADJ.GEN.PL.WEAK: {cefr: B2, seeds: 6, frames_total: 74, frames_band: 41, window: 15, texts: 253, capacity: 220}
   ADJ.NOM.F.STRONG: {cefr: B1, seeds: 3, frames_total: 36, frames_band: 24, window: 15, texts: 36, capacity: 36}
   ADJ.NOM.F.WEAK: {cefr: A2, seeds: 4, frames_total: 67, frames_band: 50, window: 15, texts: 67, capacity: 67}
@@ -61,16 +61,16 @@ coverage:
   ART.DAT.PL.DEF: {cefr: A2, seeds: 29, frames_total: 72, frames_band: 60, window: 15, texts: 263, capacity: 214}
   ART.DAT.PL.DEM: {cefr: B1, seeds: 3, frames_total: 72, frames_band: 33, window: 15, texts: 263, capacity: 214}
   ART.DAT.PL.EIN: {cefr: A2, seeds: 5, frames_total: 70, frames_band: 58, window: 15, texts: 255, capacity: 210}
-  ART.GEN.F.DEF: {cefr: B1, seeds: 36, frames_total: 54, frames_band: 43, window: 15, texts: 179, capacity: 160}
+  ART.GEN.F.DEF: {cefr: B1, seeds: 37, frames_total: 54, frames_band: 43, window: 15, texts: 179, capacity: 160}
   ART.GEN.F.DEM: {cefr: B2, seeds: 4, frames_total: 54, frames_band: 27, window: 15, texts: 179, capacity: 160}
-  ART.GEN.F.EIN: {cefr: B1, seeds: 14, frames_total: 54, frames_band: 43, window: 15, texts: 179, capacity: 160}
-  ART.GEN.M.DEF: {cefr: B1, seeds: 17, frames_total: 67, frames_band: 53, window: 15, texts: 210, capacity: 197}
+  ART.GEN.F.EIN: {cefr: B1, seeds: 16, frames_total: 54, frames_band: 43, window: 15, texts: 179, capacity: 160}
+  ART.GEN.M.DEF: {cefr: B1, seeds: 20, frames_total: 67, frames_band: 53, window: 15, texts: 210, capacity: 197}
   ART.GEN.M.DEM: {cefr: B2, seeds: 2, frames_total: 67, frames_band: 37, window: 15, texts: 210, capacity: 197}
-  ART.GEN.M.EIN: {cefr: B1, seeds: 4, frames_total: 67, frames_band: 53, window: 15, texts: 210, capacity: 197}
-  ART.GEN.N.DEF: {cefr: B1, seeds: 15, frames_total: 59, frames_band: 45, window: 15, texts: 189, capacity: 175}
+  ART.GEN.M.EIN: {cefr: B1, seeds: 7, frames_total: 67, frames_band: 53, window: 15, texts: 210, capacity: 197}
+  ART.GEN.N.DEF: {cefr: B1, seeds: 17, frames_total: 59, frames_band: 45, window: 15, texts: 189, capacity: 175}
   ART.GEN.N.DEM: {cefr: B2, seeds: 2, frames_total: 59, frames_band: 35, window: 15, texts: 189, capacity: 175}
-  ART.GEN.N.EIN: {cefr: B1, seeds: 2, frames_total: 59, frames_band: 45, window: 15, texts: 189, capacity: 175}
-  ART.GEN.PL.DEF: {cefr: B1, seeds: 13, frames_total: 74, frames_band: 59, window: 15, texts: 253, capacity: 220}
+  ART.GEN.N.EIN: {cefr: B1, seeds: 4, frames_total: 59, frames_band: 45, window: 15, texts: 189, capacity: 175}
+  ART.GEN.PL.DEF: {cefr: B1, seeds: 14, frames_total: 74, frames_band: 59, window: 15, texts: 253, capacity: 220}
   ART.GEN.PL.DEM: {cefr: B2, seeds: 3, frames_total: 74, frames_band: 41, window: 15, texts: 253, capacity: 220}
   ART.GEN.PL.EIN: {cefr: B1, seeds: 2, frames_total: 74, frames_band: 59, window: 15, texts: 253, capacity: 220}
   ART.NOM.F.DEF: {cefr: A1, seeds: 17, frames_total: 67, frames_band: 47, window: 15, texts: 67, capacity: 67}
@@ -86,15 +86,15 @@ coverage:
   ART.NOM.PL.DEM: {cefr: A2, seeds: 5, frames_total: 67, frames_band: 50, window: 15, texts: 67, capacity: 67}
   ART.NOM.PL.EIN: {cefr: A2, seeds: 9, frames_total: 64, frames_band: 47, window: 15, texts: 64, capacity: 64}
   NOUN.DATPL.N: {cefr: A2, seeds: 24, frames_total: 72, frames_band: 60, window: 15, texts: 263, capacity: 214}
-  NOUN.GEN.SG.S: {cefr: B1, seeds: 40, frames_total: 111, frames_band: 69, window: 15, texts: 655, capacity: 329}
+  NOUN.GEN.SG.S: {cefr: B1, seeds: 50, frames_total: 111, frames_band: 69, window: 15, texts: 655, capacity: 329}
   NOUN.NDECL.AKK: {cefr: B1, seeds: 9, frames_total: 50, frames_band: 31, window: 15, texts: 174, capacity: 148}
   NOUN.NDECL.DAT: {cefr: B1, seeds: 10, frames_total: 61, frames_band: 28, window: 15, texts: 195, capacity: 183}
   NOUN.NDECL.GEN: {cefr: B2, seeds: 6, frames_total: 45, frames_band: 30, window: 15, texts: 145, capacity: 135}
-  NOUN.PL.E: {cefr: A1, seeds: 36, frames_total: 312, frames_band: 119, window: 15, texts: 807, capacity: 640}
-  NOUN.PL.EN: {cefr: A1, seeds: 10, frames_total: 282, frames_band: 73, window: 15, texts: 740, capacity: 564}
+  NOUN.PL.E: {cefr: A1, seeds: 37, frames_total: 312, frames_band: 119, window: 15, texts: 807, capacity: 640}
+  NOUN.PL.EN: {cefr: A1, seeds: 11, frames_total: 282, frames_band: 73, window: 15, texts: 740, capacity: 564}
   NOUN.PL.ER: {cefr: A1, seeds: 14, frames_total: 256, frames_band: 79, window: 15, texts: 641, capacity: 537}
   NOUN.PL.IRREGULAR: {cefr: A2, seeds: 8, frames_total: 24, frames_band: 20, window: 15, texts: 135, capacity: 58}
-  NOUN.PL.N: {cefr: A1, seeds: 41, frames_total: 363, frames_band: 126, window: 15, texts: 919, capacity: 738}
+  NOUN.PL.N: {cefr: A1, seeds: 42, frames_total: 363, frames_band: 126, window: 15, texts: 919, capacity: 738}
   NOUN.PL.NEN: {cefr: A1, seeds: 12, frames_total: 230, frames_band: 71, window: 15, texts: 594, capacity: 483}
   NOUN.PL.S: {cefr: A1, seeds: 11, frames_total: 188, frames_band: 108, window: 15, texts: 509, capacity: 391}
   NOUN.PL.UMLAUT: {cefr: A1, seeds: 10, frames_total: 70, frames_band: 43, window: 15, texts: 183, capacity: 157}
@@ -105,6 +105,17 @@ coverage:
   PRON.DEM.DAT: {cefr: B2, seeds: 2, frames_total: 18, frames_band: 17, window: 15, texts: 72, capacity: 54}
   PRON.DEM.GEN: {cefr: C1, seeds: 2, frames_total: 17, frames_band: 17, window: 15, texts: 68, capacity: 51}
   PRON.DEM.NOM: {cefr: B1, seeds: 2, frames_total: 18, frames_band: 18, window: 15, texts: 72, capacity: 54}
+  PRON.INDEF.EINER.AKK: {cefr: A2, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 64, capacity: 48}
+  PRON.INDEF.EINER.DAT: {cefr: B1, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 48, capacity: 48}
+  PRON.INDEF.EINER.NOM: {cefr: A2, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 64, capacity: 48}
+  PRON.INDEF.JEMAND.AKK: {cefr: A2, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 32, capacity: 32}
+  PRON.INDEF.JEMAND.DAT: {cefr: B1, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 32, capacity: 32}
+  PRON.INDEF.MAN.AKK: {cefr: B1, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 32, capacity: 32}
+  PRON.INDEF.MAN.DAT: {cefr: B1, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 32, capacity: 32}
+  PRON.INT.AKK: {cefr: A1, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 48, capacity: 48}
+  PRON.INT.DAT: {cefr: A2, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 48, capacity: 48}
+  PRON.INT.GEN: {cefr: B1, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 48, capacity: 48}
+  PRON.INT.NOM: {cefr: A1, seeds: 2, frames_total: 16, frames_band: 16, window: 15, texts: 48, capacity: 48}
   PRON.PERS.AKK.1PL: {cefr: A1, seeds: 3, frames_total: 40, frames_band: 29, window: 15, texts: 40, capacity: 40}
   PRON.PERS.AKK.1SG: {cefr: A1, seeds: 2, frames_total: 40, frames_band: 29, window: 15, texts: 40, capacity: 40}
   PRON.PERS.AKK.2PL: {cefr: A2, seeds: 2, frames_total: 40, frames_band: 28, window: 15, texts: 80, capacity: 80}

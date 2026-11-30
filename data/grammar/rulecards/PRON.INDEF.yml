@@ -1,0 +1,80 @@
+version: 1
+id: PRON.INDEF
+covers:
+- PRON.INDEF.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: man, jemand, niemand, einer, keiner
+variants:
+- cefr_min: A1
+  rule_de: '„jemand“ und „niemand“ bekommen im Akkusativ -en und im Dativ -em: Ich kenne jemanden. Ich helfe niemandem. „einer“ und „keiner“ stehen für ein Nomen und haben sein Genus: Hast du einen Stift? Ja, ich habe einen. Nein, ich habe keinen.'
+  table:
+    headers:
+    - ''
+    - maskulin
+    - feminin
+    - neutral
+    - Plural
+    rows:
+    - - Nominativ
+      - einer / keiner
+      - eine / keine
+      - eins / keins
+      - welche / keine
+    - - Akkusativ
+      - einen / keinen
+      - eine / keine
+      - eins / keins
+      - welche / keine
+    - - Dativ
+      - einem / keinem
+      - einer / keiner
+      - einem / keinem
+      - – / keinen
+  mistake_de: 'Fehler: Hast du ein Ladekabel? Ja, ich habe ein. Richtig: Ja, ich habe eins.'
+  hook_de: 'Ohne Nomen sehen die Formen aus wie der Artikel: einer, eine, eins.'
+- cefr_min: B1
+  rule_de: '„man“ gibt es nur im Nominativ. Im Akkusativ sagt man „einen“, im Dativ „einem“: Das macht einen müde. Das kann einem passieren. Bei „jemand“ und „niemand“ hört man in der gesprochenen Sprache auch die Form ohne Endung (Ich kenne jemand), geschrieben ist -en und -em besser.'
+  table:
+    headers:
+    - ''
+    - man
+    - jemand
+    - niemand
+    rows:
+    - - Nominativ
+      - man
+      - jemand
+      - niemand
+    - - Akkusativ
+      - einen
+      - jemanden
+      - niemanden
+    - - Dativ
+      - einem
+      - jemandem
+      - niemandem
+  examples:
+  - de: Der Lärm macht **einen** verrückt.
+  - de: So etwas kann **einem** passieren.
+  - de: Ich habe **niemanden** gesehen.
+  - de: Hast du **eins**? – Nein, ich habe **keins**.
+  mistake_de: 'Fehler: Das macht man müde. Richtig: Das macht einen müde.'
+  hook_de: man → einen → einem.
+error_patterns:
+- id: case_indef
+  when:
+    expected:
+      word_class: pron
+      pron_type: indefinite
+    given:
+      word_class: pron
+      pron_type: indefinite
+  note_de: 'Hier braucht man den {case_expected_de}. {trigger_de} Richtig: „{expected}“.'
+  cause_de: Falsche Form
+see_also:
+- GOV.ERKENNEN
+- GOV.VERB.AKK
+- GOV.VERB.DAT
+- GOV.PREP.WECHSEL

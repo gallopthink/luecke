@@ -84,6 +84,27 @@ class GrammarInflectorTest < Minitest::Test
     assert_equal [ "derer", "deren" ].sort, infl("type" => "pron", "pron_type" => "demonstrative", "gn" => "pl", "case" => "gen").variants.sort
   end
 
+  def test_interrogative_and_indefinite_pronouns
+    q = ->(c) { { "type" => "pron", "pron_type" => "interrogative", "case" => c } }
+    assert_equal({ "nom" => ["wer"], "akk" => ["wen"], "dat" => ["wem"], "gen" => ["wessen"] }, %w[nom akk dat gen].to_h { |c| [ c, infl(q.(c)).variants ] })
+    assert_equal [ "wer" ], infl(q.("dat")).chips
+    assert_equal [ "PRON.INT.DAT" ], inflector.rc_codes(q.("dat"))[:codes]
+    i = ->(lemma, c, gn = nil) { { "type" => "pron", "pron_type" => "indefinite", "lemma" => lemma, "case" => c, "gn" => gn }.compact }
+    assert_equal [ "einen" ], infl(i.("man", "akk")).variants
+    assert_equal [ "einem" ], infl(i.("man", "dat")).variants
+    assert_equal [ "man" ], infl(i.("man", "dat")).chips
+    assert_equal [ "PRON.INDEF.MAN.AKK" ], inflector.rc_codes(i.("man", "akk"))[:codes]
+    assert_equal %w[jemanden jemand].sort, infl(i.("jemand", "akk")).variants.sort, "the short form is common in speech"
+    assert_equal %w[niemandem niemand].sort, infl(i.("niemand", "dat")).variants.sort
+    assert_equal [ "PRON.INDEF.JEMAND.DAT" ], inflector.rc_codes(i.("niemand", "dat"))[:codes]
+    assert_equal %w[eins eines].sort, infl(i.("einer", "akk", "n")).variants.sort
+    assert_equal [ "welche" ], infl(i.("einer", "akk", "pl")).variants
+    assert_equal [ "keinen" ], infl(i.("keiner", "dat", "pl")).variants
+    assert_equal [ "keine" ], infl(i.("keiner", "akk", "f")).chips, "chip = nominative of the noun's gender"
+    assert_equal [ "PRON.INDEF.EINER.AKK" ], inflector.rc_codes(i.("keiner", "akk", "m"))[:codes]
+    assert_raises(StandardError) { infl(i.("einer", "akk")) } # einer / keiner need the gender of the noun they stand for
+  end
+
   # --- nouns ------------------------------------------------------------------------------------
   def test_noun_forms_and_variants
     assert_equal [ "des Mannes", "des Manns" ], infl(np("gen", "sg", "Mann")).variants

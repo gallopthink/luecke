@@ -32,7 +32,8 @@ def conforms(seed, f):
     if "gn" in fg:
         if g.get("gn") not in fg["gn"]: return False
         return g.get("lemma") is None or g["lemma"] in fg.get("lemma", [g["lemma"]])
-    return False
+    # no person and no gn (interrogative "wer"; indefinite man / jemand / niemand): only the lemma has to fit
+    return g.get("lemma") is None or g["lemma"] in fg.get("lemma", [g["lemma"]])
 def limit(n): return max(1, math.floor(0.15 * n))
 def assign(seeds, frames=None):
     frames = frames or load_frames()

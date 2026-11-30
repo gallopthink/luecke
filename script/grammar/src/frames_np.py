@@ -274,7 +274,7 @@ def TV(i, case, text=None):
     if i in VERBS: return sl.trigger(("verb", i, None), dict(case=case))
     return dict(kind="construction", id=i, text_de=text or f"Bei „{i}“ steht das Objekt im Akkusativ.")
 OBJA = lambda v: f"Bei „{v}“ steht das Objekt im Akkusativ."
-GENATTR_ = dict(kind="construction", id="genitivattribut", text_de="Das Genitivattribut (Besitzer) steht im Genitiv.")
+GENATTR_ = dict(kind="construction", id="genitivattribut", text_de="Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv.")
 # (base id, case, text ({v} for nominative verb pair), verb pair or None, trigger, pool, cefr, domains, register, number flags)
 STD = [
  ("nom.liegen.tisch", "nom", "Auf dem Tisch {v} ___ .", ("liegt", "liegen"), SUBJ, THINGS, "A1", ["arbeit_buero", "alltag", "wohnen"], "neutral"),

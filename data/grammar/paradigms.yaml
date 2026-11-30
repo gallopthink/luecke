@@ -145,6 +145,23 @@ pronouns:
     f:  {nom: die, akk: die, dat: der,  gen: [deren]}
     n:  {nom: das, akk: das, dat: dem,  gen: [dessen]}
     pl: {nom: die, akk: die, dat: denen, gen: [deren, derer]}
+  # Fragewort nach Personen (wer, wen, wem, wessen). "was" hat keinen Kasusunterschied und wird nicht geübt.
+  interrogative:
+    wer: {nom: wer, akk: wen, dat: wem, gen: wessen}
+  # Indefinitpronomen. man: nur Nominativ, Akkusativ einen, Dativ einem. jemand/niemand: endungslos ist im Akkusativ/Dativ
+  # standardsprachlich ebenfalls richtig (Duden) und wird angenommen. einer/keiner stehen allein für ein Nomen; Plural von "einer": welche.
+  indefinite:
+    man:     {nom: man, akk: einen, dat: einem}
+    jemand:  {nom: jemand, akk: [jemanden, jemand], dat: [jemandem, jemand]}
+    niemand: {nom: niemand, akk: [niemanden, niemand], dat: [niemandem, niemand]}
+    einer:
+      nom: {m: einer, f: eine, n: [eins, eines], pl: welche}
+      akk: {m: einen, f: eine, n: [eins, eines], pl: welche}
+      dat: {m: einem, f: einer, n: einem, pl: welchen}
+    keiner:
+      nom: {m: keiner, f: keine, n: [keins, keines], pl: keine}
+      akk: {m: keinen, f: keine, n: [keins, keines], pl: keine}
+      dat: {m: keinem, f: keiner, n: keinem, pl: keinen}
 
 nouns:
   dat_pl_n:

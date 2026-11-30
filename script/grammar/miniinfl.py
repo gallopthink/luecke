@@ -7,6 +7,7 @@ PAR = load("paradigms.yaml"); LEX = load("lexicon.yaml"); TAX = load("taxonomy.y
 NOUNS = {(n.get("id") or n["lemma"]): n for n in LEX["nouns"]}
 ADJS = {a["lemma"]: a for a in LEX["adjectives"]}
 def as_list(x): return x if isinstance(x, list) else [x]
+INDEF_GROUP = {"man": "indef_man", "jemand": "indef_jemand", "niemand": "indef_jemand", "einer": "indef_einer", "keiner": "indef_einer"}
 DEM_STEM = {"dieser":"dies","jener":"jen","jeder":"jed","welcher":"welch","alle":"all"}
 def noun_forms(n, case, num):
     """list of noun surface variants (dat pl -n rule etc.) + facets"""
@@ -84,6 +85,18 @@ def inflect(g):
         if pt == "demonstrative":
             f = PAR["pronouns"]["demonstrative"][g["gn"]][c]
             return as_list(f), [dict(word_class="pron", pron_type="demonstrative", case=c, gn=g["gn"])], [as_list(PAR["pronouns"]["demonstrative"][g["gn"]]["nom"])[0]]
+        if pt == "interrogative":
+            f = PAR["pronouns"]["interrogative"]["wer"][c]
+            return as_list(f), [dict(word_class="pron", pron_type="interrogative", case=c)], ["wer"]
+        if pt == "indefinite":
+            lem = g["lemma"]; cell = PAR["pronouns"]["indefinite"][lem][c]
+            if isinstance(cell, dict):
+                f = cell[g["gn"]]; chip = as_list(PAR["pronouns"]["indefinite"][lem]["nom"][g["gn"]])[0]
+            else:
+                f = cell; chip = lem
+            fac = dict(word_class="pron", pron_type="indefinite", case=c, phenomenon=INDEF_GROUP[lem])
+            if "gn" in g: fac["gn"] = g["gn"]
+            return as_list(f), [fac], [chip]
     n = NOUNS[g["noun"]]; c = g["case"]; num = g["number"]
     gn = "pl" if num == "pl" else n["gender"]
     det = g["det"]; dt = det["type"]

@@ -226,11 +226,19 @@ module Grammar
       when "possessive"
         [ @paradigms.pronoun(:possessive, spec.lemma, kase, spec.gn), @paradigms.possessive_forms(spec.lemma, "nom", spec.gn).first || spec.lemma,
           { "word_class" => "pron", "pron_type" => "possessive", "case" => kase, "gn" => spec.gn } ]
+      when "interrogative"
+        [ @paradigms.pronoun(:interrogative, "wer", kase), "wer", { "word_class" => "pron", "pron_type" => "interrogative", "case" => kase } ]
+      when "indefinite"
+        gendered = %w[einer keiner].include?(spec.lemma)
+        facet = { "word_class" => "pron", "pron_type" => "indefinite", "case" => kase, "phenomenon" => Data::INDEF_GROUPS.fetch(spec.lemma) }
+        facet["gn"] = spec.gn if gendered
+        [ @paradigms.pronoun(:indefinite, spec.lemma, kase, spec.gn), gendered ? @paradigms.pronoun(:indefinite, spec.lemma, "nom", spec.gn).first : spec.lemma, facet ]
       end
       raise InflectionError, "no #{spec.pron_type} pronoun form for #{spec.to_h}" if forms.nil? || forms.empty? || chip.nil?
 
       # The reflexive keeps the lemma "sich" (engine/analysis key); its chip is the subject's nominative personal pronoun (A-38).
-      lemma = if spec.pron_type == "possessive" then spec.lemma
+      lemma = if %w[possessive indefinite].include?(spec.pron_type) then spec.lemma
+      elsif spec.pron_type == "interrogative" then "wer"
       elsif spec.pron_type == "reflexive" then "sich"
       elsif %w[relative demonstrative].include?(spec.pron_type) then "der"
       else chip
@@ -248,7 +256,7 @@ module Grammar
       own = inflected.variants.first
       (Data::CASES - [ spec.kase ]).any? do |other|
         build(spec.with(case: other)).variants.include?(own)
-      rescue InflectionError
+      rescue InflectionError, GapSpec::Invalid
         false
       end
     end

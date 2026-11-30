@@ -79,8 +79,13 @@ module Content
       end
     end
 
-    # Corpus rows imported before the construction texts existed get their "Warum dieser Kasus?" line.
+    # Corpus rows imported before the construction texts existed get their "Warum dieser Kasus?" line, and every genitive attribute
+    # (any source) still carrying the old jargon line ("Das Genitivattribut steht nach dem Nomen …") gets the one with its own noun.
     def backfill_corpus_triggers
+      Exercise.where(trigger_key: "construction:genitivattribut").where("trigger_text_de LIKE 'Das Genitivattribut%'").find_each do |ex|
+        text = Corpus::Importer.genitive_text(ex.sentence_before)
+        ex.update_columns(trigger_text_de: text) if text
+      end
       Exercise.where(source: "corpus", trigger_text_de: [ nil, "" ]).find_each do |ex|
         text = case ex.trigger_key.to_s
         when "construction:genitivattribut" then Corpus::Importer.genitive_text(ex.sentence_before)

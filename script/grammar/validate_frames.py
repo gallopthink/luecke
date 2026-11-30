@@ -123,12 +123,12 @@ for f in FR:
         else:
             rcs = set()
             pt = gap["pron_type"]
-            keyvals = gap.get("person") or gap.get("gn")
+            keyvals = gap.get("person") or gap.get("gn") or [None]   # interrogative / man / jemand: no person, no gender
             for k in keyvals:
                 g = dict(type="pron", pron_type=pt, case=gap["case"])
                 if "person" in gap: g["person"] = k
-                else: g["gn"] = k
-                if pt == "possessive": g["lemma"] = gap["lemma"][0]
+                elif "gn" in gap: g["gn"] = k
+                if pt in ("possessive", "indefinite"): g["lemma"] = gap["lemma"][0]
                 v, fac, ch = m.inflect(g)
                 for fc in fac:
                     r = m.resolve(fc)

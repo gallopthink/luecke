@@ -39,7 +39,7 @@ module Content
           sentence_after: candidate.sentence_after.to_s, chips: d[:chips], gap: d[:gap], answers: d[:answers], token_info: d[:token_info],
           head_lemma: d[:head_lemma], lemmas: candidate.lemmas, domain: candidate.domain, register: candidate.register, cefr: candidate.cefr,
           tier: d[:tier], trap: d[:trap], trigger_key: "#{candidate.trigger['kind']}:#{candidate.trigger['id']}"[0, 80],
-          trigger_text_de: candidate.trigger["text_de"].to_s[0, 200].presence, primary_rule_context_id: primary.id, points_band: primary.points_band,
+          trigger_text_de: trigger_text(candidate), primary_rule_context_id: primary.id, points_band: primary.points_band,
           normalized_digest: d[:digest], text_digest: d[:text_digest], sentence_key: sentence_key(candidate.sentence_before, d[:answers].first, candidate.sentence_after.to_s), spec: spec&.to_h, validator_results: validator_results(report, candidate).merge(extra_results), unverified: unverified.nil? ? (d[:unverified] ? true : false) : unverified,
           generation_run_id: run&.id, activated_at: status == "active" ? now : nil
         )
@@ -202,6 +202,12 @@ module Content
     end
 
     # "Das Teammitglied ist neu. Der Chef informiert es" / "Das Kind ist draußen. … überraschen wir es": people are not referred to with "es" (user report rep_EHE22B1RWQJBXRB6).
+    # A genitive attribute is explained with the noun it belongs to in this very sentence ("Wessen Menge?"), not with the frame's general line.
+    def trigger_text(candidate)
+      text = candidate.trigger["id"].to_s == "genitivattribut" ? Corpus::Importer.genitive_text(candidate.sentence_before) : nil
+      (text || candidate.trigger["text_de"].to_s)[0, 200].presence
+    end
+
     def negated_praise?(exercise)
       gap = exercise.gap
       text = [ exercise.sentence_before, "___", exercise.sentence_after ].join(" ")

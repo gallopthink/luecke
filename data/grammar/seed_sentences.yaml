@@ -6895,7 +6895,7 @@ sentences:
     chips: [der, Kunde]
     rc: [ART.GEN.M.DEF, NOUN.NDECL.GEN]
     primary: NOUN.NDECL.GEN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: der Vertrag des Kunden."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Vertrag“ und sagt, wessen Vertrag: der Vertrag des Kunden. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: sitzt, forces: sg}
     cefr: B2
     domain: arbeit_kunden
@@ -6909,7 +6909,7 @@ sentences:
     chips: [der, Kunde]
     rc: [ART.GEN.M.DEF, NOUN.NDECL.GEN]
     primary: NOUN.NDECL.GEN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: die Wünsche des Kunden."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Wünsche“ und sagt, wessen Wünsche: die Wünsche des Kunden. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: kauft, forces: sg}
     cefr: B2
     domain: arbeit_kunden
@@ -6923,7 +6923,7 @@ sentences:
     chips: [der, Praktikant]
     rc: [ART.GEN.M.DEF, NOUN.NDECL.GEN]
     primary: NOUN.NDECL.GEN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: die Aufgabe des Praktikanten."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Aufgabe“ und sagt, wessen Aufgabe: die Aufgabe des Praktikanten. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: anfängt, forces: sg}
     cefr: B2
     domain: arbeit_projekt
@@ -6937,7 +6937,7 @@ sentences:
     chips: [der, Experte]
     rc: [ART.GEN.M.DEF, NOUN.NDECL.GEN]
     primary: NOUN.NDECL.GEN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: die Meinung des Experten."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Meinung“ und sagt, wessen Meinung: die Meinung des Experten. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: arbeitet, forces: sg}
     cefr: B2
     domain: arbeit_projekt
@@ -6951,7 +6951,7 @@ sentences:
     chips: [der, Student]
     rc: [ART.GEN.M.DEF, NOUN.NDECL.GEN]
     primary: NOUN.NDECL.GEN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: das Ziel des Studenten."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Ziel“ und sagt, wessen Ziel: das Ziel des Studenten. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: wird, forces: sg}
     cefr: B2
     domain: bildung
@@ -6965,7 +6965,7 @@ sentences:
     chips: [der, Lieferant]
     rc: [ART.GEN.M.DEF, NOUN.NDECL.GEN]
     primary: NOUN.NDECL.GEN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: die Adresse des Lieferanten."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Adresse“ und sagt, wessen Adresse: die Adresse des Lieferanten. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: sitzt, forces: sg}
     cefr: B2
     domain: arbeit_kunden
@@ -6979,7 +6979,7 @@ sentences:
     chips: [das, Büro]
     rc: [ART.GEN.N.DEF, NOUN.GEN.SG.S]
     primary: NOUN.GEN.SG.S
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: die Größe des Büros."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Größe“ und sagt, wessen Größe: die Größe des Büros. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: liegt, forces: sg}
     cefr: B1
     domain: arbeit_buero
@@ -6993,7 +6993,7 @@ sentences:
     chips: [das, Auto]
     rc: [ART.GEN.N.DEF, NOUN.GEN.SG.S]
     primary: NOUN.GEN.SG.S
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: die Farbe des Autos."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Farbe“ und sagt, wessen Farbe: die Farbe des Autos. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: steht, forces: sg}
     cefr: B1
     domain: mobilitaet
@@ -7007,7 +7007,7 @@ sentences:
     chips: [das, Studium]
     rc: [ART.GEN.N.DEF, NOUN.GEN.SG.S]
     primary: NOUN.GEN.SG.S
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: der Anfang des Studiums."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Anfang“ und sagt, wessen Anfang: der Anfang des Studiums. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: dauert, forces: sg}
     cefr: B1
     domain: bildung
@@ -7021,7 +7021,7 @@ sentences:
     chips: [das, Team]
     rc: [ART.GEN.N.DEF, NOUN.GEN.SG.S]
     primary: NOUN.GEN.SG.S
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: die Mitglieder des Teams."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Mitglieder“ und sagt, wessen Mitglieder: die Mitglieder des Teams. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: sitzt, forces: sg}
     cefr: B1
     domain: arbeit_team
@@ -7035,7 +7035,7 @@ sentences:
     chips: [der, Benutzer]
     rc: [ART.GEN.M.DEF, NOUN.GEN.SG.S]
     primary: NOUN.GEN.SG.S
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: das Passwort des Benutzers."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Passwort“ und sagt, wessen Passwort: das Passwort des Benutzers. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: ist, forces: sg}
     cefr: B1
     domain: arbeit_it
@@ -8323,7 +8323,7 @@ sentences:
     chips: [die, Politikerin]
     rc: [ART.GEN.PL.DEF, NOUN.PL.NEN]
     primary: ART.GEN.PL.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: die Zahl der Politikerinnen."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Zahl“ und sagt, wessen Zahl: die Zahl der Politikerinnen. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: sitzen, forces: pl}
     cefr: B1
     domain: gesellschaft
@@ -8407,7 +8407,7 @@ sentences:
     chips: [die, Journalistin]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: der Artikel der Journalistin."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Artikel“ und sagt, wessen Artikel: der Artikel der Journalistin. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: arbeitet, forces: sg}
     cefr: B1
     domain: medien
@@ -8449,7 +8449,7 @@ sentences:
     chips: [die, Redaktion]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: die Nachricht der Redaktion."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Nachricht“ und sagt, wessen Nachricht: die Nachricht der Redaktion. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: sitzt, forces: sg}
     cefr: C1
     domain: medien
@@ -8491,7 +8491,7 @@ sentences:
     chips: [die, Umwelt]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: der Schutz der Umwelt."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Schutz“ und sagt, wessen Schutz: der Schutz der Umwelt. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: gehört, forces: sg}
     cefr: B1
     domain: umwelt
@@ -8505,7 +8505,7 @@ sentences:
     chips: [das, Elektroauto]
     rc: [ART.GEN.PL.DEF, NOUN.PL.S]
     primary: ART.GEN.PL.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: die Zahl der Elektroautos."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Zahl“ und sagt, wessen Zahl: die Zahl der Elektroautos. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: fahren, forces: pl}
     cefr: B1
     domain: umwelt
@@ -8575,7 +8575,7 @@ sentences:
     chips: [der, Vogel]
     rc: [ART.GEN.PL.DEF, NOUN.PL.UMLAUT]
     primary: ART.GEN.PL.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: die Zahl der Vögel."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Zahl“ und sagt, wessen Zahl: die Zahl der Vögel. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: leben, forces: pl}
     cefr: B1
     domain: natur
@@ -8617,7 +8617,7 @@ sentences:
     chips: [das, Handy]
     rc: [ART.GEN.N.DEF, NOUN.GEN.SG.S]
     primary: ART.GEN.N.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: der Akku des Handys."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Akku“ und sagt, wessen Akku: der Akku des Handys. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: ist, forces: sg}
     cefr: B1
     domain: tech
@@ -8645,7 +8645,7 @@ sentences:
     chips: [das, Ladegerät]
     rc: [ART.GEN.N.DEF, NOUN.GEN.SG.S]
     primary: ART.GEN.N.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: das Kabel des Ladegeräts."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Kabel“ und sagt, wessen Kabel: das Kabel des Ladegeräts. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: ist, forces: sg}
     cefr: B1
     domain: tech
@@ -8715,7 +8715,7 @@ sentences:
     chips: [die, Firma]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut steht nach dem Nomen: die Steuererklärung der Firma."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Steuererklärung“ und sagt, wessen Steuererklärung: die Steuererklärung der Firma. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: sitzt, forces: sg}
     cefr: B2
     domain: geld
@@ -9191,7 +9191,7 @@ sentences:
     chips: [die, Chefin]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut (Besitzer) steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: ist, forces: sg}
     cefr: B1
     domain: arbeit_feedback
@@ -9261,7 +9261,7 @@ sentences:
     chips: [der, Klimawandel]
     rc: [ART.GEN.M.DEF, NOUN.GEN.SG.S]
     primary: NOUN.GEN.SG.S
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut (Besitzer) steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: wird, forces: sg}
     cefr: C1
     domain: umwelt
@@ -9345,7 +9345,7 @@ sentences:
     chips: [die, Filiale]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut (Besitzer) steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: liegt, forces: sg}
     cefr: B1
     domain: handel
@@ -9387,7 +9387,7 @@ sentences:
     chips: [die, Filiale]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut (Besitzer) steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: hat, forces: sg}
     cefr: B2
     domain: handel
@@ -9443,7 +9443,7 @@ sentences:
     chips: [das, Unternehmen]
     rc: [ART.GEN.N.DEF, NOUN.GEN.SG.S]
     primary: NOUN.GEN.SG.S
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut (Besitzer) steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: sitzt, forces: sg}
     cefr: B2
     domain: arbeit_finanzen
@@ -9583,7 +9583,7 @@ sentences:
     chips: [die, Probezeit]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut (Besitzer) steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: dauert, forces: sg}
     cefr: B2
     domain: arbeit_recht
@@ -9597,7 +9597,7 @@ sentences:
     chips: [die, Kündigung]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut (Besitzer) steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: kam, forces: sg}
     cefr: B2
     domain: arbeit_recht
@@ -9807,7 +9807,7 @@ sentences:
     chips: [die, Studie]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut (Besitzer) steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: vorliegt, forces: sg}
     cefr: B2
     domain: wissenschaft
@@ -10577,7 +10577,7 @@ sentences:
     chips: [der, Vater]
     rc: [ART.GEN.M.DEF, NOUN.GEN.SG.S]
     primary: ART.GEN.M.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut (Besitzer) steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: muss, forces: sg}
     cefr: B1
     domain: familie_streit
@@ -10885,7 +10885,7 @@ sentences:
     chips: [meine, Freundin]
     rc: [ART.GEN.F.EIN]
     primary: ART.GEN.F.EIN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut (Besitzer) steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: wohnt, forces: sg}
     cefr: B1
     domain: freunde
@@ -11151,7 +11151,7 @@ sentences:
     chips: [der, Gast]
     rc: [ART.GEN.PL.DEF, NOUN.PL.UMLAUT_E]
     primary: ART.GEN.PL.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut (Besitzer) steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: tanzen, forces: pl}
     cefr: B1
     domain: party
@@ -12019,7 +12019,7 @@ sentences:
     chips: [meine, Schwester]
     rc: [ART.GEN.F.EIN]
     primary: ART.GEN.F.EIN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut (Besitzer) steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: hat, forces: sg}
     cefr: B1
     domain: gefuehle
@@ -12887,7 +12887,7 @@ sentences:
     chips: [mein, Bruder]
     rc: [ART.GEN.M.EIN, NOUN.GEN.SG.S]
     primary: ART.GEN.M.EIN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Das Genitivattribut (Besitzer) steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
     number_forced_by: {kind: antecedent, text: hat, forces: sg}
     cefr: B1
     domain: social_media
@@ -13146,3 +13146,311 @@ sentences:
     register: formal
     frame: seed.0966
     lemmas: [fair, Streit]
+  - id: seed.0967
+    sentence: "Hast du einen Stift? – Ja, ich habe ___."
+    gap: {type: pron, pron_type: indefinite, case: akk, lemma: einer, gn: m}
+    answers: [einen]
+    chips: [einer]
+    rc: [PRON.INDEF.EINER.AKK]
+    primary: PRON.INDEF.EINER.AKK
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche. Hier ist es das Objekt: Akkusativ."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_buero
+    register: neutral
+    frame: indef.einer.akk.01
+    lemmas: []
+  - id: seed.0968
+    sentence: "Hast du einen Stift? – Nein, ich habe ___."
+    gap: {type: pron, pron_type: indefinite, case: akk, lemma: keiner, gn: m}
+    answers: [keinen]
+    chips: [keiner]
+    rc: [PRON.INDEF.EINER.AKK]
+    primary: PRON.INDEF.EINER.AKK
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine. Hier ist es das Objekt: Akkusativ."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_buero
+    register: neutral
+    frame: indef.einer.akk.02
+    lemmas: []
+  - id: seed.0969
+    sentence: "Ich habe zwei Brüder und wohne bei ___."
+    gap: {type: pron, pron_type: indefinite, case: dat, lemma: einer, gn: m}
+    answers: [einem]
+    chips: [einer]
+    rc: [PRON.INDEF.EINER.DAT]
+    primary: PRON.INDEF.EINER.DAT
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem. Hier verlangen Präposition oder Verb den Dativ."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: familie
+    register: neutral
+    frame: indef.einer.dat.01
+    lemmas: []
+  - id: seed.0970
+    sentence: "Mit welchem Kollegen hast du gesprochen? – Mit ___."
+    gap: {type: pron, pron_type: indefinite, case: dat, lemma: keiner, gn: m}
+    answers: [keinem]
+    chips: [keiner]
+    rc: [PRON.INDEF.EINER.DAT]
+    primary: PRON.INDEF.EINER.DAT
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem. Hier verlangen Präposition oder Verb den Dativ."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: indef.einer.dat.02
+    lemmas: []
+  - id: seed.0971
+    sentence: "Ist hier irgendwo ein Supermarkt? – Ja, da vorne ist ___."
+    gap: {type: pron, pron_type: indefinite, case: nom, lemma: einer, gn: m}
+    answers: [einer]
+    chips: [einer]
+    rc: [PRON.INDEF.EINER.NOM]
+    primary: PRON.INDEF.EINER.NOM
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche. Hier ist es das Subjekt: Nominativ."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: stadt
+    register: neutral
+    frame: indef.einer.nom.01
+    lemmas: []
+  - id: seed.0972
+    sentence: "Liegt da noch ein Stift? – Nein, da liegt ___."
+    gap: {type: pron, pron_type: indefinite, case: nom, lemma: keiner, gn: m}
+    answers: [keiner]
+    chips: [keiner]
+    rc: [PRON.INDEF.EINER.NOM]
+    primary: PRON.INDEF.EINER.NOM
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine. Hier ist es das Subjekt: Nominativ."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_buero
+    register: neutral
+    frame: indef.einer.nom.02
+    lemmas: []
+  - id: seed.0973
+    sentence: "Kennst du hier ___, der Spanisch spricht?"
+    gap: {type: pron, pron_type: indefinite, case: akk, lemma: jemand}
+    answers: [jemanden, jemand]
+    chips: [jemand]
+    rc: [PRON.INDEF.JEMAND.AKK]
+    primary: PRON.INDEF.JEMAND.AKK
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier braucht man den Akkusativ. „jemand“ und „niemand“ bekommen im Akkusativ -en: jemanden, niemanden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freunde
+    register: neutral
+    frame: indef.jemand.akk.01
+    lemmas: []
+  - id: seed.0974
+    sentence: "Ich suche ___ für den Umzug am Samstag."
+    gap: {type: pron, pron_type: indefinite, case: akk, lemma: jemand}
+    answers: [jemanden, jemand]
+    chips: [jemand]
+    rc: [PRON.INDEF.JEMAND.AKK]
+    primary: PRON.INDEF.JEMAND.AKK
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier braucht man den Akkusativ. „jemand“ und „niemand“ bekommen im Akkusativ -en: jemanden, niemanden."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: wohnen
+    register: neutral
+    frame: indef.jemand.akk.02
+    lemmas: []
+  - id: seed.0975
+    sentence: "Ich muss das unbedingt ___ erzählen."
+    gap: {type: pron, pron_type: indefinite, case: dat, lemma: jemand}
+    answers: [jemandem, jemand]
+    chips: [jemand]
+    rc: [PRON.INDEF.JEMAND.DAT]
+    primary: PRON.INDEF.JEMAND.DAT
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier braucht man den Dativ. „jemand“ und „niemand“ bekommen im Dativ -em: jemandem, niemandem."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: neutral
+    frame: indef.jemand.dat.01
+    lemmas: []
+  - id: seed.0976
+    sentence: "Hast du das Geheimnis etwa ___ verraten?"
+    gap: {type: pron, pron_type: indefinite, case: dat, lemma: jemand}
+    answers: [jemandem, jemand]
+    chips: [jemand]
+    rc: [PRON.INDEF.JEMAND.DAT]
+    primary: PRON.INDEF.JEMAND.DAT
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier braucht man den Dativ. „jemand“ und „niemand“ bekommen im Dativ -em: jemandem, niemandem."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: neutral
+    frame: indef.jemand.dat.02
+    lemmas: []
+  - id: seed.0977
+    sentence: "Das viele Sitzen macht ___ auf Dauer müde."
+    gap: {type: pron, pron_type: indefinite, case: akk, lemma: man}
+    answers: [einen]
+    chips: [man]
+    rc: [PRON.INDEF.MAN.AKK]
+    primary: PRON.INDEF.MAN.AKK
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_buero
+    register: neutral
+    frame: indef.man.akk.01
+    lemmas: []
+  - id: seed.0978
+    sentence: "So ein Lärm kann ___ wirklich nerven."
+    gap: {type: pron, pron_type: indefinite, case: akk, lemma: man}
+    answers: [einen]
+    chips: [man]
+    rc: [PRON.INDEF.MAN.AKK]
+    primary: PRON.INDEF.MAN.AKK
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: nachbarn
+    register: neutral
+    frame: indef.man.akk.02
+    lemmas: []
+  - id: seed.0979
+    sentence: "So ein Fehler kann ___ schon mal passieren."
+    gap: {type: pron, pron_type: indefinite, case: dat, lemma: man}
+    answers: [einem]
+    chips: [man]
+    rc: [PRON.INDEF.MAN.DAT]
+    primary: PRON.INDEF.MAN.DAT
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: indef.man.dat.01
+    lemmas: []
+  - id: seed.0980
+    sentence: "Bei dieser Hitze wird ___ schnell schwindelig."
+    gap: {type: pron, pron_type: indefinite, case: dat, lemma: man}
+    answers: [einem]
+    chips: [man]
+    rc: [PRON.INDEF.MAN.DAT]
+    primary: PRON.INDEF.MAN.DAT
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: gesundheit
+    register: neutral
+    frame: indef.man.dat.02
+    lemmas: []
+  - id: seed.0981
+    sentence: "Sag mal, ___ hast du gestern im Café getroffen?"
+    gap: {type: pron, pron_type: interrogative, case: akk}
+    answers: [wen]
+    chips: [wer]
+    rc: [PRON.INT.AKK]
+    primary: PRON.INT.AKK
+    trigger: {kind: construction, id: fragewort, text_de: "„treffen“ braucht den Akkusativ. Die Frage nach der Person ist dann „wen“."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: freunde
+    register: neutral
+    frame: int.akk.01
+    lemmas: []
+  - id: seed.0982
+    sentence: "Und ___ lädst du zur Hochzeit ein?"
+    gap: {type: pron, pron_type: interrogative, case: akk}
+    answers: [wen]
+    chips: [wer]
+    rc: [PRON.INT.AKK]
+    primary: PRON.INT.AKK
+    trigger: {kind: construction, id: fragewort, text_de: "„einladen“ braucht den Akkusativ. Die Frage nach der Person ist dann „wen“."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: familie
+    register: neutral
+    frame: int.akk.02
+    lemmas: []
+  - id: seed.0983
+    sentence: "Sag mal, ___ gehört der Schlüssel?"
+    gap: {type: pron, pron_type: interrogative, case: dat}
+    answers: [wem]
+    chips: [wer]
+    rc: [PRON.INT.DAT]
+    primary: PRON.INT.DAT
+    trigger: {kind: construction, id: fragewort, text_de: "„gehören“ verlangt den Dativ. Nach der Person fragt man darum mit „wem“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: alltag
+    register: neutral
+    frame: int.dat.01
+    lemmas: []
+  - id: seed.0984
+    sentence: "Und ___ hast du das Buch geliehen?"
+    gap: {type: pron, pron_type: interrogative, case: dat}
+    answers: [wem]
+    chips: [wer]
+    rc: [PRON.INT.DAT]
+    primary: PRON.INT.DAT
+    trigger: {kind: construction, id: fragewort, text_de: "„leihen“ (jemandem etwas) verlangt den Dativ. Nach der Person fragt man darum mit „wem“."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freunde
+    register: neutral
+    frame: int.dat.02
+    lemmas: []
+  - id: seed.0985
+    sentence: "Sag mal, ___ Jacke liegt hier auf dem Stuhl?"
+    gap: {type: pron, pron_type: interrogative, case: gen}
+    answers: [wessen]
+    chips: [wer]
+    rc: [PRON.INT.GEN]
+    primary: PRON.INT.GEN
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: alltag
+    register: neutral
+    frame: int.gen.01
+    lemmas: []
+  - id: seed.0986
+    sentence: "Und ___ Idee war das?"
+    gap: {type: pron, pron_type: interrogative, case: gen}
+    answers: [wessen]
+    chips: [wer]
+    rc: [PRON.INT.GEN]
+    primary: PRON.INT.GEN
+    trigger: {kind: construction, id: fragewort, text_de: "Gefragt ist der Besitzer: Wem gehört das? Diese Frage vor einem Nomen heißt „wessen“, der Genitiv von „wer“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_projekt
+    register: neutral
+    frame: int.gen.02
+    lemmas: []
+  - id: seed.0987
+    sentence: "Sag mal, ___ hat das Fenster offen gelassen?"
+    gap: {type: pron, pron_type: interrogative, case: nom}
+    answers: [wer]
+    chips: [wer]
+    rc: [PRON.INT.NOM]
+    primary: PRON.INT.NOM
+    trigger: {kind: construction, id: fragewort, text_de: "Die Frage ist: Welche Person macht etwas? Das ist das Subjekt: „wer“, Nominativ."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: wohnen
+    register: neutral
+    frame: int.nom.01
+    lemmas: []
+  - id: seed.0988
+    sentence: "Und ___ kommt heute Abend zur Party?"
+    gap: {type: pron, pron_type: interrogative, case: nom}
+    answers: [wer]
+    chips: [wer]
+    rc: [PRON.INT.NOM]
+    primary: PRON.INT.NOM
+    trigger: {kind: construction, id: fragewort, text_de: "Die Frage ist: Welche Person macht etwas? Das ist das Subjekt: „wer“, Nominativ."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: party
+    register: neutral
+    frame: int.nom.02
+    lemmas: []

@@ -63,12 +63,14 @@ module Grammar
     # --- pronouns ----------------------------------------------------------------------------
     # type: personal|reflexive|relative|possessive|demonstrative. key: person, gn, or possessive lemma.
     # For possessive, gn is passed as the 4th argument.
+    # interrogative: key "wer". indefinite: key man|jemand|niemand (no gn) or einer|keiner (gn as the 4th argument).
     def pronoun(type, key, kase, gn = nil)
       cell = if type.to_s == "possessive"
         @raw.dig("pronouns", "possessive", key, kase, gn)
       else
         @raw.dig("pronouns", type.to_s, key, kase)
       end
+      cell = cell[gn] if cell.is_a?(Hash)
       cell.nil? ? [] : Data.as_list(cell)
     end
 

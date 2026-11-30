@@ -332,6 +332,33 @@ card("PRON.DEM", ["PRON.DEM.*"], "Demonstrativpronomen: der, die, das allein", [
    "„{given}“ passt, wenn danach ein Nomen kommt. Hier steht das Wort aber ohne Nomen. Richtig: „{expected}“.", "Artikelform statt Pronomenform"),
 ])
 
+# ------------------------------------------------------------------ PRON.INT
+card("PRON.INT", ["PRON.INT.*"], "Fragewort wer: wer, wen, wem, wessen", [
+ V("A1", "„wer“ ist die Frage nach einer Person. Die Form ändert sich wie beim Artikel: wer (Subjekt, Nominativ), wen (Akkusativ), wem (Dativ). Was braucht das Verb oder die Präposition?",
+   "Fehler: Wer siehst du? Richtig: Wen siehst du? („sehen“ braucht den Akkusativ.)", "Wie beim Artikel: der → wer, den → wen, dem → wem.",
+   table=[["Kasus", "Frage", "Antwort"], ["Nominativ", "wer", "der Kollege"], ["Akkusativ", "wen", "den Kollegen"], ["Dativ", "wem", "dem Kollegen"]]),
+ V("B1", "„wer“ fragt nach dem Subjekt, „wen“ nach dem Akkusativobjekt, „wem“ nach dem Dativobjekt. Nach einer Präposition steht der Kasus der Präposition: für wen, mit wem. „wessen“ fragt nach dem Besitzer und steht direkt vor dem Nomen: Wessen Jacke ist das?",
+   "Fehler: Mit wen fährst du? Richtig: Mit wem fährst du? („mit“ verlangt immer den Dativ.)", "Antworte im Kopf mit „der/den/dem Kollege(n)“: Die Endung des Artikels ist die Endung des Fragewortes.",
+   examples=["**Wer** hat angerufen?", "**Wen** lädst du ein?", "Mit **wem** sprichst du?", "**Wessen** Idee war das?"]),
+], [
+ P("case_int", dict(word_class="pron", pron_type="interrogative"), dict(word_class="pron", pron_type="interrogative"),
+   "„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“.", "Falscher Kasus"),
+])
+
+# ------------------------------------------------------------------ PRON.INDEF
+card("PRON.INDEF", ["PRON.INDEF.*"], "man, jemand, niemand, einer, keiner", [
+ V("A1", "„jemand“ und „niemand“ bekommen im Akkusativ -en und im Dativ -em: Ich kenne jemanden. Ich helfe niemandem. „einer“ und „keiner“ stehen für ein Nomen und haben sein Genus: Hast du einen Stift? Ja, ich habe einen. Nein, ich habe keinen.",
+   "Fehler: Hast du ein Ladekabel? Ja, ich habe ein. Richtig: Ja, ich habe eins.", "Ohne Nomen sehen die Formen aus wie der Artikel: einer, eine, eins.",
+   table=[["", "maskulin", "feminin", "neutral", "Plural"], ["Nominativ", "einer / keiner", "eine / keine", "eins / keins", "welche / keine"], ["Akkusativ", "einen / keinen", "eine / keine", "eins / keins", "welche / keine"], ["Dativ", "einem / keinem", "einer / keiner", "einem / keinem", "– / keinen"]]),
+ V("B1", "„man“ gibt es nur im Nominativ. Im Akkusativ sagt man „einen“, im Dativ „einem“: Das macht einen müde. Das kann einem passieren. Bei „jemand“ und „niemand“ hört man in der gesprochenen Sprache auch die Form ohne Endung (Ich kenne jemand), geschrieben ist -en und -em besser.",
+   "Fehler: Das macht man müde. Richtig: Das macht einen müde.", "man → einen → einem.",
+   table=[["", "man", "jemand", "niemand"], ["Nominativ", "man", "jemand", "niemand"], ["Akkusativ", "einen", "jemanden", "niemanden"], ["Dativ", "einem", "jemandem", "niemandem"]],
+   examples=["Der Lärm macht **einen** verrückt.", "So etwas kann **einem** passieren.", "Ich habe **niemanden** gesehen.", "Hast du **eins**? – Nein, ich habe **keins**."]),
+], [
+ P("case_indef", dict(word_class="pron", pron_type="indefinite"), dict(word_class="pron", pron_type="indefinite"),
+   "Hier braucht man den {case_expected_de}. {trigger_de} Richtig: „{expected}“.", "Falsche Form"),
+])
+
 # ------------------------------------------------------------------ NOUN.PL
 PL_TXT = "Du hast „{given}“ geschrieben. Das ist der Singular. Hier braucht man den Plural: „{expected}“."
 card("NOUN.PL", ["NOUN.PL.*"], "Pluralformen der Nomen", [

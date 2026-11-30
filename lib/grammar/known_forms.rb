@@ -63,6 +63,14 @@ module Grammar
             end
           end
         end
+        p.pronoun(:interrogative, "wer", c).each { |f| add(f, "wer", :pron, [ { "word_class" => "pron", "pron_type" => "interrogative", "case" => c } ]) }
+        Data::INDEF_GROUPS.each do |l, group|
+          (%w[einer keiner].include?(l) ? Data::GNS : [ nil ]).each do |gn|
+            facet = { "word_class" => "pron", "pron_type" => "indefinite", "case" => c, "phenomenon" => group }
+            facet["gn"] = gn if gn
+            p.pronoun(:indefinite, l, c, gn).each { |f| add(f, l, :pron, [ facet ]) }
+          end
+        end
         Data::PERSONS.each do |person|
           p.pronoun(:personal, person, c).each { |f| add(f, p.pronoun(:personal, person, "nom").first, :pron, [ { "word_class" => "pron", "pron_type" => "personal", "case" => c, "person" => person } ]) }
           p.pronoun(:reflexive, person, c).each { |f| add(f, "sich", :pron, [ { "word_class" => "pron", "pron_type" => "reflexive", "case" => c, "person" => person } ]) }

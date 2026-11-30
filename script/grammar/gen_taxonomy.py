@@ -119,6 +119,24 @@ rule("PRON.DEM","pronomen","Demonstrativpronomen allein stehend (der, die, das, 
 LV_DEM=dict(nom="B1",akk="B1",dat="B2",gen="C1")
 for c in CASES:
     rc(f"PRON.DEM.{c.upper()}","PRON.DEM",LV_DEM[c],f"Demonstrativpronomen allein stehend, {CASE_DE[c]} (z. B. {PAR['pronouns']['demonstrative']['m'][c] if isinstance(PAR['pronouns']['demonstrative']['m'][c],str) else PAR['pronouns']['demonstrative']['m'][c][0]})",dict(word_class="pron",pron_type="demonstrative",case=c),[f"ART.{c.upper()}.M.DEF"],[f"PRON.DEM.{o.upper()}" for o in CASE_CONF[c]],["construction:demonstrativ"],{"nom":0.1,"akk":0.15,"dat":0.3,"gen":0.5}[c])
+# interrogative pronoun "wer" (questions about a person)
+rule("PRON.INT","pronomen","Fragewort nach Personen (wer, wen, wem, wessen)",560)
+INT_F=PAR["pronouns"]["interrogative"]["wer"]
+LV_INT=dict(nom="A1",akk="A1",dat="A2",gen="B1")
+INT_PRE=dict(nom=[],akk=["PRON.INT.NOM"],dat=["PRON.INT.AKK"],gen=["PRON.INT.DAT"])
+for c in CASES:
+    rc(f"PRON.INT.{c.upper()}","PRON.INT",LV_INT[c],f"Fragewort nach Personen, {CASE_DE[c]} ({INT_F[c]})",dict(word_class="pron",pron_type="interrogative",case=c),INT_PRE[c],[f"PRON.INT.{o.upper()}" for o in CASE_CONF[c]],["construction:fragewort"],{"nom":0.0,"akk":0.1,"dat":0.2,"gen":0.35}[c])
+# indefinite pronouns: man (einen, einem), jemand / niemand, einer / keiner standing alone
+rule("PRON.INDEF","pronomen","Indefinitpronomen (man, jemand, niemand, einer, keiner)",570)
+INDEF=[("MAN.AKK","indef_man","akk","B1","man im Akkusativ: einen (Das macht einen müde)",["PRON.PERS.AKK.3SG_M"],["PRON.INDEF.MAN.DAT"],0.15),
+       ("MAN.DAT","indef_man","dat","B1","man im Dativ: einem (Das kann einem passieren)",["PRON.INDEF.MAN.AKK"],["PRON.INDEF.MAN.AKK"],0.2),
+       ("JEMAND.AKK","indef_jemand","akk","A2","jemand, niemand im Akkusativ: jemanden, niemanden",[],["PRON.INDEF.JEMAND.DAT"],0.05),
+       ("JEMAND.DAT","indef_jemand","dat","B1","jemand, niemand im Dativ: jemandem, niemandem",["PRON.INDEF.JEMAND.AKK"],["PRON.INDEF.JEMAND.AKK"],0.15),
+       ("EINER.NOM","indef_einer","nom","A2","einer, keiner allein stehend, Nominativ (einer, eine, eins, welche)",["ART.NOM.M.EIN"],["PRON.INDEF.EINER.AKK"],0.1),
+       ("EINER.AKK","indef_einer","akk","A2","einer, keiner allein stehend, Akkusativ (einen, eine, eins, welche)",["ART.AKK.M.EIN"],["PRON.INDEF.EINER.NOM","PRON.INDEF.EINER.DAT"],0.1),
+       ("EINER.DAT","indef_einer","dat","B1","einer, keiner allein stehend, Dativ (einem, einer, einem)",["PRON.INDEF.EINER.AKK"],["PRON.INDEF.EINER.AKK"],0.2)]
+for code,ph,c,lv,title,pre,conf,w in INDEF:
+    rc(f"PRON.INDEF.{code}","PRON.INDEF",lv,title,dict(word_class="pron",pron_type="indefinite",phenomenon=ph,case=c),pre,conf,["construction:indefinitpronomen"],w)
 # ---------- NOUNS
 rule("NOUN.PL","nomen","Pluralformen der Nomen",610)
 rule("NOUN.DATPL","nomen","Nomen im Dativ Plural (-n)",620)

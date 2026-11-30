@@ -1,0 +1,53 @@
+version: 1
+id: PRON.INT
+covers:
+- PRON.INT.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: 'Fragewort wer: wer, wen, wem, wessen'
+variants:
+- cefr_min: A1
+  rule_de: '„wer“ ist die Frage nach einer Person. Die Form ändert sich wie beim Artikel: wer (Subjekt, Nominativ), wen (Akkusativ), wem (Dativ). Was braucht das Verb oder die Präposition?'
+  table:
+    headers:
+    - Kasus
+    - Frage
+    - Antwort
+    rows:
+    - - Nominativ
+      - wer
+      - der Kollege
+    - - Akkusativ
+      - wen
+      - den Kollegen
+    - - Dativ
+      - wem
+      - dem Kollegen
+  mistake_de: 'Fehler: Wer siehst du? Richtig: Wen siehst du? („sehen“ braucht den Akkusativ.)'
+  hook_de: 'Wie beim Artikel: der → wer, den → wen, dem → wem.'
+- cefr_min: B1
+  rule_de: '„wer“ fragt nach dem Subjekt, „wen“ nach dem Akkusativobjekt, „wem“ nach dem Dativobjekt. Nach einer Präposition steht der Kasus der Präposition: für wen, mit wem. „wessen“ fragt nach dem Besitzer und steht direkt vor dem Nomen: Wessen Jacke ist das?'
+  examples:
+  - de: '**Wer** hat angerufen?'
+  - de: '**Wen** lädst du ein?'
+  - de: Mit **wem** sprichst du?
+  - de: '**Wessen** Idee war das?'
+  mistake_de: 'Fehler: Mit wen fährst du? Richtig: Mit wem fährst du? („mit“ verlangt immer den Dativ.)'
+  hook_de: 'Antworte im Kopf mit „der/den/dem Kollege(n)“: Die Endung des Artikels ist die Endung des Fragewortes.'
+error_patterns:
+- id: case_int
+  when:
+    expected:
+      word_class: pron
+      pron_type: interrogative
+    given:
+      word_class: pron
+      pron_type: interrogative
+  note_de: '„{given}“ gehört zum {case_given_de}. {trigger_de} Hier braucht man den {case_expected_de}: „{expected}“.'
+  cause_de: Falscher Kasus
+see_also:
+- GOV.ERKENNEN
+- GOV.VERB.AKK
+- GOV.VERB.DAT
+- GOV.PREP.WECHSEL

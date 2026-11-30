@@ -225,10 +225,15 @@ module Content
         end
       end
 
-      # "Das Genitivattribut steht nach dem Nomen „Menge“." (the noun the attribute belongs to is the word before the gap)
+      # The noun the gap belongs to is the word before it ("die Menge ___"). Said with the question a learner asks, not the term
+      # "Genitivattribut", which explains nothing: "Die Lücke gehört zu „Menge“ und sagt, wessen Menge (von wem oder wovon). …"
+      GENITIVE_RULE = "Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv.".freeze
+
       def self.genitive_text(before)
         head = before.to_s.split.last.to_s.delete(".,;:!?")
-        head.empty? ? nil : "Das Genitivattribut steht nach dem Nomen „#{head}“."
+        return nil unless head.match?(/\A\p{Lu}/) # only a noun can own the gap
+
+        "Die Lücke gehört zu „#{head}“ und sagt, wessen #{head} (von wem oder wovon). #{GENITIVE_RULE}"
       end
     end
   end

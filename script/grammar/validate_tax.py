@@ -20,6 +20,13 @@ for p in P:
 for pt in ["relative","possessive","demonstrative"]:
     for c in CASES:
         for g in GNS: facets.append(dict(word_class="pron",pron_type=pt,case=c,gn=g))
+for c in CASES: facets.append(dict(word_class="pron",pron_type="interrogative",case=c))
+for ph,cs,gns in [("indef_man",["akk","dat"],[None]),("indef_jemand",["akk","dat"],[None]),("indef_einer",["nom","akk","dat"],GNS)]:
+    for c in cs:
+        for g in gns:
+            f=dict(word_class="pron",pron_type="indefinite",phenomenon=ph,case=c)
+            if g: f["gn"]=g
+            facets.append(f)
 for pc in m.PAR["nouns"]["plural_classes"]: facets.append(dict(word_class="noun",phenomenon="plural_formation",plural_class=pc))
 facets.append(dict(word_class="noun",phenomenon="dat_pl_n")); facets.append(dict(word_class="noun",phenomenon="gen_sg_s"))
 for c in ["akk","dat","gen"]: facets.append(dict(word_class="noun",phenomenon="n_declension",case=c))

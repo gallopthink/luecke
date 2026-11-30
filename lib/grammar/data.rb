@@ -10,7 +10,9 @@ module Grammar
     GNS = %w[m f n pl].freeze
     DET_TYPES = %w[def indef neg poss dem none].freeze
     DECLS = %w[weak strong mixed].freeze
-    PRON_TYPES = %w[personal reflexive relative possessive demonstrative].freeze
+    PRON_TYPES = %w[personal reflexive relative possessive demonstrative interrogative indefinite].freeze
+    # indefinite pronouns and the rule-context group (taxonomy attr "phenomenon") each belongs to
+    INDEF_GROUPS = { "man" => "indef_man", "jemand" => "indef_jemand", "niemand" => "indef_jemand", "einer" => "indef_einer", "keiner" => "indef_einer" }.freeze
     PERSONS = %w[1sg 2sg 3sg_m 3sg_f 3sg_n 1pl 2pl 3pl formal].freeze
     PHENOMENA = %w[plural_formation dat_pl_n gen_sg_s n_declension].freeze
     PLURAL_CLASSES = %w[e umlaut_e er umlaut_er n en nen s zero umlaut irregular].freeze
