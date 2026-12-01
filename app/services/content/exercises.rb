@@ -97,6 +97,21 @@ module Content
                                         "reviewed" => card.reviewed?, "url" => "/regeln/#{card.id}", "api_url" => "/api/v1/rule_cards/#{card.id}" }) }
     end
 
+    CASE_ROLES = %w[det adj pron].freeze
+
+    # True when the answer itself shows the case was right, so "Warum dieser Kasus?" would explain nothing: every error is a gender slip
+    # (:gn, the typed form already has the right case) or a slip on the noun itself (plural, Dativ-Plural -n), and for noun slips another word
+    # of the answer that carries the case (article, adjective, pronoun) is right ("mit schwarzen Haare": "schwarzen" is Dativ, only the plural -n is missing).
+    def case_was_right?(diagnosis, exercise)
+      errors = Array(diagnosis && diagnosis[:errors])
+      return false if errors.empty? || !diagnosis[:attributable]
+      return true if errors.all? { |e| e[:kind].to_sym == :gn }
+      return false unless errors.all? { |e| e[:kind].to_sym == :gn || e[:kind].to_sym == :plural_form || e[:role].to_s == "noun" }
+
+      info = Array(exercise.token_info).map { |i| i.to_h.transform_keys(&:to_s) }
+      diagnosis[:slot_outcomes].any? { |o| o[:correct] && CASE_ROLES.include?(info.dig(o[:slot], "role").to_s) }
+    end
+
     def summary(card, level)
       card.variant_for(level)["rule_de"].to_s.split(/(?<=[.!?])\s/).first.to_s
     end
@@ -116,7 +131,7 @@ module Content
       checked = check(result.exercise, result.attempt.raw_answer, learner_level: level, registry: registry)
       cards = refs_for(result.grading.outcomes.map(&:rc_code), level, registry: registry).map(&:stringify_keys)
       note = checked.note
-      body = body.merge(why_case(result.exercise, level, registry: registry)) unless result.grading.correct
+      body = body.merge(why_case(result.exercise, level, registry: registry)) unless result.grading.correct || case_was_right?(checked.diagnosis, result.exercise)
       explanations = (!result.grading.correct && note ? Array(note.explanations).map { |e| e.to_h.stringify_keys } : [])
       body.merge("explanations" => explanations, "note" => (note && !result.grading.correct ? { "text" => note.text, "source" => note.source == :llm ? "llm" : "template", "error_pattern" => note.error_pattern } : nil),
                  "rule_cards" => cards.presence || body["rule_cards"])

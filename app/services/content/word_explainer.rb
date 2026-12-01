@@ -159,7 +159,10 @@ module Content
       decl = ef["decl"] or return nil
       given = adj_given_ending(err) || typed_ending(err[:given])
       cell = ->(kase, gn) { (e = @paradigms.adj_ending(decl, kase, gn)) && "-#{e}" }
-      grid(say("ctx_#{decl}"), cell, ef, given.present? ? "-#{given}" : nil)
+      table = grid(say("ctx_#{decl}"), cell, ef, given.present? ? "-#{given}" : nil)
+      # no ending at all ("das neu Gesetz"): no cell has it, so it is named under the grid instead of leaving the grid without red
+      table["unmatched"] ||= err[:given].to_s if given.blank? && err[:given].present?
+      table
     end
 
     def det_table(err, info, ef)
@@ -175,8 +178,6 @@ module Content
       grid(I18n.t("notes.det_type.#{type}").upcase_first, cell, ef, err[:given], fold_match: true)
     end
 
-    # The noun fixes gender and number, so the learner's word is read in the right column first (they only missed the case): "dieses" in front
-    # of "Thema" is neutral, not masculine genitive. Only when nothing in that column fits (a stem typo, a plural -e for -en) do all columns count.
     # Possessive ("deinen" for "deinem"), demonstrative and relative pronouns: the same grid as for the determiner. Personal and reflexive
     # pronouns depend on the person, not on gender: their grid has the persons (ich, du, er ...) as columns.
     def pron_table(err, info, ef)
@@ -228,9 +229,8 @@ module Content
 
     def grid(caption, cell, ef, given, fold_match: false)
       same = ->(text) { given && text && (fold_match ? fold(text) == fold(given) : text == given) }
-      fits = CASES.product(TABLE_GNS).select { |kase, gn| !(kase == ef["case"] && gn == ef["gn"]) && same.call(cell.call(kase, gn)) }
-      in_column = fits.select { |_kase, gn| gn == ef["gn"] }
-      marked = in_column.empty? ? fits : in_column
+      # EVERY cell the learner's form fits is red, in all columns: the table shows where that form belongs, not a guess at what they meant
+      marked = CASES.product(TABLE_GNS).select { |kase, gn| !(kase == ef["case"] && gn == ef["gn"]) && same.call(cell.call(kase, gn)) }
       rows = CASES.map do |kase|
         cells = TABLE_GNS.map do |gn|
           text = cell.call(kase, gn)

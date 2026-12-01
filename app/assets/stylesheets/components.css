@@ -110,6 +110,10 @@ a { color: var(--c-primary); text-underline-offset: 0.18em; }
 .diff__row + .diff__row { margin-top: var(--s-3); padding-top: var(--s-3); border-top: 1px solid var(--c-border); }
 .diff__label { display: block; font-size: var(--fs-sm); color: var(--c-text-muted); font-weight: var(--fw-medium); }
 .diff__words { font-size: var(--fs-md); font-weight: var(--fw-medium); margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); }
+.diff__cols { font-size: var(--fs-md); font-weight: var(--fw-medium); margin: 0; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); align-items: flex-start; }
+.diff__col { display: inline-flex; flex-direction: column; align-items: flex-start; gap: var(--s-1); }
+.diff__fix { display: block; }
+.tok--gap { min-width: 2ch; border-bottom: 2px dashed var(--c-error-border); }
 .tok { padding: 0 var(--s-1); border-radius: var(--s-1); }
 .tok--bad { background: var(--c-error-bg); color: var(--c-error-text); box-shadow: inset 0 -3px 0 var(--c-error-border); }
 .tok--bad::after { content: " \2717"; }

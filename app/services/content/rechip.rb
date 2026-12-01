@@ -50,6 +50,7 @@ module Content
       backfill_corpus_triggers
       refresh_relative_triggers
       refresh_prep_triggers
+      refresh_um_zu_triggers
 
       result
     end
@@ -72,9 +73,35 @@ module Content
       end
     end
 
-    # Stored rows follow the "Warum dieser Kasus?" text of their frame (e.g. a fixed verb+preposition frame no longer shows the Wo?/Wohin? rule).
+    # "…, um [den Bus] zu kriegen": here "um … zu" introduces an infinitive, it is NOT the preposition. The imported corpus tagged these rows
+    # "prep:um", so "Warum dieser Kasus?" said "„um“ verlangt den Akkusativ" when it is the verb of the infinitive that wants the object.
+    UM_ZU_BEFORE = /(\A|,\s*)um\z/i
+
+    def self.um_zu_verb(before, after)
+      return nil unless before.to_s.strip.match?(UM_ZU_BEFORE)
+
+      clause = after.to_s.split(/[,.;!?]/).first.to_s
+      m = clause.match(/\bzu\s+(\p{L}+)\s*\z/) || clause.match(/\b(\p{L}{2,}?)zu(\p{L}*en)\s*\z/)
+      return nil unless m
+
+      m[2] ? "#{m[1]}#{m[2]}" : m[1]
+    end
+
+    def refresh_um_zu_triggers
+      Exercise.where(trigger_key: "prep:um").find_each do |ex|
+        verb = self.class.um_zu_verb(ex.sentence_before, ex.sentence_after) or next
+        kase = ex.gap.is_a?(Hash) ? ex.gap["case"] : nil
+        next unless kase == "akk"
+
+        text = "„um … zu“ ist hier keine Präposition: Es leitet einen Infinitiv ein. Den Kasus bestimmt das Verb: „#{verb}“ hat ein Objekt im Akkusativ (wen oder was?)."
+        ex.update_columns(trigger_key: "construction:um_zu", trigger_text_de: text)
+      end
+    end
+
+    # Stored rows follow the "Warum dieser Kasus?" text of their frame, whatever its kind (a fixed verb+preposition frame no longer shows the
+    # Wo?/Wohin? rule; "Gib die Unterlagen bitte jemandem" names „geben“ instead of "Hier braucht man den Dativ").
     def refresh_prep_triggers
-      @registry.frames.all.select { |f| f.trigger["kind"] == "prep" && f.trigger["text_de"].present? }.each do |frame|
+      @registry.frames.all.select { |f| f.trigger["text_de"].present? }.each do |frame|
         Exercise.where(frame_id: frame.id).where.not(trigger_text_de: frame.trigger["text_de"]).update_all(trigger_text_de: frame.trigger["text_de"])
       end
     end

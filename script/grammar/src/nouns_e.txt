@@ -268,3 +268,20 @@ Versprechen n Versprechen B1 abs gen=Versprechens d=freunde,familie
 Weisheit f Weisheiten B2 abs d=gesellschaft
 Dummheit f Dummheiten B1 abs d=freunde,gefuehle
 Schönheit f - B1 abs d=gesellschaft,kultur
+# n-Deklination: more everyday weak masculines (the drill and the sentences kept serving the same eleven)
+Architekt m Architekten B1 per,rol N d=arbeit_projekt,wohnen
+Architektin f Architektinnen B1 per,rol d=arbeit_projekt,wohnen
+Fotograf m Fotografen A2 per,rol N d=medien,kultur
+Fotografin f Fotografinnen A2 per,rol d=medien,kultur
+Pilot m Piloten A2 per,rol N d=reisen
+Pilotin f Pilotinnen A2 per,rol d=reisen
+Jurist m Juristen B2 per,rol N d=behoerde,arbeit_finanzen
+Juristin f Juristinnen B2 per,rol d=behoerde,arbeit_finanzen
+Kommilitone m Kommilitonen B2 per N d=bildung
+Kommilitonin f Kommilitoninnen B2 per d=bildung
+Zeuge m Zeugen B1 per N d=behoerde,stadt
+Zeugin f Zeuginnen B1 per d=behoerde,stadt
+Biologe m Biologen B2 per,rol N d=wissenschaft
+Biologin f Biologinnen B2 per,rol d=wissenschaft
+Franzose m Franzosen A2 per N d=reisen,gesellschaft
+Französin f Französinnen A2 per d=reisen,gesellschaft

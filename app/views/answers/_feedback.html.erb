@@ -23,12 +23,12 @@
     <% partial = (fb[:points_breakdown] || {})[:awarded].to_i %>
     <% if partial.positive? %><p class="points-line"><%= t("ui.feedback.points_partial_html", points: points_gain_text(partial)) %></p><% end %>
     <div class="diff" role="group" aria-label="<%= t("ui.feedback.compare") %>">
-      <% { given: :you_wrote, expected: :correct_is }.each do |row, label| %>
-        <div class="diff__row">
-          <span class="diff__label vh"><%= t("ui.feedback.#{label}") %></span>
-          <p class="diff__words" lang="de"><%= safe_join(fb[:diff].filter_map { |token| diff_token(token, row == :given ? :given : :expected) }) %></p>
-        </div>
-      <% end %>
+      <%# one column per word: what was typed, and ONLY under a wrong word its correction (right words are not repeated) %>
+      <p class="diff__cols" lang="de"><span class="vh"><%= t("ui.feedback.you_wrote") %></span>
+        <% fb[:diff].each do |token| %>
+          <span class="diff__col"><%= diff_token(token, :given) || tag.span("", class: "tok tok--gap") %><% unless token[:ok] || token[:expected].blank? %><span class="vh"> <%= t("ui.feedback.correct_is") %></span><span class="diff__fix"><%= diff_token(token, :expected) %></span><% end %></span>
+        <% end %>
+      </p>
       <% if order_only?(fb[:diff]) %>
         <p class="diff__order"><span class="tok tok--order"><%= t("ui.feedback.order_marker") %></span> <%= t("ui.feedback.order_sr") %></p>
       <% end %>

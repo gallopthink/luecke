@@ -261,7 +261,7 @@ def mass():  # noqa
 
 
 # ------------------------------------------------------------------ additional standard skeletons (sg + pl variants)
-WORKP2 = "Kollege Kollegin Mitarbeiter Mitarbeiterin Kunde Kundin Praktikant Praktikantin Chef Chefin Teamleiter Teamleiterin Berater Beraterin Assistent Assistentin Bewerber Bewerberin Kandidat Kandidatin Entwickler Entwicklerin Experte Expertin Referent Referentin Mitglied Student Studentin Lieferant Patient Patientin Nachbar Nachbarin Freund Freundin Kind"
+WORKP2 = "Kollege Kollegin Mitarbeiter Mitarbeiterin Kunde Kundin Praktikant Praktikantin Chef Chefin Teamleiter Teamleiterin Berater Beraterin Assistent Assistentin Bewerber Bewerberin Kandidat Kandidatin Entwickler Entwicklerin Experte Expertin Referent Referentin Mitglied Student Studentin Lieferant Patient Patientin Nachbar Nachbarin Freund Freundin Kind Architekt Architektin Fotograf Fotografin Jurist Juristin Journalist Journalistin Spezialist Psychologe Psychologin Biologe Biologin"
 THINGS = "Buch Heft Handy Papier Blatt Ladegerät Tablet Telefon Formular Dokument Protokoll Paket Schlüssel Kabel Brief Foto Laptop Ordner Stift Tasse Glas Kalender"
 HANG = "Bild Uhr Foto Lampe Kalender Whiteboard Regal Karte Plan"
 VEHI = "Auto Bus Zug Fahrrad E-Bike Roller Dienstwagen Elektroauto Straßenbahn U-Bahn"
@@ -477,7 +477,10 @@ def mass3():
     for fid, case, text, trig, pool_s, cefr, doms, reg, verb in MASS3:
         nouns = [x for x in pool_s.split() if x in NOUNS and NOUNS[x].get("singular_only")]
         emit(fid, case, "sg", text, trig, cefr, doms, nouns, ["none"], [1, 2], reg, None, True, verb=verb)
-WEAK_ = "Kunde Kollege Nachbar Praktikant Student Kandidat Experte Assistent Junge Herr Mensch Patient Lieferant Dozent Referent"
+# every weak masculine that fits a person slot, not the same eleven: the learner has to meet the n-Deklination on many words
+WEAK_ = "Kunde Kollege Nachbar Praktikant Student Kandidat Experte Assistent Herr Patient Lieferant Dozent Referent Architekt Fotograf Jurist Journalist Spezialist Psychologe Biologe Präsident Neffe"
+# weak masculines of everyday life outside the office (street, travel, university, witnesses)
+WEAK_LIFE = "Nachbar Junge Herr Mensch Polizist Pilot Tourist Zeuge Kommilitone Franzose Fotograf Student Neffe Architekt"
 STD3C = [
  ("nom.antworten.b1", "nom", "Auf die Anfrage {v} ___ sofort.", ("antwortet", "antworten"), SUBJ, WORKP2, "B1", ["arbeit_kunden", "arbeit_homeoffice"], "neutral"),
  ("nom.beschweren.b1", "nom", "Am Telefon {v} sich ___ über die Lieferung.", ("beschwert", "beschweren"), SUBJ, "Kunde Kundin Patient Patientin Nachbar Nachbarin Gast", "B1", ["arbeit_kunden", "einkauf"], "neutral"),
@@ -525,6 +528,11 @@ STD3 = [
  ("dat.zeigen.person.b1", "dat", "Beim Rundgang zeigen wir ___ die neuen Räume.", None, TV("zeigen", "dat"), WORKP2, "B1", ["arbeit_buero", "arbeit_bewerbung"], "neutral"),
  ("gen.attr.leitung", "gen", "Die Leitung ___ übernimmt ab Montag Frau Weber.", None, GENATTR_, WORKP2, "B2", ["arbeit_team", "arbeit_projekt"], "neutral"),
  ("gen.attr.zukunft", "gen", "Die Zukunft ___ hängt von diesem Projekt ab.", None, GENATTR_, WORKP2, "B2", ["arbeit_projekt", "arbeit_team"], "neutral"),
+ ("akk.fragen.weak", "akk", "Nach dem Weg fragen wir ___ .", None, TV("fragen", "akk"), WEAK_LIFE, "A2", ["stadt", "reisen", "alltag"], "neutral"),
+ ("dat.danken.weak", "dat", "Nach dem Unfall danken wir ___ für die Hilfe.", None, TV("danken", "dat"), WEAK_LIFE, "A2", ["stadt", "alltag"], "neutral"),
+ ("akk.treffen.weak", "akk", "Im Urlaub haben wir ___ zufällig wieder getroffen.", None, TV("treffen", "akk"), WEAK_LIFE, "A2", ["reisen", "freunde"], "neutral"),
+ ("dat.glauben.weak", "dat", "Vor Gericht glauben alle ___ sofort.", None, TV("glauben", "dat"), "Zeuge Polizist Nachbar Herr Junge Tourist Pilot Jurist Experte Psychologe Journalist Fotograf", "B1", ["behoerde", "gesellschaft"], "neutral"),
+ ("gen.attr.aussage", "gen", "Die Aussage ___ war sehr klar.", None, GENATTR_, "Zeuge Polizist Nachbar Herr Junge Tourist Pilot Jurist Experte Psychologe Journalist Fotograf Architekt Biologe", "B2", ["behoerde", "gesellschaft"], "neutral"),
  ("akk.kontaktieren.weak", "akk", "Am Montag kontaktieren wir ___ direkt.", None, CX("kontaktieren", "akk", "Bei „kontaktieren“ steht das Objekt im Akkusativ."), WEAK_, "B1", ["arbeit_kunden", "arbeit_bewerbung"], "neutral"),
  ("akk.unterstuetzen.weak", "akk", "Im Alltag unterstützen wir ___ gern.", None, CX("unterstützen", "akk", "Bei „unterstützen“ steht das Objekt im Akkusativ."), WEAK_, "B1", ["arbeit_team", "alltag"], "neutral"),
  ("dat.gratulieren.weak", "dat", "Zum Jubiläum gratulieren wir ___ herzlich.", None, TV("gratulieren", "dat"), WEAK_, "B1", ["arbeit_team", "familie"], "neutral"),

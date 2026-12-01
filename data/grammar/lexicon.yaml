@@ -14530,6 +14530,182 @@ nouns:
     sem: [abstract]
     plural_affinity: normal
     singular_only: true
+  - lemma: Architekt
+    gender: m
+    plural: Architekten
+    plural_class: en
+    gen_sg: [Architekten]
+    n_decl: true
+    cefr: B1
+    domains: [arbeit_projekt, wohnen]
+    register: [neutral]
+    sem: [person, role]
+    plural_affinity: normal
+  - lemma: Architektin
+    gender: f
+    plural: Architektinnen
+    plural_class: nen
+    gen_sg: [Architektin]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_projekt, wohnen]
+    register: [neutral]
+    sem: [person, role]
+    plural_affinity: normal
+  - lemma: Fotograf
+    gender: m
+    plural: Fotografen
+    plural_class: en
+    gen_sg: [Fotografen]
+    n_decl: true
+    cefr: A2
+    domains: [medien, kultur]
+    register: [neutral]
+    sem: [person, role]
+    plural_affinity: normal
+  - lemma: Fotografin
+    gender: f
+    plural: Fotografinnen
+    plural_class: nen
+    gen_sg: [Fotografin]
+    n_decl: false
+    cefr: A2
+    domains: [medien, kultur]
+    register: [neutral]
+    sem: [person, role]
+    plural_affinity: normal
+  - lemma: Pilot
+    gender: m
+    plural: Piloten
+    plural_class: en
+    gen_sg: [Piloten]
+    n_decl: true
+    cefr: A2
+    domains: [reisen]
+    register: [neutral]
+    sem: [person, role]
+    plural_affinity: normal
+  - lemma: Pilotin
+    gender: f
+    plural: Pilotinnen
+    plural_class: nen
+    gen_sg: [Pilotin]
+    n_decl: false
+    cefr: A2
+    domains: [reisen]
+    register: [neutral]
+    sem: [person, role]
+    plural_affinity: normal
+  - lemma: Jurist
+    gender: m
+    plural: Juristen
+    plural_class: en
+    gen_sg: [Juristen]
+    n_decl: true
+    cefr: B2
+    domains: [behoerde, arbeit_finanzen]
+    register: [neutral]
+    sem: [person, role]
+    plural_affinity: normal
+  - lemma: Juristin
+    gender: f
+    plural: Juristinnen
+    plural_class: nen
+    gen_sg: [Juristin]
+    n_decl: false
+    cefr: B2
+    domains: [behoerde, arbeit_finanzen]
+    register: [neutral]
+    sem: [person, role]
+    plural_affinity: normal
+  - lemma: Kommilitone
+    gender: m
+    plural: Kommilitonen
+    plural_class: "n"
+    gen_sg: [Kommilitonen]
+    n_decl: true
+    cefr: B2
+    domains: [bildung]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Kommilitonin
+    gender: f
+    plural: Kommilitoninnen
+    plural_class: nen
+    gen_sg: [Kommilitonin]
+    n_decl: false
+    cefr: B2
+    domains: [bildung]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Zeuge
+    gender: m
+    plural: Zeugen
+    plural_class: "n"
+    gen_sg: [Zeugen]
+    n_decl: true
+    cefr: B1
+    domains: [behoerde, stadt]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Zeugin
+    gender: f
+    plural: Zeuginnen
+    plural_class: nen
+    gen_sg: [Zeugin]
+    n_decl: false
+    cefr: B1
+    domains: [behoerde, stadt]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Biologe
+    gender: m
+    plural: Biologen
+    plural_class: "n"
+    gen_sg: [Biologen]
+    n_decl: true
+    cefr: B2
+    domains: [wissenschaft]
+    register: [neutral]
+    sem: [person, role]
+    plural_affinity: normal
+  - lemma: Biologin
+    gender: f
+    plural: Biologinnen
+    plural_class: nen
+    gen_sg: [Biologin]
+    n_decl: false
+    cefr: B2
+    domains: [wissenschaft]
+    register: [neutral]
+    sem: [person, role]
+    plural_affinity: normal
+  - lemma: Franzose
+    gender: m
+    plural: Franzosen
+    plural_class: "n"
+    gen_sg: [Franzosen]
+    n_decl: true
+    cefr: A2
+    domains: [reisen, gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Französin
+    gender: f
+    plural: Französinnen
+    plural_class: nen
+    gen_sg: [Französin]
+    n_decl: false
+    cefr: A2
+    domains: [reisen, gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
 
 adjectives:
   - lemma: klein

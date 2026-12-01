@@ -15,7 +15,7 @@ class Content::ExplanationTableTest < ActiveSupport::TestCase
     assert_equal %w[Nominativ Akkusativ Dativ Genitiv], table["rows"].map { |r| r["label"] }
     assert_equal({ "text" => "-en", "state" => "expected" }, table["rows"][2]["cells"][3])
     given = table["rows"].flat_map { |r| r["cells"] }.select { |c| c["state"] == "given" }
-    assert_operator given.size, :>=, 1
+    assert_equal table["rows"].flat_map { |r| r["cells"] }.count { |c| c["text"] == "-e" }, given.size
     assert given.all? { |c| c["text"] == "-e" }
     assert_includes table["caption"], "Ohne Artikel"
   end
@@ -28,10 +28,28 @@ class Content::ExplanationTableTest < ActiveSupport::TestCase
     assert cells.select { |c| c["state"] == "given" }.all? { |c| c["text"] == "-e" }
   end
 
-  test "the noun fixes the column: dieses before Thema marks neutral cells only, not masculine genitive" do
+  # Regression guard (lost twice): EVERY cell the learner's form fits is red, in every column, not only the one the noun suggests.
+  test "every cell of the given form is red: dieses marks neutral AND masculine (Nom/Akk n, Gen m/n)" do
     e = explain_wrong(np("dat", "sg", "dem", [], "Thema", lemma: "dieser"), "dieses Thema", trigger: "prep:gegenüber")[:explanations].find { |x| x.table }
-    cols = e.to_h[:table]["rows"].flat_map { |r| r["cells"].each_with_index.select { |c, _| c["state"] == "given" }.map { |_, i| i } }
-    assert_equal [ 1 ], cols.uniq # column order m n f pl
+    rows = e.to_h[:table]["rows"]
+    given = rows.each_with_index.flat_map { |r, ri| r["cells"].each_with_index.select { |c, _| c["state"] == "given" }.map { |_, ci| [ ri, ci ] } }
+    every = rows.each_with_index.flat_map { |r, ri| r["cells"].each_with_index.select { |c, _| c["text"] == "dieses" && c["state"] != "expected" }.map { |_, ci| [ ri, ci ] } }
+    assert_equal every.sort, given.sort
+    assert_includes given, [ 3, 0 ], "Genitiv maskulin is red too"
+  end
+
+  test "every cell of the given adjective ending is red, in all columns (schnellen for schnelles: Akk m, Dat pl, Gen m/n)" do
+    e = explain_wrong(np("akk", "sg", "none", [ "schnell" ], "Internet"), "schnellen Internet", trigger: "prep:ohne")[:explanations].find { |x| x.table }
+    rows = e.to_h[:table]["rows"]
+    red = rows.flat_map { |r| r["cells"] }.select { |c| c["state"] == "given" }
+    all_en = rows.flat_map { |r| r["cells"] }.count { |c| c["text"] == "-en" }
+    assert_equal all_en, red.size
+    assert red.all? { |c| c["text"] == "-en" }
+  end
+
+  test "an adjective without any ending (das neu Gesetz) names the typed word under the grid" do
+    e = explain_wrong(np("akk", "sg", "def", [ "neu" ], "Gesetz"), "das neu Gesetz", trigger: "prep:gegen")[:explanations].find { |x| x.expected == "neue" }
+    assert_equal "neu", e.to_h[:table]["unmatched"]
   end
 
   test "an article shows the forms of its kind with the wrong and the right cell" do

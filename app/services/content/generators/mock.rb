@@ -22,6 +22,7 @@ module Content
 
         order = frames.shuffle(random: rng)
         used_nouns = []
+        @pool_nouns = pool_noun_counts(spec.primary_rc)
         last_frame = nil
         tries = 0
         while result.candidates.size < spec.count && tries < spec.count * 12
@@ -38,6 +39,16 @@ module Content
       end
 
       private
+
+      # head lemma => live pool rows of this rule-context; {} without a database (pure use)
+      def pool_noun_counts(rc_code)
+        return {} unless defined?(::Exercise) && rc_code
+
+        ::Exercise.joins("INNER JOIN rule_contexts ON rule_contexts.id = exercises.primary_rule_context_id")
+                  .where(status: PoolView::LIVE, rule_contexts: { code: rc_code }).where.not(head_lemma: nil).group(:head_lemma).count
+      rescue StandardError
+        {}
+      end
 
       def eligible_frames(spec)
         lvl = Grammar::Data::CEFR.index(spec.cefr)
@@ -100,6 +111,12 @@ module Content
 
           fresh = cands.reject { |g, _| used_nouns.include?(g["noun"]) }
           cands = fresh if fresh.any?
+          # nouns the pool of this rule-context has least are drawn first: a noun added to a frame later (the n-Deklination got
+          # Architekt, Pilot, Zeuge ... next to the same eleven) reaches the learner instead of sitting behind the old ones
+          if @pool_nouns.present?
+            low = cands.map { |g, _| @pool_nouns.fetch(g["noun"], 0) }.min
+            cands = cands.select { |g, _| @pool_nouns.fetch(g["noun"], 0) == low }
+          end
         end
         gap = cands[rng.rand(cands.size)].first.dup
         if gap["type"] == "np"

@@ -4,18 +4,21 @@ module Learning
   #   kind "ndecl"   reason :mistakes  at least MISTAKES new n-Deklination mistakes (typed answers) since the last n-Deklination drill
   #                  reason :review    drilled words are due again (REVIEW_DUE of them), a day or more after that drill
   #   kind "gender"  reason :mistakes  at least GENDER_WORDS different nouns whose gender was missed since the last gender drill
+  #                  reason :review    GENDER_DUE nouns whose gender is not learned yet are due again (spacing comes from WordMemory)
   #   kind "plural"  reason :mistakes  at least PLURAL_WORDS different nouns whose plural was missed in the sentences since the last one
   #   kind "verb" / "prep"  reason :mistakes  at least CASE_WORDS different verbs / prepositions answered wrong since the last drill of that kind
-  # At least ROUNDS_BETWEEN normal rounds are completed after any drill: the sentence rounds are the main practice (they space the
-  # repetitions themselves), a word drill is an occasional extra (with steady mistakes: three rounds, a drill, three rounds, ...).
+  # At least ROUNDS_BETWEEN normal rounds are completed after any drill, only GENDER_ROUNDS_BETWEEN when gender is due: case endings
+  # cannot be right while the gender is wrong, so the gender cards come back after every round until those nouns are learned.
   # When both kinds are due, the one that had its drill longest ago (or never) comes first.
   module WordDrillTrigger
     MISTAKES = 2
-    GENDER_WORDS = 2
+    GENDER_WORDS = 1
     PLURAL_WORDS = 2
     CASE_WORDS = 2
     WINDOW_DAYS = 30
-    ROUNDS_BETWEEN = 3
+    ROUNDS_BETWEEN = 2
+    GENDER_ROUNDS_BETWEEN = 1
+    GENDER_DUE = 3
     REVIEW_DUE = 5
 
     module_function
@@ -23,9 +26,11 @@ module Learning
     # [kind, reason] or nil. The kinds that are due are practised together in ONE mixed drill (WordDrillPlay.start_mixed).
     def call(user, at: Time.current)
       last_any = user.word_drills.completed.maximum(:completed_at)
-      return nil if last_any && user.learning_sessions.completed.where("completed_at > ?", last_any).count < ROUNDS_BETWEEN
+      rounds = last_any ? user.learning_sessions.completed.where("completed_at > ?", last_any).count : nil
+      return nil if rounds && rounds < GENDER_ROUNDS_BETWEEN
 
       due = due_kinds(user, at: at)
+      due = due.select { |kind, _, _| kind == "gender" } if rounds && rounds < ROUNDS_BETWEEN
       due.empty? ? nil : [ WordDrillPlay::MIXED, due.first[1] ]
     end
 
@@ -37,7 +42,8 @@ module Learning
       reason = ndecl_reason(user, last_ndecl, at)
       due << [ "ndecl", reason, last_ndecl ] if reason
       last_gender = last.call("gender")
-      due << [ "gender", :mistakes, last_gender ] if gender_misses(user, last_gender, at) >= GENDER_WORDS
+      reason = gender_reason(user, last_gender, at)
+      due << [ "gender", reason, last_gender ] if reason
       last_plural = last.call("plural")
       due << [ "plural", :mistakes, last_plural ] if plural_misses(user, last_plural, at) >= PLURAL_WORDS
       %w[verb prep].each do |kind|
@@ -70,6 +76,19 @@ module Learning
       WordTracker.backfill_plural!(user)
       since = [ last, at - WINDOW_DAYS.days ].compact.max
       WordStat.where(user_id: user.id, kind: "plural", last_result: false).where("last_seen_at > ?", since).count
+    end
+
+    def gender_reason(user, last, at)
+      WordTracker.backfill_gender!(user)
+      return :mistakes if gender_misses(user, last, at) >= GENDER_WORDS
+      return :review if gender_due(user, at) >= GENDER_DUE
+
+      nil
+    end
+
+    # Nouns whose gender was asked before, is not learned yet (WordMemory) and is due again.
+    def gender_due(user, at)
+      WordStat.where(user_id: user.id, kind: "gender").count { |s| WordMemory.seen?(s) && !WordMemory.learned?(s) && WordMemory.due?(s, at) }
     end
 
     # Nouns whose last gender answer was wrong and happened after the last gender drill.

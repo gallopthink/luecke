@@ -23,6 +23,8 @@
   --c-plural-bg: #EFE7FA;
   --c-plural-border: #6B3FA0;
   --c-plural-text: #4A2480;
+  --c-formal-border: #9A5B00;
+  --c-on-strong: #FFFFFF;
 
   /* ---- Colour: feedback (never colour alone: always icon + text) ---- */
   --c-success-bg: #E2F3E7;
@@ -40,6 +42,7 @@
   --c-m-mid: #6A7280;
   --c-m-good: #2F6FDE;
   --c-m-strong: #123C8C;
+  --c-bar-base: #E3B887; /* what was already there before this round: amber next to the blue gain, never a grey like the empty track */
 
   /* ---- Typography ---- */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -103,6 +106,8 @@
     --c-plural-bg: #2C2140;
     --c-plural-border: #B79BEA;
     --c-plural-text: #E0D0FA;
+    --c-formal-border: #E0A33A;
+    --c-on-strong: #15121C;
 
     --c-success-bg: #14301F;
     --c-success-text: #A9E5BE;
@@ -118,6 +123,7 @@
     --c-m-mid: #A0A9B5;
     --c-m-good: #6FA0F5;
     --c-m-strong: #B8D2FF;
+    --c-bar-base: #B5834F; /* what was already there before this round: amber next to the blue gain, never a grey like the empty track */
 
     --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
     --shadow-2: 0 4px 16px rgb(0 0 0 / 0.5);
@@ -142,6 +148,8 @@
   --c-plural-bg: #2C2140;
   --c-plural-border: #B79BEA;
   --c-plural-text: #E0D0FA;
+  --c-formal-border: #E0A33A;
+  --c-on-strong: #15121C;
 
   --c-success-bg: #14301F;
   --c-success-text: #A9E5BE;
@@ -157,6 +165,7 @@
   --c-m-mid: #A0A9B5;
   --c-m-good: #6FA0F5;
   --c-m-strong: #B8D2FF;
+  --c-bar-base: #B5834F; /* what was already there before this round: amber next to the blue gain, never a grey like the empty track */
 
   --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow-2: 0 4px 16px rgb(0 0 0 / 0.5);

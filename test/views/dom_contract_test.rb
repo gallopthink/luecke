@@ -36,17 +36,21 @@ class DomContractTest < ActionDispatch::IntegrationTest
     assert_select "#sentence .gap .gw--ok.gw--bad", false
     assert_select "#sentence .gap .gw--ok .vh", text: /richtig:/
     assert_select "#sentence .gap .gw--bad .vh", text: /falsch:/
-    assert_select ".diff__row:first-child .tok--bad", 1
-    assert_select ".diff__row:first-child .tok--good", text: /Umzüge/
-    assert_select ".diff__row:nth-child(2) .tok--bad", false
+    # the correction stands under the wrong word only; the right word is not repeated
+    assert_select ".diff__col", 2
+    assert_select ".diff__col > .tok--bad", 1
+    assert_select ".diff__col > .tok--good", text: /Umzüge/
+    assert_select ".diff__fix", 1
+    assert_select ".diff__fix .tok--good", 1
+    assert_select ".diff__fix .tok--bad", false
   end
 
   test "all-wrong answer marks every word in gap and panel" do
     get "/dev/previews/feedback-all-wrong"
     assert_select "#sentence .gap .gw--bad", 2
     assert_select "#sentence .gap .gw--ok", false
-    assert_select ".diff__row:first-child .tok--bad", 2
-    assert_select ".diff__row:nth-child(2) .tok--good", 2
+    assert_select ".diff__col > .tok--bad", 2
+    assert_select ".diff__fix .tok--good", 2
   end
 
   test "word-order error is neutral with a Reihenfolge marker" do

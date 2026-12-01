@@ -155,7 +155,7 @@ class RoundFlowTest < ActionDispatch::IntegrationTest
     assert_select "a#report-link", 1
     assert_match %r{\A/fehler-melden\?satz=itm_}, css_select("a#report-link").first["href"]
     assert_select "details.report-link", false
-    assert_equal html.css(".panel .diff__row:first-child .tok--bad").size, html.css(".panel ul.why-list li .tok--bad").size, "one explanation per red word"
+    assert_equal html.css(".panel .diff__col > .tok--bad").size, html.css(".panel ul.why-list li .tok--bad").size, "one explanation per red word"
     get "/regeln/#{government.id}"
     assert_response :success
     assert_select "h1", government.title_de
@@ -168,8 +168,8 @@ class RoundFlowTest < ActionDispatch::IntegrationTest
     answer_html(round_id, wrong_same_length(exercise.public_id))
     assert_response :success
     assert_select ".panel--bad"
-    assert_select ".diff__label", text: "Du hast geschrieben"
-    assert_select ".diff__words", minimum: 2
+    assert_select ".diff__cols .vh", text: "Du hast geschrieben"
+    assert_select ".diff__fix", minimum: 1
     assert_select ".note p", minimum: 1
     assert_select "details.rulecard summary", minimum: 1
     assert_select "details.rulecard a[href^='/regeln/']", minimum: 1
