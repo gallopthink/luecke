@@ -25,6 +25,14 @@ class WordDrillPlayTest < Minitest::Test
     assert_nil P.grade(card, "wechsel")
   end
 
+  def test_a_pronoun_card_is_graded_against_the_form
+    card = Learning::PronounCards.card_for("helfen", rng: Random.new(3))
+    wrong = (card["options"] - [ card["form"] ]).first
+    assert_equal [ true, { "helfen" => true } ], P.grade(card, card["form"])
+    assert_equal [ false, { "helfen" => false } ], P.grade(card, wrong)
+    assert_nil P.grade(card, "mich")
+  end
+
   W = Struct.new(:lemma)
   S = Struct.new(:attempts, :wrong, :streak, :streak_started_on, :last_correct_on, :ewma_error, :due_at, :last_result)
 

@@ -560,24 +560,54 @@ def NG(case, lemma, gn=None):
     return g
 def IND(id_, text, gap, why, cefr, doms, slots=None):
     fr(id_, text, gap, CONS("indefinitpronomen", why), cefr, doms, slots=slots)
-MAN_AKK = "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."
-MAN_DAT = "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."
+# Case reason of THIS sentence first (the verb), then the form: "man" has no Akkusativ/Dativ of its own.
+MAN_END = {"akk": "„man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“.", "dat": "„man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
+def MA(v): return f"„{v}“ hat ein Objekt im Akkusativ (wen?). " + MAN_END["akk"]
+def MD(why): return why + " " + MAN_END["dat"]
+MAN_WHY = {
+ "Das viele Sitzen macht ___ auf Dauer müde.": MA("müde machen"), "So ein Lärm kann ___ wirklich nerven.": MA("nerven"),
+ "Solche Nachrichten machen ___ traurig.": MA("traurig machen"), "Im Großraumbüro stört ___ jedes Telefonat.": MA("stören"),
+ "Diese Werbung soll ___ zum Kaufen bringen.": MA("bringen"), "Gute Musik kann ___ sofort glücklich machen.": MA("glücklich machen"),
+ "Lange Meetings langweilen ___ irgendwann.": MA("langweilen"), "In so einem kleinen Dorf kennt ___ sofort jeder.": MA("kennen"),
+ "{x} macht ___ auf Dauer krank.": MA("krank machen"), "{x} kann ___ ganz schön nervös machen.": MA("nervös machen"),
+ "{x} bringt ___ immer wieder zum Lachen.": MA("zum Lachen bringen"), "{x} ärgert ___ einfach.": MA("ärgern"),
+ "{x} lässt ___ in dieser Firma nie in Ruhe.": MA("in Ruhe lassen"), "{x} überrascht ___ immer wieder.": MA("überraschen"),
+ "Bei {x} fragt ___ niemand nach der Meinung.": MA("fragen"), "{x} hält ___ ganz schön auf Trab.": MA("auf Trab halten"),
+ "So ein Fehler kann ___ schon mal passieren.": MD("„passieren“ verlangt den Dativ: Wem passiert das?"),
+ "Bei dieser Hitze wird ___ schnell schwindelig.": MD("Wie es jemandem geht, steht im Dativ: Wem wird schwindelig? (mir wird schwindelig)"),
+ "In dieser Stadt hilft ___ niemand.": MD("„helfen“ verlangt den Dativ: Wem hilft niemand?"),
+ "Nach so einem Essen ist ___ oft schlecht.": MD("Wie es jemandem geht, steht im Dativ: Wem ist schlecht? (mir ist schlecht)"),
+ "Der Chef sagt ___ nie, was er wirklich denkt.": MD("„sagen“: die Person steht im Dativ (wem?), die Sache im Akkusativ."),
+ "So eine Chance bietet sich ___ nicht oft.": MD("„sich bieten“: Wem bietet sich die Chance? Dativ."),
+ "Bei diesem Lärm fällt ___ nichts mehr ein.": MD("„einfallen“ verlangt den Dativ: Wem fällt nichts ein?"),
+ "Das schlechte Wetter verdirbt ___ die ganze Laune.": MD("„verderben“: die Person steht im Dativ (wem?), die Laune im Akkusativ."),
+ "{x} tut ___ richtig gut.": MD("„guttun“ verlangt den Dativ: Wem tut das gut?"),
+ "{x} gibt ___ ein gutes Gefühl.": MD("„geben“: die Person steht im Dativ (wem?), das Gefühl im Akkusativ."),
+ "{x} fällt ___ am Anfang schwer.": MD("„schwerfallen“ verlangt den Dativ: Wem fällt das schwer?"),
+ "{x} geht ___ irgendwann auf die Nerven.": MD("„auf die Nerven gehen“ verlangt den Dativ: Wem geht das auf die Nerven?"),
+ "{x} schmeckt ___ nach einem langen Tag besonders gut.": MD("„schmecken“ verlangt den Dativ: Wem schmeckt das?"),
+ "Bei {x} wird ___ ganz warm ums Herz.": MD("Wie es jemandem geht, steht im Dativ: Wem wird warm ums Herz?"),
+ "{x} macht ___ die Arbeit leichter.": MD("„jemandem etwas leichter machen“: Wem macht das die Arbeit leichter? Dativ."),
+ "{x} bleibt ___ lange im Kopf.": MD("„im Kopf bleiben“: Wem bleibt das im Kopf? Dativ."),
+}
 for i, (t, d) in enumerate([
     ("Das viele Sitzen macht ___ auf Dauer müde.", ["arbeit_buero", "gesundheit"]), ("So ein Lärm kann ___ wirklich nerven.", ["nachbarn", "wohnen"]),
     ("Solche Nachrichten machen ___ traurig.", ["gefuehle", "alltag"]), ("Im Großraumbüro stört ___ jedes Telefonat.", ["arbeit_buero", "arbeit_team"]),
     ("Diese Werbung soll ___ zum Kaufen bringen.", ["einkauf", "alltag"]), ("Gute Musik kann ___ sofort glücklich machen.", ["kultur", "gefuehle"]),
     ("Lange Meetings langweilen ___ irgendwann.", ["arbeit_meeting", "gefuehle"]), ("In so einem kleinen Dorf kennt ___ sofort jeder.", ["wohnen", "nachbarn"])], 1):
-    IND(f"indef.man.akk.{i:02d}", t, NG("akk", "man"), MAN_AKK, "B1", d)
+    IND(f"indef.man.akk.{i:02d}", t, NG("akk", "man"), MAN_WHY[t], "B1", d)
 for i, (t, d) in enumerate([
     ("So ein Fehler kann ___ schon mal passieren.", ["arbeit_team", "alltag"]), ("Bei dieser Hitze wird ___ schnell schwindelig.", ["gesundheit", "urlaub"]),
     ("In dieser Stadt hilft ___ niemand.", ["stadt", "alltag"]), ("Nach so einem Essen ist ___ oft schlecht.", ["essen", "gesundheit"]),
     ("Der Chef sagt ___ nie, was er wirklich denkt.", ["arbeit_team", "arbeit_feedback"]), ("So eine Chance bietet sich ___ nicht oft.", ["arbeit_bewerbung", "gefuehle"]),
     ("Bei diesem Lärm fällt ___ nichts mehr ein.", ["arbeit_buero", "nachbarn"]), ("Das schlechte Wetter verdirbt ___ die ganze Laune.", ["urlaub", "gefuehle"])], 1):
-    IND(f"indef.man.dat.{i:02d}", t, NG("dat", "man"), MAN_DAT, "B1", d)
-# The case reason comes FIRST and names what decides it in THIS sentence (the verb); the ending of jemand/niemand comes after.
-JEM_END = {"akk": "Im Akkusativ: jemanden, niemanden.", "dat": "Im Dativ: jemandem, niemandem."}
-def J1(v, case): return f"„{v}“ hat ein Objekt im Akkusativ (wen?). " + JEM_END["akk"] if case == "akk" else f"„{v}“ verlangt den Dativ (wem?). " + JEM_END["dat"]
+    IND(f"indef.man.dat.{i:02d}", t, NG("dat", "man"), MAN_WHY[t], "B1", d)
+# The case reason comes FIRST and names what decides it in THIS sentence (the verb); then the one form of THIS word (jemand OR niemand),
+# never the dictionary phrase with "jemandem" in it (that reads like a second answer).
+JEM_END = {"akk": "„{L}“ → „{L}en“.", "dat": "„{L}“ → „{L}em“."}
+def J1(v, case): return (f"„{v}“ hat ein Objekt im Akkusativ (wen?). " + JEM_END["akk"]) if case == "akk" else (f"„{v}“ verlangt den Dativ (wem?). " + JEM_END["dat"])
 def J2(v, thing): return f"„{v}“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ ({thing}). " + JEM_END["dat"]
+def JP(phrase, q): return f"„{phrase}“ verlangt den Dativ: {q} " + JEM_END["dat"]
 JEM_WHY = {
  # akk, first block
  "Kennst du hier ___, der Spanisch spricht?": J1("kennen", "akk"), "Ich suche ___ für den Umzug am Samstag.": J1("suchen", "akk"),
@@ -588,14 +618,14 @@ JEM_WHY = {
  "Ich muss das unbedingt ___ erzählen.": J2("erzählen", "das"), "Hast du das Geheimnis etwa ___ verraten?": J2("verraten", "das Geheimnis"),
  "Gib den Schlüssel bitte ___.": J2("geben", "den Schlüssel"), "Das Fahrrad gehört bestimmt ___ aus dem Haus.": J1("gehören", "dat"),
  "Ich habe es ___ gesagt, versprochen.": J2("sagen", "es"), "Kannst du in der Firma ___ vertrauen?": J1("vertrauen", "dat"),
- "Er hilft gern ___, der neu in der Stadt ist.": J1("helfen", "dat"), "Sie hat ___ von ihrem Plan erzählt.": "„jemandem von etwas erzählen“: die Person, der man erzählt, steht im Dativ (wem?). " + JEM_END["dat"],
+ "Er hilft gern ___, der neu in der Stadt ist.": J1("helfen", "dat"), "Sie hat ___ von ihrem Plan erzählt.": JP("erzählen", "Wem hat sie davon erzählt?"),
  # akk, second block
  "Ich brauche ___ für {x}.": J1("brauchen", "akk"), "Hast du ___ {x} gesehen?": J1("sehen", "akk"), "Ich habe {x} ___ gesehen.": J1("sehen", "akk"),
  "Kennst du ___ {x}?": J1("kennen", "akk"), "Wir haben {x} ___ gefunden.": J1("finden", "akk"), "Ich frage mal ___ {x}.": J1("fragen", "akk"),
  "Sie lässt {x} ___ in ihre Wohnung.": J1("lassen", "akk"), "Ruf doch ___ {x} an.": J1("anrufen", "akk"),
  # dat, second block
- "Ich habe {x} ___ davon erzählt.": "„jemandem von etwas erzählen“: die Person, der man erzählt, steht im Dativ (wem?). " + JEM_END["dat"],
- "Gib die Unterlagen bitte ___ {x}.": J2("geben", "die Unterlagen"), "Ich möchte {x} ___ zur Last fallen.": "„jemandem zur Last fallen“: die Person steht im Dativ (wem?). " + JEM_END["dat"],
+ "Ich habe {x} ___ davon erzählt.": JP("erzählen", "Wem habe ich davon erzählt?"),
+ "Gib die Unterlagen bitte ___ {x}.": J2("geben", "die Unterlagen"), "Ich möchte {x} ___ zur Last fallen.": JP("zur Last fallen", "Wem möchte ich nicht zur Last fallen?"),
  "Das Handy gehört wohl ___ {x}.": J1("gehören", "dat"), "Er hat {x} ___ geholfen.": J1("helfen", "dat"),
  "Hast du das schon ___ {x} gezeigt?": J2("zeigen", "das"), "Sie vertraut {x} ___ mehr.": J1("vertrauen", "dat"), "Ich muss das {x} ___ sagen.": J2("sagen", "das"),
 }
@@ -604,20 +634,24 @@ for i, (t, lem, d) in enumerate([
     ("Hast du ___ im Treppenhaus gesehen?", "jemand", ["nachbarn", "wohnen"]), ("Wir brauchen dringend ___ für die Spätschicht.", "jemand", ["arbeit_team", "gesundheit"]),
     ("Ich kenne in dieser Stadt noch ___.", "niemand", ["stadt", "gefuehle"]), ("Leider habe ich am Telefon ___ erreicht.", "niemand", ["arbeit_kunden", "behoerde"]),
     ("Auf der Party habe ich ___ getroffen, den ich kenne.", "niemand", ["party", "freunde"]), ("Zum Glück hat der Hund ___ gebissen.", "niemand", ["nachbarn", "alltag"])], 1):
-    IND(f"indef.jemand.akk.{i:02d}", t, NG("akk", lem), JEM_WHY[t], "A2", d)
+    IND(f"indef.jemand.akk.{i:02d}", t, NG("akk", lem), JEM_WHY[t].format(L=lem), "A2", d)
 for i, (t, lem, d) in enumerate([
     ("Ich muss das unbedingt ___ erzählen.", "jemand", ["freunde", "gefuehle"]), ("Hast du das Geheimnis etwa ___ verraten?", "jemand", ["freunde", "familie"]),
     ("Gib den Schlüssel bitte ___.", "niemand", ["wohnen", "alltag"]), ("Das Fahrrad gehört bestimmt ___ aus dem Haus.", "jemand", ["nachbarn", "wohnen"]),
     ("Ich habe es ___ gesagt, versprochen.", "niemand", ["freunde", "gefuehle"]), ("Kannst du in der Firma ___ vertrauen?", "jemand", ["arbeit_team", "gefuehle"]),
     ("Er hilft gern ___, der neu in der Stadt ist.", "jemand", ["stadt", "nachbarn"]), ("Sie hat ___ von ihrem Plan erzählt.", "niemand", ["familie", "arbeit_projekt"])], 1):
-    IND(f"indef.jemand.dat.{i:02d}", t, NG("dat", lem), JEM_WHY[t], "B1", d)
+    IND(f"indef.jemand.dat.{i:02d}", t, NG("dat", lem), JEM_WHY[t].format(L=lem), "B1", d)
 EIN_RULE = "„{l}“ steht allein für das Nomen davor und hat dessen Genus: {forms}."
 EIN_CASE = {"nom": "Hier ist es das Subjekt: Nominativ.", "akk": "Hier ist es das Objekt: Akkusativ.", "dat": "Hier verlangen Präposition oder Verb den Dativ."}
 EIN_FORMS = {("einer", "nom"): "einer, eine, eins, Plural welche", ("keiner", "nom"): "keiner, keine, keins, Plural keine",
              ("einer", "akk"): "einen, eine, eins, Plural welche", ("keiner", "akk"): "keinen, keine, keins, Plural keine",
              ("einer", "dat"): "einem, einer, einem", ("keiner", "dat"): "keinem, keiner, keinem"}
 def EIN(case, id_, lemma, q, after, cefr, doms, gns=("m", "f", "n", "pl")):
-    why = EIN_RULE.format(l=lemma, forms=EIN_FORMS[(lemma, case)]) + " " + EIN_CASE[case]
+    first = next(v for v in (q.values() if isinstance(q, dict) else q) if v)
+    prep = first.split()[-1]
+    # the case reason first, naming the word that decides it here ("bei" verlangt den Dativ), then the forms
+    case_why = f"„{prep}“ verlangt den Dativ." if case == "dat" and prep in ("bei", "mit", "zu", "von", "in", "aus", "nach") else EIN_CASE[case]
+    why = case_why + " " + EIN_RULE.format(l=lemma, forms=EIN_FORMS[(lemma, case)])
     IND(id_, "{q} ___" + after, NG(case, lemma, gns), why, cefr, doms, slots={"q": q})
 EIN("nom", "indef.einer.nom.01", "einer", K("Ist hier irgendwo ein Supermarkt? – Ja, da vorne ist", "Ist hier irgendwo eine Apotheke? – Ja, da vorne ist", "Ist hier irgendwo ein Café? – Ja, da vorne ist", "Gibt es hier Parkplätze? – Ja, da vorne sind"), ".", "A2", ["stadt", "einkauf"])
 EIN("nom", "indef.einer.nom.02", "keiner", K("Liegt da noch ein Stift? – Nein, da liegt", "Liegt da noch eine Schere? – Nein, da liegt", "Liegt da noch ein Heft? – Nein, da liegt", "Liegen da noch Briefe? – Nein, da liegen"), ".", "A2", ["arbeit_buero", "bildung"])
@@ -653,7 +687,7 @@ for i, (t, o, d) in enumerate([
     ("{x} überrascht ___ immer wieder.", ["Diese Stadt", "Das Wetter hier", "Berlin"], ["stadt", "reisen"]),
     ("Bei {x} fragt ___ niemand nach der Meinung.", ["diesem Projekt", "solchen Entscheidungen", "uns im Team"], ["arbeit_projekt", "arbeit_team"]),
     ("{x} hält ___ ganz schön auf Trab.", ["So ein kleines Kind", "Ein Hund", "Ein neuer Job"], ["familie", "alltag"])], 9):
-    LS(f"indef.man.akk.{i:02d}", t, "man", "akk", MAN_AKK, "B1", d, o)
+    LS(f"indef.man.akk.{i:02d}", t, "man", "akk", MAN_WHY[t], "B1", d, o)
 for i, (t, o, d) in enumerate([
     ("{x} tut ___ richtig gut.", ["Ein Spaziergang am Abend", "Ein freier Tag", "Ein heißer Tee"], ["gesundheit", "freizeit"]),
     ("{x} gibt ___ ein gutes Gefühl.", ["Ein Lob vom Chef", "Ein ordentlicher Schreibtisch", "Eine gute Vorbereitung"], ["arbeit_feedback", "arbeit_buero"]),
@@ -663,7 +697,7 @@ for i, (t, o, d) in enumerate([
     ("Bei {x} wird ___ ganz warm ums Herz.", ["so einem Brief", "dieser Musik", "solchen Bildern"], ["gefuehle", "kultur"]),
     ("{x} macht ___ die Arbeit leichter.", ["Ein guter Laptop", "Ein netter Chef", "Eine klare Struktur"], ["arbeit_it", "arbeit_team"]),
     ("{x} bleibt ___ lange im Kopf.", ["So ein Satz", "Diese Melodie", "So ein Erlebnis"], ["kultur", "gefuehle"])], 9):
-    LS(f"indef.man.dat.{i:02d}", t, "man", "dat", MAN_DAT, "B1", d, o)
+    LS(f"indef.man.dat.{i:02d}", t, "man", "dat", MAN_WHY[t], "B1", d, o)
 for i, (t, lem, o, d) in enumerate([
     ("Ich brauche ___ für {x}.", "jemand", ["den Umzug", "die Kinder am Freitag", "meinen Hund im Urlaub"], ["wohnen", "familie"]),
     ("Hast du ___ {x} gesehen?", "jemand", ["im Garten", "vor der Tür", "im Büro"], ["nachbarn", "arbeit_buero"]),
@@ -673,7 +707,7 @@ for i, (t, lem, o, d) in enumerate([
     ("Ich frage mal ___ {x}.", "jemand", ["an der Information", "im Laden", "vom Team"], ["einkauf", "arbeit_team"]),
     ("Sie lässt {x} ___ in ihre Wohnung.", "niemand", ["zurzeit", "seit Wochen", "nachts"], ["wohnen", "nachbarn"]),
     ("Ruf doch ___ {x} an.", "jemand", ["vom Kundendienst", "aus der IT", "aus der Nachbarschaft"], ["arbeit_kunden", "arbeit_it"])], 9):
-    LS(f"indef.jemand.akk.{i:02d}", t, lem, "akk", JEM_WHY[t], "A2", d, o)
+    LS(f"indef.jemand.akk.{i:02d}", t, lem, "akk", JEM_WHY[t].format(L=lem), "A2", d, o)
 for i, (t, lem, o, d) in enumerate([
     ("Ich habe {x} ___ davon erzählt.", "niemand", ["bis jetzt", "noch", "im Büro"], ["freunde", "arbeit_buero"]),
     ("Gib die Unterlagen bitte ___ {x}.", "jemand", ["aus der Buchhaltung", "am Empfang", "vom Team"], ["arbeit_finanzen", "arbeit_buero"]),
@@ -683,7 +717,7 @@ for i, (t, lem, o, d) in enumerate([
     ("Hast du das schon ___ {x} gezeigt?", "jemand", ["aus dem Team", "aus deiner Familie", "vom Fach"], ["arbeit_team", "familie"]),
     ("Sie vertraut {x} ___ mehr.", "niemand", ["seitdem", "in dieser Firma", "nach dem Streit"], ["gefuehle", "arbeit_team"]),
     ("Ich muss das {x} ___ sagen.", "jemand", ["dringend", "heute noch", "unbedingt"], ["arbeit_team", "freunde"])], 9):
-    LS(f"indef.jemand.dat.{i:02d}", t, lem, "dat", JEM_WHY[t], "B1", d, o)
+    LS(f"indef.jemand.dat.{i:02d}", t, lem, "dat", JEM_WHY[t].format(L=lem), "B1", d, o)
 EIN_MORE = [
  ("nom", "einer", K("Gibt es hier einen Briefkasten? – Ja, an der Ecke steht", "Gibt es hier eine Bushaltestelle? – Ja, an der Ecke ist", "Gibt es hier ein Hotel? – Ja, an der Ecke ist", "Gibt es hier Restaurants? – Ja, an der Ecke sind"), ".", ["stadt", "reisen"]),
  ("nom", "keiner", K("Ist noch ein Platz frei? – Nein, hier ist", "Ist noch eine Kabine frei? – Nein, hier ist", "Ist noch ein Zimmer frei? – Nein, hier ist", "Sind noch Plätze frei? – Nein, hier sind"), " mehr frei.", ["reisen", "kultur"]),

@@ -20,5 +20,13 @@ module Ui
     def correct? = feedback.present? && feedback[:correct]
     def last? = feedback.present? && (feedback[:session_complete] || feedback.dig(:progress, :answered).to_i >= of.to_i)
     def given = feedback&.dig(:answer, :given)
+
+    # A sentence the learner answered wrong in an earlier round, brought back by Learning::RetryQueue.
+    def again?
+      return @again if defined?(@again)
+
+      si = item_id && SessionItem.find_by(public_id: item_id)
+      @again = si ? Learning::RetryQueue.retry?(si.user, si.exercise_id, before: si.learning_session.created_at) : false
+    end
   end
 end

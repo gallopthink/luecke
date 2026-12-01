@@ -9222,7 +9222,7 @@ frames:
     slots: {s: {"1sg": Ich freue, "2sg": Du freust, "3sg_m": Der Chef freut, "3sg_f": Die Kollegin freut, "3sg_n": Das Team freut, "1pl": Wir freuen, "2pl": Ihr freut}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3sg_n", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_freuen, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_freuen, text_de: "Bei „sich freuen“ steht „sich“ im Akkusativ."}
     cefr: A2
     domains: [alltag, arbeit_team]
     register: neutral
@@ -9233,7 +9233,7 @@ frames:
     slots: {s: {"1sg": Ich treffe, "2sg": Du triffst, "3sg_n": Das Team trifft, "3pl": Die Kollegen treffen, "1pl": Wir treffen, "2pl": Ihr trefft}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_n", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_treffen, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_treffen, text_de: "Bei „sich treffen“ steht „sich“ im Akkusativ."}
     cefr: A2
     domains: [arbeit_meeting, arbeit_team]
     register: neutral
@@ -9244,7 +9244,7 @@ frames:
     slots: {s: {"1sg": Ich kümmere, "2sg": Du kümmerst, "3sg_f": Die Kollegin kümmert, "3sg_m": Der Chef kümmert, "3pl": Die Kollegen kümmern, "1pl": Wir kümmern, "2pl": Ihr kümmert}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_f", "3sg_m", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_kümmern, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_kümmern, text_de: "Bei „sich kümmern“ steht „sich“ im Akkusativ."}
     cefr: B1
     domains: [arbeit_finanzen, arbeit_kunden]
     register: neutral
@@ -9255,7 +9255,7 @@ frames:
     slots: {s: {"1sg": Ich muss, "2sg": Du musst, "3sg_m": Der Kollege muss, "3sg_f": Die Chefin muss, "3pl": Die Kinder müssen, "1pl": Wir müssen, "2pl": Ihr müsst}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_beeilen, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_beeilen, text_de: "Bei „sich beeilen“ steht „sich“ im Akkusativ."}
     cefr: A2
     domains: [mobilitaet, reisen]
     register: neutral
@@ -9266,7 +9266,7 @@ frames:
     slots: {s: {"1sg": Ich melde, "2sg": Du meldest, "3sg_f": Die Kollegin meldet, "3sg_m": Der Student meldet, "3pl": Die Studenten melden, "1pl": Wir melden, "2pl": Ihr meldet}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_f", "3sg_m", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_anmelden, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_anmelden, text_de: "Bei „sich anmelden“ steht „sich“ im Akkusativ."}
     cefr: A2
     domains: [bildung, behoerde]
     register: neutral
@@ -9277,7 +9277,7 @@ frames:
     slots: {s: {"1sg": Ich entspanne, "2sg": Du entspannst, "3sg_m": Der Chef entspannt, "3sg_f": Die Kollegin entspannt, "3pl": Die Kollegen entspannen, "1pl": Wir entspannen, "2pl": Ihr entspannt}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_entspannen, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_entspannen, text_de: "Bei „sich entspannen“ steht „sich“ im Akkusativ."}
     cefr: B1
     domains: [arbeit_gesundheit, freizeit]
     register: neutral
@@ -9288,7 +9288,7 @@ frames:
     slots: {s: {"1sg": Ich beschwere, "2sg": Du beschwerst, "3sg_m": Der Kunde beschwert, "3sg_f": Die Kundin beschwert, "3pl": Die Kunden beschweren, "1pl": Wir beschweren, "2pl": Ihr beschwert}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_beschweren, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_beschweren, text_de: "Bei „sich beschweren“ steht „sich“ im Akkusativ."}
     cefr: B1
     domains: [arbeit_kunden, handel]
     register: neutral
@@ -9299,7 +9299,7 @@ frames:
     slots: {s: {"1sg": Ich bewerbe, "2sg": Du bewirbst, "3sg_f": Die Kollegin bewirbt, "3sg_m": Der Praktikant bewirbt, "3pl": Die Praktikanten bewerben, "1pl": Wir bewerben, "2pl": Ihr bewerbt}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_f", "3sg_m", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_bewerben, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_bewerben, text_de: "Bei „sich bewerben“ steht „sich“ im Akkusativ."}
     cefr: B1
     domains: [arbeit_bewerbung, bildung]
     register: neutral
@@ -9310,7 +9310,7 @@ frames:
     slots: {s: {"1sg": Ich merke, "2sg": Du merkst, "3sg_m": Der Chef merkt, "3sg_f": Die Kollegin merkt, "3pl": Die Kollegen merken, "1pl": Wir merken, "2pl": Ihr merkt}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_merken, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_merken, text_de: "Bei „sich merken“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [arbeit_meeting, alltag]
     register: neutral
@@ -9321,7 +9321,7 @@ frames:
     slots: {s: {"1sg": Ich kaufe, "2sg": Du kaufst, "3sg_m": Der Chef kauft, "3sg_f": Die Kollegin kauft, "3pl": Die Kollegen kaufen, "1pl": Wir kaufen, "2pl": Ihr kauft}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_kaufen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_kaufen, text_de: "Bei „sich kaufen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [tech, arbeit_it]
     register: neutral
@@ -9332,7 +9332,7 @@ frames:
     slots: {s: {"1sg": Ich überlege, "2sg": Du überlegst, "3sg_m": Der Kunde überlegt, "3sg_f": Die Kundin überlegt, "3pl": Die Kunden überlegen, "1pl": Wir überlegen, "2pl": Ihr überlegt}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_überlegen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_überlegen, text_de: "Bei „sich überlegen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [arbeit_kunden, einkauf]
     register: neutral
@@ -9343,7 +9343,7 @@ frames:
     slots: {s: {"1sg": Ich sehe, "2sg": Du siehst, "3sg_f": Die Chefin sieht, "3sg_m": Der Kollege sieht, "3pl": Die Kollegen sehen, "1pl": Wir sehen, "2pl": Ihr seht}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_f", "3sg_m", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_ansehen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_ansehen, text_de: "Bei „sich ansehen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [arbeit_projekt, arbeit_recht]
     register: neutral
@@ -9354,7 +9354,7 @@ frames:
     slots: {s: {"1sg": Ich wünsche, "2sg": Du wünschst, "3sg_m": Der Kollege wünscht, "3sg_f": Die Kollegin wünscht, "3pl": Die Kollegen wünschen, "1pl": Wir wünschen, "2pl": Ihr wünscht}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_wünschen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_wünschen, text_de: "Bei „sich wünschen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [alltag, arbeit_team]
     register: neutral
@@ -9563,7 +9563,7 @@ frames:
     slots: {q: {m: Du arbeitest mit deinem Laptop, f: Du arbeitest mit deiner Tastatur, "n": Du arbeitest mit deinem Telefon, pl: Du arbeitest mit deinen Kopfhörern}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„mit“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_homeoffice, tech]
     register: neutral
@@ -9574,7 +9574,7 @@ frames:
     slots: {q: {m: Er ist mit seinem Chef zufrieden, f: Er ist mit seiner Chefin zufrieden, "n": Er ist mit seinem Team zufrieden, pl: Er ist mit seinen Kollegen zufrieden}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [unser]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„mit“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_team, arbeit_feedback]
     register: neutral
@@ -9585,7 +9585,7 @@ frames:
     slots: {q: {m: Ich bin mit deinem Vorschlag einverstanden., f: Ich bin mit deiner Idee einverstanden., "n": Ich bin mit deinem Konzept einverstanden., pl: Ich bin mit deinen Plänen einverstanden.}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„mit“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_meeting, arbeit_projekt]
     register: neutral
@@ -9662,7 +9662,7 @@ frames:
     slots: {q: {m: "Der Drucker?", f: "Die Software?", "n": "Das Telefon?", pl: "Die Geräte?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„mit“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_it, arbeit_buero]
     register: neutral
@@ -9673,7 +9673,7 @@ frames:
     slots: {q: {m: "Der Kollege?", f: "Die Kundin?", "n": "Das Team?", pl: "Die Kunden?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„mit“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_team, arbeit_kunden]
     register: neutral
@@ -9684,7 +9684,7 @@ frames:
     slots: {q: {m: "Der Trainer?", f: "Die Lehrerin?", "n": "Das Seminar?", pl: "Die Kurse?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„von“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [bildung, arbeit_team]
     register: neutral
@@ -10355,7 +10355,7 @@ frames:
     slots: {s: {"1sg": Ich bereite, "2sg": Du bereitest, "3sg_m": Der Bewerber bereitet, "3sg_f": Die Bewerberin bereitet, "3pl": Die Bewerber bereiten, "1pl": Wir bereiten, "2pl": Ihr bereitet}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_vorbereiten, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_vorbereiten, text_de: "Bei „sich vorbereiten“ steht „sich“ im Akkusativ."}
     cefr: B1
     domains: [arbeit_bewerbung, arbeit_meeting]
     register: neutral
@@ -10366,7 +10366,7 @@ frames:
     slots: {s: {"1sg": Ich stelle, "2sg": Du stellst, "3sg_m": Der Praktikant stellt, "3sg_f": Die Praktikantin stellt, "3pl": Die Praktikanten stellen, "1pl": Wir stellen, "2pl": Ihr stellt}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_vorstellen, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_vorstellen, text_de: "Bei „sich vorstellen“ steht „sich“ im Akkusativ."}
     cefr: A2
     domains: [arbeit_team, arbeit_bewerbung]
     register: neutral
@@ -10377,7 +10377,7 @@ frames:
     slots: {s: {"1sg": Ich entscheide, "2sg": Du entscheidest, "3sg_m": Der Chef entscheidet, "3sg_f": Die Kundin entscheidet, "3pl": Die Kunden entscheiden, "1pl": Wir entscheiden, "2pl": Ihr entscheidet}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_entscheiden, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_entscheiden, text_de: "Bei „sich entscheiden“ steht „sich“ im Akkusativ."}
     cefr: B1
     domains: [arbeit_kunden, einkauf]
     register: neutral
@@ -10388,7 +10388,7 @@ frames:
     slots: {s: {"1sg": Ich ärgere, "2sg": Du ärgerst, "3sg_m": Der Nachbar ärgert, "3sg_f": Die Nachbarin ärgert, "3pl": Die Nachbarn ärgern, "1pl": Wir ärgern, "2pl": Ihr ärgert}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_ärgern, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_ärgern, text_de: "Bei „sich ärgern“ steht „sich“ im Akkusativ."}
     cefr: B1
     domains: [arbeit_buero, stadt, wohnen]
     register: neutral
@@ -10399,7 +10399,7 @@ frames:
     slots: {s: {"1sg": Ich verspäte, "2sg": Du verspätest, "3sg_m": Der Kollege verspätet, "3sg_f": Die Kollegin verspätet, "3pl": Die Kollegen verspäten, "1pl": Wir verspäten, "2pl": Ihr verspätet}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_verspäten, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_verspäten, text_de: "Bei „sich verspäten“ steht „sich“ im Akkusativ."}
     cefr: A2
     domains: [mobilitaet, arbeit_meeting]
     register: neutral
@@ -10410,7 +10410,7 @@ frames:
     slots: {s: {"1sg": Ich wasche, "2sg": Du wäschst, "3sg_m": Der Junge wäscht, "3sg_f": Die Schwester wäscht, "3sg_n": Das Kind wäscht, "3pl": Die Kinder waschen, "1pl": Wir waschen, "2pl": Ihr wascht}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3sg_n", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_waschen, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_waschen, text_de: "Bei „sich waschen“ steht „sich“ im Akkusativ."}
     cefr: A1
     domains: [alltag, essen, gesundheit]
     register: neutral
@@ -10421,7 +10421,7 @@ frames:
     slots: {s: {"1sg": Ich notiere, "2sg": Du notierst, "3sg_m": Der Chef notiert, "3sg_f": Die Kollegin notiert, "3pl": Die Kollegen notieren, "1pl": Wir notieren, "2pl": Ihr notiert}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_notieren, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_notieren, text_de: "Bei „sich notieren“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [arbeit_meeting, alltag]
     register: neutral
@@ -10432,7 +10432,7 @@ frames:
     slots: {s: {"1sg": Ich gönne, "2sg": Du gönnst, "3sg_m": Der Chef gönnt, "3sg_f": Die Kollegin gönnt, "3pl": Die Kollegen gönnen, "1pl": Wir gönnen, "2pl": Ihr gönnt}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_gönnen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_gönnen, text_de: "Bei „sich gönnen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [arbeit_buero, arbeit_gesundheit, freizeit]
     register: neutral
@@ -10443,7 +10443,7 @@ frames:
     slots: {s: {"1sg": Ich kann, "2sg": Du kannst, "3sg_m": Der Student kann, "3sg_f": Die Studentin kann, "3pl": Die Studenten können, "1pl": Wir können, "2pl": Ihr könnt}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_leisten, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_leisten, text_de: "Bei „sich leisten“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B2
     domains: [geld, einkauf, bildung]
     register: neutral
@@ -10454,7 +10454,7 @@ frames:
     slots: {s: {"1sg": Ich wasche, "2sg": Du wäschst, "3sg_m": Der Junge wäscht, "3sg_f": Die Schwester wäscht, "3sg_n": Das Kind wäscht, "3pl": Die Kinder waschen, "1pl": Wir waschen, "2pl": Ihr wascht}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3sg_n", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_waschen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_waschen, text_de: "Bei „sich waschen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: A1
     domains: [alltag, gesundheit, essen]
     register: neutral
@@ -10465,7 +10465,7 @@ frames:
     slots: {s: {"1sg": Ich stelle, "2sg": Du stellst, "3sg_m": Der Bewerber stellt, "3sg_f": Die Bewerberin stellt, "3pl": Die Bewerber stellen, "1pl": Wir stellen, "2pl": Ihr stellt}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_vorstellen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_vorstellen, text_de: "Bei „sich vorstellen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [arbeit_bewerbung, arbeit_team]
     register: neutral
@@ -10476,7 +10476,7 @@ frames:
     slots: {s: {"1sg": Ich bereite, "2sg": Du bereitest, "3sg_m": Der Chef bereitet, "3sg_f": Die Kollegin bereitet, "3pl": Die Kollegen bereiten, "1pl": Wir bereiten, "2pl": Ihr bereitet}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_vorbereiten, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_vorbereiten, text_de: "Bei „sich vorbereiten“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: A2
     domains: [essen, alltag]
     register: neutral
@@ -11268,7 +11268,7 @@ frames:
     slots: {q: {m: Du kommst mit deinem Fahrrad, f: Du kommst mit deiner Bahn, "n": Du kommst mit deinem Auto, pl: Du kommst mit deinen Kindern}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„mit“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [mobilitaet, arbeit_buero, familie]
     register: neutral
@@ -11279,7 +11279,7 @@ frames:
     slots: {q: {m: Du sprichst mit deinem Chef, f: Du sprichst mit deiner Chefin, "n": Du sprichst mit deinem Team, pl: Du sprichst mit deinen Kollegen}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„mit“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_team, arbeit_meeting]
     register: neutral
@@ -11290,7 +11290,7 @@ frames:
     slots: {q: {m: Du rechnest mit deinem Taschenrechner, f: Du rechnest mit deiner Tabelle, "n": Du rechnest mit deinem Programm, pl: Du rechnest mit deinen Zahlen}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„mit“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_finanzen, arbeit_it]
     register: neutral
@@ -11301,7 +11301,7 @@ frames:
     slots: {q: {m: Du bist mit deinem Lohn zufrieden, f: Du bist mit deiner Arbeit zufrieden, "n": Du bist mit deinem Team zufrieden, pl: Du bist mit deinen Aufgaben zufrieden}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„mit“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_feedback, arbeit_team]
     register: neutral
@@ -11312,7 +11312,7 @@ frames:
     slots: {q: {m: Du hilfst deinem Bruder, f: Du hilfst deiner Schwester, "n": Du hilfst deinem Kind, pl: Du hilfst deinen Eltern}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„helfen“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [familie, alltag]
     register: neutral
@@ -11323,7 +11323,7 @@ frames:
     slots: {q: {m: Du dankst deinem Chef, f: Du dankst deiner Kollegin, "n": Du dankst deinem Team, pl: Du dankst deinen Kunden}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„danken“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_team, arbeit_kunden]
     register: neutral
@@ -11334,7 +11334,7 @@ frames:
     slots: {q: {m: Du wohnst bei deinem Freund, f: Du wohnst bei deiner Freundin, "n": Du wohnst bei deinem Kind, pl: Du wohnst bei deinen Eltern}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„bei“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [wohnen, familie]
     register: neutral
@@ -11345,7 +11345,7 @@ frames:
     slots: {q: {m: Du gehst zu deinem Arzt, f: Du gehst zu deiner Ärztin, "n": Du gehst zu deinem Kind, pl: Du gehst zu deinen Eltern}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„zu“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [gesundheit, familie]
     register: neutral
@@ -11356,7 +11356,7 @@ frames:
     slots: {q: {m: Du sitzt neben deinem Chef, f: Du sitzt neben deiner Freundin, "n": Du sitzt neben deinem Kind, pl: Du sitzt neben deinen Kollegen}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„sitzen neben“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_buero, arbeit_meeting]
     register: neutral
@@ -11565,7 +11565,7 @@ frames:
     slots: {q: {m: "Der Drucker?", f: "Die Software?", "n": "Das Telefon?", pl: "Die Geräte?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„von“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_it, arbeit_buero]
     register: neutral
@@ -11576,7 +11576,7 @@ frames:
     slots: {q: {m: "Der Kollege?", f: "Die Kollegin?", "n": "Das Team?", pl: "Die Kollegen?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„bei“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_team, arbeit_feedback]
     register: neutral
@@ -11587,7 +11587,7 @@ frames:
     slots: {q: {m: "Der Chef?", f: "Die Chefin?", "n": "Das Kind?", pl: "Die Eltern?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„zu“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_team, familie, alltag]
     register: neutral
@@ -11598,7 +11598,7 @@ frames:
     slots: {q: {m: "Der Vorschlag?", f: "Die Idee?", "n": "Das Konzept?", pl: "Die Pläne?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„mit“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_projekt, arbeit_meeting]
     register: neutral
@@ -11609,7 +11609,7 @@ frames:
     slots: {q: {m: "Der Kunde?", f: "Die Kundin?", "n": "Das Unternehmen?", pl: "Die Kunden?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„sitzen neben“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_kunden, arbeit_meeting]
     register: neutral
@@ -11620,7 +11620,7 @@ frames:
     slots: {q: {m: "Der Kurs?", f: "Die Schulung?", "n": "Das Seminar?", pl: "Die Workshops?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„teilnehmen an“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [bildung, arbeit_meeting]
     register: neutral
@@ -11631,7 +11631,7 @@ frames:
     slots: {q: {m: "Der Arzt?", f: "Die Ärztin?", "n": "Das Krankenhaus?", pl: "Die Ärzte?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„bei“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [gesundheit]
     register: neutral
@@ -11642,7 +11642,7 @@ frames:
     slots: {q: {m: "Der Zug?", f: "Die Bahn?", "n": "Das Auto?", pl: "Die Busse?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„mit“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [mobilitaet, reisen]
     register: neutral
@@ -11653,7 +11653,7 @@ frames:
     slots: {q: {m: "Der Salat?", f: "Die Suppe?", "n": "Das Brot?", pl: "Die Brötchen?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„zu“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [essen, alltag]
     register: neutral
@@ -11807,7 +11807,7 @@ frames:
     slots: {s: {"1sg": Ich freue, "2sg": Du freust, "3sg_m": Der Junge freut, "3sg_f": Die Schülerin freut, "3pl": Die Kinder freuen, "1pl": Wir freuen, "2pl": Ihr freut}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_freuen, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_freuen, text_de: "Bei „sich freuen“ steht „sich“ im Akkusativ."}
     cefr: A2
     domains: [familie, reisen]
     register: neutral
@@ -11818,7 +11818,7 @@ frames:
     slots: {s: {"1sg": Ich treffe, "2sg": Du triffst, "3sg_m": Der Kollege trifft, "3sg_f": Die Kollegin trifft, "3pl": Die Kollegen treffen, "1pl": Wir treffen, "2pl": Ihr trefft}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_treffen, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_treffen, text_de: "Bei „sich treffen“ steht „sich“ im Akkusativ."}
     cefr: A2
     domains: [freizeit, alltag]
     register: neutral
@@ -11829,7 +11829,7 @@ frames:
     slots: {s: {"1sg": Ich melde, "2sg": Du meldest, "3sg_m": Der Student meldet, "3sg_f": Die Studentin meldet, "3pl": Die Studenten melden, "1pl": Wir melden, "2pl": Ihr meldet}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_anmelden, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_anmelden, text_de: "Bei „sich anmelden“ steht „sich“ im Akkusativ."}
     cefr: A2
     domains: [bildung, arbeit_bewerbung]
     register: neutral
@@ -11840,7 +11840,7 @@ frames:
     slots: {s: {"1sg": Ich kümmere, "2sg": Du kümmerst, "3sg_m": Der Vater kümmert, "3sg_f": Die Mutter kümmert, "3pl": Die Eltern kümmern, "1pl": Wir kümmern, "2pl": Ihr kümmert}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_kümmern, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_kümmern, text_de: "Bei „sich kümmern“ steht „sich“ im Akkusativ."}
     cefr: B1
     domains: [familie, alltag]
     register: neutral
@@ -11851,7 +11851,7 @@ frames:
     slots: {s: {"1sg": Ich beschwere, "2sg": Du beschwerst, "3sg_m": Der Kunde beschwert, "3sg_f": Die Kundin beschwert, "3pl": Die Kunden beschweren, "1pl": Wir beschweren, "2pl": Ihr beschwert}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_beschweren, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_beschweren, text_de: "Bei „sich beschweren“ steht „sich“ im Akkusativ."}
     cefr: B1
     domains: [arbeit_kunden, einkauf]
     register: neutral
@@ -11862,7 +11862,7 @@ frames:
     slots: {s: {"1sg": Ich kaufe, "2sg": Du kaufst, "3sg_m": Der Student kauft, "3sg_f": Die Kollegin kauft, "3pl": Die Kollegen kaufen, "1pl": Wir kaufen, "2pl": Ihr kauft}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_kaufen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_kaufen, text_de: "Bei „sich kaufen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: A2
     domains: [einkauf, tech]
     register: neutral
@@ -11873,7 +11873,7 @@ frames:
     slots: {s: {"1sg": Ich sehe, "2sg": Du siehst, "3sg_m": Der Kollege sieht, "3sg_f": Die Freundin sieht, "3pl": Die Kinder sehen, "1pl": Wir sehen, "2pl": Ihr seht}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_ansehen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_ansehen, text_de: "Bei „sich ansehen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [kultur, freizeit]
     register: neutral
@@ -11884,7 +11884,7 @@ frames:
     slots: {s: {"1sg": Ich überlege, "2sg": Du überlegst, "3sg_m": Der Chef überlegt, "3sg_f": Die Teamleiterin überlegt, "3pl": Die Kollegen überlegen, "1pl": Wir überlegen, "2pl": Ihr überlegt}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_überlegen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_überlegen, text_de: "Bei „sich überlegen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [arbeit_projekt, arbeit_meeting]
     register: neutral
@@ -11895,7 +11895,7 @@ frames:
     slots: {s: {"1sg": Ich wünsche, "2sg": Du wünschst, "3sg_m": Der Kollege wünscht, "3sg_f": Die Kollegin wünscht, "3pl": Die Kollegen wünschen, "1pl": Wir wünschen, "2pl": Ihr wünscht}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_wünschen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_wünschen, text_de: "Bei „sich wünschen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [arbeit_team, reisen]
     register: neutral
@@ -11906,7 +11906,7 @@ frames:
     slots: {s: {"1sg": Ich merke, "2sg": Du merkst, "3sg_m": Der Lehrer merkt, "3sg_f": Die Lehrerin merkt, "3pl": Die Lehrer merken, "1pl": Wir merken, "2pl": Ihr merkt}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_merken, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_merken, text_de: "Bei „sich merken“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [arbeit_kunden, bildung]
     register: neutral
@@ -12247,7 +12247,7 @@ frames:
     slots: {q: {m: Du arbeitest mit deinem Laptop, f: Du arbeitest mit deiner Kamera, "n": Du arbeitest mit deinem Tablet, pl: Du arbeitest mit deinen Ordnern}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„mit“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_it, arbeit_buero]
     register: neutral
@@ -12258,7 +12258,7 @@ frames:
     slots: {q: {m: Du vertraust deinem Chef, f: Du vertraust deiner Chefin, "n": Du vertraust deinem Team, pl: Du vertraust deinen Kollegen}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„vertrauen“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_team, arbeit_feedback]
     register: neutral
@@ -12269,7 +12269,7 @@ frames:
     slots: {q: {m: Du antwortest deinem Kunden, f: Du antwortest deiner Kundin, "n": Du antwortest deinem Kind, pl: Du antwortest deinen Kunden}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„antworten“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_kunden, arbeit_homeoffice]
     register: neutral
@@ -12280,7 +12280,7 @@ frames:
     slots: {q: {m: Du spielst mit deinem Sohn, f: Du spielst mit deiner Tochter, "n": Du spielst mit deinem Kind, pl: Du spielst mit deinen Kindern}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„mit“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [familie, freizeit]
     register: neutral
@@ -12291,7 +12291,7 @@ frames:
     slots: {q: {m: Du gratulierst deinem Kollegen, f: Du gratulierst deiner Kollegin, "n": Du gratulierst deinem Team, pl: Du gratulierst deinen Eltern}}
     gap: {type: pron, pron_type: possessive, case: dat, gn: [m, f, "n", pl], lemma: [mein]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: possessivpronomen, text_de: "Nach der Präposition (oder dem Verb) steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
+    trigger: {kind: construction, id: possessivpronomen, text_de: "„gratulieren“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_team, familie]
     register: neutral
@@ -12412,7 +12412,7 @@ frames:
     slots: {q: {m: "Der Trainer?", f: "Die Trainerin?", "n": "Das Konzept?", pl: "Die Neuerungen?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„von“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_meeting, bildung]
     register: neutral
@@ -12423,7 +12423,7 @@ frames:
     slots: {q: {m: "Der Chef?", f: "Die Software?", "n": "Das Gerät?", pl: "Die Kollegen?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„mit“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_it, arbeit_team]
     register: neutral
@@ -12434,7 +12434,7 @@ frames:
     slots: {q: {m: "Der Termin?", f: "Die Rechnung?", "n": "Das Ergebnis?", pl: "Die Unterlagen?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„nach“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_finanzen, arbeit_meeting]
     register: neutral
@@ -12445,7 +12445,7 @@ frames:
     slots: {q: {m: "Der Plan?", f: "Die Anleitung?", "n": "Das Dokument?", pl: "Die Zahlen?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„aus“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [arbeit_projekt, arbeit_it]
     register: neutral
@@ -12456,7 +12456,7 @@ frames:
     slots: {q: {m: "Der Händler?", f: "Die Firma?", "n": "Das Geschäft?", pl: "Die Händler?"}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„bei“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B2
     domains: [einkauf, handel]
     register: neutral
@@ -12522,7 +12522,7 @@ frames:
     slots: {s: {"1sg": Ich notiere, "2sg": Du notierst, "3sg_m": Der Student notiert, "3sg_f": Die Studentin notiert, "3pl": Die Studenten notieren, "1pl": Wir notieren, "2pl": Ihr notiert}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_notieren, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_notieren, text_de: "Bei „sich notieren“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [arbeit_meeting, bildung]
     register: neutral
@@ -12533,7 +12533,7 @@ frames:
     slots: {s: {"1sg": Ich kaufe, "2sg": Du kaufst, "3sg_m": Der Nachbar kauft, "3sg_f": Die Nachbarin kauft, "3pl": Die Nachbarn kaufen, "1pl": Wir kaufen, "2pl": Ihr kauft}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_kaufen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_kaufen, text_de: "Bei „sich kaufen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [wohnen, einkauf]
     register: neutral
@@ -12544,7 +12544,7 @@ frames:
     slots: {s: {"1sg": Ich entspanne, "2sg": Du entspannst, "3sg_m": Der Chef entspannt, "3sg_f": Die Ärztin entspannt, "3pl": Die Kinder entspannen, "1pl": Wir entspannen, "2pl": Ihr entspannt}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_entspannen, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_entspannen, text_de: "Bei „sich entspannen“ steht „sich“ im Akkusativ."}
     cefr: B1
     domains: [reisen, gesundheit]
     register: neutral
@@ -12555,7 +12555,7 @@ frames:
     slots: {s: {"1sg": Ich bewerbe, "2sg": Du bewirbst, "3sg_m": Der Student bewirbt, "3sg_f": Die Studentin bewirbt, "3pl": Die Studenten bewerben, "1pl": Wir bewerben, "2pl": Ihr bewerbt}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_bewerben, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_bewerben, text_de: "Bei „sich bewerben“ steht „sich“ im Akkusativ."}
     cefr: B1
     domains: [arbeit_bewerbung]
     register: neutral
@@ -12566,7 +12566,7 @@ frames:
     slots: {s: {"1sg": Ich beeile, "2sg": Du beeilst, "3sg_m": Der Kollege beeilt, "3sg_f": Die Kollegin beeilt, "3pl": Die Kollegen beeilen, "1pl": Wir beeilen, "2pl": Ihr beeilt}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_beeilen, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_beeilen, text_de: "Bei „sich beeilen“ steht „sich“ im Akkusativ."}
     cefr: A2
     domains: [mobilitaet, alltag]
     register: neutral
@@ -12577,7 +12577,7 @@ frames:
     slots: {s: {"1sg": Ich treffe, "2sg": Du triffst, "3sg_m": Der Nachbar trifft, "3sg_f": Die Nachbarin trifft, "3pl": Die Nachbarn treffen, "1pl": Wir treffen, "2pl": Ihr trefft}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_treffen, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_treffen, text_de: "Bei „sich treffen“ steht „sich“ im Akkusativ."}
     cefr: A2
     domains: [freizeit, gesundheit]
     register: neutral
@@ -12588,7 +12588,7 @@ frames:
     slots: {s: {"1sg": Ich entscheide, "2sg": Du entscheidest, "3sg_m": Der Gast entscheidet, "3sg_f": Die Kundin entscheidet, "3pl": Die Gäste entscheiden, "1pl": Wir entscheiden, "2pl": Ihr entscheidet}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_entscheiden, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_entscheiden, text_de: "Bei „sich entscheiden“ steht „sich“ im Akkusativ."}
     cefr: B1
     domains: [reisen, geld]
     register: neutral
@@ -12610,7 +12610,7 @@ frames:
     slots: {s: {"1sg": Ich kaufe, "2sg": Du kaufst, "3sg_m": Der Junge kauft, "3sg_f": Die Schwester kauft, "3pl": Die Kinder kaufen, "1pl": Wir kaufen, "2pl": Ihr kauft}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_kaufen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_kaufen, text_de: "Bei „sich kaufen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: A2
     domains: [einkauf, alltag]
     register: neutral
@@ -12621,7 +12621,7 @@ frames:
     slots: {s: {"1sg": Ich sehe, "2sg": Du siehst, "3sg_m": Der Gast sieht, "3sg_f": Die Touristin sieht, "3pl": Die Touristen sehen, "1pl": Wir sehen, "2pl": Ihr seht}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_ansehen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_ansehen, text_de: "Bei „sich ansehen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [reisen, freizeit]
     register: neutral
@@ -12632,7 +12632,7 @@ frames:
     slots: {s: {"1sg": Ich stelle, "2sg": Du stellst, "3sg_m": Der Vater stellt, "3sg_f": Die Mutter stellt, "3pl": Die Eltern stellen, "1pl": Wir stellen, "2pl": Ihr stellt}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_vorstellen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_vorstellen, text_de: "Bei „sich vorstellen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [reisen, familie]
     register: neutral
@@ -13632,7 +13632,7 @@ frames:
     text: Das viele Sitzen macht ___ auf Dauer müde.
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„müde machen“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [arbeit_buero, gesundheit]
     register: neutral
@@ -13642,7 +13642,7 @@ frames:
     text: So ein Lärm kann ___ wirklich nerven.
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„nerven“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [nachbarn, wohnen]
     register: neutral
@@ -13652,7 +13652,7 @@ frames:
     text: Solche Nachrichten machen ___ traurig.
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„traurig machen“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [gefuehle, alltag]
     register: neutral
@@ -13662,7 +13662,7 @@ frames:
     text: Im Großraumbüro stört ___ jedes Telefonat.
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„stören“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [arbeit_buero, arbeit_team]
     register: neutral
@@ -13672,7 +13672,7 @@ frames:
     text: Diese Werbung soll ___ zum Kaufen bringen.
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„bringen“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [einkauf, alltag]
     register: neutral
@@ -13682,7 +13682,7 @@ frames:
     text: Gute Musik kann ___ sofort glücklich machen.
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„glücklich machen“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [kultur, gefuehle]
     register: neutral
@@ -13692,7 +13692,7 @@ frames:
     text: Lange Meetings langweilen ___ irgendwann.
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„langweilen“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [arbeit_meeting, gefuehle]
     register: neutral
@@ -13702,7 +13702,7 @@ frames:
     text: In so einem kleinen Dorf kennt ___ sofort jeder.
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„kennen“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [wohnen, nachbarn]
     register: neutral
@@ -13712,7 +13712,7 @@ frames:
     text: So ein Fehler kann ___ schon mal passieren.
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„passieren“ verlangt den Dativ: Wem passiert das? „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [arbeit_team, alltag]
     register: neutral
@@ -13722,7 +13722,7 @@ frames:
     text: Bei dieser Hitze wird ___ schnell schwindelig.
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Wie es jemandem geht, steht im Dativ: Wem wird schwindelig? (mir wird schwindelig) „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [gesundheit, urlaub]
     register: neutral
@@ -13732,7 +13732,7 @@ frames:
     text: In dieser Stadt hilft ___ niemand.
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„helfen“ verlangt den Dativ: Wem hilft niemand? „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [stadt, alltag]
     register: neutral
@@ -13742,7 +13742,7 @@ frames:
     text: Nach so einem Essen ist ___ oft schlecht.
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Wie es jemandem geht, steht im Dativ: Wem ist schlecht? (mir ist schlecht) „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [essen, gesundheit]
     register: neutral
@@ -13752,7 +13752,7 @@ frames:
     text: "Der Chef sagt ___ nie, was er wirklich denkt."
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„sagen“: die Person steht im Dativ (wem?), die Sache im Akkusativ. „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [arbeit_team, arbeit_feedback]
     register: neutral
@@ -13762,7 +13762,7 @@ frames:
     text: So eine Chance bietet sich ___ nicht oft.
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„sich bieten“: Wem bietet sich die Chance? Dativ. „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [arbeit_bewerbung, gefuehle]
     register: neutral
@@ -13772,7 +13772,7 @@ frames:
     text: Bei diesem Lärm fällt ___ nichts mehr ein.
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einfallen“ verlangt den Dativ: Wem fällt nichts ein? „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [arbeit_buero, nachbarn]
     register: neutral
@@ -13782,7 +13782,7 @@ frames:
     text: Das schlechte Wetter verdirbt ___ die ganze Laune.
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„verderben“: die Person steht im Dativ (wem?), die Laune im Akkusativ. „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [urlaub, gefuehle]
     register: neutral
@@ -13792,7 +13792,7 @@ frames:
     text: "Kennst du hier ___, der Spanisch spricht?"
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„kennen“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„kennen“ hat ein Objekt im Akkusativ (wen?). „jemand“ → „jemanden“."}
     cefr: A2
     domains: [freunde, reisen]
     register: neutral
@@ -13802,7 +13802,7 @@ frames:
     text: Ich suche ___ für den Umzug am Samstag.
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„suchen“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„suchen“ hat ein Objekt im Akkusativ (wen?). „jemand“ → „jemanden“."}
     cefr: A2
     domains: [wohnen, freunde]
     register: neutral
@@ -13812,7 +13812,7 @@ frames:
     text: "Hast du ___ im Treppenhaus gesehen?"
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„sehen“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„sehen“ hat ein Objekt im Akkusativ (wen?). „jemand“ → „jemanden“."}
     cefr: A2
     domains: [nachbarn, wohnen]
     register: neutral
@@ -13822,7 +13822,7 @@ frames:
     text: Wir brauchen dringend ___ für die Spätschicht.
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„brauchen“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„brauchen“ hat ein Objekt im Akkusativ (wen?). „jemand“ → „jemanden“."}
     cefr: A2
     domains: [arbeit_team, gesundheit]
     register: neutral
@@ -13832,7 +13832,7 @@ frames:
     text: Ich kenne in dieser Stadt noch ___.
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [niemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„kennen“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„kennen“ hat ein Objekt im Akkusativ (wen?). „niemand“ → „niemanden“."}
     cefr: A2
     domains: [stadt, gefuehle]
     register: neutral
@@ -13842,7 +13842,7 @@ frames:
     text: Leider habe ich am Telefon ___ erreicht.
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [niemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„erreichen“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„erreichen“ hat ein Objekt im Akkusativ (wen?). „niemand“ → „niemanden“."}
     cefr: A2
     domains: [arbeit_kunden, behoerde]
     register: neutral
@@ -13852,7 +13852,7 @@ frames:
     text: "Auf der Party habe ich ___ getroffen, den ich kenne."
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [niemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„treffen“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„treffen“ hat ein Objekt im Akkusativ (wen?). „niemand“ → „niemanden“."}
     cefr: A2
     domains: [party, freunde]
     register: neutral
@@ -13862,7 +13862,7 @@ frames:
     text: Zum Glück hat der Hund ___ gebissen.
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [niemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„beißen“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„beißen“ hat ein Objekt im Akkusativ (wen?). „niemand“ → „niemanden“."}
     cefr: A2
     domains: [nachbarn, alltag]
     register: neutral
@@ -13872,7 +13872,7 @@ frames:
     text: Ich muss das unbedingt ___ erzählen.
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„erzählen“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (das). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„erzählen“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (das). „jemand“ → „jemandem“."}
     cefr: B1
     domains: [freunde, gefuehle]
     register: neutral
@@ -13882,7 +13882,7 @@ frames:
     text: "Hast du das Geheimnis etwa ___ verraten?"
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„verraten“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (das Geheimnis). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„verraten“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (das Geheimnis). „jemand“ → „jemandem“."}
     cefr: B1
     domains: [freunde, familie]
     register: neutral
@@ -13892,7 +13892,7 @@ frames:
     text: Gib den Schlüssel bitte ___.
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [niemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„geben“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (den Schlüssel). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„geben“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (den Schlüssel). „niemand“ → „niemandem“."}
     cefr: B1
     domains: [wohnen, alltag]
     register: neutral
@@ -13902,7 +13902,7 @@ frames:
     text: Das Fahrrad gehört bestimmt ___ aus dem Haus.
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„gehören“ verlangt den Dativ (wem?). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„gehören“ verlangt den Dativ (wem?). „jemand“ → „jemandem“."}
     cefr: B1
     domains: [nachbarn, wohnen]
     register: neutral
@@ -13912,7 +13912,7 @@ frames:
     text: "Ich habe es ___ gesagt, versprochen."
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [niemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„sagen“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (es). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„sagen“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (es). „niemand“ → „niemandem“."}
     cefr: B1
     domains: [freunde, gefuehle]
     register: neutral
@@ -13922,7 +13922,7 @@ frames:
     text: "Kannst du in der Firma ___ vertrauen?"
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„vertrauen“ verlangt den Dativ (wem?). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„vertrauen“ verlangt den Dativ (wem?). „jemand“ → „jemandem“."}
     cefr: B1
     domains: [arbeit_team, gefuehle]
     register: neutral
@@ -13932,7 +13932,7 @@ frames:
     text: "Er hilft gern ___, der neu in der Stadt ist."
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„helfen“ verlangt den Dativ (wem?). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„helfen“ verlangt den Dativ (wem?). „jemand“ → „jemandem“."}
     cefr: B1
     domains: [stadt, nachbarn]
     register: neutral
@@ -13942,7 +13942,7 @@ frames:
     text: Sie hat ___ von ihrem Plan erzählt.
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [niemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„jemandem von etwas erzählen“: die Person, der man erzählt, steht im Dativ (wem?). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„erzählen“ verlangt den Dativ: Wem hat sie davon erzählt? „niemand“ → „niemandem“."}
     cefr: B1
     domains: [familie, arbeit_projekt]
     register: neutral
@@ -13953,7 +13953,7 @@ frames:
     slots: {q: {m: "Ist hier irgendwo ein Supermarkt? – Ja, da vorne ist", f: "Ist hier irgendwo eine Apotheke? – Ja, da vorne ist", "n": "Ist hier irgendwo ein Café? – Ja, da vorne ist", pl: "Gibt es hier Parkplätze? – Ja, da vorne sind"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche."}
     cefr: A2
     domains: [stadt, einkauf]
     register: neutral
@@ -13964,7 +13964,7 @@ frames:
     slots: {q: {m: "Liegt da noch ein Stift? – Nein, da liegt", f: "Liegt da noch eine Schere? – Nein, da liegt", "n": "Liegt da noch ein Heft? – Nein, da liegt", pl: "Liegen da noch Briefe? – Nein, da liegen"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine."}
     cefr: A2
     domains: [arbeit_buero, bildung]
     register: neutral
@@ -13975,7 +13975,7 @@ frames:
     slots: {q: {m: "Fehlt noch ein Stuhl? – Ja, hier fehlt noch", f: "Fehlt noch eine Tasse? – Ja, hier fehlt noch", "n": "Fehlt noch ein Glas? – Ja, hier fehlt noch", pl: "Fehlen noch Gabeln? – Ja, hier fehlen noch"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche."}
     cefr: A2
     domains: [party, essen]
     register: neutral
@@ -13986,7 +13986,7 @@ frames:
     slots: {q: {m: "Wartet da noch ein Kunde? – Nein, da wartet", f: "Wartet da noch eine Kundin? – Nein, da wartet", "n": "Steht da noch ein Auto? – Nein, da steht", pl: "Warten da noch Kunden? – Nein, da warten"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine."}
     cefr: A2
     domains: [arbeit_kunden, einkauf]
     register: neutral
@@ -13997,7 +13997,7 @@ frames:
     slots: {q: {m: "Brauchst du einen Schirm? Hier liegt", f: "Brauchst du eine Jacke? Hier hängt", "n": "Brauchst du ein Ladekabel? Hier liegt", pl: "Brauchst du Taschentücher? Hier liegen"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche."}
     cefr: A2
     domains: [alltag, wohnen]
     register: neutral
@@ -14008,7 +14008,7 @@ frames:
     slots: {q: {m: "Ist noch Käse da? – Nein, da ist", f: "Ist noch Milch da? – Nein, da ist", "n": "Ist noch Brot da? – Nein, da ist", pl: "Sind noch Eier da? – Nein, da sind"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine."}
     cefr: A2
     domains: [essen, einkauf]
     register: neutral
@@ -14019,7 +14019,7 @@ frames:
     slots: {q: {m: "Hast du einen Stift? – Ja, ich habe", f: "Hast du eine Schere? – Ja, ich habe", "n": "Hast du ein Ladekabel? – Ja, ich habe", pl: "Hast du Briefmarken? – Ja, ich habe"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [arbeit_buero, alltag]
     register: neutral
@@ -14030,7 +14030,7 @@ frames:
     slots: {q: {m: "Hast du einen Stift? – Nein, ich habe", f: "Hast du eine Schere? – Nein, ich habe", "n": "Hast du ein Ladekabel? – Nein, ich habe", pl: "Hast du Briefmarken? – Nein, ich habe"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [arbeit_buero, alltag]
     register: neutral
@@ -14041,7 +14041,7 @@ frames:
     slots: {q: {m: "Wir brauchen noch einen Tisch. – Kein Problem, ich bringe", f: "Wir brauchen noch eine Lampe. – Kein Problem, ich bringe", "n": "Wir brauchen noch ein Kissen. – Kein Problem, ich bringe", pl: "Wir brauchen noch Stühle. – Kein Problem, ich bringe"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [party, wohnen]
     register: neutral
@@ -14052,7 +14052,7 @@ frames:
     slots: {q: {m: "Kaufst du dir einen Fernseher? – Nein, ich brauche", f: "Kaufst du dir eine Mikrowelle? – Nein, ich brauche", "n": "Kaufst du dir ein Auto? – Nein, ich brauche", pl: "Kaufst du dir neue Möbel? – Nein, ich brauche"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [einkauf, wohnen]
     register: neutral
@@ -14063,7 +14063,7 @@ frames:
     slots: {q: {m: "Möchtest du einen Apfel? – Ja, ich nehme gern", f: "Möchtest du eine Banane? – Ja, ich nehme gern", "n": "Möchtest du ein Stück Kuchen? – Ja, ich nehme gern", pl: "Möchtest du Kekse? – Ja, ich nehme gern"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [essen, party]
     register: neutral
@@ -14074,7 +14074,7 @@ frames:
     slots: {q: {m: "Siehst du hier einen Parkplatz? – Nein, ich sehe", f: "Siehst du hier eine Tankstelle? – Nein, ich sehe", "n": "Siehst du hier ein Taxi? – Nein, ich sehe", pl: "Siehst du hier Schilder? – Nein, ich sehe"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [mobilitaet, stadt]
     register: neutral
@@ -14085,7 +14085,7 @@ frames:
     slots: {q: {m: Ich habe zwei Brüder und wohne bei, f: Ich habe zwei Schwestern und wohne bei, "n": Wir haben zwei Autos und fahren meistens mit, pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [einer], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„bei“ verlangt den Dativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem."}
     cefr: B1
     domains: [familie, wohnen]
     register: neutral
@@ -14096,7 +14096,7 @@ frames:
     slots: {q: {m: "Mit welchem Kollegen hast du gesprochen? – Mit", f: "Mit welcher Kollegin hast du gesprochen? – Mit", "n": "Mit welchem Teammitglied hast du gesprochen? – Mit", pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [keiner], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier verlangen Präposition oder Verb den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
     cefr: B1
     domains: [arbeit_team, arbeit_meeting]
     register: neutral
@@ -14107,7 +14107,7 @@ frames:
     slots: {q: {m: Es gibt hier zwei Supermärkte. Ich gehe meistens zu, f: Es gibt hier zwei Bäckereien. Ich gehe meistens zu, "n": "Es gibt hier zwei Cafés. Ich gehe meistens zu", pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [einer], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„zu“ verlangt den Dativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem."}
     cefr: B1
     domains: [einkauf, stadt]
     register: neutral
@@ -14118,7 +14118,7 @@ frames:
     slots: {q: {m: "Hast du mit einem Nachbarn gesprochen? – Nein, mit", f: "Hast du mit einer Nachbarin gesprochen? – Nein, mit", "n": "Hast du mit einem Teammitglied gesprochen? – Nein, mit", pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [keiner], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„mit“ verlangt den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
     cefr: B1
     domains: [nachbarn, arbeit_team]
     register: neutral
@@ -14195,7 +14195,7 @@ frames:
     slots: {x: [Zu viel Stress, Schlechter Schlaf, Ständiger Lärm]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„krank machen“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [gesundheit, arbeit_gesundheit]
     register: neutral
@@ -14206,7 +14206,7 @@ frames:
     slots: {x: [So eine Prüfung, Ein Vorstellungsgespräch, Der erste Arbeitstag]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„nervös machen“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [arbeit_bewerbung, bildung]
     register: neutral
@@ -14217,7 +14217,7 @@ frames:
     slots: {x: [Dieser Film, Mein Kollege, Die Serie]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„zum Lachen bringen“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [kultur, arbeit_team]
     register: neutral
@@ -14228,7 +14228,7 @@ frames:
     slots: {x: [So eine Verspätung, Dieses ewige Warten, So ein unfreundlicher Ton]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„ärgern“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [mobilitaet, behoerde]
     register: neutral
@@ -14239,7 +14239,7 @@ frames:
     slots: {x: [Der Chef, Die Arbeit, Das Telefon]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„in Ruhe lassen“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [arbeit_team, arbeit_buero]
     register: neutral
@@ -14250,7 +14250,7 @@ frames:
     slots: {x: [Diese Stadt, Das Wetter hier, Berlin]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„überraschen“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [stadt, reisen]
     register: neutral
@@ -14261,7 +14261,7 @@ frames:
     slots: {x: [diesem Projekt, solchen Entscheidungen, uns im Team]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„fragen“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [arbeit_projekt, arbeit_team]
     register: neutral
@@ -14272,7 +14272,7 @@ frames:
     slots: {x: [So ein kleines Kind, Ein Hund, Ein neuer Job]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„auf Trab halten“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     cefr: B1
     domains: [familie, alltag]
     register: neutral
@@ -14283,7 +14283,7 @@ frames:
     slots: {x: [Ein Spaziergang am Abend, Ein freier Tag, Ein heißer Tee]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„guttun“ verlangt den Dativ: Wem tut das gut? „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [gesundheit, freizeit]
     register: neutral
@@ -14294,7 +14294,7 @@ frames:
     slots: {x: [Ein Lob vom Chef, Ein ordentlicher Schreibtisch, Eine gute Vorbereitung]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„geben“: die Person steht im Dativ (wem?), das Gefühl im Akkusativ. „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [arbeit_feedback, arbeit_buero]
     register: neutral
@@ -14305,7 +14305,7 @@ frames:
     slots: {x: [Die neue Sprache, So eine Umstellung, Der Abschied]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„schwerfallen“ verlangt den Dativ: Wem fällt das schwer? „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [bildung, gefuehle]
     register: neutral
@@ -14316,7 +14316,7 @@ frames:
     slots: {x: [Das ständige Klingeln, Der Baulärm, So ein Kollege]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„auf die Nerven gehen“ verlangt den Dativ: Wem geht das auf die Nerven? „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [nachbarn, arbeit_buero]
     register: neutral
@@ -14327,7 +14327,7 @@ frames:
     slots: {x: [Ein kaltes Bier, Eine warme Suppe, Ein Stück Pizza]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„schmecken“ verlangt den Dativ: Wem schmeckt das? „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [essen, freizeit]
     register: neutral
@@ -14338,7 +14338,7 @@ frames:
     slots: {x: [so einem Brief, dieser Musik, solchen Bildern]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Wie es jemandem geht, steht im Dativ: Wem wird warm ums Herz? „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [gefuehle, kultur]
     register: neutral
@@ -14349,7 +14349,7 @@ frames:
     slots: {x: [Ein guter Laptop, Ein netter Chef, Eine klare Struktur]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„jemandem etwas leichter machen“: Wem macht das die Arbeit leichter? Dativ. „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [arbeit_it, arbeit_team]
     register: neutral
@@ -14360,7 +14360,7 @@ frames:
     slots: {x: [So ein Satz, Diese Melodie, So ein Erlebnis]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [man]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„im Kopf bleiben“: Wem bleibt das im Kopf? Dativ. „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     cefr: B1
     domains: [kultur, gefuehle]
     register: neutral
@@ -14371,7 +14371,7 @@ frames:
     slots: {x: [den Umzug, die Kinder am Freitag, meinen Hund im Urlaub]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„brauchen“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„brauchen“ hat ein Objekt im Akkusativ (wen?). „jemand“ → „jemanden“."}
     cefr: A2
     domains: [wohnen, familie]
     register: neutral
@@ -14382,7 +14382,7 @@ frames:
     slots: {x: [im Garten, vor der Tür, im Büro]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„sehen“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„sehen“ hat ein Objekt im Akkusativ (wen?). „jemand“ → „jemanden“."}
     cefr: A2
     domains: [nachbarn, arbeit_buero]
     register: neutral
@@ -14393,7 +14393,7 @@ frames:
     slots: {x: [heute, den ganzen Tag, im Treppenhaus]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [niemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„sehen“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„sehen“ hat ein Objekt im Akkusativ (wen?). „niemand“ → „niemanden“."}
     cefr: A2
     domains: [nachbarn, alltag]
     register: neutral
@@ -14404,7 +14404,7 @@ frames:
     slots: {x: [bei der Stadtverwaltung, in Köln, mit einem Transporter]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„kennen“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„kennen“ hat ein Objekt im Akkusativ (wen?). „jemand“ → „jemanden“."}
     cefr: A2
     domains: [behoerde, wohnen]
     register: neutral
@@ -14415,7 +14415,7 @@ frames:
     slots: {x: [für die Stelle, für die Wohnung, für das Projekt]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [niemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„finden“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„finden“ hat ein Objekt im Akkusativ (wen?). „niemand“ → „niemanden“."}
     cefr: A2
     domains: [arbeit_bewerbung, wohnen]
     register: neutral
@@ -14426,7 +14426,7 @@ frames:
     slots: {x: [an der Information, im Laden, vom Team]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„fragen“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„fragen“ hat ein Objekt im Akkusativ (wen?). „jemand“ → „jemanden“."}
     cefr: A2
     domains: [einkauf, arbeit_team]
     register: neutral
@@ -14437,7 +14437,7 @@ frames:
     slots: {x: [zurzeit, seit Wochen, nachts]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [niemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„lassen“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„lassen“ hat ein Objekt im Akkusativ (wen?). „niemand“ → „niemanden“."}
     cefr: A2
     domains: [wohnen, nachbarn]
     register: neutral
@@ -14448,7 +14448,7 @@ frames:
     slots: {x: [vom Kundendienst, aus der IT, aus der Nachbarschaft]}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„anrufen“ hat ein Objekt im Akkusativ (wen?). Im Akkusativ: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„anrufen“ hat ein Objekt im Akkusativ (wen?). „jemand“ → „jemanden“."}
     cefr: A2
     domains: [arbeit_kunden, arbeit_it]
     register: neutral
@@ -14459,7 +14459,7 @@ frames:
     slots: {x: [bis jetzt, noch, im Büro]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [niemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„jemandem von etwas erzählen“: die Person, der man erzählt, steht im Dativ (wem?). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„erzählen“ verlangt den Dativ: Wem habe ich davon erzählt? „niemand“ → „niemandem“."}
     cefr: B1
     domains: [freunde, arbeit_buero]
     register: neutral
@@ -14470,7 +14470,7 @@ frames:
     slots: {x: [aus der Buchhaltung, am Empfang, vom Team]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„geben“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (die Unterlagen). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„geben“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (die Unterlagen). „jemand“ → „jemandem“."}
     cefr: B1
     domains: [arbeit_finanzen, arbeit_buero]
     register: neutral
@@ -14481,7 +14481,7 @@ frames:
     slots: {x: [wirklich, eigentlich, im Alter]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [niemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„jemandem zur Last fallen“: die Person steht im Dativ (wem?). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„zur Last fallen“ verlangt den Dativ: Wem möchte ich nicht zur Last fallen? „niemand“ → „niemandem“."}
     cefr: B1
     domains: [familie, gefuehle]
     register: neutral
@@ -14492,7 +14492,7 @@ frames:
     slots: {x: [aus der Gruppe, aus dem Kurs, vom Nachbartisch]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„gehören“ verlangt den Dativ (wem?). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„gehören“ verlangt den Dativ (wem?). „jemand“ → „jemandem“."}
     cefr: B1
     domains: [bildung, freizeit]
     register: neutral
@@ -14503,7 +14503,7 @@ frames:
     slots: {x: [beim Umzug, in der Not, im Projekt]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [niemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„helfen“ verlangt den Dativ (wem?). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„helfen“ verlangt den Dativ (wem?). „niemand“ → „niemandem“."}
     cefr: B1
     domains: [freunde, arbeit_projekt]
     register: neutral
@@ -14514,7 +14514,7 @@ frames:
     slots: {x: [aus dem Team, aus deiner Familie, vom Fach]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„zeigen“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (das). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„zeigen“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (das). „jemand“ → „jemandem“."}
     cefr: B1
     domains: [arbeit_team, familie]
     register: neutral
@@ -14525,7 +14525,7 @@ frames:
     slots: {x: [seitdem, in dieser Firma, nach dem Streit]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [niemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„vertrauen“ verlangt den Dativ (wem?). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„vertrauen“ verlangt den Dativ (wem?). „niemand“ → „niemandem“."}
     cefr: B1
     domains: [gefuehle, arbeit_team]
     register: neutral
@@ -14536,7 +14536,7 @@ frames:
     slots: {x: [dringend, heute noch, unbedingt]}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [jemand]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„sagen“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (das). Im Dativ: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„sagen“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (das). „jemand“ → „jemandem“."}
     cefr: B1
     domains: [arbeit_team, freunde]
     register: neutral
@@ -14547,7 +14547,7 @@ frames:
     slots: {q: {m: "Gibt es hier einen Briefkasten? – Ja, an der Ecke steht", f: "Gibt es hier eine Bushaltestelle? – Ja, an der Ecke ist", "n": "Gibt es hier ein Hotel? – Ja, an der Ecke ist", pl: "Gibt es hier Restaurants? – Ja, an der Ecke sind"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche."}
     cefr: A2
     domains: [stadt, reisen]
     register: neutral
@@ -14558,7 +14558,7 @@ frames:
     slots: {q: {m: "Ist noch ein Platz frei? – Nein, hier ist", f: "Ist noch eine Kabine frei? – Nein, hier ist", "n": "Ist noch ein Zimmer frei? – Nein, hier ist", pl: "Sind noch Plätze frei? – Nein, hier sind"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine."}
     cefr: A2
     domains: [reisen, kultur]
     register: neutral
@@ -14569,7 +14569,7 @@ frames:
     slots: {q: {m: "Mein Kuli ist leer. – Kein Problem, da liegt noch", f: "Meine Batterie ist leer. – Kein Problem, da liegt noch", "n": "Mein Glas ist leer. – Kein Problem, da steht noch", pl: "Meine Servietten sind alle. – Kein Problem, da liegen noch"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche."}
     cefr: A2
     domains: [arbeit_buero, essen]
     register: neutral
@@ -14580,7 +14580,7 @@ frames:
     slots: {q: {m: "Kommt heute ein Techniker? – Nein, heute kommt", f: "Kommt heute eine Technikerin? – Nein, heute kommt", "n": "Kommt heute ein Paket? – Nein, heute kommt", pl: "Kommen heute Gäste? – Nein, heute kommen"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine."}
     cefr: A2
     domains: [wohnen, arbeit_it]
     register: neutral
@@ -14591,7 +14591,7 @@ frames:
     slots: {q: {m: "Fährt hier ein Bus in die Stadt? – Ja, gleich kommt", f: "Fährt hier eine Straßenbahn in die Stadt? – Ja, gleich kommt", "n": "Fährt hier ein Zug in die Stadt? – Ja, gleich kommt", pl: "Fahren hier Busse in die Stadt? – Ja, gleich kommen"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche."}
     cefr: A2
     domains: [mobilitaet, stadt]
     register: neutral
@@ -14602,7 +14602,7 @@ frames:
     slots: {q: {m: "War ein Brief für mich in der Post? – Nein, da war", f: "War eine Karte für mich in der Post? – Nein, da war", "n": "War ein Paket für mich in der Post? – Nein, da war", pl: "Waren Briefe für mich in der Post? – Nein, da waren"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine."}
     cefr: A2
     domains: [wohnen, alltag]
     register: neutral
@@ -14613,7 +14613,7 @@ frames:
     slots: {q: {m: "Hängt hier irgendwo ein Spiegel? – Ja, im Bad hängt", f: "Hängt hier irgendwo eine Uhr? – Ja, in der Küche hängt", "n": "Hängt hier irgendwo ein Bild? – Ja, im Flur hängt", pl: "Hängen hier irgendwo Fotos? – Ja, im Flur hängen"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche."}
     cefr: A2
     domains: [wohnen, alltag]
     register: neutral
@@ -14624,7 +14624,7 @@ frames:
     slots: {q: {m: "Hat jemand einen Vorschlag? – Nein, uns fällt", f: "Hat jemand eine Lösung? – Nein, uns fällt", "n": "Hat jemand ein Thema? – Nein, uns fällt", pl: "Hat jemand Ideen? – Nein, uns fallen"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine."}
     cefr: A2
     domains: [arbeit_meeting, arbeit_projekt]
     register: neutral
@@ -14635,7 +14635,7 @@ frames:
     slots: {q: {m: "Ist das dein einziger Hund? – Nein, zu Hause wartet noch", f: "Ist das deine einzige Katze? – Nein, zu Hause wartet noch", "n": "Ist das dein einziges Kind? – Nein, zu Hause wartet noch", pl: "Sind das deine einzigen Kinder? – Nein, zu Hause warten noch"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche."}
     cefr: A2
     domains: [familie, freunde]
     register: neutral
@@ -14646,7 +14646,7 @@ frames:
     slots: {q: {m: "Funktioniert hier ein Drucker? – Nein, hier funktioniert", f: "Funktioniert hier eine Steckdose? – Nein, hier funktioniert", "n": "Funktioniert hier ein Telefon? – Nein, hier funktioniert", pl: "Funktionieren hier Lampen? – Nein, hier funktionieren"}}
     gap: {type: pron, pron_type: indefinite, case: nom, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine."}
     cefr: A2
     domains: [arbeit_it, arbeit_buero]
     register: neutral
@@ -14657,7 +14657,7 @@ frames:
     slots: {q: {m: "Du brauchst einen Kuli? – Warte, ich gebe dir", f: "Du brauchst eine Tüte? – Warte, ich gebe dir", "n": "Du brauchst ein Handtuch? – Warte, ich gebe dir", pl: "Du brauchst Servietten? – Warte, ich gebe dir"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [alltag, einkauf]
     register: neutral
@@ -14668,7 +14668,7 @@ frames:
     slots: {q: {m: "Hast du einen Hund? – Nein, wir haben", f: "Hast du eine Katze? – Nein, wir haben", "n": "Hast du ein Haustier? – Nein, wir haben", pl: "Hast du Haustiere? – Nein, wir haben"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [familie, wohnen]
     register: neutral
@@ -14679,7 +14679,7 @@ frames:
     slots: {q: {m: "Suchst du einen Job? – Ja, ich suche dringend", f: "Suchst du eine Wohnung? – Ja, ich suche dringend", "n": "Suchst du ein Zimmer? – Ja, ich suche dringend", pl: "Suchst du Mitbewohner? – Ja, ich suche dringend"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [wohnen, arbeit_bewerbung]
     register: neutral
@@ -14690,7 +14690,7 @@ frames:
     slots: {q: {m: "Kennst du einen guten Arzt hier? – Nein, ich kenne", f: "Kennst du eine gute Ärztin hier? – Nein, ich kenne", "n": "Kennst du ein gutes Restaurant hier? – Nein, ich kenne", pl: "Kennst du gute Friseure hier? – Nein, ich kenne"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [gesundheit, stadt]
     register: neutral
@@ -14701,7 +14701,7 @@ frames:
     slots: {q: {m: "Wo bekomme ich einen Fahrschein? – Am Automaten kannst du", f: "Wo bekomme ich eine Fahrkarte? – Am Automaten kannst du", "n": "Wo bekomme ich ein Ticket? – Am Automaten kannst du", pl: "Wo bekomme ich Briefmarken? – Am Automaten kannst du"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [mobilitaet, reisen]
     register: neutral
@@ -14712,7 +14712,7 @@ frames:
     slots: {q: {m: "Hast du einen Termin bekommen? – Nein, ich habe", f: "Hast du eine Antwort bekommen? – Nein, ich habe", "n": "Hast du ein Angebot bekommen? – Nein, ich habe", pl: "Hast du Rückmeldungen bekommen? – Nein, ich habe"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [arbeit_bewerbung, behoerde]
     register: neutral
@@ -14723,7 +14723,7 @@ frames:
     slots: {q: {m: "Ich habe keinen Regenschirm dabei. – Ich leihe dir", f: "Ich habe keine Jacke dabei. – Ich leihe dir", "n": "Ich habe kein Ladekabel dabei. – Ich leihe dir", pl: "Ich habe keine Handschuhe dabei. – Ich leihe dir"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [freunde, alltag]
     register: neutral
@@ -14734,7 +14734,7 @@ frames:
     slots: {q: {m: "Brauchst du einen Rat? – Nein danke, ich brauche", f: "Brauchst du eine Pause? – Nein danke, ich brauche", "n": "Brauchst du ein Taxi? – Nein danke, ich brauche", pl: "Brauchst du Tipps? – Nein danke, ich brauche"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [freunde, arbeit_team]
     register: neutral
@@ -14745,7 +14745,7 @@ frames:
     slots: {q: {m: "Habt ihr schon einen Weihnachtsbaum? – Nein, wir kaufen morgen", f: "Habt ihr schon eine Weihnachtskarte für Oma? – Nein, wir kaufen morgen", "n": "Habt ihr schon ein Geschenk für Mama? – Nein, wir kaufen morgen", pl: "Habt ihr schon Kerzen? – Nein, wir kaufen morgen"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [familie, einkauf]
     register: neutral
@@ -14756,7 +14756,7 @@ frames:
     slots: {q: {m: "Siehst du einen Kellner? – Nein, ich sehe", f: "Siehst du eine Kellnerin? – Nein, ich sehe", "n": "Siehst du ein freies Taxi? – Nein, ich sehe", pl: "Siehst du freie Plätze? – Nein, ich sehe"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [essen, stadt]
     register: neutral
@@ -14767,7 +14767,7 @@ frames:
     slots: {q: {m: Ich habe drei Brüder und telefoniere fast jeden Tag mit, f: Ich habe drei Schwestern und telefoniere fast jeden Tag mit, "n": Ich habe zwei Patenkinder und telefoniere fast jeden Tag mit, pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [einer], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„mit“ verlangt den Dativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem."}
     cefr: B1
     domains: [familie, alltag]
     register: neutral
@@ -14778,7 +14778,7 @@ frames:
     slots: {q: {m: "Mit welchem Nachbarn verstehst du dich gut? – Ehrlich gesagt, mit", f: "Mit welcher Nachbarin verstehst du dich gut? – Ehrlich gesagt, mit", "n": "Mit welchem Teammitglied verstehst du dich gut? – Ehrlich gesagt, mit", pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [keiner], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„mit“ verlangt den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
     cefr: B1
     domains: [nachbarn, arbeit_team]
     register: neutral
@@ -14789,7 +14789,7 @@ frames:
     slots: {q: {m: Hier gibt es zwei Ärzte. Ich war schon bei, f: Hier gibt es zwei Ärztinnen. Ich war schon bei, "n": Hier gibt es zwei Krankenhäuser. Ich war schon in, pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [einer], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„bei“ verlangt den Dativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem."}
     cefr: B1
     domains: [gesundheit, stadt]
     register: neutral
@@ -14800,7 +14800,7 @@ frames:
     slots: {q: {m: "Von welchem Kunden kam die Beschwerde? – Von", f: "Von welcher Kundin kam die Beschwerde? – Von", "n": "Von welchem Unternehmen kam die Beschwerde? – Von", pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [keiner], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier verlangen Präposition oder Verb den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
     cefr: B1
     domains: [arbeit_kunden, handel]
     register: neutral
@@ -14811,7 +14811,7 @@ frames:
     slots: {q: {m: Wir haben zwei Hunde. Ich gehe gerade mit, f: Ich habe zwei Nichten. Ich gehe gerade mit, "n": Ich habe zwei Patenkinder. Ich gehe gerade mit, pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [einer], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„mit“ verlangt den Dativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem."}
     cefr: B1
     domains: [familie, freizeit]
     register: neutral
@@ -14822,7 +14822,7 @@ frames:
     slots: {q: {m: "Hast du mit einem Arzt gesprochen? – Nein, mit", f: "Hast du mit einer Ärztin gesprochen? – Nein, mit", "n": "Hast du mit einem Mitglied des Vereins gesprochen? – Nein, mit", pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [keiner], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„mit“ verlangt den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
     cefr: B1
     domains: [gesundheit, freizeit]
     register: neutral
@@ -14833,7 +14833,7 @@ frames:
     slots: {q: {m: Zwei Kollegen sind krank. Ich habe gerade mit, f: Zwei Kolleginnen sind krank. Ich habe gerade mit, "n": Zwei Teammitglieder sind krank. Ich habe gerade mit, pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [einer], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„mit“ verlangt den Dativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem."}
     cefr: B1
     domains: [arbeit_team, gesundheit]
     register: neutral
@@ -14844,7 +14844,7 @@ frames:
     slots: {q: {m: "Zu welchem Termin kommst du mit? – Zu", f: "Zu welcher Feier kommst du mit? – Zu", "n": "Zu welchem Fest kommst du mit? – Zu", pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [keiner], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier verlangen Präposition oder Verb den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
     cefr: B1
     domains: [party, freunde]
     register: neutral
@@ -14855,7 +14855,7 @@ frames:
     slots: {q: {m: Ich habe zwei Laptops und arbeite meistens mit, f: Ich habe zwei Tastaturen und arbeite meistens mit, "n": Ich habe zwei Handys und telefoniere meistens mit, pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [einer], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„mit“ verlangt den Dativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem."}
     cefr: B1
     domains: [arbeit_it, tech]
     register: neutral
@@ -14866,7 +14866,7 @@ frames:
     slots: {q: {m: "Mit welchem Plan bist du zufrieden? – Ehrlich gesagt, mit", f: "Mit welcher Lösung bist du zufrieden? – Ehrlich gesagt, mit", "n": "Mit welchem Angebot bist du zufrieden? – Ehrlich gesagt, mit", pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [keiner], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„mit“ verlangt den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
     cefr: B1
     domains: [arbeit_projekt, arbeit_kunden]
     register: neutral
@@ -14877,7 +14877,7 @@ frames:
     slots: {q: {m: Es gibt zwei Parks in der Nähe. Wir joggen oft in, f: Es gibt zwei Sporthallen in der Nähe. Wir trainieren oft in, "n": Es gibt zwei Schwimmbäder in der Nähe. Wir schwimmen oft in, pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [einer], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„in“ verlangt den Dativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem."}
     cefr: B1
     domains: [freizeit, stadt]
     register: neutral
@@ -14888,7 +14888,7 @@ frames:
     slots: {q: {m: "In welchem Supermarkt kaufst du ein? – In", f: "In welcher Bäckerei kaufst du ein? – In", "n": "In welchem Geschäft hier kaufst du ein? – In", pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [keiner], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier verlangen Präposition oder Verb den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
     cefr: B1
     domains: [einkauf, alltag]
     register: neutral
@@ -15284,7 +15284,7 @@ frames:
     slots: {s: {"1sg": Ich ärgere, "2sg": Du ärgerst, "3sg_m": Der Nachbar ärgert, "3sg_f": Die Nachbarin ärgert, "3pl": Die Nachbarn ärgern, "1pl": Wir ärgern, "2pl": Ihr ärgert}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_ärgern, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_ärgern, text_de: "Bei „sich ärgern“ steht „sich“ im Akkusativ."}
     cefr: A2
     domains: [nachbarn, gefuehle]
     register: neutral
@@ -15295,7 +15295,7 @@ frames:
     slots: {s: {"1sg": Ich freue, "2sg": Du freust, "3sg_m": Der Bruder freut, "3sg_f": Die Schwester freut, "3sg_n": Das Kind freut, "3pl": Die Kinder freuen, "1pl": Wir freuen, "2pl": Ihr freut}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3sg_n", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_freuen, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_freuen, text_de: "Bei „sich freuen“ steht „sich“ im Akkusativ."}
     cefr: A1
     domains: [party, freunde]
     register: neutral
@@ -15306,7 +15306,7 @@ frames:
     slots: {s: {"1sg": Ich treffe, "2sg": Du triffst, "3sg_m": Der Bruder trifft, "3sg_f": Die Schwester trifft, "3pl": Die Cousins treffen, "1pl": Wir treffen, "2pl": Ihr trefft}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_treffen, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_treffen, text_de: "Bei „sich treffen“ steht „sich“ im Akkusativ."}
     cefr: A1
     domains: [freunde, party]
     register: neutral
@@ -15317,7 +15317,7 @@ frames:
     slots: {s: {"1sg": Ich entspanne, "2sg": Du entspannst, "3sg_m": Der Opa entspannt, "3sg_f": Die Oma entspannt, "3pl": Die Kinder entspannen, "1pl": Wir entspannen, "2pl": Ihr entspannt}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_entspannen, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_entspannen, text_de: "Bei „sich entspannen“ steht „sich“ im Akkusativ."}
     cefr: A2
     domains: [urlaub]
     register: neutral
@@ -15328,7 +15328,7 @@ frames:
     slots: {s: {"1sg": Ich beschwere, "2sg": Du beschwerst, "3sg_m": Der Mieter beschwert, "3sg_f": Die Mieterin beschwert, "3pl": Die Mieter beschweren, "1pl": Wir beschweren, "2pl": Ihr beschwert}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_beschweren, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_beschweren, text_de: "Bei „sich beschweren“ steht „sich“ im Akkusativ."}
     cefr: B1
     domains: [nachbarn]
     register: neutral
@@ -15339,7 +15339,7 @@ frames:
     slots: {s: {"1sg": Ich verspäte, "2sg": Du verspätest, "3sg_m": Der Bus verspätet, "3sg_f": Die Bahn verspätet, "3pl": Die Züge verspäten, "1pl": Wir verspäten, "2pl": Ihr verspätet}}
     gap: {type: pron, pron_type: reflexive, case: akk, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_verspäten, text_de: "Bei diesem Verb steht „sich“ im Akkusativ."}
+    trigger: {kind: verb, id: sich_verspäten, text_de: "Bei „sich verspäten“ steht „sich“ im Akkusativ."}
     cefr: A2
     domains: [urlaub, mobilitaet, freunde]
     register: neutral
@@ -15350,7 +15350,7 @@ frames:
     slots: {s: {"1sg": Ich gönne, "2sg": Du gönnst, "3sg_m": Der Bruder gönnt, "3sg_f": Die Schwester gönnt, "3pl": Die Eltern gönnen, "1pl": Wir gönnen, "2pl": Ihr gönnt}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_gönnen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_gönnen, text_de: "Bei „sich gönnen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [urlaub, gefuehle]
     register: neutral
@@ -15361,7 +15361,7 @@ frames:
     slots: {s: {"1sg": Ich kann, "2sg": Du kannst, "3sg_m": Der Student kann, "3sg_f": Die Studentin kann, "3pl": Die Studenten können, "1pl": Wir können, "2pl": Ihr könnt}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_leisten, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_leisten, text_de: "Bei „sich leisten“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [urlaub, geld]
     register: neutral
@@ -15372,7 +15372,7 @@ frames:
     slots: {s: {"1sg": Ich kaufe, "2sg": Du kaufst, "3sg_m": Der Bruder kauft, "3sg_f": Die Schwester kauft, "3pl": Die Teenager kaufen, "1pl": Wir kaufen, "2pl": Ihr kauft}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_kaufen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_kaufen, text_de: "Bei „sich kaufen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: B1
     domains: [social_media, einkauf]
     register: neutral
@@ -15383,7 +15383,7 @@ frames:
     slots: {s: {"1sg": Ich sehe, "2sg": Du siehst, "3sg_m": Der Opa sieht, "3sg_f": Die Oma sieht, "3pl": Die Kinder sehen, "1pl": Wir sehen, "2pl": Ihr seht}}
     gap: {type: pron, pron_type: reflexive, case: dat, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl", "1pl", "2pl"]}
     number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_ansehen, text_de: "Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
+    trigger: {kind: verb, id: sich_ansehen, text_de: "Bei „sich ansehen“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt."}
     cefr: A2
     domains: [langeweile, social_media]
     register: neutral
@@ -15570,7 +15570,7 @@ frames:
     slots: {q: {m: Der Bruder ist stur., f: Die Schwester ist stur., "n": Das Kind ist stur., pl: Die Brüder sind stur.}}
     gap: {type: pron, pron_type: demonstrative, case: dat, gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: demonstrativ, text_de: Nach der Präposition steht der Dativ. Das Pronomen richtet sich nach dem Bezugswort.}
+    trigger: {kind: construction, id: demonstrativ, text_de: "„mit“ verlangt den Dativ. Das Pronomen richtet sich nach dem Bezugswort."}
     cefr: B1
     domains: [familie_streit]
     register: informal

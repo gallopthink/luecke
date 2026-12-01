@@ -23,7 +23,10 @@ class CaseDrillBuilderTest < Minitest::Test
     assert_equal 10, cards.size
     assert_equal missed.sort, (cards.map { |c| c["lemma"] } & missed).sort
     assert_equal 10, cards.map { |c| c["lemma"] }.uniq.size
-    assert cards.all? { |c| c["format"] == "case" && c["options"] == %w[akk dat gen datakk] }
+    # missed verbs with a pronoun template are drilled by producing the pronoun ("Ich helfe ___ (du)": dir), the rest by naming the case
+    pron, abstract = cards.partition { |c| c["format"] == "pron" }
+    assert_equal missed.select { |l| Learning::PronounCards.verb?(l) }.sort, pron.map { |c| c["lemma"] }.sort
+    assert abstract.all? { |c| c["format"] == "case" && c["options"] == %w[akk dat gen datakk] }
   end
 
   def test_no_answer_class_fills_more_than_half_of_a_drill

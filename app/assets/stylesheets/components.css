@@ -526,6 +526,7 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .casebar__c--ok::after { content: " \2713"; }
 .casebar__c--bad { background: var(--c-error-bg); color: var(--c-error-text); border-color: var(--c-error-border); font-weight: var(--fw-medium); }
 .casebar__c--bad::after { content: " \2717"; }
+.casebar--words .casebar__c { font-size: var(--fs-md); padding: var(--s-3) var(--s-2); }
 
 /* Level-up: a moving picture (slow zoom and drift) with the saying laid over it like a subtitle, word by word */
 .levelup__stage { position: relative; margin: var(--s-4) auto 0; max-width: 34rem; overflow: hidden; border-radius: var(--r-md, 8px); border: 1px solid var(--c-border-strong); background: #000; aspect-ratio: 3 / 2; }

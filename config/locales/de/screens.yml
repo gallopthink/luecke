@@ -160,6 +160,7 @@ de:
       newly_learned: Neu gelernt
       next: Weiter
       pick_prompt: Welches Wort hat die n-Deklination?
+      pron_prompt: Welche Form passt in die Lücke?
       recap_title: Wortübung
       right: Richtig!
       rule:
@@ -182,6 +183,7 @@ de:
       you_said: 'Du hast %{klass} gewählt.'
       yn_prompt: Hat dieses Wort die n-Deklination?
     exercise:
+      again: "Noch einmal: Diesen Satz hattest du schon einmal falsch."
       answer_hint: 'Schreibe alle Wörter: richtig geschrieben, in der richtigen Reihenfolge.'
       answer_label: Deine Antwort
       check: Prüfen

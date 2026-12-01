@@ -101,7 +101,8 @@ class Content::TopUpTest < ActiveSupport::TestCase
       assert_equal r.generated - r.rejected, r.accepted
     end
     assert_operator Exercise.status_active.where(source: "mock").count, :>, 0
-    assert_equal true, Exercise.where(source: "mock").all?(&:unverified)
+    # rows the validators rejected never reach the second pass; every row that can be served is marked unverified
+    assert_equal true, Exercise.where(source: "mock").where.not(status: "rejected").all?(&:unverified)
     assert_not_requested :post, CLAUDE_URL
   end
 

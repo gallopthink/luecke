@@ -11,6 +11,21 @@ module Learning
   module TriggerFocus
     TRIVIAL = %w[verb:sein verb:werden verb:bleiben].freeze # always nominative: nothing to memorise
     KINDS = %w[verb prep].freeze
+    # Contrast partner of a word: same kind of slot, the OTHER case. When a focus word was just missed, its partner joins the focus, so the
+    # round puts "durch den Wald" next to "aus dem Wald", "ich lade dich ein" next to "ich helfe dir" (the learner's most frequent error is
+    # swapping Dativ and Akkusativ, so the decision has to be practised as a contrast, not word by word).
+    CONTRAST = {
+      "prep:durch" => "prep:aus", "prep:für" => "prep:mit", "prep:um" => "prep:bei", "prep:gegen" => "prep:zu", "prep:ohne" => "prep:mit",
+      "prep:aus" => "prep:durch", "prep:mit" => "prep:ohne", "prep:nach" => "prep:für", "prep:bei" => "prep:um", "prep:zu" => "prep:gegen",
+      "prep:von" => "prep:für", "prep:seit" => "prep:durch", "prep:gegenüber" => "prep:gegen",
+      "verb:helfen" => "verb:unterstützen", "verb:unterstützen" => "verb:helfen", "verb:einladen" => "verb:gratulieren",
+      "verb:gratulieren" => "verb:einladen", "verb:besuchen" => "verb:begegnen", "verb:begegnen" => "verb:besuchen",
+      "verb:fragen" => "verb:antworten", "verb:antworten" => "verb:fragen", "verb:begleiten" => "verb:folgen", "verb:folgen" => "verb:begleiten",
+      "verb:brauchen" => "verb:fehlen", "verb:fehlen" => "verb:brauchen", "verb:hören" => "verb:zuhören", "verb:zuhören" => "verb:hören",
+      "verb:mögen" => "verb:gefallen", "verb:gefallen" => "verb:mögen", "verb:anrufen" => "verb:schreiben", "verb:danken" => "verb:loben",
+      "verb:loben" => "verb:danken", "verb:vertrauen" => "verb:kennen", "verb:kennen" => "verb:vertrauen", "verb:sehen" => "verb:zusehen"
+    }.freeze
+    EXTRA = 2 # contrast partners on top of focus_size
 
     module_function
 
@@ -41,7 +56,13 @@ module Learning
                     .sort_by { |key, s| [ s[:last_at].to_f, key ] }.map(&:first)
       fresh = counts.keys.select { |key| eligible.call(key) && !stats.key?(key) }.sort_by { |key| [ -counts[key], Zlib.crc32("#{seed}:#{key}") ] } # the most common words first
 
-      (in_progress.first(t.focus_size) + refresh.first(1) + fresh).first(t.focus_size)
+      focus = (in_progress.first(t.focus_size) + refresh.first(1) + fresh).first(t.focus_size)
+      partners = focus.filter_map do |key|
+        missed = Array(stats.dig(key, :recent)).first(3).include?(false)
+        partner = CONTRAST[key]
+        partner if missed && partner && !focus.include?(partner) && trigger?(partner) && counts.fetch(partner, 0) >= t.min_pool
+      end
+      focus + partners.uniq.first(EXTRA)
     end
   end
 end

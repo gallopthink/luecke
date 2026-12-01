@@ -37,7 +37,12 @@ module Learning
       # a short pool (all words learned): top up with anything left so a drill always has its size
       extra = pick.call(words.reject { |w| used.include?(w.lemma) }.shuffle(random: rng), size - missed.size - filler.size)
 
-      (missed + filler + extra).first(size).map { |w| CaseWords.card_for(w, rng: rng, pool: pool || words).merge("new" => !seen.call(w), "result" => nil, "answer" => nil) }.shuffle(random: rng)
+      # a verb the learner keeps getting wrong is drilled by producing the pronoun ("Ich helfe ___ (du)": dir), not by naming its case
+      (missed + filler + extra).first(size).map do |w|
+        card = (PronounCards.card_for(w.lemma, rng: rng) if missed.include?(w) && PronounCards.verb?(w.lemma)) ||
+               CaseWords.card_for(w, rng: rng, pool: pool || words)
+        card.merge("new" => !seen.call(w), "result" => nil, "answer" => nil)
+      end.shuffle(random: rng)
     end
   end
 end

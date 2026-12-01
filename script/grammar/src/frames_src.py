@@ -20,8 +20,21 @@ PRED = dict(kind="verb", id="sein", text_de="Nach „sein“ steht der Nominativ
 def fr(id, text, gap, trig, cefr, doms, reg="neutral", slots=None, locked=True, direction=None):
     d = dict(id=id, text=text)
     if slots: d["slots"] = slots
+    trig = name_the_decider(trig, text)
     d.update(gap=gap, trigger=trig, cefr=cefr, domains=list(doms), register=reg, case_locked=locked, direction=direction)
     F.append(d)
+
+DAT_PREPS = {"mit", "von", "bei", "zu", "aus", "nach", "seit", "gegenüber", "außer"}
+def name_the_decider(trig, text):
+    """"Warum dieser Kasus?" names the word that decides the case in THIS sentence, never "der Präposition" / "diesem Verb"."""
+    t = trig.get("text_de", "")
+    if t.startswith("Nach der Präposition"):
+        before = text.split("___")[0].split()
+        prep = before[-1].lower() if before else ""
+        if prep in DAT_PREPS:
+            rest = t.split(". ", 1)[1] if ". " in t else ""
+            return dict(trig, text_de=(f"„{prep}“ verlangt den Dativ. " + rest).strip())
+    return trig
 
 # ---------------- NOMINATIV (np) ----------------
 fr("nom.beginnen.meeting.01", "Heute {v} ___ um zehn Uhr.", NPG("nom", ["event"]), SUBJ, "A1", ["arbeit_meeting", "arbeit_projekt"], slots={"v": agree("beginnt", "beginnen")})
@@ -205,8 +218,8 @@ def RS(a, b, third, d, e):
     r.update({"1pl": d, "2pl": e})
     return r
 def PL(slots): return list(slots["s"].keys())
-RT_AKK = lambda v: dict(kind="verb", id=v, text_de="Bei diesem Verb steht „sich“ im Akkusativ.")
-RT_DAT = lambda v: dict(kind="verb", id=v, text_de="Bei diesem Verb steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt.")
+RT_AKK = lambda v: dict(kind="verb", id=v, text_de=f"Bei „{v.replace('_', ' ')}“ steht „sich“ im Akkusativ.")
+RT_DAT = lambda v: dict(kind="verb", id=v, text_de=f"Bei „{v.replace('_', ' ')}“ steht „sich“ im Dativ, denn es gibt noch ein Akkusativobjekt.")
 def rf(id, text, case, verb, cefr, doms, a, b, third, d, e):
     sl_ = {"s": RS(a, b, third, d, e)}
     fr(id, text, RG(case, sl_["s"].keys()), (RT_AKK if case == "akk" else RT_DAT)(verb), cefr, doms, slots=sl_)

@@ -233,7 +233,9 @@ module Learning
       kind = card_kind(drill, card)
       again = { "new" => false, "retry" => true, "result" => nil, "answer" => nil }
       again["drill_kind"] = kind if card["drill_kind"]
-      if CaseWords::CLASSES.key?(kind)
+      if card["format"] == "pron"
+        return PronounCards.card_for(lemma, rng: Random.new(drill.cards.size)).merge(again) # another person than the first time, most likely
+      elsif CaseWords::CLASSES.key?(kind)
         word = CaseWords.find(kind, lemma) or return nil
         return nil unless trained_words(kind, drill.user).any? { |w| w.lemma == lemma }
         CaseWords.card_for(word).merge(again)
@@ -261,6 +263,11 @@ module Learning
         return nil unless card["options"].include?(answer)
 
         correct = answer == card["klass"]
+        [ correct, { card["lemma"] => correct } ]
+      when "pron"
+        return nil unless card["options"].include?(answer)
+
+        correct = answer == card["form"]
         [ correct, { card["lemma"] => correct } ]
       when "plural"
         return nil unless card["options"].include?(answer)

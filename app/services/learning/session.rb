@@ -143,6 +143,10 @@ module Learning
     def bind(session, position, kind, target_rc, at:, params:, pool:, state: nil)
       user = session.user
       state ||= StateLoader.call(user, now: at, params: params)
+      # a sentence answered wrong earlier comes back as it is (RetryQueue); not for the replacement of a reported item
+      if target_rc.nil? && (again = RetryQueue.due_exercise(user, session, position: position, now: at, excluded_ids: state.excluded_ids))
+        return bind_exercise(session, position, again, again.primary_rule_context, "review", at: at)
+      end
       res = Selector.pick(user: user, session: session, slot_kind: kind, position: position, pool: pool, params: params, now: at, state: state,
                           target_rc: target_rc)
       exercise = Exercise.find(res.exercise_id)
@@ -156,6 +160,15 @@ module Learning
       Exercise.update_counters(exercise.id, served_count: 1)
       session.update_columns(last_activity_at: at)
       request_top_up(res, state, pool, params)
+      item
+    end
+
+    def bind_exercise(session, position, exercise, rc, kind, at:)
+      item = SessionItem.create!(learning_session: session, user: session.user, exercise: exercise, rule_context: rc, position: position,
+                                 slot_kind: kind, target_tier: exercise.tier, status: "served", served_at: at,
+                                 chip_order: ChipOrder.call(exercise.chips, seed: Zlib.crc32("#{session.public_id}:#{position}:#{exercise.id}")))
+      Exercise.update_counters(exercise.id, served_count: 1)
+      session.update_columns(last_activity_at: at)
       item
     end
 

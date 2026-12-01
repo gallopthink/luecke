@@ -35,6 +35,20 @@ for f in F:
     if f["gap"]["type"] == "pron" and f["gap"].get("case") == "akk" and isinstance(pre, dict) and re.search(r"\bDas (Kind|Mädchen|Baby)\b", str(pre.get("3sg_n"))):
         f["slots"] = dict(f["slots"], pre={k: v for k, v in pre.items() if k != "3sg_n"})
         f["gap"] = dict(f["gap"], person=[x for x in f["gap"]["person"] if x != "3sg_n"])
+# "Warum dieser Kasus?" names the word that decides the case in THIS sentence: never "Nach der Präposition (oder dem Verb)".
+_DATP = {"mit", "von", "bei", "zu", "aus", "nach", "seit", "gegenüber", "außer"}
+_WECHSEL = {"an", "auf", "in", "neben", "über", "unter", "vor", "hinter", "zwischen"}
+for f in F:
+    t = f["trigger"].get("text_de", "")
+    if not t.startswith("Nach der Präposition"): continue
+    before = f["text"].split("___")[0].split()
+    word = before[-1].lower() if before else ""
+    verb = f["id"].split(".")[2] if f["id"].count(".") >= 2 else ""
+    rest = t.split(". ", 1)[1] if ". " in t else ""
+    if word in _DATP: head = f"„{word}“ verlangt den Dativ."
+    elif word in _WECHSEL: head = f"„{verb} {word}“ verlangt den Dativ."
+    else: head = f"„{verb}“ verlangt den Dativ."
+    f["trigger"] = dict(f["trigger"], text_de=(head + " " + rest).strip())
 for f in F: f["text"] = re.sub(r"___\s+([.,!?;:])", r"___\1", f["text"])   # kein Leerzeichen zwischen Lücke und Satzzeichen
 # plural naturalness: a plural frame whose text carries no explicit plural cue (numeral/quantifier) takes no low plural_affinity noun
 import pluralcue as _pc, plural_affinity as _pa

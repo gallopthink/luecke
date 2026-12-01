@@ -53,6 +53,30 @@ module WordDrillHelper
     content_tag(:ul, safe_join(cells), class: "casebar", "aria-label": t("ui.drill.cases_label"))
   end
 
+  # The choices of a gender or plural card as one bar, like the case grid of a sentence: the right one green, the learner's wrong pick red.
+  # gender: "der Tisch | die Tisch | das Tisch" with the real article green; plural: the four offered forms.
+  def choice_strip(card)
+    if card["format"] == "gender"
+      choices = %w[der die das].map { |a| [ a, "#{a} #{card["lemma"]}" ] }
+      right = card["article"]
+    elsif card["format"] == "pron"
+      other = card["klass"] == "dat" ? "akk" : "dat"
+      choices = Array(card["options"]).map { |o| [ o, "#{o} (#{case_class_label(o == card["form"] ? card["klass"] : other)})" ] }
+      right = card["form"]
+    else
+      choices = Array(card["options"]).map { |o| [ o, "die #{o}" ] }
+      right = card["plural"]
+    end
+    picked = card["result"] == false ? card["answer"].to_s : nil
+    cells = choices.map do |value, text|
+      state = value == right ? "ok" : (value == picked ? "bad" : nil)
+      sr = { "ok" => t("ui.feedback.right_sr"), "bad" => t("ui.feedback.table_given_sr") }[state]
+      content_tag(:li, safe_join([ text, (content_tag(:span, " #{sr}", class: "vh") if sr) ].compact),
+                  class: [ "casebar__c", ("casebar__c--#{state}" if state) ].compact.join(" "), lang: "de")
+    end
+    content_tag(:ul, safe_join(cells), class: "casebar casebar--words")
+  end
+
   # "Dativ", "Dativ + Akkusativ", "Wechsel: Akkusativ oder Dativ"
   def case_class_label(klass) = t("ui.drill.klass.#{klass}")
 

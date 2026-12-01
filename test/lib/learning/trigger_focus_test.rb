@@ -71,4 +71,17 @@ class Learning::TriggerFocusTest < ActiveSupport::TestCase
     refute Learning::TriggerFocus.trigger?("construction:subjekt")
     assert Learning::TriggerFocus.trigger?("prep:mit")
   end
+
+  test "a missed focus word brings its contrast partner (other case) into the focus" do
+    busy = { "verb:helfen" => stat(n: 2, recent: [ true, true ], days_ago: 0.5), "verb:danken" => stat(n: 2, recent: [ true, true ], days_ago: 0.5) }
+    f = focus(busy.merge("prep:mit" => stat(n: 2, recent: [ false, true ], days_ago: 0.5)), "prep:ohne" => 8)
+    assert_includes f, "prep:ohne", "mit (Dativ) is practised next to ohne (Akkusativ)"
+    assert_equal 4, f.size
+  end
+
+  test "no partner without a recent miss or without enough sentences" do
+    busy = { "verb:helfen" => stat(n: 2, recent: [ true, true ], days_ago: 0.5), "verb:danken" => stat(n: 2, recent: [ true, true ], days_ago: 0.5) }
+    refute_includes focus(busy.merge("prep:mit" => stat(n: 2, recent: [ true, true ], days_ago: 0.5)), "prep:ohne" => 8), "prep:ohne"
+    refute_includes focus(busy.merge("prep:mit" => stat(n: 2, recent: [ false ], days_ago: 0.5)), "prep:ohne" => 1), "prep:ohne"
+  end
 end
