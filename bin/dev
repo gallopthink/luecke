@@ -3,6 +3,21 @@
 # Puma with the Solid Queue supervisor inside it. Nothing has to be run by hand after an update. SKIP_PREPARE=1 skips the preparation.
 # First of all a backup of the database (storage/backups), so a migration or a bad update can never cost progress.
 ENV["SOLID_QUEUE_IN_PUMA"] ||= "1"
+
+# The live database moved out of the project folder (config/database.yml says why). A database still at the old place is moved
+# once, with its -wal/-shm files, before anything opens it.
+require "fileutils"
+live = ENV.fetch("LUECKE_DEV_DB") { File.join(Dir.home, "Library", "Application Support", "Luecke", "development.sqlite3") }
+legacy = File.expand_path("../storage/development.sqlite3", __dir__)
+if File.exist?(legacy)
+  if File.exist?(live)
+    warn "bin/dev: #{legacy} is NOT used any more (the live database is #{live}); leaving it alone"
+  else
+    FileUtils.mkdir_p(File.dirname(live))
+    [ "", "-wal", "-shm" ].each { |ext| FileUtils.mv(legacy + ext, live + ext) if File.exist?(legacy + ext) }
+    puts "bin/dev: moved the database to #{live}"
+  end
+end
 unless ENV["SKIP_PREPARE"] == "1"
   puts "bin/dev: preparing database and grammar data..."
   system({ "REASON" => "start" }, "./bin/rails", "db:backup") || warn("bin/dev: database backup failed (see above), starting anyway")

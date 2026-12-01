@@ -5,10 +5,14 @@ default: &default
   pool: <%= ENV.fetch("RAILS_MAX_THREADS", 5).to_i + 3 %>
   timeout: 5000
 
+# The live development database lives OUTSIDE the project folder (~/Library/Application Support/Luecke), so nothing that is only
+# given the project folder (an assistant's VM, a sync tool) can ever open it next to the running app: SQLite's WAL index (-shm)
+# is shared memory, and a second opener on another machine/VM corrupted it twice (2026-11-29, 2026-12-01). Backups stay in
+# storage/backups (gzipped copies, safe to read). LUECKE_DEV_DB overrides the path.
 development:
   <<: *default
   adapter: sqlite3
-  database: storage/development.sqlite3
+  database: <%= ENV.fetch("LUECKE_DEV_DB") { File.join(Dir.home, "Library", "Application Support", "Luecke", "development.sqlite3") } %>
 
 # The database defined as "test" is erased and re-generated from db/schema.rb.
 test:
