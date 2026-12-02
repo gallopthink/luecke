@@ -30,3 +30,12 @@ class Learning::RetryQueueTest < ActiveSupport::TestCase
     assert_equal [ 3, 7 ], Q.due_from(rows, [ @now - 1.hour, @now - 2.hours ], now: @now)
   end
 end
+
+# Omakase: nothing on the exercise screen says that a sentence is a repetition.
+class Learning::RetryQueueSilentTest < ActiveSupport::TestCase
+  test "no repetition note exists in the exercise screen or the locales" do
+    view = File.read(Rails.root.join("app/views/rounds/_exercise_body.html.erb"))
+    refute_match(/again|noch einmal/i, view)
+    refute I18n.exists?("ui.exercise.again", :de)
+  end
+end

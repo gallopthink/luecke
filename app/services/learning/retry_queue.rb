@@ -7,6 +7,7 @@ module Learning
   #   right twice after the miss -> done;  wrong again -> the cycle starts over
   #
   # At most PER_ROUND such sentences per round, at the positions in POSITIONS (never the first item, never two in a row).
+  # Omakase: the screen never says that a sentence is a repetition (owner decision 2026-12-02); the app just serves what is needed.
   module RetryQueue
     PER_ROUND = 2
     POSITIONS = [ 3, 7 ].freeze
@@ -58,11 +59,6 @@ module Learning
       return 0 if ids.empty?
 
       Attempt.where(user_id: user.id, exercise_id: ids).where("answered_at < ?", session.created_at).distinct.count(:exercise_id)
-    end
-
-    # True when the learner answered this exercise before (the screen says "Diesen Satz hattest du falsch").
-    def retry?(user, exercise_id, before:)
-      Attempt.where(user_id: user.id, exercise_id: exercise_id, correct: false).where("answered_at < ?", before).exists?
     end
   end
 end

@@ -6,7 +6,6 @@
   <div class="mb-4"></div>
 <% end %>
 <h1 class="eyebrow vh"><%= t("ui.exercise.instruction") %></h1>
-<% if s.again? %><p class="small muted" id="again-note"><%= t("ui.exercise.again") %></p><% end %>
 <% if s.answered? %>
   <p class="sentence" id="sentence"><%= sentence_html(exercise, fill: s.given, fill_state: s.correct? ? :ok : :bad, diff: s.feedback&.dig(:diff)) %></p>
 <% else %>
