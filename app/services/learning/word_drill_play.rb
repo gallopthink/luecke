@@ -76,6 +76,18 @@ module Learning
       WordDrill.create!(user: user, kind: MIXED, cards: cards, size: cards.size, learned_before: learned, reason: reason.to_s, started_at: at)
     end
 
+    CARD_POINTS = 1 # a right card on the first try; a retry earns nothing (sentences stay the main source of points)
+
+    def award_points!(drill, index, at)
+      PointsEvent.create!(user: drill.user, word_drill: drill, card_index: index, points: CARD_POINTS, base_points: CARD_POINTS, band: 1,
+                          week_key: Leaderboards::Period.week_key(at), occurred_at: at)
+      User.update_counters(drill.user_id, points_total: CARD_POINTS)
+      Leaderboards::Query.invalidate!
+      CARD_POINTS
+    rescue ActiveRecord::RecordNotUnique
+      0
+    end
+
     # A word worth a card: met before, and missed last time or due again by its spacing.
     def needed?(stat, at) = WordMemory.seen?(stat) && (stat.last_result == false || WordMemory.due?(stat, at))
 
@@ -220,6 +232,7 @@ module Learning
 
         drill.position += 1
         drill.correct_count += 1 if correct && !card["retry"]
+        card["points"] = award_points!(drill, drill.position - 1, at) if correct && !card["retry"]
         reasks = cards.count { |c| c["retry"] && lemma_of(c) == lemma_of(card) && card_kind(drill, c) == card_kind(drill, card) }
         again_at = if !correct then RETRY_GAP
                    elsif card["retry"] && !card["check"] then CHECK_GAP # right after a miss: one more check later in the drill

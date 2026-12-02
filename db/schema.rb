@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_190000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_210000) do
   create_table "attempt_rule_contexts", force: :cascade do |t|
     t.integer "attempt_id", null: false
     t.integer "rule_context_id", null: false
@@ -313,7 +313,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_190000) do
 
   create_table "points_events", force: :cascade do |t|
     t.integer "user_id", null: false
-    t.integer "attempt_id", null: false
+    t.integer "attempt_id"
     t.integer "points", null: false
     t.integer "base_points", null: false
     t.integer "band", null: false
@@ -321,9 +321,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_190000) do
     t.datetime "occurred_at", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "word_drill_id"
+    t.integer "card_index"
     t.index ["attempt_id"], name: "index_points_events_on_attempt_id", unique: true
     t.index ["user_id", "occurred_at"], name: "index_points_events_on_user_id_and_occurred_at"
     t.index ["week_key", "user_id"], name: "index_points_events_on_week_key_and_user_id"
+    t.index ["word_drill_id", "card_index"], name: "index_points_events_on_word_drill_id_and_card_index", unique: true, where: "word_drill_id IS NOT NULL"
+    t.index ["word_drill_id"], name: "index_points_events_on_word_drill_id"
     t.check_constraint "band BETWEEN 1 AND 3", name: "points_events_band_check"
     t.check_constraint "points >= 0 AND base_points >= 0", name: "points_events_points_check"
   end
@@ -654,6 +658,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_190000) do
   add_foreign_key "points_event_topics", "users"
   add_foreign_key "points_events", "attempts"
   add_foreign_key "points_events", "users"
+  add_foreign_key "points_events", "word_drills"
   add_foreign_key "progress_snapshots", "users"
   add_foreign_key "session_items", "exercises"
   add_foreign_key "session_items", "learning_sessions"

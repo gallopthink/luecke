@@ -12,6 +12,7 @@
   <% lemma = card["format"] == "pick4" ? card["target"] : card["lemma"] %>
   <% if card["format"] == "case" %>
     <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
+      <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p><%= case_fact(card) %></p>
       <% if !correct && card["answer"].present? %><p class="small"><%= t("ui.drill.you_said", klass: case_class_label(card["answer"])) %></p><% end %>
     <% end %>
@@ -21,6 +22,7 @@
     <% if example %><p class="drill__cue" lang="de"><%= example %></p><% end %>
   <% elsif card["format"] == "pron" %>
     <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
+      <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p lang="de"><b><%= card["full"] %></b></p>
       <p><%= case_fact(card) %></p>
     <% end %>
@@ -28,11 +30,13 @@
     <p class="drill__cue"><%= t("ui.drill.rule.verb.#{card["klass"]}") %></p>
   <% elsif card["format"] == "plural" %>
     <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
+      <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p lang="de"><%= t("ui.drill.plural_fact", singular: "#{card["article"]} #{card["lemma"]}", plural: card["plural"]) %></p>
     <% end %>
     <%= choice_strip(card) %>
   <% elsif card["format"] == "gender" %>
     <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
+      <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p><%= t("ui.drill.gender_fact", word: "#{card["article"]} #{card["lemma"]}") %></p>
     <% end %>
     <%= choice_strip(card) %>
@@ -41,6 +45,7 @@
   <% else %>
     <% target = card["format"] == "yn" ? card : card["options"].find { |o| o["lemma"] == card["target"] } %>
     <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
+      <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p><%= drill_fact(target) %></p>
     <% end %>
 

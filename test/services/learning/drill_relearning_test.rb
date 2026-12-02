@@ -43,4 +43,16 @@ class Learning::DrillRelearningTest < ActiveSupport::TestCase
     end
     assert_equal 1 + P::MAX_REASKS, helfen_positions.size
   end
+
+  test "a right card on the first try earns a point, a retry earns nothing" do
+    answer(true)
+    assert_equal 1, @user.reload.points_total
+    assert_equal 1, PointsEvent.where(word_drill: @drill).sum(:points)
+    assert_equal 1, @drill.cards[0]["points"]
+    answer(false) # card 1 wrong -> retry later
+    3.times { answer(true) }
+    answer(true)  # the retry of card 1, right: no point
+    assert_nil @drill.cards[@drill.position - 1]["points"]
+    assert_equal 4, @user.reload.points_total
+  end
 end
