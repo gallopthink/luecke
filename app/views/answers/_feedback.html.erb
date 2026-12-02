@@ -86,7 +86,8 @@
 
 <%= button_to t("ui.exercise.next"), round_advance_path(screen.round_id),
               class: "btn btn--primary btn--block btn--lg", data: { autofocus: true, loading_target: "submit" },
-              form: { class: "weiter", data: { controller: "focus enter-guard loading", action: "turbo:submit-start->loading#start turbo:submit-end->loading#finish" } } %>
+              form: { class: "weiter", data: { controller: [ "focus enter-guard loading", ("hold" unless correct) ].compact.join(" "), hold_ms_value: 3000,
+                                               action: "turbo:submit-start->loading#start turbo:submit-end->loading#finish" } } %>
 <% if correct && cards.any? %>
   <p class="center"><%= link_to t("ui.feedback.rule_view_plain"), rule_card_path(cards.first[:slug]), class: "link-btn" %></p>
 <% end %>

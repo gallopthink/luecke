@@ -76,7 +76,7 @@
   <% end %>
 
   <div class="mt-4 mb-4">
-    <%= link_to word_drill_path(drill.public_id), class: "btn btn--primary btn--block btn--lg", data: { shortcut_target: "next" }, "aria-keyshortcuts": "Enter Space" do %>
+    <%= link_to word_drill_path(drill.public_id), class: "btn btn--primary btn--block btn--lg", data: { shortcut_target: "next", controller: ("hold" unless card["result"]) }.compact, "aria-keyshortcuts": "Enter Space" do %>
       <%= drill.completed? ? t("ui.drill.to_recap") : t("ui.drill.next") %> <kbd class="key" aria-hidden="true">&crarr;</kbd>
     <% end %>
   </div>
