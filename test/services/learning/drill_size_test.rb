@@ -1,0 +1,22 @@
+require "test_helper"
+
+# The multiple-choice drill holds only what needs practice (missed or due): with two such words it has two cards, no fillers.
+class Learning::DrillSizeTest < ActiveSupport::TestCase
+  test "two words to review make a two-card drill" do
+    user = User.create!(kind: "guest", last_seen_at: Time.current)
+    now = Time.current
+    lemmas = Learning::GenderWords.all.map(&:lemma) & %w[Tisch Lampe Auto Stuhl Buch]
+    a, b = lemmas.first(2)
+    WordStat.create!(user_id: user.id, lemma: a, kind: "gender", attempts: 2, wrong: 1, streak: 0, last_result: false, last_seen_at: now - 1.hour, due_at: now - 1.hour)
+    WordStat.create!(user_id: user.id, lemma: b, kind: "gender", attempts: 3, wrong: 0, streak: 2, last_result: true, last_seen_at: now - 5.days, due_at: now - 1.day)
+    WordStat.create!(user_id: user.id, lemma: "Haus", kind: "gender", attempts: 3, wrong: 0, streak: 3, last_result: true, last_seen_at: now - 1.day, due_at: now + 3.days)
+    drill = Learning::WordDrillPlay.start_mixed(user, reason: :mistakes, at: now)
+    assert_equal [ a, b ].sort, drill.cards.map { |c| c["lemma"] }.sort
+    assert_equal 2, drill.size
+  end
+
+  test "nothing to review: no drill" do
+    user = User.create!(kind: "guest", last_seen_at: Time.current)
+    assert_nil Learning::WordDrillPlay.start_mixed(user, reason: :review, at: Time.current)
+  end
+end

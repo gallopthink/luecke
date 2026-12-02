@@ -32,7 +32,7 @@ module Learning
 
     KINDS = %w[ndecl gender plural verb prep].freeze
     MIXED = "mixed"
-    MIXED_SIZE = 12
+    MIXED_SIZE = 12 # at most; fewer when fewer words need practice
 
     def start(user, reason:, kind: MIXED, at: Time.current)
       return start_mixed(user, reason: reason, at: at) if kind == MIXED
@@ -61,7 +61,10 @@ module Learning
         cards, learned_k = cards_for(user, k, at: at, seed: seed, done: done)
         learned += learned_k
         stats = WordTracker.stats_for(user, kind: stats_kind_for(k))
-        queues[k] = cards.each_with_index.sort_by { |c, i| [ -WordMemory.priority(stats[lemma_of(c)], at), i ] }.map { |c, _| c.merge("drill_kind" => k) }
+        # only what needs practice: words missed last time or due by their spacing. No fillers: with less to review the drill is shorter
+        # (owner, 2026-12-02); it never pads itself to MIXED_SIZE with new words.
+        needed = cards.select { |c| needed?(stats[lemma_of(c)], at) }
+        queues[k] = needed.each_with_index.sort_by { |c, i| [ -WordMemory.priority(stats[lemma_of(c)], at), i ] }.map { |c, _| c.merge("drill_kind" => k) }
       end
       cards = []
       while cards.size < MIXED_SIZE && queues.values.any?(&:any?)
@@ -72,6 +75,9 @@ module Learning
       cards = fresh_last(cards, user, at, MIXED)
       WordDrill.create!(user: user, kind: MIXED, cards: cards, size: cards.size, learned_before: learned, reason: reason.to_s, started_at: at)
     end
+
+    # A word worth a card: met before, and missed last time or due again by its spacing.
+    def needed?(stat, at) = WordMemory.seen?(stat) && (stat.last_result == false || WordMemory.due?(stat, at))
 
     FRESH_MINUTES = 30
 
