@@ -38,19 +38,18 @@ module WordDrillHelper
     end
   end
 
-  CASES_OF = { "akk" => %w[akk], "dat" => %w[dat], "gen" => %w[gen], "datakk" => %w[dat akk], "wechsel" => %w[akk dat] }.freeze
-
-  # One line with the four cases: the case(s) the word takes green, the case(s) the learner picked instead red, the rest grey.
+  # One line with the answer choices of a case card.
   def case_class_strip(card)
-    right = CASES_OF.fetch(card["klass"], [])
-    wrong = card["result"] == false ? CASES_OF.fetch(card["answer"].to_s, []) - right : []
-    cells = %w[nom akk dat gen].map do |kase|
-      state = right.include?(kase) ? "ok" : (wrong.include?(kase) ? "bad" : nil)
+    # The four choices exactly as they were on the buttons ("Dativ + Akkusativ" is ONE choice): the right one green, the learner's pick red.
+    # (Splitting "Dativ + Akkusativ" into a red Akkusativ and a green Dativ cell read as "you got one of two right" — owner, 2026-12-02.)
+    picked = card["result"] == false ? card["answer"].to_s : nil
+    cells = Array(card["options"]).map do |klass|
+      state = klass == card["klass"] ? "ok" : (klass == picked ? "bad" : nil)
       sr = { "ok" => t("ui.feedback.right_sr"), "bad" => t("ui.feedback.table_given_sr") }[state]
-      content_tag(:li, safe_join([ t("grammar_terms.case.#{kase}"), (content_tag(:span, " #{sr}", class: "vh") if sr) ].compact),
+      content_tag(:li, safe_join([ case_class_label(klass), (content_tag(:span, " #{sr}", class: "vh") if sr) ].compact),
                   class: [ "casebar__c", ("casebar__c--#{state}" if state) ].compact.join(" "))
     end
-    content_tag(:ul, safe_join(cells), class: "casebar", "aria-label": t("ui.drill.cases_label"))
+    content_tag(:ul, safe_join(cells), class: "casebar casebar--words", "aria-label": t("ui.drill.cases_label"))
   end
 
   # The choices of a gender or plural card as one bar, like the case grid of a sentence: the right one green, the learner's wrong pick red.

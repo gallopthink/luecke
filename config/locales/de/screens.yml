@@ -180,7 +180,6 @@ de:
       to_recap: Zur Auswertung
       words_label: sicher gelernt
       wrong: Nicht ganz.
-      you_said: 'Du hast %{klass} gewählt.'
       yn_prompt: Hat dieses Wort die n-Deklination?
     exercise:
       answer_hint: 'Schreibe alle Wörter: richtig geschrieben, in der richtigen Reihenfolge.'

@@ -44,3 +44,15 @@ class PronounCardsTest < ActiveSupport::TestCase
     Learning::PronounCards::PERSONS.each_value { |dat, akk| refute_equal dat, akk }
   end
 end
+
+class CaseClassStripTest < ActionView::TestCase
+  include WordDrillHelper
+
+  test "the four choices as on the buttons: 'Dativ + Akkusativ' picked is ONE red cell, 'Dativ' the green one" do
+    card = { "format" => "case", "lemma" => "helfen", "klass" => "dat", "options" => %w[akk dat gen datakk], "answer" => "datakk", "result" => false }
+    html = Nokogiri::HTML.fragment(case_class_strip(card))
+    assert_equal 4, html.css("li").size
+    assert_equal [ t("ui.drill.klass.dat") ], html.css(".casebar__c--ok").map { |li| li.children.first.text }
+    assert_equal [ t("ui.drill.klass.datakk") ], html.css(".casebar__c--bad").map { |li| li.children.first.text }
+  end
+end

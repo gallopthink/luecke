@@ -14,7 +14,6 @@
     <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p><%= case_fact(card) %></p>
-      <% if !correct && card["answer"].present? %><p class="small"><%= t("ui.drill.you_said", klass: case_class_label(card["answer"])) %></p><% end %>
     <% end %>
     <%= case_class_strip(card) %>
     <p class="drill__cue"><%= t("ui.drill.rule.#{card["kind"]}.#{card["klass"]}") %></p>
