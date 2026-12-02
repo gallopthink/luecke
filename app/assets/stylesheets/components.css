@@ -531,8 +531,10 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .casebar__c--ok::after { content: " \2713"; }
 .casebar__c--bad { background: var(--c-error-bg); color: var(--c-error-text); border-color: var(--c-error-border); font-weight: var(--fw-medium); }
 .casebar__c--bad::after { content: " \2717"; }
-.casebar--words { flex-wrap: wrap; }
-.casebar--words .casebar__c { flex: 1 1 auto; font-size: var(--fs-md); padding: var(--s-3) var(--s-4); white-space: nowrap; overflow-wrap: normal; }
+/* the choices of a drill card: always a 2 × 2 square of equal cells (4 choices), 3 equal cells for der/die/das, 2 for a pronoun pair */
+.casebar--words { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.casebar--words:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.casebar--words .casebar__c { font-size: var(--fs-md); padding: var(--s-3) var(--s-2); overflow-wrap: normal; }
 /* "Weiter" locked for a moment after a wrong answer (hold_controller.js): a bar fills the button, then it works */
 .btn--hold { position: relative; overflow: hidden; opacity: 0.75; cursor: wait; }
 .btn--hold::before { content: ""; position: absolute; inset: auto 0 0 0; height: 4px; background: currentColor; opacity: 0.6;
