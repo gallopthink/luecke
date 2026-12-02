@@ -3,7 +3,7 @@ module Learning
   # when it is due again. Pure rules; the persistence is Learning::WordTracker. A `stat` is any object that answers attempts, wrong,
   # streak, streak_started_on, last_correct_on, ewma_error and due_at (a WordStat row), or nil for a word never seen.
   module WordMemory
-    LEARNED_STREAK = 3       # right answers in a row ...
+    LEARNED_STREAK = 3       # days in a row with a right answer (and no miss in between) ...
     ALPHA = 0.35             # weight of the newest answer in the error average
     PRIOR_ERROR = 0.3        # error average of a word never seen
     INTERVAL_DAYS = [ 0, 1, 2, 4, 8, 16, 32 ].freeze # next review after a streak of n right answers
@@ -32,8 +32,11 @@ module Learning
       previous = stat ? stat.ewma_error.to_f : PRIOR_ERROR
       ewma = ALPHA * (correct ? 0.0 : 1.0) + (1 - ALPHA) * previous
       if correct
-        streak = stat&.streak.to_i + 1
-        started = streak == 1 ? on : (stat&.streak_started_on || on)
+        # The streak counts DAYS of success, not answers: right three times in one drill (miss, retry, check) is one day, "come back
+        # tomorrow", not "learned, in four days". Learned = right on three separate days in a row (successive relearning).
+        same_day = stat && stat.streak.to_i >= 1 && stat.last_correct_on == on
+        streak = same_day ? stat.streak.to_i : stat&.streak.to_i + 1
+        started = streak == 1 ? (same_day ? stat.streak_started_on || on : on) : (stat&.streak_started_on || on)
         due = at + INTERVAL_DAYS[[ streak, INTERVAL_DAYS.size - 1 ].min].days
         { attempts: attempts, wrong: wrong, streak: streak, streak_started_on: started, last_correct_on: on, ewma_error: ewma, last_result: true,
           last_seen_at: at, due_at: due }

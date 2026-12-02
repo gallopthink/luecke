@@ -14,8 +14,20 @@ class WordMemoryTest < Minitest::Test
   def test_three_right_in_a_row_on_one_day_is_not_learned
     stat = nil
     3.times { stat = after(stat, true, 0) }
-    assert_equal 3, stat.streak
+    assert_equal 1, stat.streak, "the streak counts days, not answers"
+    assert_equal T1 + 86_400, stat.due_at, "right three times in one drill: back tomorrow"
     refute W.learned?(stat)
+  end
+
+  def test_after_a_miss_the_word_is_relearned_over_three_days
+    stat = after(after(after(nil, true, 0), true, 1), true, 2) # learned
+    stat = after(stat, false, 10)                                # forgotten
+    stat = after(after(stat, true, 10), true, 10)                # retry + check in the same drill
+    assert_equal T1 + 11 * 86_400, stat.due_at
+    stat = after(stat, true, 11)
+    refute W.learned?(stat)
+    stat = after(stat, true, 13)
+    assert W.learned?(stat)
   end
 
   def test_three_right_in_a_row_over_two_days_is_learned_and_a_mistake_undoes_it

@@ -10,6 +10,10 @@ module Learning
   module WordDrillPlay
     RESUME_HOURS = 24
     RETRY_GAP = 3 # a missed word comes back after at least this many other cards (fewer only when the round has no more left)
+    # Relearning to criterion (Rawson & Dunlosky: an item missed is retrieved correctly more than once before it is dropped): a missed card
+    # comes back until it is answered right, then once more CHECK_GAP cards later; at most MAX_REASKS extra cards per word in one drill.
+    CHECK_GAP = 5
+    MAX_REASKS = 3
     ARTICLES = %w[der die das].freeze
     Result = Struct.new(:correct, :card, keyword_init: true)
 
@@ -28,7 +32,7 @@ module Learning
 
     KINDS = %w[ndecl gender plural verb prep].freeze
     MIXED = "mixed"
-    MIXED_SIZE = 10
+    MIXED_SIZE = 12
 
     def start(user, reason:, kind: MIXED, at: Time.current)
       return start_mixed(user, reason: reason, at: at) if kind == MIXED
@@ -137,7 +141,9 @@ module Learning
     # word out of the next drill and made every other press on "Üben" a drill.
     def prefer_recent(words, recent, stats, at)
       missed = words.select { |w| (s = stats[w.lemma]) && s.last_result == false }
-      core = (words.select { |w| recent.include?(w.lemma) } + missed).uniq
+      # every word met before whose spacing says "now", however long ago it was met: forgotten words come back (owner, 2026-12-02)
+      due = words.select { |w| (s = stats[w.lemma]) && WordMemory.seen?(s) && WordMemory.due?(s, at) }
+      core = (words.select { |w| recent.include?(w.lemma) } + missed + due).uniq
       return words if core.size < MIN_RECENT
 
       fillers = (words - core).sort_by { |w| [ -WordMemory.priority(stats[w.lemma], at), w.lemma ] }.first(FILLERS)
@@ -208,12 +214,14 @@ module Learning
 
         drill.position += 1
         drill.correct_count += 1 if correct && !card["retry"]
-        if !correct
-          retry_card = retry_card_for(drill, card)
-          if retry_card
-            cards.insert([ drill.position + RETRY_GAP, cards.size ].min, retry_card)
-            drill.size += 1
-          end
+        reasks = cards.count { |c| c["retry"] && lemma_of(c) == lemma_of(card) && card_kind(drill, c) == card_kind(drill, card) }
+        again_at = if !correct then RETRY_GAP
+                   elsif card["retry"] && !card["check"] then CHECK_GAP # right after a miss: one more check later in the drill
+                   end
+        if again_at && reasks < MAX_REASKS && (retry_card = retry_card_for(drill, card))
+          retry_card["check"] = true if correct
+          cards.insert([ drill.position + again_at, cards.size ].min, retry_card)
+          drill.size += 1
         end
         drill.cards = cards
         finish(drill, at) if drill.position >= drill.size

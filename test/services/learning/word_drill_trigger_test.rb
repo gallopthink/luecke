@@ -12,8 +12,8 @@ class Learning::WordDrillTriggerTest < ActiveSupport::TestCase
 
   def round!(at) = @user.learning_sessions.create!(public_id: "ses_#{SecureRandom.hex(8)}", status: "completed", completed_at: at)
 
-  def gender!(lemma, last_result:, streak: 0, at: @now - 1.minute)
-    WordStat.create!(user_id: @user.id, lemma: lemma, kind: "gender", attempts: 1, wrong: last_result ? 0 : 1, streak: streak,
+  def gender!(lemma, last_result:, streak: 0, at: @now - 1.minute, kind: "gender")
+    WordStat.create!(user_id: @user.id, lemma: lemma, kind: kind, attempts: 1, wrong: last_result ? 0 : 1, streak: streak,
                      last_result: last_result, last_seen_at: at, due_at: at)
   end
 
@@ -41,5 +41,13 @@ class Learning::WordDrillTriggerTest < ActiveSupport::TestCase
     drill!(@now - 1.hour)
     round!(@now - 30.minutes)
     assert_nil Learning::WordDrillTrigger.call(@user, at: @now)
+  end
+
+  test "verbs and prepositions come back for review by their spacing, learned ones too, without a new mistake" do
+    drill!(@now - 5.days)
+    round!(@now - 4.days)
+    %w[helfen einladen danken].each { |l| gender!(l, last_result: true, streak: 4, at: @now - 9.days, kind: "verb") }
+    assert_equal :review, Learning::WordDrillTrigger.call(@user, at: @now)&.last
+    assert_equal [ "verb" ], Learning::WordDrillTrigger.due_kinds(@user, at: @now).map(&:first)
   end
 end
