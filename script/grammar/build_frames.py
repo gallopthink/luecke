@@ -40,6 +40,13 @@ _DATP = {"mit", "von", "bei", "zu", "aus", "nach", "seit", "gegenüber", "außer
 _WECHSEL = {"an", "auf", "in", "neben", "über", "unter", "vor", "hinter", "zwischen"}
 for f in F:
     t = f["trigger"].get("text_de", "")
+    if f["trigger"].get("id") == "genitivattribut":
+        # name the noun the genitive belongs to (Content::GenitiveReason): never "die Lücke", never "wessen"
+        w = f["text"].split("___")[0].split()
+        head = w[-1].strip(".,;:!?") if w else ""
+        if head[:1].isupper() and "{" not in head:
+            f["trigger"] = dict(f["trigger"], text_de=f"„{head}“ – von wem oder wovon? Das Nomen, das „{head}“ genauer bestimmt, steht im Genitiv.")
+        continue
     if not t.startswith("Nach der Präposition"): continue
     before = f["text"].split("___")[0].split()
     word = before[-1].lower() if before else ""

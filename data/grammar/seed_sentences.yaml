@@ -6895,7 +6895,7 @@ sentences:
     chips: [der, Kunde]
     rc: [ART.GEN.M.DEF, NOUN.NDECL.GEN]
     primary: NOUN.NDECL.GEN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Vertrag“ und sagt, wessen Vertrag: der Vertrag des Kunden. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Vertrag“ – von wem oder wovon? Das Nomen, das „Vertrag“ genauer bestimmt, steht im Genitiv: der Vertrag des Kunden."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B2
     domain: arbeit_kunden
@@ -6909,7 +6909,7 @@ sentences:
     chips: [der, Kunde]
     rc: [ART.GEN.M.DEF, NOUN.NDECL.GEN]
     primary: NOUN.NDECL.GEN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Wünsche“ und sagt, wessen Wünsche: die Wünsche des Kunden. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Wünsche“ – von wem oder wovon? Das Nomen, das „Wünsche“ genauer bestimmt, steht im Genitiv: die Wünsche des Kunden."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B2
     domain: arbeit_kunden
@@ -6923,7 +6923,7 @@ sentences:
     chips: [der, Praktikant]
     rc: [ART.GEN.M.DEF, NOUN.NDECL.GEN]
     primary: NOUN.NDECL.GEN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Aufgabe“ und sagt, wessen Aufgabe: die Aufgabe des Praktikanten. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Aufgabe“ – von wem oder wovon? Das Nomen, das „Aufgabe“ genauer bestimmt, steht im Genitiv: die Aufgabe des Praktikanten."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B2
     domain: arbeit_projekt
@@ -6937,7 +6937,7 @@ sentences:
     chips: [der, Experte]
     rc: [ART.GEN.M.DEF, NOUN.NDECL.GEN]
     primary: NOUN.NDECL.GEN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Meinung“ und sagt, wessen Meinung: die Meinung des Experten. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Meinung“ – von wem oder wovon? Das Nomen, das „Meinung“ genauer bestimmt, steht im Genitiv: die Meinung des Experten."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B2
     domain: arbeit_projekt
@@ -6951,7 +6951,7 @@ sentences:
     chips: [der, Student]
     rc: [ART.GEN.M.DEF, NOUN.NDECL.GEN]
     primary: NOUN.NDECL.GEN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Ziel“ und sagt, wessen Ziel: das Ziel des Studenten. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Ziel“ – von wem oder wovon? Das Nomen, das „Ziel“ genauer bestimmt, steht im Genitiv: das Ziel des Studenten."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B2
     domain: bildung
@@ -6965,7 +6965,7 @@ sentences:
     chips: [der, Lieferant]
     rc: [ART.GEN.M.DEF, NOUN.NDECL.GEN]
     primary: NOUN.NDECL.GEN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Adresse“ und sagt, wessen Adresse: die Adresse des Lieferanten. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Adresse“ – von wem oder wovon? Das Nomen, das „Adresse“ genauer bestimmt, steht im Genitiv: die Adresse des Lieferanten."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B2
     domain: arbeit_kunden
@@ -6979,7 +6979,7 @@ sentences:
     chips: [das, Büro]
     rc: [ART.GEN.N.DEF, NOUN.GEN.SG.S]
     primary: NOUN.GEN.SG.S
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Größe“ und sagt, wessen Größe: die Größe des Büros. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Größe“ – von wem oder wovon? Das Nomen, das „Größe“ genauer bestimmt, steht im Genitiv: die Größe des Büros."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B1
     domain: arbeit_buero
@@ -6993,7 +6993,7 @@ sentences:
     chips: [das, Auto]
     rc: [ART.GEN.N.DEF, NOUN.GEN.SG.S]
     primary: NOUN.GEN.SG.S
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Farbe“ und sagt, wessen Farbe: die Farbe des Autos. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Farbe“ – von wem oder wovon? Das Nomen, das „Farbe“ genauer bestimmt, steht im Genitiv: die Farbe des Autos."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B1
     domain: mobilitaet
@@ -7007,7 +7007,7 @@ sentences:
     chips: [das, Studium]
     rc: [ART.GEN.N.DEF, NOUN.GEN.SG.S]
     primary: NOUN.GEN.SG.S
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Anfang“ und sagt, wessen Anfang: der Anfang des Studiums. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Anfang“ – von wem oder wovon? Das Nomen, das „Anfang“ genauer bestimmt, steht im Genitiv: der Anfang des Studiums."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B1
     domain: bildung
@@ -7021,7 +7021,7 @@ sentences:
     chips: [das, Team]
     rc: [ART.GEN.N.DEF, NOUN.GEN.SG.S]
     primary: NOUN.GEN.SG.S
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Mitglieder“ und sagt, wessen Mitglieder: die Mitglieder des Teams. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Mitglieder“ – von wem oder wovon? Das Nomen, das „Mitglieder“ genauer bestimmt, steht im Genitiv: die Mitglieder des Teams."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B1
     domain: arbeit_team
@@ -7035,7 +7035,7 @@ sentences:
     chips: [der, Benutzer]
     rc: [ART.GEN.M.DEF, NOUN.GEN.SG.S]
     primary: NOUN.GEN.SG.S
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Passwort“ und sagt, wessen Passwort: das Passwort des Benutzers. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Passwort“ – von wem oder wovon? Das Nomen, das „Passwort“ genauer bestimmt, steht im Genitiv: das Passwort des Benutzers."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B1
     domain: arbeit_it
@@ -8323,7 +8323,7 @@ sentences:
     chips: [die, Politikerin]
     rc: [ART.GEN.PL.DEF, NOUN.PL.NEN]
     primary: ART.GEN.PL.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Zahl“ und sagt, wessen Zahl: die Zahl der Politikerinnen. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Zahl“ – von wem oder wovon? Das Nomen, das „Zahl“ genauer bestimmt, steht im Genitiv: die Zahl der Politikerinnen."}
     number_forced_by: {kind: label, forces: pl}
     cefr: B1
     domain: gesellschaft
@@ -8407,7 +8407,7 @@ sentences:
     chips: [die, Journalistin]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Artikel“ und sagt, wessen Artikel: der Artikel der Journalistin. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Artikel“ – von wem oder wovon? Das Nomen, das „Artikel“ genauer bestimmt, steht im Genitiv: der Artikel der Journalistin."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B1
     domain: medien
@@ -8449,7 +8449,7 @@ sentences:
     chips: [die, Redaktion]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Nachricht“ und sagt, wessen Nachricht: die Nachricht der Redaktion. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Nachricht“ – von wem oder wovon? Das Nomen, das „Nachricht“ genauer bestimmt, steht im Genitiv: die Nachricht der Redaktion."}
     number_forced_by: {kind: label, forces: sg}
     cefr: C1
     domain: medien
@@ -8491,7 +8491,7 @@ sentences:
     chips: [die, Umwelt]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Schutz“ und sagt, wessen Schutz: der Schutz der Umwelt. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Schutz“ – von wem oder wovon? Das Nomen, das „Schutz“ genauer bestimmt, steht im Genitiv: der Schutz der Umwelt."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B1
     domain: umwelt
@@ -8505,7 +8505,7 @@ sentences:
     chips: [das, Elektroauto]
     rc: [ART.GEN.PL.DEF, NOUN.PL.S]
     primary: ART.GEN.PL.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Zahl“ und sagt, wessen Zahl: die Zahl der Elektroautos. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Zahl“ – von wem oder wovon? Das Nomen, das „Zahl“ genauer bestimmt, steht im Genitiv: die Zahl der Elektroautos."}
     number_forced_by: {kind: label, forces: pl}
     cefr: B1
     domain: umwelt
@@ -8575,7 +8575,7 @@ sentences:
     chips: [der, Vogel]
     rc: [ART.GEN.PL.DEF, NOUN.PL.UMLAUT]
     primary: ART.GEN.PL.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Zahl“ und sagt, wessen Zahl: die Zahl der Vögel. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Zahl“ – von wem oder wovon? Das Nomen, das „Zahl“ genauer bestimmt, steht im Genitiv: die Zahl der Vögel."}
     number_forced_by: {kind: label, forces: pl}
     cefr: B1
     domain: natur
@@ -8617,7 +8617,7 @@ sentences:
     chips: [das, Handy]
     rc: [ART.GEN.N.DEF, NOUN.GEN.SG.S]
     primary: ART.GEN.N.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Akku“ und sagt, wessen Akku: der Akku des Handys. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Akku“ – von wem oder wovon? Das Nomen, das „Akku“ genauer bestimmt, steht im Genitiv: der Akku des Handys."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B1
     domain: tech
@@ -8645,7 +8645,7 @@ sentences:
     chips: [das, Ladegerät]
     rc: [ART.GEN.N.DEF, NOUN.GEN.SG.S]
     primary: ART.GEN.N.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Kabel“ und sagt, wessen Kabel: das Kabel des Ladegeräts. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Kabel“ – von wem oder wovon? Das Nomen, das „Kabel“ genauer bestimmt, steht im Genitiv: das Kabel des Ladegeräts."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B1
     domain: tech
@@ -8715,7 +8715,7 @@ sentences:
     chips: [die, Firma]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zu „Steuererklärung“ und sagt, wessen Steuererklärung: die Steuererklärung der Firma. Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "„Steuererklärung“ – von wem oder wovon? Das Nomen, das „Steuererklärung“ genauer bestimmt, steht im Genitiv: die Steuererklärung der Firma."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B2
     domain: geld
@@ -9191,7 +9191,7 @@ sentences:
     chips: [die, Chefin]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Das Nomen davor wird genauer bestimmt (von wem oder wovon?). Ein Nomen, das ein anderes so genauer bestimmt, steht im Genitiv."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B1
     domain: arbeit_feedback
@@ -9261,7 +9261,7 @@ sentences:
     chips: [der, Klimawandel]
     rc: [ART.GEN.M.DEF, NOUN.GEN.SG.S]
     primary: NOUN.GEN.SG.S
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Das Nomen davor wird genauer bestimmt (von wem oder wovon?). Ein Nomen, das ein anderes so genauer bestimmt, steht im Genitiv."}
     number_forced_by: {kind: label, forces: sg}
     cefr: C1
     domain: umwelt
@@ -9345,7 +9345,7 @@ sentences:
     chips: [die, Filiale]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Das Nomen davor wird genauer bestimmt (von wem oder wovon?). Ein Nomen, das ein anderes so genauer bestimmt, steht im Genitiv."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B1
     domain: handel
@@ -9387,7 +9387,7 @@ sentences:
     chips: [die, Filiale]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Das Nomen davor wird genauer bestimmt (von wem oder wovon?). Ein Nomen, das ein anderes so genauer bestimmt, steht im Genitiv."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B2
     domain: handel
@@ -9443,7 +9443,7 @@ sentences:
     chips: [das, Unternehmen]
     rc: [ART.GEN.N.DEF, NOUN.GEN.SG.S]
     primary: NOUN.GEN.SG.S
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Das Nomen davor wird genauer bestimmt (von wem oder wovon?). Ein Nomen, das ein anderes so genauer bestimmt, steht im Genitiv."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B2
     domain: arbeit_finanzen
@@ -9583,7 +9583,7 @@ sentences:
     chips: [die, Probezeit]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Das Nomen davor wird genauer bestimmt (von wem oder wovon?). Ein Nomen, das ein anderes so genauer bestimmt, steht im Genitiv."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B2
     domain: arbeit_recht
@@ -9597,7 +9597,7 @@ sentences:
     chips: [die, Kündigung]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Das Nomen davor wird genauer bestimmt (von wem oder wovon?). Ein Nomen, das ein anderes so genauer bestimmt, steht im Genitiv."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B2
     domain: arbeit_recht
@@ -9807,7 +9807,7 @@ sentences:
     chips: [die, Studie]
     rc: [ART.GEN.F.DEF]
     primary: ART.GEN.F.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Das Nomen davor wird genauer bestimmt (von wem oder wovon?). Ein Nomen, das ein anderes so genauer bestimmt, steht im Genitiv."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B2
     domain: wissenschaft
@@ -10577,7 +10577,7 @@ sentences:
     chips: [der, Vater]
     rc: [ART.GEN.M.DEF, NOUN.GEN.SG.S]
     primary: ART.GEN.M.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Das Nomen davor wird genauer bestimmt (von wem oder wovon?). Ein Nomen, das ein anderes so genauer bestimmt, steht im Genitiv."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B1
     domain: familie_streit
@@ -10885,7 +10885,7 @@ sentences:
     chips: [meine, Freundin]
     rc: [ART.GEN.F.EIN]
     primary: ART.GEN.F.EIN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Das Nomen davor wird genauer bestimmt (von wem oder wovon?). Ein Nomen, das ein anderes so genauer bestimmt, steht im Genitiv."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B1
     domain: freunde
@@ -11151,7 +11151,7 @@ sentences:
     chips: [der, Gast]
     rc: [ART.GEN.PL.DEF, NOUN.PL.UMLAUT_E]
     primary: ART.GEN.PL.DEF
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Das Nomen davor wird genauer bestimmt (von wem oder wovon?). Ein Nomen, das ein anderes so genauer bestimmt, steht im Genitiv."}
     number_forced_by: {kind: label, forces: pl}
     cefr: B1
     domain: party
@@ -12019,7 +12019,7 @@ sentences:
     chips: [meine, Schwester]
     rc: [ART.GEN.F.EIN]
     primary: ART.GEN.F.EIN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Das Nomen davor wird genauer bestimmt (von wem oder wovon?). Ein Nomen, das ein anderes so genauer bestimmt, steht im Genitiv."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B1
     domain: gefuehle
@@ -12887,7 +12887,7 @@ sentences:
     chips: [mein, Bruder]
     rc: [ART.GEN.M.EIN, NOUN.GEN.SG.S]
     primary: ART.GEN.M.EIN
-    trigger: {kind: construction, id: genitivattribut, text_de: "Die Lücke gehört zum Nomen davor und sagt, wessen es ist (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv."}
+    trigger: {kind: construction, id: genitivattribut, text_de: "Das Nomen davor wird genauer bestimmt (von wem oder wovon?). Ein Nomen, das ein anderes so genauer bestimmt, steht im Genitiv."}
     number_forced_by: {kind: label, forces: sg}
     cefr: B1
     domain: social_media

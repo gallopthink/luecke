@@ -51,6 +51,7 @@ module Content
       refresh_relative_triggers
       refresh_prep_triggers
       refresh_um_zu_triggers
+      refresh_genitive_texts
 
       result
     end
@@ -95,6 +96,18 @@ module Content
 
         text = "„um … zu“ ist hier keine Präposition: Es leitet einen Infinitiv ein. Den Kasus bestimmt das Verb: „#{verb}“ hat ein Objekt im Akkusativ (wen oder was?)."
         ex.update_columns(trigger_key: "construction:um_zu", trigger_text_de: text)
+      end
+    end
+
+    # Old genitive-attribute texts talked about "die Lücke" and asked "wessen" ("Die Lücke gehört zu „Tasse“ und sagt, wessen Tasse"):
+    # rewritten with Content::GenitiveReason. A genitive after a measure word ("eine Tasse starken Kaffees") is retired: everyday German
+    # says "eine Tasse starker Kaffee", so the exercise would mark the natural form wrong.
+    def refresh_genitive_texts
+      Exercise.where("trigger_text_de LIKE ?", "%Die Lücke%").find_each do |ex|
+        ex.update_columns(trigger_text_de: GenitiveReason.text(GenitiveReason.head_before(ex.sentence_before)))
+      end
+      Exercise.where(trigger_key: "construction:genitivattribut", status: %w[active candidate]).find_each do |ex|
+        ex.update_columns(status: "retired", retired_at: Time.current) if GenitiveReason.measure?(GenitiveReason.head_before(ex.sentence_before))
       end
     end
 

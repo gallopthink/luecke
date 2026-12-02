@@ -61,7 +61,7 @@ class Content::CorpusTest < ActiveSupport::TestCase
   end
 
   test "genitive attribute trigger text names the noun before the gap" do
-    assert_equal "Die Lücke gehört zu „Menge“ und sagt, wessen Menge (von wem oder wovon). Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv.",
+    assert_equal "„Menge“ – von wem oder wovon? Das Nomen, das „Menge“ genauer bestimmt, steht im Genitiv.",
                  Content::Corpus::Importer.genitive_text("Dort findet man eine Menge")
     assert_nil Content::Corpus::Importer.genitive_text("Wir sprechen"), "no noun before the gap: no such line"
   end

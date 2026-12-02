@@ -225,15 +225,14 @@ module Content
         end
       end
 
-      # The noun the gap belongs to is the word before it ("die Menge ___"). Said with the question a learner asks, not the term
-      # "Genitivattribut", which explains nothing: "Die Lücke gehört zu „Menge“ und sagt, wessen Menge (von wem oder wovon). …"
-      GENITIVE_RULE = "Ein Nomen, das so zu einem anderen Nomen gehört, steht im Genitiv.".freeze
-
+      # The noun the genitive belongs to is the word before it ("die Hälfte ___"). The text names that noun and asks the learner's question;
+      # it never talks about "die Lücke" (the explanation is about German, not about the exercise) and never says "wessen" (die Hälfte,
+      # das Ende, die Nähe belong to nobody).
       def self.genitive_text(before)
         head = before.to_s.split.last.to_s.delete(".,;:!?")
-        return nil unless head.match?(/\A\p{Lu}/) # only a noun can own the gap
+        return nil unless head.match?(/\A\p{Lu}/) # only a noun takes a genitive attribute
 
-        "Die Lücke gehört zu „#{head}“ und sagt, wessen #{head} (von wem oder wovon). #{GENITIVE_RULE}"
+        Content::GenitiveReason.text(head)
       end
     end
   end
