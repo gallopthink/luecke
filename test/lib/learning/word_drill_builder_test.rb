@@ -1,5 +1,6 @@
 require "test_helper"
 
+# The n-Deklination drill: only choice-of-four cards (one n-Deklination word, three look-alikes); the yes/no card is gone.
 class WordDrillBuilderTest < Minitest::Test
   B = Learning::WordDrillBuilder
   Stat = Struct.new(:attempts, :wrong, :streak, :streak_started_on, :last_correct_on, :ewma_error, :last_result, :due_at, keyword_init: true)
@@ -11,45 +12,35 @@ class WordDrillBuilderTest < Minitest::Test
     Stat.new(attempts: 2, wrong: 0, streak: 1, streak_started_on: AT.to_date, last_correct_on: AT.to_date, ewma_error: error, last_result: true, due_at: AT - 60)
   end
 
-  def lemmas(cards) = cards.flat_map { |c| c["format"] == "yn" ? [ c["lemma"] ] : c["options"].map { |o| o["lemma"] } }
-
-  def test_the_first_drill_is_ten_plain_yes_no_cards_with_both_answers_in_play
-    cards = B.build(words: words, stats: {}, at: AT, seed: 1, drills_done: 0)
-    assert_equal 10, cards.size
-    assert cards.all? { |c| c["format"] == "yn" }
-    yes = cards.count { |c| c["n_decl"] }
-    assert_includes 4..6, yes
-    assert_equal cards.size, lemmas(cards).uniq.size
-  end
-
-  def test_the_choice_of_four_comes_with_progress_and_has_one_right_word
-    stats = words.first(30).to_h { |w| [ w.lemma, seen_stat ] }
-    early = B.build(words: words, stats: stats, at: AT, seed: 2, drills_done: 1)
-    late = B.build(words: words, stats: stats, at: AT, seed: 2, drills_done: 9)
-    pick = ->(cards) { cards.count { |c| c["format"] == "pick4" } }
-    assert_operator pick.call(late), :>, pick.call(early)
-    late.select { |c| c["format"] == "pick4" }.each do |c|
+  def test_every_card_is_a_choice_of_four_with_exactly_one_n_deklination_word
+    cards = B.build(words: words, stats: {}, at: AT, seed: 1)
+    assert_includes 8..B::SIZE, cards.size
+    cards.each do |c|
+      assert_equal "pick4", c["format"]
       assert_equal 4, c["options"].size
       assert_equal [ c["target"] ], c["options"].select { |o| o["n_decl"] }.map { |o| o["lemma"] }
     end
+    all = cards.flat_map { |c| c["options"].map { |o| o["lemma"] } }
+    assert_equal all.size, all.uniq.size, "no word twice in one drill"
   end
 
-  def test_never_seen_words_are_capped_once_enough_seen_words_exist
-    stats = words.first(40).to_h { |w| [ w.lemma, seen_stat ] }
-    cards = B.build(words: words, stats: stats, at: AT, seed: 3, drills_done: 3)
-    assert_operator cards.count { |c| c["format"] == "yn" && c["new"] }, :<=, B::MAX_NEW
-  end
-
-  def test_a_word_the_learner_keeps_missing_comes_back
+  def test_a_word_the_learner_keeps_missing_comes_back_as_a_target
     stats = words.to_h { |w| [ w.lemma, seen_stat(error: 0.1) ] }
     stats["Student"] = seen_stat(error: 0.9).tap { |s| s.last_result = false }
-    20.times do |seed|
-      assert_includes lemmas(B.build(words: words, stats: stats, at: AT, seed: seed, drills_done: 0)), "Student"
-    end
+    20.times { |seed| assert_includes B.build(words: words, stats: stats, at: AT, seed: seed).map { |c| c["target"] }, "Student" }
   end
 
-  def test_the_first_card_is_never_a_choice_of_four
-    stats = words.first(30).to_h { |w| [ w.lemma, seen_stat ] }
-    10.times { |seed| assert_equal "yn", B.build(words: words, stats: stats, at: AT, seed: seed, drills_done: 6).first["format"] }
+  def test_a_look_alike_taken_for_n_deklination_before_comes_back_as_a_distractor
+    stats = { "Chef" => seen_stat(error: 0.9).tap { |s| s.last_result = false } }
+    skip "Chef is not in the word bank" unless words.any? { |w| w.lemma == "Chef" && !w.n_decl }
+    cards = B.build(words: words, stats: stats, at: AT, seed: 4)
+    assert_includes cards.flat_map { |c| c["options"].map { |o| o["lemma"] } }, "Chef"
+  end
+
+  def test_the_retry_card_has_the_same_target_and_other_look_alikes
+    c = B.card_for("Student", rng: Random.new(3))
+    assert_equal "pick4", c["format"]
+    assert_equal "Student", c["target"]
+    assert_nil B.card_for("Tisch")
   end
 end

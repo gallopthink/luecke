@@ -260,8 +260,8 @@ module Learning
         word = GenderWords.find(lemma) or return nil
         word.to_card.merge(again)
       else
-        word = NDeclWords.find(lemma) or return nil
-        word.to_card.merge("format" => "yn").merge(again)
+        card = WordDrillBuilder.card_for(lemma, rng: Random.new(drill.cards.size)) or return nil # other look-alikes than the first time
+        card.merge(again)
       end
     end
 

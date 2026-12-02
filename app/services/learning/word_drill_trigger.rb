@@ -8,7 +8,7 @@ module Learning
   #              after each right answer). Learned words count too: an expanding review is what keeps them; without it a word
   #              "learned" once was never asked again until it was forgotten in a sentence (owner, 2026-12-02: "it needs to remember more
   #              of what I forgot").
-  # One normal round between two drills (ROUNDS_BETWEEN): practice of the single word and use in a sentence alternate.
+  # Up to MAX_IN_A_ROW drills in a row when there is still something due (owner, 2026-12-02), then a normal round comes first.
   # When several kinds are due, the one that had its drill longest ago (or never) comes first.
   module WordDrillTrigger
     MISTAKES = 2
@@ -16,16 +16,16 @@ module Learning
     PLURAL_WORDS = 2
     CASE_WORDS = 2
     WINDOW_DAYS = 30
-    ROUNDS_BETWEEN = 1
+    MAX_IN_A_ROW = 3
     REVIEW_DUE = 3
 
     module_function
 
     # [kind, reason] or nil. The kinds that are due are practised together in ONE mixed drill (WordDrillPlay.start_mixed).
     def call(user, at: Time.current)
-      last_any = user.word_drills.completed.maximum(:completed_at)
-      rounds = last_any ? user.learning_sessions.completed.where("completed_at > ?", last_any).count : nil
-      return nil if rounds && rounds < ROUNDS_BETWEEN
+      last_round = user.learning_sessions.completed.maximum(:completed_at)
+      in_a_row = last_round ? user.word_drills.completed.where("completed_at > ?", last_round).count : user.word_drills.completed.count
+      return nil if in_a_row >= MAX_IN_A_ROW
 
       due = due_kinds(user, at: at)
       due.empty? ? nil : [ WordDrillPlay::MIXED, due.first[1] ]

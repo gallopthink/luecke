@@ -22,11 +22,15 @@ class Learning::WordDrillTriggerTest < ActiveSupport::TestCase
     assert_equal :mistakes, Learning::WordDrillTrigger.call(@user, at: @now)&.last
   end
 
-  test "a gender drill comes back after a single normal round" do
-    drill!(@now - 1.hour)
+  test "drills may follow each other up to three times while something is due, then a normal round comes first" do
+    round!(@now - 2.hours)
     gender!("Gesetz", last_result: false)
-    assert_nil Learning::WordDrillTrigger.call(@user, at: @now), "no round since the last drill"
-    round!(@now - 30.minutes)
+    drill!(@now - 30.minutes)
+    drill!(@now - 20.minutes)
+    assert_equal :mistakes, Learning::WordDrillTrigger.call(@user, at: @now)&.last, "a third drill in a row"
+    drill!(@now - 10.minutes)
+    assert_nil Learning::WordDrillTrigger.call(@user, at: @now), "three in a row: a round first"
+    round!(@now - 5.minutes)
     assert_equal :mistakes, Learning::WordDrillTrigger.call(@user, at: @now)&.last
   end
 
@@ -37,7 +41,7 @@ class Learning::WordDrillTriggerTest < ActiveSupport::TestCase
     assert_equal :review, Learning::WordDrillTrigger.call(@user, at: @now)&.last
   end
 
-  test "other kinds still wait ROUNDS_BETWEEN rounds" do
+  test "nothing due: no drill" do
     drill!(@now - 1.hour)
     round!(@now - 30.minutes)
     assert_nil Learning::WordDrillTrigger.call(@user, at: @now)
