@@ -62,10 +62,13 @@ a { color: var(--c-primary); text-underline-offset: 0.18em; }
   letter-spacing: 0.02em; color: var(--c-text-muted); border: 1px solid var(--c-border); background: var(--c-surface); }
 .gap__tag--pl { background: var(--c-plural-border); border-color: var(--c-plural-border); color: var(--c-on-strong); font-weight: var(--fw-bold); }
 /* a plural gap and its Plural pill flash three times when the sentence appears, so a plural is never missed (owner request 2026-12-02) */
-.gap__tag--pl { animation: plural-flash 0.45s ease-in-out 3; }
-.gap--pl { animation: plural-gap-flash 0.45s ease-in-out 3; }
+/* ... and then keep pulsing once every 3 seconds while the gap is open (owner request 2026-12-03) */
+.gap__tag--pl { animation: plural-flash 0.45s ease-in-out 3, plural-pulse 3s ease-in-out 1.35s infinite; }
+.gap--pl { animation: plural-gap-flash 0.45s ease-in-out 3, plural-gap-pulse 3s ease-in-out 1.35s infinite; }
 @keyframes plural-flash { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.15; transform: scale(1.15); } }
 @keyframes plural-gap-flash { 0%, 100% { background: var(--c-plural-bg); } 50% { background: var(--c-plural-border); } }
+@keyframes plural-pulse { 0%, 30%, 100% { opacity: 1; transform: scale(1); } 15% { opacity: 0.15; transform: scale(1.15); } }
+@keyframes plural-gap-pulse { 0%, 30%, 100% { background: var(--c-plural-bg); } 15% { background: var(--c-plural-border); } }
 .gap__tag--formal { background: var(--c-formal-border); border-color: var(--c-formal-border); color: var(--c-on-strong); font-weight: var(--fw-bold); }
 .gap--formal { border-bottom-color: var(--c-formal-border); border-bottom-style: dashed; }
 .gap--pl.gap--formal { border-bottom-color: var(--c-plural-border); }
