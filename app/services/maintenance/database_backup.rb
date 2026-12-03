@@ -46,6 +46,28 @@ module Maintenance
       target
     end
 
+    # The hourly job runs in Solid Queue's scheduler inside Puma, and that scheduler dies when the Mac sleeps (its heartbeat goes stale, it is
+    # pruned and never restarted): on 2026-12-02 no backup was made from 17:07 to the next morning. So every request also checks: no
+    # backup for STALE_AFTER -> one is made in a background thread (development only, one at a time).
+    STALE_AFTER = 70 * 60
+    RUNNING = Concurrent::AtomicBoolean.new(false)
+
+    def ensure_recent!(at: Time.current, into: dir, enabled: Rails.env.development?, backup: ->(path) { call(reason: "catchup", into: path) })
+      return false unless enabled
+      latest = list(into: into).first
+      return false if latest && File.mtime(latest) > at - STALE_AFTER
+      return false unless RUNNING.make_true
+
+      Thread.new do
+        Rails.application.executor.wrap { backup.call(into) }
+      rescue StandardError => e
+        Rails.logger.warn("[backup] catch-up backup failed: #{e.class}: #{e.message}")
+      ensure
+        RUNNING.make_false
+      end
+      true
+    end
+
     def intact?(path)
       db = SQLite3::Database.new(path, readonly: true)
       db.execute("PRAGMA integrity_check").flatten == [ "ok" ]

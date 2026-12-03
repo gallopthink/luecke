@@ -4,10 +4,9 @@ module Learning
   #
   # Two reasons, for every kind (ndecl, gender, plural, verb, prep):
   #   :mistakes  new mistakes on words of that kind since its last drill (see the thresholds below)
-  #   :review    REVIEW_DUE words of that kind are due again by their spacing (WordMemory: a miss is due at once, then 1, 2, 4, 8 … days
-  #              after each right answer). Learned words count too: an expanding review is what keeps them; without it a word
-  #              "learned" once was never asked again until it was forgotten in a sentence (owner, 2026-12-02: "it needs to remember more
-  #              of what I forgot").
+  #   :review    REVIEW_DUE words of that kind the learner has got WRONG before are due again by their spacing (WordMemory: a miss is due
+  #              at once, then 1, 2, 4, 8 … days after each right answer), learned ones included (owner, 2026-12-02: "it needs to remember
+  #              more of what I forgot"). Words only ever answered right are never reviewed here (2026-12-03: "plenty are easy").
   # Up to MAX_IN_A_ROW drills in a row when there is still something due (owner, 2026-12-02), then a normal round comes first.
   # When several kinds are due, the one that had its drill longest ago (or never) comes first.
   module WordDrillTrigger
@@ -89,9 +88,9 @@ module Learning
       nil
     end
 
-    # Words of a kind the learner has met (WordStat) whose spacing says: ask again now. Learned or not.
+    # Words of a kind the learner has got wrong at least once whose spacing says: ask again now (WordDrillPlay.needed?).
     def review_due(user, kind, at)
-      WordStat.where(user_id: user.id, kind: kind).where("due_at IS NULL OR due_at <= ?", at).count { |st| WordMemory.seen?(st) }
+      WordStat.where(user_id: user.id, kind: kind).where("wrong > 0").count { |st| WordDrillPlay.needed?(st, at) }
     end
 
     # Nouns whose last gender answer was wrong and happened after the last gender drill.
@@ -113,7 +112,7 @@ module Learning
     # n-Deklination words met before that are due again (learned or not).
     def due_words(user, at)
       stats = WordTracker.stats_for(user)
-      NDeclWords.all.count { |w| s = stats[w.lemma]; WordMemory.seen?(s) && WordMemory.due?(s, at) }
+      NDeclWords.all.count { |w| WordDrillPlay.needed?(stats[w.lemma], at) }
     end
   end
 end

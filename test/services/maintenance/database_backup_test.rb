@@ -57,13 +57,26 @@ class Maintenance::DatabaseBackupTest < ActiveSupport::TestCase
         f = File.join(dir, "development-#{i}.sqlite3.gz")
         File.write(f, "x")
         t = now - (i * 6).hours
-        File.utime(t, t, f)
+        File.utime(t.to_time, t.to_time, f)
       end
       B.prune(dir)
       left = B.list(into: dir)
       assert_operator left.size, :<=, B::KEEP_RECENT + B::KEEP_DAILY
       assert_includes left, File.join(dir, "development-0.sqlite3.gz")
       assert_equal left.map { |f| File.mtime(f).to_date }.uniq.size, [ left.map { |f| File.mtime(f).to_date }.uniq.size, B::KEEP_DAILY ].min
+    end
+  end
+
+  test "a catch-up backup is made when the newest one is older than 70 minutes, and only then" do
+    Dir.mktmpdir do |dir|
+      old = File.join(dir, "development-20261202-170700-hourly.sqlite3.gz")
+      File.write(old, "x")
+      File.utime((Time.current - 3.hours).to_time, (Time.current - 3.hours).to_time, old)
+      fake = ->(path) { File.write(File.join(path, "development-20261203-090000-catchup.sqlite3.gz"), "x") }
+      assert Maintenance::DatabaseBackup.ensure_recent!(into: dir, enabled: true, backup: fake)
+      sleep 0.05 while Maintenance::DatabaseBackup::RUNNING.true?
+      assert_equal 1, Dir[File.join(dir, "*-catchup.sqlite3.gz")].size
+      refute Maintenance::DatabaseBackup.ensure_recent!(into: dir, enabled: true, backup: fake), "fresh now"
     end
   end
 end

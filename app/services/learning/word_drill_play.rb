@@ -88,8 +88,10 @@ module Learning
       0
     end
 
-    # A word worth a card: met before, and missed last time or due again by its spacing.
-    def needed?(stat, at) = WordMemory.seen?(stat) && (stat.last_result == false || WordMemory.due?(stat, at))
+    # A word worth a card: one the learner has got WRONG at least once, and missed last time or due again by its spacing. A word only ever
+    # answered right is not drilled (the sentences keep it fresh): reviewing everything met once turned the drill into an alphabetical tour
+    # of easy words (owner, 2026-12-03: "are you showing me words I make mistakes on? plenty are easy").
+    def needed?(stat, at) = WordMemory.seen?(stat) && stat.wrong.to_i.positive? && (stat.last_result == false || WordMemory.due?(stat, at))
 
     FRESH_MINUTES = 30
 
@@ -160,7 +162,7 @@ module Learning
     def prefer_recent(words, recent, stats, at)
       missed = words.select { |w| (s = stats[w.lemma]) && s.last_result == false }
       # every word met before whose spacing says "now", however long ago it was met: forgotten words come back (owner, 2026-12-02)
-      due = words.select { |w| (s = stats[w.lemma]) && WordMemory.seen?(s) && WordMemory.due?(s, at) }
+      due = words.select { |w| needed?(stats[w.lemma], at) }
       core = (words.select { |w| recent.include?(w.lemma) } + missed + due).uniq
       return words if core.size < MIN_RECENT
 

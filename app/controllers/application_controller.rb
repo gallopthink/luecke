@@ -13,6 +13,9 @@ class ApplicationController < ActionController::Base
   end
   rescue_from AppError, with: :render_app_error
 
+  # development: a backup if the hourly one stopped (Maintenance::DatabaseBackup.ensure_recent!); cheap, never blocks the page
+  after_action { Maintenance::DatabaseBackup.ensure_recent! rescue nil } if Rails.env.development?
+
   private
 
   # The web UI creates the guest lazily, at the first state-changing click (docs/02-architecture.md 13.6).
