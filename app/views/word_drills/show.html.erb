@@ -26,7 +26,7 @@
       <p><%= case_fact(card) %></p>
     <% end %>
     <%= choice_strip(card) %>
-    <p class="drill__cue"><%= t("ui.drill.rule.verb.#{card["klass"]}") %></p>
+    <p class="drill__cue"><%= t("ui.drill.rule.#{card["drill_kind"] == "prep" ? "prep" : "verb"}.#{card["klass"]}") %></p>
   <% elsif card["format"] == "plural" %>
     <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>

@@ -119,7 +119,8 @@ module Learning
         word = CaseWords.find(kind, lemma) or return nil
         # a verb with a pronoun sentence is always drilled by producing the pronoun ("Ich helfe ___ (du)": dir/dich), the most useful card
         # for the case of a verb (owner, 2026-12-03); the abstract "Welchen Fall verlangt …?" only for verbs without one, and prepositions
-        PronounCards.card_for(lemma, rng: rng) || CaseWords.card_for(word, rng: rng)
+        # the same for prepositions with the article ("Wir laufen durch ___ Park. (der)": den/dem)
+        (kind == "prep" ? PrepCards.card_for(lemma, rng: rng) : PronounCards.card_for(lemma, rng: rng)) || CaseWords.card_for(word, rng: rng)
       elsif kind == "plural" then PluralWords.find(lemma)&.to_card(seed: rng.rand(1_000))
       elsif kind == "gender" then GenderWords.find(lemma)&.to_card
       else WordDrillBuilder.card_for(lemma, rng: rng) # n-Deklination nouns only; look-alikes return nil
@@ -292,7 +293,8 @@ module Learning
       again = { "new" => false, "retry" => true, "result" => nil, "answer" => nil }
       again["drill_kind"] = kind if card["drill_kind"]
       if card["format"] == "pron"
-        return PronounCards.card_for(lemma, rng: Random.new(drill.cards.size)).merge(again) # another person than the first time, most likely
+        cards = kind == "prep" ? PrepCards : PronounCards
+        return cards.card_for(lemma, rng: Random.new(drill.cards.size)).merge(again) # another person / sentence than the first time, most likely
       elsif CaseWords::CLASSES.key?(kind)
         word = CaseWords.find(kind, lemma) or return nil
         return nil unless trained_words(kind, drill.user).any? { |w| w.lemma == lemma }

@@ -70,3 +70,35 @@ class PronounCardsTwoObjectsTest < ActiveSupport::TestCase
     Learning::PronounCards::TEMPLATES.each_value { |_, sentence| assert_equal 1, sentence.scan("___").size, sentence }
   end
 end
+
+class PrepCardsTest < ActiveSupport::TestCase
+  P = Learning::PrepCards
+
+  test "Akkusativ preposition: durch ___ Park (der) -> den, against dem" do
+    c = P.card_for("durch", rng: Random.new(1))
+    assert_equal [ "den", "dem" ].sort, c["options"].sort
+    assert_equal "den", c["form"]
+    assert_equal "Wir laufen durch den Park.", c["full"]
+  end
+
+  test "Genitiv preposition offers des against the everyday dem" do
+    c = P.card_for("wegen", rng: Random.new(1))
+    assert_equal "des", c["form"]
+    assert_equal %w[dem des], c["options"].sort
+  end
+
+  test "Wechselpräposition: Wo? -> Dativ, Wohin? -> Akkusativ" do
+    forms = 20.times.map { |i| P.card_for("auf", rng: Random.new(i)) }.map { |c| [ c["sentence"].include?("liegt") ? "wo" : "wohin", c["form"] ] }.uniq.sort
+    assert_equal [ [ "wo", "dem" ], [ "wohin", "den" ] ], forms
+  end
+
+  test "every preposition of the drill has a sentence, one gap each, two different forms" do
+    Learning::CaseWords.all("prep").each do |w|
+      next if %w[bis entgegen binnen].include?(w.lemma)
+      assert P.prep?(w.lemma), w.lemma
+      c = P.card_for(w.lemma, rng: Random.new(2))
+      assert_equal 1, c["sentence"].scan("___").size
+      refute_equal c["options"].first, c["options"].last, w.lemma
+    end
+  end
+end
