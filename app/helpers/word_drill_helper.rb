@@ -58,6 +58,9 @@ module WordDrillHelper
     if card["format"] == "gender"
       choices = %w[der die das].map { |a| [ a, "#{a} #{card["lemma"]}" ] }
       right = card["article"]
+    elsif card["format"] == "adj"
+      choices = Array(card["options"]).map { |o| [ o, o ] }
+      right = card["form"]
     elsif card["format"] == "pron"
       right_case = card["form_case"] || card["klass"]
       other = card["other_case"] || (right_case == "dat" ? "akk" : "dat")
@@ -80,6 +83,12 @@ module WordDrillHelper
 
   # "Dativ", "Dativ + Akkusativ", "Wechsel: Akkusativ oder Dativ"
   def case_class_label(klass) = t("ui.drill.klass.#{klass}")
+
+  # "Genitiv maskulin, ohne Artikel: -en"
+  def adj_fact(card)
+    t("ui.drill.adj_fact", case: t("ui.drill.adj.case.#{card["case"]}", default: card["case"].to_s), gn: t("ui.drill.adj.gn.#{card["gn"]}", default: card["gn"].to_s),
+                           decl: t("ui.drill.adj.decl.#{card["decl"]}", default: ""), ending: card["ending"])
+  end
 
   # "mit verlangt den Dativ." / "helfen verlangt den Dativ."
   def case_fact(card) = t("ui.drill.case_fact.#{card["klass"]}", word: card["lemma"])

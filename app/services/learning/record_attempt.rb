@@ -99,6 +99,13 @@ module Learning
       # the plural of the noun: judged by its own rule-context (NOUN.PL.*), so a wrong article does not count against the plural
       plural = grading.outcomes.select { |o| o.rc_code.start_with?("NOUN.PL.") }
       WordTracker.record!(user, exercise.head_lemma, plural.all?(&:correct), at: at, kind: "plural") if plural.any?
+      # the adjective ending, per sentence (Learning::AdjCards): a miss makes it a drill card; later answers update it
+      adj = grading.outcomes.select { |o| o.rc_code.start_with?("ADJ.") }
+      if adj.any? && (slot = AdjCards.adj_slot(exercise))
+        key = AdjCards.key(exercise, slot)
+        ok = adj.all?(&:correct)
+        WordTracker.record!(user, key, ok, at: at, kind: "adj") if !ok || WordStat.exists?(user_id: user.id, kind: "adj", lemma: key)
+      end
     rescue StandardError => e
       Rails.logger.warn("track_word failed: #{e.class}: #{e.message}")
     end

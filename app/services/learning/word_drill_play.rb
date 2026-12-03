@@ -30,7 +30,7 @@ module Learning
       kind && start(user, kind: kind, reason: reason, at: at)
     end
 
-    KINDS = %w[ndecl gender plural verb prep].freeze
+    KINDS = %w[ndecl gender plural verb prep adj].freeze
     MIXED = "mixed"
     MIXED_SIZE = 12 # at most; fewer when fewer words need practice
 
@@ -116,6 +116,7 @@ module Learning
       if CaseWords::CLASSES.key?(kind) then WordTracker.backfill_case!(user, kind)
       elsif kind == "plural" then WordTracker.backfill_plural!(user)
       elsif kind == "gender" then WordTracker.backfill_gender!(user)
+      elsif kind == "adj" then WordTracker.backfill_adj!(user)
       end
     end
 
@@ -127,7 +128,8 @@ module Learning
         # for the case of a verb (owner, 2026-12-03); the abstract "Welchen Fall verlangt …?" only for verbs without one, and prepositions
         # the same for prepositions with the article ("Wir laufen durch ___ Park. (der)": den/dem)
         (kind == "prep" ? PrepCards.card_for(lemma, rng: rng) : PronounCards.card_for(lemma, rng: rng)) || CaseWords.card_for(word, rng: rng)
-      elsif kind == "plural" then PluralWords.find(lemma)&.to_card(seed: rng.rand(1_000))
+      elsif kind == "plural" then CorpusPlural.find(lemma)&.to_card(seed: rng.rand(1_000))
+      elsif kind == "adj" then AdjCards.card_for(lemma)
       elsif kind == "gender" then GenderWords.find(lemma)&.to_card
       else WordDrillBuilder.card_for(lemma, rng: rng) # n-Deklination nouns only; look-alikes return nil
       end
@@ -252,7 +254,7 @@ module Learning
       rows.flatten.compact.join(" ").scan(Content::Glossary::TOKEN).map(&:downcase).to_set
     end
 
-    def stats_kind_for(kind) = %w[gender plural verb prep].include?(kind) ? kind : "word"
+    def stats_kind_for(kind) = %w[gender plural verb prep adj].include?(kind) ? kind : "word"
 
     # Grades card `card_index` (must be the current one, so a double submit does nothing). Returns a Result, or nil for an answer that does not
     # belong to the card or a card that is not the current one.
@@ -305,8 +307,10 @@ module Learning
         word = CaseWords.find(kind, lemma) or return nil
         return nil unless trained_words(kind, drill.user).any? { |w| w.lemma == lemma }
         CaseWords.card_for(word).merge(again)
+      elsif kind == "adj"
+        AdjCards.card_for(lemma)&.merge(again)
       elsif kind == "plural"
-        word = PluralWords.find(lemma) or return nil
+        word = CorpusPlural.find(lemma) or return nil
         word.to_card(seed: drill.cards.size).merge(again) # other wrong plurals than the first time
       elsif kind == "gender"
         word = GenderWords.find(lemma) or return nil
@@ -330,7 +334,7 @@ module Learning
 
         correct = answer == card["klass"]
         [ correct, { card["lemma"] => correct } ]
-      when "pron"
+      when "pron", "adj"
         return nil unless card["options"].include?(answer)
 
         correct = answer == card["form"]

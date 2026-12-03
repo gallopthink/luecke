@@ -1,0 +1,46 @@
+require "test_helper"
+
+# Adjective-ending cards from the learner's missed sentences, and plural cards for nouns of imported sentences.
+class Learning::AdjCardsTest < ActionDispatch::IntegrationTest
+  include PlayHelpers
+
+  setup { load_playable_pool!(take: 200) }
+
+  test "an adjective card leaves only the adjective open and offers four endings, the right one among them" do
+    card = Exercise.all.lazy.filter_map { |e| (slot = Learning::AdjCards.adj_slot(e)) && Learning::AdjCards.card_for(Learning::AdjCards.key(e, slot)) }.first
+    refute_nil card, "an adjective card can be built from the sample"
+    assert_equal 1, card["sentence"].scan("___").size
+    assert_equal 4, card["options"].uniq.size
+    assert_includes card["options"], card["form"]
+    assert_equal card["sentence"].sub("___", card["form"]), card["full"]
+    assert_equal [ true, { card["lemma"] => true } ], Learning::WordDrillPlay.grade(card, card["form"])
+  end
+
+  test "a missed adjective ending in a sentence becomes a drill word of kind adj" do
+    start_round_html
+    user = User.order(:id).last
+    ex = Exercise.all.find { |e| Learning::AdjCards.adj_slot(e) }
+    skip "no exercise with an adjective in the sample" unless ex
+    key = Learning::AdjCards.key(ex, Learning::AdjCards.adj_slot(ex))
+    Learning::WordTracker.record!(user, key, false, kind: "adj")
+    assert Learning::WordDrillPlay.needed?(WordStat.find_by(user_id: user.id, kind: "adj", lemma: key), Time.current)
+    assert_includes Learning::WordDrillTrigger.due_kinds(user).map(&:first), "adj"
+  end
+
+  test "the adjective card page asks with four buttons and shows the full sentence after a wrong pick" do
+    start_round_html
+    user = User.order(:id).last
+    card = Exercise.all.lazy.filter_map { |e| (slot = Learning::AdjCards.adj_slot(e)) && Learning::AdjCards.card_for(Learning::AdjCards.key(e, slot)) }.first
+    card = card.merge("drill_kind" => "adj")
+    drill = user.word_drills.create!(public_id: "wdr_#{SecureRandom.hex(8)}", status: "in_progress", cards: [ card, card ], size: 2, kind: "mixed", started_at: Time.current)
+    get "/woerter/#{drill.public_id}"
+    assert_response :success
+    assert_select ".drill__choices--grid button[name=answer]", 4
+    wrong = (card["options"] - [ card["form"] ]).first
+    post "/woerter/#{drill.public_id}/antworten", params: { card: 0, answer: wrong }
+    follow_redirect! if response.redirect?
+    assert_select "b", text: card["full"]
+    assert_select ".casebar__c--ok", text: /#{card["form"]}/
+    assert_select ".casebar__c--bad", text: /#{wrong}/
+  end
+end

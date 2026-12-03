@@ -88,6 +88,30 @@ module Learning
       nil
     end
 
+    # Adjective endings: every ADJ.* outcome of the learner's history, per sentence (AdjCards key), for sentences missed at least once.
+    def backfill_adj!(user)
+      return if WordStat.where(user_id: user.id, kind: "adj").exists?
+
+      rows = AttemptRuleContext.joins(:rule_context, attempt: :exercise)
+                               .where(attempts: { user_id: user.id, counts_for_mastery: true })
+                               .where("rule_contexts.code LIKE 'ADJ.%'")
+                               .order("attempts.answered_at", "attempts.id")
+                               .pluck("exercises.id", "attempt_rule_contexts.correct", "attempts.answered_at")
+      missed = rows.reject { |_, ok, _| ok }.map(&:first).to_set
+      exercises = Exercise.where(id: missed.to_a).index_by(&:id)
+      states = {}
+      rows.each do |id, correct, at|
+        ex = exercises[id] or next
+        slot = AdjCards.adj_slot(ex) or next
+        key = AdjCards.key(ex, slot)
+        stat = (states[key] ||= WordStat.new(user_id: user.id, lemma: key, kind: "adj"))
+        stat.assign_attributes(WordMemory.update(stat, correct: correct, on: at.to_date, at: at))
+      end
+      states.each_value(&:save!)
+    rescue ActiveRecord::RecordNotUnique
+      nil
+    end
+
     def stats_for(user, kind: "word") = WordStat.where(user_id: user.id, kind: kind).index_by(&:lemma)
 
     def learned_count(stats, words = NDeclWords.all) = words.count { |w| WordMemory.learned?(stats[w.lemma]) }

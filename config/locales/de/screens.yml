@@ -113,6 +113,23 @@ de:
       answer_no: Nein, keine n-Deklination
       answer_yes: Ja, n-Deklination
       case_akk: Akkusativ
+      adj:
+        case:
+          akk: Akkusativ
+          dat: Dativ
+          gen: Genitiv
+          nom: Nominativ
+        decl:
+          mixed: nach ein / kein / mein
+          strong: ohne Artikel
+          weak: nach der / dieser
+        gn:
+          f: feminin
+          m: maskulin
+          n: neutral
+          pl: Plural
+      adj_fact: "%{case} %{gn}, %{decl}: -%{ending}"
+      adj_prompt: Welche Endung passt?
       case_fact:
         akk: "%{word} verlangt den Akkusativ."
         dat: "%{word} verlangt den Dativ."

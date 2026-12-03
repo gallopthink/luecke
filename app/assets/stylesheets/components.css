@@ -260,6 +260,7 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .drill__prompt { font-size: var(--fs-lg); margin: var(--s-2) 0 var(--s-3); }
 .drill__word { font-size: 2.75rem; font-weight: var(--fw-bold); text-align: center; margin: var(--s-4) 0 var(--s-5); }
 .drill__choices { display: grid; gap: var(--s-3); }
+.drill__choices--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .drill__option { justify-content: center; font-size: var(--fs-lg); background: var(--c-surface); color: var(--c-text); border: 2px solid var(--c-border-strong); }
 .drill__card { border: 1px solid var(--c-border-strong); border-radius: var(--r-md); background: var(--c-surface); padding: var(--s-3) var(--s-4); margin: var(--s-3) 0; }
 .drill__forms { width: 100%; border-collapse: collapse; }

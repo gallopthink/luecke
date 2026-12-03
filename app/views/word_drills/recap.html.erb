@@ -44,8 +44,12 @@
         <% word = Learning::CaseWords.find(kind, lemma) %>
         <% next unless word %>
         <li class="drill__item"><b lang="de"><%= word.lemma %></b>: <%= case_class_label(word.klass) %></li>
+      <% elsif kind == "adj" %>
+        <% card = Learning::AdjCards.card_for(lemma) %>
+        <% next unless card %>
+        <li class="drill__item" lang="de"><b><%= card["full"] %></b></li>
       <% elsif kind == "plural" %>
-        <% word = Learning::PluralWords.find(lemma) %>
+        <% word = Learning::CorpusPlural.find(lemma) %>
         <% next unless word %>
         <li class="drill__item"><b lang="de"><%= word.article %> <%= word.lemma %></b>, <span lang="de">die <%= word.plural %></span></li>
       <% elsif kind == "gender" %>

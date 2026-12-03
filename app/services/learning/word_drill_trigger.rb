@@ -55,6 +55,12 @@ module Learning
                  end
         due << [ kind, reason, l ] if reason
       end
+      l = last.call("adj")
+      WordTracker.backfill_adj!(user)
+      reason = if adj_misses(user, l) >= 1 then :mistakes
+               elsif review_due(user, "adj", at) >= REVIEW_DUE then :review
+               end
+      due << [ "adj", reason, l ] if reason
       due.sort_by { |_, _, l| l ? l.to_f : -1.0 }
     end
 
@@ -89,6 +95,13 @@ module Learning
       return :review if review_due(user, "gender", at) >= REVIEW_DUE
 
       nil
+    end
+
+    # Sentences whose adjective ending was missed since the last drill that had adjective cards.
+    def adj_misses(user, last)
+      scope = WordStat.where(user_id: user.id, kind: "adj", last_result: false)
+      scope = scope.where("last_seen_at > ?", last) if last
+      scope.count
     end
 
     INTRO_MAX = 3
