@@ -22,6 +22,9 @@ module Learning
 
     # [kind, reason] or nil. The kinds that are due are practised together in ONE mixed drill (WordDrillPlay.start_mixed).
     def call(user, at: Time.current)
+      # a verb or preposition about to be brought in by the sentences is met in the drill first (owner, 2026-12-03)
+      return [ WordDrillPlay::MIXED, :intro ] if intro_words(user, at).any?
+
       last_round = user.learning_sessions.completed.maximum(:completed_at)
       in_a_row = last_round ? user.word_drills.completed.where("completed_at > ?", last_round).count : user.word_drills.completed.count
       return nil if in_a_row >= MAX_IN_A_ROW
@@ -86,6 +89,26 @@ module Learning
       return :review if review_due(user, "gender", at) >= REVIEW_DUE
 
       nil
+    end
+
+    INTRO_MAX = 3
+
+    # Focus words (Learning::TriggerFocus: the verbs and prepositions the sentences are about to practise) the learner has neither met in a
+    # sentence nor in the drill, and for which the drill has a card: they are introduced with multiple-choice cards before the round.
+    # ["prep", "gegenüber"], ...
+    def intro_words(user, at)
+      focus = StateLoader.focus_triggers(user, at, Config.params)
+      return [] if focus.empty?
+
+      met = StateLoader.trigger_stats(user).keys
+      drilled = WordStat.where(user_id: user.id, kind: %w[verb prep]).pluck(:kind, :lemma).map { |k, l| "#{k}:#{l}" }
+      (focus - met - drilled).filter_map do |key|
+        kind, id = key.split(":", 2)
+        lemma = id.tr("_", " ")
+        [ kind, lemma ] if CaseWords.find(kind, lemma)
+      end.first(INTRO_MAX)
+    rescue StandardError
+      []
     end
 
     # Words of a kind the learner has got wrong at least once whose spacing says: ask again now (WordDrillPlay.needed?).

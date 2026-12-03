@@ -61,7 +61,8 @@ module WordDrillHelper
     elsif card["format"] == "pron"
       right_case = card["form_case"] || card["klass"]
       other = card["other_case"] || (right_case == "dat" ? "akk" : "dat")
-      choices = Array(card["options"]).map { |o| [ o, "#{o} (#{case_class_label(o == card["form"] ? right_case : other)})" ] }
+      case_of = ->(o) { card.dig("cases", o) || (o == card["form"] ? right_case : other) }
+      choices = Array(card["options"]).map { |o| [ o, "#{o} (#{case_class_label(case_of.call(o))})" ] }
       right = card["form"]
     else
       choices = Array(card["options"]).map { |o| [ o, "die #{o}" ] }

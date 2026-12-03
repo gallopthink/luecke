@@ -61,4 +61,16 @@ class Learning::WordDrillTriggerTest < ActiveSupport::TestCase
     %w[Tisch Lampe Auto Stuhl].each { |l| gender!(l, last_result: true, streak: 1, at: @now - 9.days) }
     assert_nil Learning::WordDrillTrigger.call(@user, at: @now)
   end
+
+  test "a new verb or preposition the sentences are about to bring is met in the drill first" do
+    Learning::StateLoader.stub(:focus_triggers, [ "prep:gegenüber", "verb:helfen" ]) do
+      Learning::StateLoader.stub(:trigger_stats, { "verb:helfen" => { n: 2 } }) do
+        assert_equal [ [ "prep", "gegenüber" ] ], Learning::WordDrillTrigger.intro_words(@user, @now)
+        assert_equal :intro, Learning::WordDrillTrigger.call(@user, at: @now)&.last
+        drill = Learning::WordDrillPlay.start_mixed(@user, reason: :intro, at: @now)
+        assert_equal %w[gegenüber], drill.cards.map { |c| c["lemma"] }.uniq
+        assert_equal 4, drill.cards.first["options"].size, "four article forms"
+      end
+    end
+  end
 end

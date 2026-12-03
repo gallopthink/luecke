@@ -1,40 +1,41 @@
 module Learning
-  # Preposition drill cards that make the learner PRODUCE the article, like the verb pronoun cards: "Wir laufen durch ___ Park. (der)"
-  # -> den / dem. Akkusativ and Dativ prepositions offer the Akkusativ and the Dativ form, Genitiv prepositions the Genitiv and the Dativ
-  # form (the everyday mistake: "wegen dem"), Wechselpräpositionen a Wo? (Dativ) or a Wohin? (Akkusativ) sentence. Pure.
-  # The same card format as PronounCards ("pron"): sentence, cue in brackets, two forms, the right one in "form".
+  # Preposition drill cards that make the learner PRODUCE the article: "Wir laufen durch ___ Park. (der)" with all four forms to choose
+  # from: der / den / dem / des (owner, 2026-12-03: "make it harder, offer 4 choices for all cases"). Every sentence has a masculine noun,
+  # the only gender with four different forms. Where "zu dem", "bei dem", "in dem", "an dem" would be contracted in real German (zum, beim,
+  # im, am), the sentence uses "dieser" instead (dieser / diesen / diesem / dieses). Wechselpräpositionen get a Wo? (Dativ) or a Wohin?
+  # (Akkusativ) sentence. Same card format as PronounCards ("pron"). Pure.
   module PrepCards
-    ART = { "m" => { "nom" => "der", "akk" => "den", "dat" => "dem", "gen" => "des" },
-            "f" => { "nom" => "die", "akk" => "die", "dat" => "der", "gen" => "der" },
-            "n" => { "nom" => "das", "akk" => "das", "dat" => "dem", "gen" => "des" } }.freeze
-    # prep => [[case, sentence, gender], ...]; feminine only where the two offered forms differ (f: die/der, never Genitiv vs Dativ)
+    FORMS = { "der" => { "nom" => "der", "akk" => "den", "dat" => "dem", "gen" => "des" },
+              "dieser" => { "nom" => "dieser", "akk" => "diesen", "dat" => "diesem", "gen" => "dieses" } }.freeze
+    CASES = %w[nom akk dat gen].freeze
+    # prep => [[case, sentence, determiner], ...]
     TEMPLATES = {
-      "durch" => [ [ "akk", "Wir laufen durch ___ Park.", "m" ] ], "für" => [ [ "akk", "Das Geschenk ist für ___ Kollegin.", "f" ] ],
-      "gegen" => [ [ "akk", "Viele sind gegen ___ Plan.", "m" ] ], "ohne" => [ [ "akk", "Ich gehe nie ohne ___ Schirm aus dem Haus.", "m" ] ],
-      "um" => [ [ "akk", "Wir gehen noch einmal um ___ Block.", "m" ] ], "entlang" => [ [ "akk", "Wir fahren ___ Fluss entlang.", "m" ] ],
-      "aus" => [ [ "dat", "Sie kommt gerade aus ___ Büro.", "n" ] ], "außer" => [ [ "dat", "Alle außer ___ Chef sind schon da.", "m" ] ],
-      "bei" => [ [ "dat", "Ich arbeite bei ___ Stadt.", "f" ] ], "mit" => [ [ "dat", "Ich fahre mit ___ Zug nach Berlin.", "m" ] ],
-      "nach" => [ [ "dat", "Nach ___ Termin gehen wir essen.", "m" ] ], "seit" => [ [ "dat", "Seit ___ Umzug wohne ich allein.", "m" ] ],
-      "von" => [ [ "dat", "Ich habe einen Brief von ___ Bank bekommen.", "f" ] ], "zu" => [ [ "dat", "Morgen gehe ich zu ___ Arzt.", "m" ] ],
-      "gegenüber" => [ [ "dat", "Die Apotheke liegt gegenüber ___ Bahnhof.", "m" ] ], "ab" => [ [ "dat", "Ab ___ Wochenende habe ich Zeit.", "n" ] ],
-      "gemäß" => [ [ "dat", "Gemäß ___ Vertrag zahlen wir monatlich.", "m" ] ],
-      "wegen" => [ [ "gen", "Wegen ___ Regens bleiben wir zu Hause.", "m" ] ], "trotz" => [ [ "gen", "Trotz ___ Regens gehen wir spazieren.", "m" ] ],
-      "während" => [ [ "gen", "Während ___ Meetings bleibt das Handy aus.", "n" ] ], "statt" => [ [ "gen", "Statt ___ Busses nehmen wir ein Taxi.", "m" ] ],
-      "aufgrund" => [ [ "gen", "Aufgrund ___ Streiks fällt der Zug aus.", "m" ] ], "innerhalb" => [ [ "gen", "Innerhalb ___ Jahres ist alles fertig.", "n" ] ],
-      "außerhalb" => [ [ "gen", "Außerhalb ___ Zentrums ist es ruhiger.", "n" ] ], "angesichts" => [ [ "gen", "Angesichts ___ Wetters bleiben wir drinnen.", "n" ] ],
-      "mithilfe" => [ [ "gen", "Mithilfe ___ Computers geht es schneller.", "m" ] ], "anlässlich" => [ [ "gen", "Anlässlich ___ Geburtstags gibt es Kuchen.", "m" ] ],
-      "infolge" => [ [ "gen", "Infolge ___ Unfalls gab es einen Stau.", "m" ] ], "mittels" => [ [ "gen", "Mittels ___ Formulars beantragen Sie das.", "n" ] ],
-      "zugunsten" => [ [ "gen", "Zugunsten ___ Vereins sammeln wir Geld.", "m" ] ], "hinsichtlich" => [ [ "gen", "Hinsichtlich ___ Vertrags habe ich eine Frage.", "m" ] ],
-      "bezüglich" => [ [ "gen", "Bezüglich ___ Termins melde ich mich morgen.", "m" ] ],
-      "an" => [ [ "dat", "Das Bild hängt an ___ Wand.", "f" ], [ "akk", "Ich hänge das Bild an ___ Wand.", "f" ] ],
-      "auf" => [ [ "dat", "Das Buch liegt auf ___ Tisch.", "m" ], [ "akk", "Ich lege das Buch auf ___ Tisch.", "m" ] ],
-      "hinter" => [ [ "dat", "Das Auto steht hinter ___ Haus.", "n" ], [ "akk", "Ich fahre das Auto hinter ___ Haus.", "n" ] ],
-      "in" => [ [ "dat", "Ich bin gerade in ___ Küche.", "f" ], [ "akk", "Ich gehe kurz in ___ Küche.", "f" ] ],
-      "neben" => [ [ "dat", "Der Stuhl steht neben ___ Schrank.", "m" ], [ "akk", "Ich stelle den Stuhl neben ___ Schrank.", "m" ] ],
-      "über" => [ [ "dat", "Die Lampe hängt über ___ Tisch.", "m" ], [ "akk", "Ich hänge die Lampe über ___ Tisch.", "m" ] ],
-      "unter" => [ [ "dat", "Die Katze schläft unter ___ Bett.", "n" ], [ "akk", "Die Katze kriecht unter ___ Bett.", "n" ] ],
-      "vor" => [ [ "dat", "Ich warte vor ___ Kino.", "n" ], [ "akk", "Ich stelle das Fahrrad vor ___ Kino.", "n" ] ],
-      "zwischen" => [ [ "dat", "Das Café liegt zwischen ___ Bahnhof und der Post.", "m" ], [ "akk", "Ich stelle das Rad zwischen ___ Baum und die Wand.", "m" ] ]
+      "durch" => [ [ "akk", "Wir laufen durch ___ Park.", "der" ] ], "für" => [ [ "akk", "Das Geschenk ist für ___ Chef.", "der" ] ],
+      "gegen" => [ [ "akk", "Viele sind gegen ___ Plan.", "der" ] ], "ohne" => [ [ "akk", "Ich gehe nie ohne ___ Schirm aus dem Haus.", "der" ] ],
+      "um" => [ [ "akk", "Wir gehen noch einmal um ___ Block.", "der" ] ], "entlang" => [ [ "akk", "Wir fahren ___ Fluss entlang.", "der" ] ],
+      "aus" => [ [ "dat", "Sie kommt gerade aus ___ Keller.", "der" ] ], "außer" => [ [ "dat", "Alle außer ___ Chef sind schon da.", "der" ] ],
+      "bei" => [ [ "dat", "Ich war gestern bei ___ Arzt.", "dieser" ] ], "mit" => [ [ "dat", "Ich fahre mit ___ Zug nach Berlin.", "der" ] ],
+      "nach" => [ [ "dat", "Nach ___ Termin gehen wir essen.", "der" ] ], "seit" => [ [ "dat", "Seit ___ Umzug wohne ich allein.", "der" ] ],
+      "von" => [ [ "dat", "Ich habe einen Brief von ___ Vermieter bekommen.", "dieser" ] ], "zu" => [ [ "dat", "Morgen gehe ich zu ___ Friseur.", "dieser" ] ],
+      "gegenüber" => [ [ "dat", "Die Apotheke liegt gegenüber ___ Bahnhof.", "der" ] ], "ab" => [ [ "dat", "Ab ___ Montag habe ich Urlaub.", "der" ] ],
+      "gemäß" => [ [ "dat", "Gemäß ___ Vertrag zahlen wir monatlich.", "der" ] ],
+      "wegen" => [ [ "gen", "Wegen ___ Regens bleiben wir zu Hause.", "der" ] ], "trotz" => [ [ "gen", "Trotz ___ Regens gehen wir spazieren.", "der" ] ],
+      "während" => [ [ "gen", "Während ___ Urlaubs lese ich keine Mails.", "der" ] ], "statt" => [ [ "gen", "Statt ___ Busses nehmen wir ein Taxi.", "der" ] ],
+      "aufgrund" => [ [ "gen", "Aufgrund ___ Streiks fällt der Zug aus.", "der" ] ], "innerhalb" => [ [ "gen", "Innerhalb ___ Monats ist alles fertig.", "der" ] ],
+      "außerhalb" => [ [ "gen", "Außerhalb ___ Ortes ist es ruhiger.", "der" ] ], "angesichts" => [ [ "gen", "Angesichts ___ Regens bleiben wir drinnen.", "der" ] ],
+      "mithilfe" => [ [ "gen", "Mithilfe ___ Computers geht es schneller.", "der" ] ], "anlässlich" => [ [ "gen", "Anlässlich ___ Geburtstags gibt es Kuchen.", "der" ] ],
+      "infolge" => [ [ "gen", "Infolge ___ Unfalls gab es einen Stau.", "der" ] ], "mittels" => [ [ "gen", "Mittels ___ Antrags bekommen Sie das Geld.", "der" ] ],
+      "zugunsten" => [ [ "gen", "Zugunsten ___ Vereins sammeln wir Geld.", "der" ] ], "hinsichtlich" => [ [ "gen", "Hinsichtlich ___ Vertrags habe ich eine Frage.", "der" ] ],
+      "bezüglich" => [ [ "gen", "Bezüglich ___ Termins melde ich mich morgen.", "der" ] ],
+      "an" => [ [ "dat", "Der Zettel klebt an ___ Schrank.", "dieser" ], [ "akk", "Ich klebe den Zettel an ___ Schrank.", "dieser" ] ],
+      "auf" => [ [ "dat", "Das Buch liegt auf ___ Tisch.", "der" ], [ "akk", "Ich lege das Buch auf ___ Tisch.", "der" ] ],
+      "hinter" => [ [ "dat", "Das Auto steht hinter ___ Baum.", "der" ], [ "akk", "Ich parke das Auto hinter ___ Baum.", "der" ] ],
+      "in" => [ [ "dat", "Die Kinder spielen in ___ Garten.", "dieser" ], [ "akk", "Die Kinder laufen in ___ Garten.", "dieser" ] ],
+      "neben" => [ [ "dat", "Der Stuhl steht neben ___ Schrank.", "der" ], [ "akk", "Ich stelle den Stuhl neben ___ Schrank.", "der" ] ],
+      "über" => [ [ "dat", "Die Lampe hängt über ___ Tisch.", "der" ], [ "akk", "Ich hänge die Lampe über ___ Tisch.", "der" ] ],
+      "unter" => [ [ "dat", "Die Katze schläft unter ___ Tisch.", "der" ], [ "akk", "Die Katze kriecht unter ___ Tisch.", "der" ] ],
+      "vor" => [ [ "dat", "Ich warte vor ___ Eingang.", "der" ], [ "akk", "Ich stelle das Fahrrad vor ___ Eingang.", "der" ] ],
+      "zwischen" => [ [ "dat", "Das Café liegt zwischen ___ Bahnhof und der Post.", "der" ], [ "akk", "Ich stelle das Rad zwischen ___ Baum und die Wand.", "der" ] ]
     }.freeze
     WECHSEL = %w[an auf hinter in neben über unter vor zwischen].freeze
 
@@ -44,14 +45,12 @@ module Learning
 
     def card_for(lemma, rng: Random.new)
       list = TEMPLATES[lemma.to_s] or return nil
-      kase, sentence, gender = list.sample(random: rng)
-      other = kase == "dat" ? "akk" : "dat"
-      art = ART.fetch(gender)
-      form = art.fetch(kase)
-      wrong = art.fetch(other)
+      kase, sentence, det = list.sample(random: rng)
+      forms = FORMS.fetch(det)
+      form = forms.fetch(kase)
       { "format" => "pron", "lemma" => lemma.to_s, "klass" => WECHSEL.include?(lemma.to_s) ? "wechsel" : kase, "form_case" => kase,
-        "other_case" => other, "sentence" => sentence, "person" => art.fetch("nom"), "form" => form,
-        "options" => [ form, wrong ].shuffle(random: rng), "full" => sentence.sub("___", form), "result" => nil, "answer" => nil }
+        "cases" => forms.invert, "sentence" => sentence, "person" => det, "form" => form,
+        "options" => CASES.map { |c| forms.fetch(c) }, "full" => sentence.sub("___", form), "result" => nil, "answer" => nil }
     end
   end
 end

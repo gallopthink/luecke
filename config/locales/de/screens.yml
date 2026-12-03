@@ -155,6 +155,7 @@ de:
         dat: Dativ
         datakk: Dativ + Akkusativ
         gen: Genitiv
+        nom: Nominativ
         wechsel: Wechsel (Akk. / Dat.)
       missed_title: Das üben wir weiter
       newly_learned: Neu gelernt

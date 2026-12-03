@@ -74,9 +74,9 @@ end
 class PrepCardsTest < ActiveSupport::TestCase
   P = Learning::PrepCards
 
-  test "Akkusativ preposition: durch ___ Park (der) -> den, against dem" do
+  test "Akkusativ preposition: durch ___ Park (der) -> den, out of der / den / dem / des" do
     c = P.card_for("durch", rng: Random.new(1))
-    assert_equal [ "den", "dem" ].sort, c["options"].sort
+    assert_equal %w[der den dem des], c["options"]
     assert_equal "den", c["form"]
     assert_equal "Wir laufen durch den Park.", c["full"]
   end
@@ -84,7 +84,7 @@ class PrepCardsTest < ActiveSupport::TestCase
   test "Genitiv preposition offers des against the everyday dem" do
     c = P.card_for("wegen", rng: Random.new(1))
     assert_equal "des", c["form"]
-    assert_equal %w[dem des], c["options"].sort
+    assert_equal %w[dem den der des], c["options"].sort
   end
 
   test "Wechselpräposition: Wo? -> Dativ, Wohin? -> Akkusativ" do
@@ -98,7 +98,7 @@ class PrepCardsTest < ActiveSupport::TestCase
       assert P.prep?(w.lemma), w.lemma
       c = P.card_for(w.lemma, rng: Random.new(2))
       assert_equal 1, c["sentence"].scan("___").size
-      refute_equal c["options"].first, c["options"].last, w.lemma
+      assert_equal 4, c["options"].uniq.size, w.lemma
     end
   end
 end

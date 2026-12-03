@@ -52,11 +52,17 @@ module Learning
     # the sentences. Every card carries its own kind ("drill_kind").
     def start_mixed(user, reason:, at:)
       kinds = WordDrillTrigger.due_kinds(user, at: at).map(&:first)
-      kinds = KINDS if kinds.empty?
+      kinds = KINDS if kinds.empty? && reason.to_s != "intro"
       seed = Zlib.crc32("#{user.public_id}:#{MIXED}:#{user.word_drills.count}:#{at.to_i}")
       queues = {}
       learned = 0
       rng = Random.new(seed)
+      # new verbs / prepositions first: two cards each (two persons / sentences), before anything due
+      intro = reason.to_s == "intro" ? WordDrillTrigger.intro_words(user, at) : []
+      intro_cards = intro.flat_map do |k, l|
+        2.times.filter_map { review_card(k, l, nil, rng)&.merge("drill_kind" => k, "new" => true, "result" => nil, "answer" => nil) }
+           .uniq { |c| [ c["sentence"], c["person"], c["lemma"], c["format"] ] }
+      end
       kinds.each do |k|
         backfill!(user, k)
         learned += learned_for(user, k)
@@ -67,7 +73,7 @@ module Learning
         lemmas = stats.select { |_, st| needed?(st, at) }.sort_by { |l, st| [ -WordMemory.priority(st, at), l ] }.map(&:first)
         queues[k] = lemmas.filter_map { |l| review_card(k, l, stats[l], rng)&.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil) }
       end
-      cards = []
+      cards = intro_cards.first(MIXED_SIZE)
       while cards.size < MIXED_SIZE && queues.values.any?(&:any?)
         queues.each_value { |q| cards << q.shift if q.any? && cards.size < MIXED_SIZE }
       end
