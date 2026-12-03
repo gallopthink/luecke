@@ -215,7 +215,9 @@ module Content
       avoided = MOCK_AVOID_TAILS.find { |t| sentence_text.include?(t) }
       return "tail_filler:#{avoided}" if avoided
 
-      clause = tails.find_in(sentence_text) or return nil
+      # a tail clause follows the gap: "Der Kollege kommt gerade aus ___." has no tail, "gerade" before the gap is not one
+      after = sentence_text.include?("___") ? sentence_text.split("___", 2).last : sentence_text
+      clause = tails.find_in(after) or return nil
       return "tail_filler:#{clause.pre}" if clause.generic? || MOCK_AVOID_TAILS.include?(clause.pre)
       return "tail_for_junior:#{clause.pre}" if EXPERIENCED_ONLY.include?(clause.pre) && JUNIOR_NOUNS.include?(noun.id)
       return "tail_not_for_#{noun.sem.first}:#{clause.pre}" unless clause.suits?(noun)

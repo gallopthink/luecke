@@ -1,7 +1,9 @@
 module Grammar
   # Enumerates the concrete gap shapes a frame allows (used for rule-context coverage and by the mock generator).
   module GapEnumerator
-    DET_LEMMAS = { "poss" => %w[mein], "dem" => %w[dieser jeder alle] }.freeze
+    # all six possessives (2026-12-03: generated sentences only ever had "mein", so "unser"/"euer" with their own endings — euer -> eure,
+    # euren — were hardly ever practised); the representative enumeration (coverage checks) keeps the first of each list
+    DET_LEMMAS = { "poss" => %w[mein dein sein ihr unser euer], "dem" => %w[dieser jeder alle] }.freeze
     PLACEHOLDER_ADJ = "klein".freeze
 
     module_function
@@ -32,7 +34,7 @@ module Grammar
       out = []
       nouns.each do |noun|
         Array(gap["det"]).each do |dt|
-          (DET_LEMMAS[dt] || [ nil ]).each do |lem|
+          (representative ? Array(DET_LEMMAS[dt]&.first) : DET_LEMMAS[dt] || [ nil ]).then { |l| l.empty? ? [ nil ] : l }.each do |lem|
             adj_counts.each do |ac|
               det = { "type" => dt }
               det["lemma"] = lem if lem
