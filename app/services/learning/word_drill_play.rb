@@ -56,15 +56,16 @@ module Learning
       seed = Zlib.crc32("#{user.public_id}:#{MIXED}:#{user.word_drills.count}:#{at.to_i}")
       queues = {}
       learned = 0
+      rng = Random.new(seed)
       kinds.each do |k|
-        done = user.word_drills.completed.where(kind: [ k, MIXED ]).count
-        cards, learned_k = cards_for(user, k, at: at, seed: seed, done: done)
-        learned += learned_k
+        backfill!(user, k)
+        learned += learned_for(user, k)
         stats = WordTracker.stats_for(user, kind: stats_kind_for(k))
-        # only what needs practice: words missed last time or due by their spacing. No fillers: with less to review the drill is shorter
-        # (owner, 2026-12-02); it never pads itself to MIXED_SIZE with new words.
-        needed = cards.select { |c| needed?(stats[lemma_of(c)], at) }
-        queues[k] = needed.each_with_index.sort_by { |c, i| [ -WordMemory.priority(stats[lemma_of(c)], at), i ] }.map { |c, _| c.merge("drill_kind" => k) }
+        # Only what needs practice: every word of this kind the learner got wrong before that is missed or due now (needed?), most urgent
+        # first, one card each. Taken straight from the word memory: no builder in between that picks its own ten and caps them, no
+        # "shown in a sentence at your level" filter (a word the learner got wrong was shown). No fillers: less to review, shorter drill.
+        lemmas = stats.select { |_, st| needed?(st, at) }.sort_by { |l, st| [ -WordMemory.priority(st, at), l ] }.map(&:first)
+        queues[k] = lemmas.filter_map { |l| review_card(k, l, stats[l], rng)&.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil) }
       end
       cards = []
       while cards.size < MIXED_SIZE && queues.values.any?(&:any?)
@@ -105,19 +106,45 @@ module Learning
     end
 
     # [cards, learned count] of one kind.
-    def cards_for(user, kind, at:, seed:, done:)
+    def backfill!(user, kind)
+      if CaseWords::CLASSES.key?(kind) then WordTracker.backfill_case!(user, kind)
+      elsif kind == "plural" then WordTracker.backfill_plural!(user)
+      elsif kind == "gender" then WordTracker.backfill_gender!(user)
+      end
+    end
+
+    # One card for a word of the learner's memory, or nil when the word bank does not know it as that kind.
+    def review_card(kind, lemma, stat, rng)
+      if CaseWords::CLASSES.key?(kind)
+        word = CaseWords.find(kind, lemma) or return nil
+        (PronounCards.card_for(lemma, rng: rng) if stat&.last_result == false && PronounCards.verb?(lemma)) || CaseWords.card_for(word, rng: rng)
+      elsif kind == "plural" then PluralWords.find(lemma)&.to_card(seed: rng.rand(1_000))
+      elsif kind == "gender" then GenderWords.find(lemma)&.to_card
+      else WordDrillBuilder.card_for(lemma, rng: rng) # n-Deklination nouns only; look-alikes return nil
+      end
+    end
+
+    # needed_only (the mixed drill): the builder chooses among the words that need practice only (needed?), so a builder that takes its
+    # usual 10 words cannot fill them with words that get thrown out afterwards (2026-12-03: verbs and prepositions had vanished because
+    # 6 of every 10 chosen verbs were dropped by the needed? filter).
+    def cards_for(user, kind, at:, seed:, done:, needed_only: false)
+      pick = lambda do |words, recent, stats|
+        if needed_only then words.select { |w| (w.respond_to?(:n_decl) && kind == "ndecl" && !w.n_decl) || needed?(stats[w.lemma], at) }
+        else prefer_recent(words, recent, stats, at)
+        end
+      end
       if CaseWords::CLASSES.key?(kind)
         WordTracker.backfill_case!(user, kind)
         stats = WordTracker.stats_for(user, kind: kind)
         words = trained_words(kind, user)
-        chosen = prefer_recent(words, recent_trigger_lemmas(user, kind), stats, at)
+        chosen = pick.call(words, recent_trigger_lemmas(user, kind), stats)
         [ CaseDrillBuilder.build(words: chosen, stats: stats, at: at, seed: seed, size: [ CaseDrillBuilder::SIZE, chosen.size ].min, pool: words),
           WordTracker.learned_count(stats, words) ]
       elsif kind == "plural"
         WordTracker.backfill_plural!(user)
         stats = WordTracker.stats_for(user, kind: "plural")
         pwords = noun_words(PluralWords.all, user)
-        chosen = prefer_recent(pwords, recent_nouns(user, pwords), stats, at)
+        chosen = pick.call(pwords, recent_nouns(user, pwords), stats)
         [ PluralDrillBuilder.build(words: chosen, stats: stats, at: at, seed: seed, size: [ PluralDrillBuilder::SIZE, chosen.size ].min),
           WordTracker.learned_count(stats, pwords) ]
       elsif kind == "gender"
@@ -126,13 +153,13 @@ module Learning
         gwords = noun_words(GenderWords.all, user)
         # drill-only nouns (the owner's work words) come in through a recorded gender miss: they are never in a sentence
         gwords |= GenderWords.all.select { |w| GenderWords.extra_lemmas.include?(w.lemma) && stats.key?(w.lemma) }
-        chosen = prefer_recent(gwords, recent_nouns(user, gwords), stats, at)
+        chosen = pick.call(gwords, recent_nouns(user, gwords), stats)
         [ GenderDrillBuilder.build(words: chosen, stats: stats, at: at, seed: seed, size: [ GenderDrillBuilder::SIZE, chosen.size ].min),
           WordTracker.learned_count(stats, gwords) ]
       else
         stats = WordTracker.stats_for(user)
         nwords = noun_words(NDeclWords.all, user)
-        chosen = prefer_recent(nwords, recent_nouns(user, nwords), stats, at)
+        chosen = pick.call(nwords, recent_nouns(user, nwords), stats)
         [ WordDrillBuilder.build(words: chosen, stats: stats, at: at, drills_done: done, seed: seed, size: [ WordDrillBuilder::SIZE, chosen.size ].min),
           WordTracker.learned_count(stats, nwords) ]
       end
