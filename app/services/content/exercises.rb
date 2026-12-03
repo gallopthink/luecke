@@ -42,7 +42,18 @@ module Content
 
     # Noun-phrase gaps name their number (Singular/Plural) so a hidden plural is never a surprise; corpus sentences cannot force it from the text.
     def number_label(exercise)
-      exercise.gap["type"] == "np" || exercise.source == "corpus" ? exercise.gap["number"] : nil
+      gap = exercise.gap
+      return pronoun_number(gap) if gap["type"] == "pron"
+
+      gap["type"] == "np" || exercise.source == "corpus" ? gap["number"] : nil
+    end
+
+    # The chip "sie" is both "sie" (Singular, she) and "sie" (Plural, they); in the Dativ and the Genitiv the forms differ (ihr / ihnen,
+    # ihrer / ihrer), so the gap says which one is meant ("Niemand hat nach ___ gefragt." could be ihr or ihnen — owner, 2026-12-03).
+    def pronoun_number(gap)
+      return nil unless gap["pron_type"] == "personal" && %w[dat gen].include?(gap["case"])
+
+      { "3pl" => "pl", "3sg_f" => "sg" }[gap["person"]]
     end
 
     def umlaut?(exercise) = Array(exercise.answers).any? { |a| a.to_s.match?(UMLAUT) }
