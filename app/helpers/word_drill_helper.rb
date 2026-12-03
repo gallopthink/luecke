@@ -59,8 +59,9 @@ module WordDrillHelper
       choices = %w[der die das].map { |a| [ a, "#{a} #{card["lemma"]}" ] }
       right = card["article"]
     elsif card["format"] == "pron"
-      other = card["klass"] == "dat" ? "akk" : "dat"
-      choices = Array(card["options"]).map { |o| [ o, "#{o} (#{case_class_label(o == card["form"] ? card["klass"] : other)})" ] }
+      right_case = card["form_case"] || card["klass"]
+      other = right_case == "dat" ? "akk" : "dat"
+      choices = Array(card["options"]).map { |o| [ o, "#{o} (#{case_class_label(o == card["form"] ? right_case : other)})" ] }
       right = card["form"]
     else
       choices = Array(card["options"]).map { |o| [ o, "die #{o}" ] }

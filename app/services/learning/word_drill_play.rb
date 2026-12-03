@@ -117,7 +117,9 @@ module Learning
     def review_card(kind, lemma, stat, rng)
       if CaseWords::CLASSES.key?(kind)
         word = CaseWords.find(kind, lemma) or return nil
-        (PronounCards.card_for(lemma, rng: rng) if stat&.last_result == false && PronounCards.verb?(lemma)) || CaseWords.card_for(word, rng: rng)
+        # a verb with a pronoun sentence is always drilled by producing the pronoun ("Ich helfe ___ (du)": dir/dich), the most useful card
+        # for the case of a verb (owner, 2026-12-03); the abstract "Welchen Fall verlangt …?" only for verbs without one, and prepositions
+        PronounCards.card_for(lemma, rng: rng) || CaseWords.card_for(word, rng: rng)
       elsif kind == "plural" then PluralWords.find(lemma)&.to_card(seed: rng.rand(1_000))
       elsif kind == "gender" then GenderWords.find(lemma)&.to_card
       else WordDrillBuilder.card_for(lemma, rng: rng) # n-Deklination nouns only; look-alikes return nil

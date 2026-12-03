@@ -56,3 +56,17 @@ class CaseClassStripTest < ActionView::TestCase
     assert_equal [ t("ui.drill.klass.datakk") ], html.css(".casebar__c--bad").map { |li| li.children.first.text }
   end
 end
+
+class PronounCardsTwoObjectsTest < ActiveSupport::TestCase
+  test "with two objects the person is the Dativ: Ich gebe ___ das Buch (du) -> dir" do
+    card = Learning::PronounCards.card_for("geben", rng: Random.new(1))
+    assert_equal "datakk", card["klass"]
+    assert_equal "dat", card["form_case"]
+    assert_equal Learning::PronounCards::PERSONS.fetch(card["person"]).first, card["form"]
+  end
+
+  test "every person-object verb of the verb drill has a pronoun sentence" do
+    %w[helfen einladen geben nützen entsprechen informieren überzeugen].each { |v| assert Learning::PronounCards.verb?(v), v }
+    Learning::PronounCards::TEMPLATES.each_value { |_, sentence| assert_equal 1, sentence.scan("___").size, sentence }
+  end
+end
