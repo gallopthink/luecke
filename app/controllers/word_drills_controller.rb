@@ -49,7 +49,7 @@ class WordDrillsController < ApplicationController
   # More pieces for a better drill, plus some for every word learned for good.
   def confetti_for(recap)
     ratio = recap[:of].positive? ? recap[:correct].fdiv(recap[:of]) : 0.0
-    base = ratio >= 1.0 ? 40 : ratio >= 0.8 ? 26 : ratio >= 0.6 ? 14 : 0
+    base = Learning::Celebration.perfect?(recap[:correct], recap[:of]) ? 40 : ratio >= 0.8 ? 26 : ratio >= 0.6 ? 14 : 0
     base + [ recap[:newly_learned].size * 8, 24 ].min
   end
 end

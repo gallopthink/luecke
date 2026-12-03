@@ -2,13 +2,14 @@
 <% page_title t("ui.drill.recap_title") %>
 <% chrome(topbar: :brand, title: t("ui.drill.recap_title"), tab: :practice) %>
 <% ratio = r[:of].positive? ? r[:correct].fdiv(r[:of]) : 0.0 %>
+<% perfect = Learning::Celebration.perfect?(r[:correct], r[:of]) %>
 
-<h1 id="recap-h" class="rise<%= " grand" if ratio >= 1.0 %>" tabindex="-1" data-controller="focus" data-autofocus>
-  <%= ratio >= 1.0 ? t("ui.drill.headline_perfect") : ratio >= 0.8 ? t("ui.drill.headline_great") : ratio >= 0.6 ? t("ui.drill.headline_good") : t("ui.drill.headline_low") %>
+<h1 id="recap-h" class="rise<%= " grand" if perfect %>" tabindex="-1" data-controller="focus" data-autofocus>
+  <%= perfect ? t("ui.drill.headline_perfect") : ratio >= 0.8 ? t("ui.drill.headline_great") : ratio >= 0.6 ? t("ui.drill.headline_good") : t("ui.drill.headline_low") %>
 </h1>
 <p class="rise rise--late"><%= t("ui.drill.sub", correct: r[:correct], of: r[:of]) %></p>
 
-<div data-controller="tally" data-tally-confetti-value="<%= @confetti %>" data-tally-grand-value="<%= ratio >= 1.0 %>">
+<div data-controller="tally" data-tally-confetti-value="<%= @confetti %>" data-tally-grand-value="<%= perfect %>">
   <section class="rbar" data-tally-target="card" data-stage="0" aria-label="<%= t("ui.recap.correct_label") %>">
     <div class="rbar__row">
       <span class="stat__num rbar__big"><span data-tally-target="number" data-sync="segs" data-big="true" data-from="0" data-to="<%= r[:correct] %>"><%= r[:correct] %></span> <%= t("ui.recap.correct_of", of: r[:of]) %></span>

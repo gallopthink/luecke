@@ -14,7 +14,7 @@ module Learning
       mistakes = answered.reject { |i| i.attempt.correct }.map { |i| mistake(i) }
       missed_codes = mistakes.flat_map { |m| m[:rc_codes] }.uniq
       improved, weakened = movement(session, answered, user, params, catalog)
-      perfect = session.status == "completed" && correct == session.size
+      perfect = session.status == "completed" && Celebration.perfect?(correct, session.size)
 
       {
         session: session_hash(session),
