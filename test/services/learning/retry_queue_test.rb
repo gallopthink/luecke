@@ -1,6 +1,6 @@
 require "test_helper"
 
-# A sentence answered wrong comes back as it is: after two other rounds, then once more a day after the first right answer.
+# A sentence answered wrong comes back as it is: after two other rounds, then the next morning and 3 days later.
 class Learning::RetryQueueTest < ActiveSupport::TestCase
   Q = Learning::RetryQueue
 
@@ -12,12 +12,16 @@ class Learning::RetryQueueTest < ActiveSupport::TestCase
     assert_equal [ 1 ], Q.due_from(rows, [ @now - 90.minutes, @now - 1.hour ], now: @now)
   end
 
-  test "one right answer after the miss: back once more a day later; two right answers: done" do
+  test "after the miss: right once -> back the next morning, right twice -> 3 days later, right three times -> done" do
     once = [ [ 1, false, @now - 3.days ], [ 1, true, @now - 2.hours ] ]
-    assert_empty Q.due_from(once, [], now: @now)
-    assert_equal [ 1 ], Q.due_from(once, [], now: @now + 1.day)
-    twice = once + [ [ 1, true, @now - 1.hour ] ]
-    assert_empty Q.due_from(twice, [], now: @now + 5.days)
+    next_morning = ((@now - 2.hours).to_date + 1).in_time_zone.beginning_of_day
+    assert_empty Q.due_from(once, [], now: next_morning - 1.minute)
+    assert_equal [ 1 ], Q.due_from(once, [], now: next_morning)
+    twice = once + [ [ 1, true, next_morning + 9.hours ] ]
+    assert_empty Q.due_from(twice, [], now: next_morning + 2.days)
+    assert_equal [ 1 ], Q.due_from(twice, [], now: next_morning + 3.days)
+    thrice = twice + [ [ 1, true, next_morning + 3.days + 9.hours ] ]
+    assert_empty Q.due_from(thrice, [], now: next_morning + 30.days)
   end
 
   test "wrong again starts the cycle over; never-missed sentences never come back" do

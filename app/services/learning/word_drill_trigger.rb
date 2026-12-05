@@ -142,7 +142,9 @@ module Learning
              .where(user_id: user.id, correct: false, counts_for_mastery: true)
              .where("exercises.trigger_key LIKE ?", "#{kind}:%")
              .where("attempts.answered_at > ?", since)
-             .distinct.count("exercises.trigger_key")
+             .pluck("exercises.trigger_key", :diagnosis, "exercises.token_info")
+             .select { |_, diagnosis, info| CaseSlip.case_error?(diagnosis, info.is_a?(String) ? JSON.parse(info) : info) } # Learning::CaseSlip
+             .map(&:first).uniq.size
     end
 
     # n-Deklination words met before that are due again (learned or not).

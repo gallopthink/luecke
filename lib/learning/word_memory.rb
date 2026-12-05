@@ -7,6 +7,10 @@ module Learning
     ALPHA = 0.35             # weight of the newest answer in the error average
     PRIOR_ERROR = 0.3        # error average of a word never seen
     INTERVAL_DAYS = [ 0, 1, 2, 4, 8, 16, 32 ].freeze # next review after a streak of n right answers
+    HARD_INTERVAL_DAYS = [ 0, 1, 1, 2, 4, 8, 16, 32 ].freeze # the same for a word missed HARD_WRONG times or more: one more day-to-day step
+    HARD_WRONG = 3
+    SAME_DAY_HOURS = 3       # a word just missed and then got right comes back once more the same day, this many hours later
+    SAME_DAY_MIN_GAP = 2 * 3600 # a right answer this long after the previous one is that same-day look (not the retry in the same drill)
     TRIP_MIN_ATTEMPTS = 3
     TRIP_ERROR = 0.45
     TRIP_GAP = 0.3
@@ -37,12 +41,30 @@ module Learning
         same_day = stat && stat.streak.to_i >= 1 && stat.last_correct_on == on
         streak = same_day ? stat.streak.to_i : stat&.streak.to_i + 1
         started = streak == 1 ? (same_day ? stat.streak_started_on || on : on) : (stat&.streak_started_on || on)
-        due = at + INTERVAL_DAYS[[ streak, INTERVAL_DAYS.size - 1 ].min].days
+        due = next_due(stat, streak, same_day, wrong, on, at)
         { attempts: attempts, wrong: wrong, streak: streak, streak_started_on: started, last_correct_on: on, ewma_error: ewma, last_result: true,
           last_seen_at: at, due_at: due }
       else
         { attempts: attempts, wrong: wrong, streak: 0, streak_started_on: nil, last_correct_on: stat&.last_correct_on, ewma_error: ewma,
           last_result: false, last_seen_at: at, due_at: at }
+      end
+    end
+
+    # When a word that was right comes back (owner, 2026-12-05: "this feels too spaced out … I already need reinforcement"):
+    #   - a word with misses, right again for the first time today: back the same day, SAME_DAY_HOURS later (one more look before sleep;
+    #     the retry and the check card of the drill are minutes apart and do not count as that look)
+    #   - after that look, or for a word never missed: at the START of the day of its next review (a miss at 13:30 is back the next
+    #     morning, not after 13:30), with HARD_INTERVAL_DAYS for words missed HARD_WRONG times or more
+    def next_due(stat, streak, same_day, wrong, on, at)
+      table = wrong >= HARD_WRONG ? HARD_INTERVAL_DAYS : INTERVAL_DAYS
+      days = table[[ streak, table.size - 1 ].min]
+      next_day = days.zero? ? at : (on + days).in_time_zone.beginning_of_day
+      return next_day unless streak == 1 && wrong.positive?
+
+      last = stat.respond_to?(:last_seen_at) ? stat.last_seen_at : nil
+      if !same_day then [ at + SAME_DAY_HOURS * 3600, next_day ].min
+      elsif last && at - last >= SAME_DAY_MIN_GAP then next_day                       # this was the same-day look
+      else [ stat.due_at || (at + SAME_DAY_HOURS * 3600), next_day ].min             # the check card minutes later keeps the look
       end
     end
 

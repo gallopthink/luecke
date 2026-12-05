@@ -13,6 +13,27 @@ module Learning
     # The first adjective slot of an exercise, or nil.
     def adj_slot(exercise) = Array(exercise.token_info).index { |t| t["role"] == "adj" }
 
+    # The same ending in ANOTHER sentence: same declension, case and gender of the adjective ("ein ehrlicher Lieferant" -> "mein neuer
+    # Kollege"), so a retry tests the rule, not the memory of one sentence (owner, 2026-12-05). The card keeps the original key, so the
+    # word memory stays on the learner's own missed sentence. nil when no other sentence has that ending.
+    def sibling_for(key, rng: Random.new)
+      _, pid, slot = key.to_s.split(":")
+      ex = Exercise.find_by(public_id: pid) or return nil
+      f = Array(Array(ex.token_info)[slot.to_i]&.dig("facets")).first or return nil
+      pattern = %("decl":"#{f['decl']}","case":"#{f['case']}","gn":"#{f['gn']}")
+      ids = Exercise.servable.where.not(id: ex.id).where("token_info LIKE ?", "%#{pattern}%").limit(400).pluck(:id)
+      ids.shuffle(random: rng).first(30).each do |id|
+        other = Exercise.find(id)
+        s = adj_slot(other) or next
+        next unless Array(other.token_info)[s].dig("facets", 0)&.slice("decl", "case", "gn") == f.slice("decl", "case", "gn")
+        next if other.head_lemma.present? && other.head_lemma == ex.head_lemma
+
+        card = card_for(key(other, s)) or next
+        return card.merge("lemma" => key)
+      end
+      nil
+    end
+
     def card_for(key, rng: nil)
       _, pid, slot = key.to_s.split(":")
       ex = Exercise.find_by(public_id: pid) or return nil

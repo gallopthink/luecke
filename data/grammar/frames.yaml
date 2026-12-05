@@ -9206,17 +9206,6 @@ frames:
     register: formal
     case_locked: true
     direction: null
-  - id: pron.gen.beduerfen.projekt.01
-    text: "{pre} Das Team bedarf ___ in dieser Phase."
-    slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "3sg_f": Lena leitet das Projekt., "3pl": Die Experten kennen das Projekt gut.}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "3sg_f", "3pl"]}
-    number_cue: {kind: fixed}
-    trigger: {kind: verb, id: bedürfen, text_de: "„bedürfen“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [arbeit_projekt, arbeit_recht]
-    register: formal
-    case_locked: true
-    direction: null
   - id: refl.akk.freuen.alltag.01
     text: "{s} ___ auf das Wochenende."
     slots: {s: {"1sg": Ich freue, "2sg": Du freust, "3sg_m": Der Chef freut, "3sg_f": Die Kollegin freut, "3sg_n": Das Team freut, "1pl": Wir freuen, "2pl": Ihr freut}}
@@ -10242,7 +10231,7 @@ frames:
     direction: null
   - id: pron.gen.erinnern.projekt.01
     text: "{pre} Das Team erinnert sich ___ gern."
-    slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "3sg_f": Lena leitet das Projekt., "1pl": "", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
+    slots: {pre: {"1sg": "Ich habe zehn Jahre in dieser Abteilung gearbeitet.", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "3sg_f": Lena leitet das Projekt., "1pl": "Wir haben zehn Jahre in dieser Abteilung gearbeitet.", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
     gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "3sg_f", "1pl", "2pl", "3pl", formal]}
     number_cue: {kind: fixed}
     trigger: {kind: construction, id: sich_erinnern, text_de: "Bei „sich erinnern“ kann der Genitiv stehen (gehoben): „sich seiner erinnern“."}
@@ -10262,50 +10251,6 @@ frames:
     register: formal
     case_locked: true
     direction: null
-  - id: pron.gen.schaemen.fehler.01
-    text: "{pre} Er schämt sich ___ nicht."
-    slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "3sg_f": Lena leitet das Projekt., "1pl": "", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "3sg_f", "1pl", "2pl", "3pl", formal]}
-    number_cue: {kind: fixed}
-    trigger: {kind: construction, id: sich_schämen, text_de: "Bei „sich schämen“ kann der Genitiv stehen (gehoben)."}
-    cefr: C1
-    domains: [arbeit_feedback, gesellschaft]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: pron.gen.bedienen.planung.01
-    text: "{pre} Das Team bedient sich ___ bei der Planung."
-    slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "3sg_f": Lena leitet das Projekt., "1pl": "", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "3sg_f", "1pl", "2pl", "3pl", formal]}
-    number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_bedienen, text_de: "„sich bedienen“ verlangt den Genitiv (gehoben)."}
-    cefr: C1
-    domains: [arbeit_projekt, arbeit_recht]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: pron.gen.vergewissern.chef.01
-    text: "{pre} Der Chef vergewissert sich ___."
-    slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "3sg_f": Lena leitet das Projekt., "1pl": "", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "3sg_f", "1pl", "2pl", "3pl", formal]}
-    number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_vergewissern, text_de: "„sich vergewissern“ verlangt den Genitiv (gehoben)."}
-    cefr: C1
-    domains: [arbeit_projekt, arbeit_recht]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: pron.gen.erfreuen.beliebt.01
-    text: "{pre} Die Gruppe erfreut sich ___."
-    slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "3sg_f": Lena leitet das Projekt., "1pl": "", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "3sg_f", "1pl", "2pl", "3pl", formal]}
-    number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_erfreuen, text_de: "„sich erfreuen“ verlangt den Genitiv (gehoben)."}
-    cefr: C1
-    domains: [gesellschaft, kultur]
-    register: formal
-    case_locked: true
-    direction: null
   - id: pron.gen.statt.meeting.01
     text: "{pre} Statt ___ kommt heute die Kollegin zum Treffen."
     slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "1pl": "", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
@@ -10315,39 +10260,6 @@ frames:
     cefr: B2
     domains: [arbeit_meeting, arbeit_team]
     register: neutral
-    case_locked: true
-    direction: null
-  - id: pron.gen.anstelle.vertretung.01
-    text: "{pre} Anstelle ___ nimmt die Chefin am Treffen teil."
-    slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "1pl": "", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "1pl", "2pl", "3pl", formal]}
-    number_cue: {kind: fixed}
-    trigger: {kind: construction, id: anstelle, text_de: "„anstelle“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [arbeit_meeting, arbeit_team]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: pron.gen.sicher.sein.01
-    text: "{pre} Das Team ist sich ___ sicher."
-    slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "3sg_f": Lena leitet das Projekt., "1pl": "", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "3sg_f", "1pl", "2pl", "3pl", formal]}
-    number_cue: {kind: fixed}
-    trigger: {kind: construction, id: sicher_sein, text_de: "Bei „sich sicher sein“ kann der Genitiv stehen (gehoben)."}
-    cefr: C1
-    domains: [arbeit_projekt, arbeit_recht]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: pron.gen.beduerfen.kind.01
-    text: "{pre} Das Kind bedarf ___ in dieser Zeit."
-    slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "3sg_f": Lena leitet das Projekt., "1pl": "", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "3sg_f", "1pl", "2pl", "3pl", formal]}
-    number_cue: {kind: fixed}
-    trigger: {kind: verb, id: bedürfen, text_de: "„bedürfen“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [familie, gesundheit]
-    register: formal
     case_locked: true
     direction: null
   - id: refl.akk.vorbereiten.gespraech.01
@@ -11766,39 +11678,6 @@ frames:
     trigger: {kind: verb, id: gedenken, text_de: "„gedenken“ verlangt den Genitiv."}
     cefr: C1
     domains: [gesellschaft, kultur]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: pron.gen.beduerfen.02
-    text: "{pre} Das Projekt bedarf ___ dringend."
-    slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "3sg_f": Lena leitet das Projekt., "1pl": "", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "3sg_f", "1pl", "2pl", "3pl", formal]}
-    number_cue: {kind: fixed}
-    trigger: {kind: verb, id: bedürfen, text_de: "„bedürfen“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [arbeit_projekt, arbeit_team]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: pron.gen.erfreuen.02
-    text: "{pre} Der Verein erfreut sich ___ seit Jahren."
-    slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "3sg_f": Lena leitet das Projekt., "1pl": "", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "3sg_f", "1pl", "2pl", "3pl", formal]}
-    number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_erfreuen, text_de: "„sich erfreuen“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [gesellschaft, freizeit]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: pron.gen.bedienen.02
-    text: "{pre} Die Firma bedient sich ___ bei Bedarf."
-    slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "3sg_f": Lena leitet das Projekt., "1pl": "", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "3sg_f", "1pl", "2pl", "3pl", formal]}
-    number_cue: {kind: fixed}
-    trigger: {kind: verb, id: sich_bedienen, text_de: "„sich bedienen“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [arbeit_projekt, arbeit_it]
     register: formal
     case_locked: true
     direction: null

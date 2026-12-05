@@ -91,7 +91,8 @@ module Learning
     # answer: a wrong article must not count against the noun.
     def track_word(user, exercise, grading, raw_answer, at)
       ndecl = grading.outcomes.select { |o| o.rc_code.start_with?("NOUN.NDECL.") }
-      correct = ndecl.empty? ? grading.correct : ndecl.all?(&:correct)
+      # without an NDECL rule-context, the noun is judged by its own slot: "mein ehrliche Nachbar" is an adjective slip, not a miss of "Nachbar"
+      correct = ndecl.empty? ? (grading.correct || noun_right?(grading)) : ndecl.all?(&:correct)
       WordTracker.record!(user, exercise.head_lemma, correct, at: at)
       # the gender of the noun, apart from the case: only answers whose article shows it count (Learning::GenderCheck)
       gender = GenderCheck.verdict(token_info: exercise.token_info, raw_answer: raw_answer, correct: grading.correct, paradigms: Grammar::Registry.current.paradigms)
@@ -112,6 +113,11 @@ module Learning
 
     # The plural itself was right and only the Dativ-Plural -n is missing ("mit schwarzen Haare"): not a plural mistake for the word memory
     # (owner, 2026-12-03: "could it be you mix up the error with plural?").
+    def noun_right?(grading)
+      errors = Array(grading.diagnosis.to_h.deep_stringify_keys["errors"])
+      errors.any? && errors.none? { |e| e["role"].to_s == "noun" }
+    end
+
     def self.plural_form_right?(exercise, raw_answer)
       info = Array(exercise.token_info)
       slot = info.index { |t| t["role"] == "noun" && Array(t["facets"]).any? { |f| f["phenomenon"] == "dat_pl_n" } } or return false

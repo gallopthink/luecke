@@ -21,16 +21,17 @@ class Learning::DrillRelearningTest < ActiveSupport::TestCase
 
   def helfen_positions = @drill.cards.each_index.select { |i| @drill.cards[i]["lemma"] == "helfen" }
 
-  test "miss -> back after 3 other cards; right then -> one more check after 5 others; right again -> done" do
+  test "miss -> back after 3 other cards; right then -> one more check after 3 others; right again -> done" do
     answer(false)
     assert_equal [ 0, 4 ], helfen_positions
     3.times { answer(true) }
     answer(true) # the retry, answered right
-    assert_equal [ 0, 4, 9 ], helfen_positions, "5 cards later, or at the end when fewer are left"
-    assert @drill.cards[9]["check"]
-    4.times { answer(true) }
+    assert_equal [ 0, 4, 8 ], helfen_positions, "3 cards later, or at the end when fewer are left"
+    assert @drill.cards[8]["check"]
+    3.times { answer(true) }
     answer(true) # the check
-    assert_equal [ 0, 4, 9 ], helfen_positions, "no more after the check"
+    assert_equal [ 0, 4, 8 ], helfen_positions, "no more after the check"
+    answer(true)
     assert @drill.completed?
   end
 

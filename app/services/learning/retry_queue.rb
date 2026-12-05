@@ -3,8 +3,8 @@ module Learning
   # several times"). Everywhere else a sentence is never shown twice; this is the one exception.
   #
   #   wrong                      -> back after ROUNDS_LATER other completed rounds
-  #   then right once            -> back once more CHECK_AFTER later (did it stick?)
-  #   right twice after the miss -> done;  wrong again -> the cycle starts over
+  #   then right once            -> back the next day (from the morning on), then right twice -> back 3 days later
+  #   right three times after the miss -> done;  wrong again -> the cycle starts over
   #
   # At most PER_ROUND such sentences per round, at the positions in POSITIONS (never the first item, never two in a row).
   # Omakase: the screen never says that a sentence is a repetition (owner decision 2026-12-02); the app just serves what is needed.
@@ -12,7 +12,7 @@ module Learning
     PER_ROUND = 2
     POSITIONS = [ 3, 7 ].freeze
     ROUNDS_LATER = 2
-    CHECK_AFTER = 1.day
+    CHECK_DAYS = [ 1, 3 ].freeze # right once after the miss -> back the next day; right twice -> back 3 days later; right three times -> done
     WINDOW = 30.days
 
     module_function
@@ -47,8 +47,11 @@ module Learning
         missed_at = list[last_miss][2]
         if after.empty?
           due << [ missed_at, id ] if rounds.count { |t| t > missed_at } >= ROUNDS_LATER
-        elsif after.size == 1 && after[0][1]
-          due << [ after[0][2], id ] if after[0][2] <= now - CHECK_AFTER
+        elsif after.size <= CHECK_DAYS.size && after.all? { |_, ok, _| ok }
+          # each check is due from the START of its day (a miss at 13:30 is back the next morning) - successive relearning:
+          # three sessions on different days after the miss (owner, 2026-12-05: "this feels too spaced out")
+          right_at = after.last[2]
+          due << [ right_at, id ] if (right_at.in_time_zone.to_date + CHECK_DAYS[after.size - 1]).in_time_zone.beginning_of_day <= now
         end
       end
       due.sort.map(&:last)

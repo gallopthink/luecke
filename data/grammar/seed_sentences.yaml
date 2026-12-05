@@ -2702,20 +2702,6 @@ sentences:
     register: formal
     frame: pron.gen.gedenken.team.01
     lemmas: [Kollegin]
-  - id: seed.0196
-    sentence: "Das Team bedarf ___, Herr Weber, in dieser Phase."
-    gap: {type: pron, pron_type: personal, person: formal, case: gen}
-    answers: [Ihrer]
-    chips: [Sie]
-    rc: [PRON.PERS.GEN.ALL]
-    primary: PRON.PERS.GEN.ALL
-    trigger: {kind: verb, id: bedürfen, text_de: "„bedürfen“ verlangt den Genitiv."}
-    number_forced_by: {kind: fixed}
-    cefr: C1
-    domain: arbeit_projekt
-    register: formal
-    frame: pron.gen.beduerfen.02
-    lemmas: [Team, Herr]
   - id: seed.0197
     sentence: Sie war Mitgründerin der Firma. Wir gedenken ___.
     gap: {type: pron, pron_type: personal, person: "3sg_f", case: gen}

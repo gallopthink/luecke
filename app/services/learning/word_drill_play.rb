@@ -12,7 +12,7 @@ module Learning
     RETRY_GAP = 3 # a missed word comes back after at least this many other cards (fewer only when the round has no more left)
     # Relearning to criterion (Rawson & Dunlosky: an item missed is retrieved correctly more than once before it is dropped): a missed card
     # comes back until it is answered right, then once more CHECK_GAP cards later; at most MAX_REASKS extra cards per word in one drill.
-    CHECK_GAP = 5
+    CHECK_GAP = 3 # owner, 2026-12-05: 5 was too far
     MAX_REASKS = 3
     ARTICLES = %w[der die das].freeze
     Result = Struct.new(:correct, :card, keyword_init: true)
@@ -51,8 +51,9 @@ module Learning
     # n-Deklination, gender, verbs and prepositions interleaved (one kind after the other, the most urgent word of each first), then back to
     # the sentences. Every card carries its own kind ("drill_kind").
     def start_mixed(user, reason:, at:)
-      kinds = WordDrillTrigger.due_kinds(user, at: at).map(&:first)
-      kinds = KINDS if kinds.empty? && reason.to_s != "intro"
+      # the trigger decides WHEN a drill comes; once it does, every word that needs practice may be in it, of any kind (a single missed
+      # preposition waited until two more were due)
+      kinds = reason.to_s == "intro" ? WordDrillTrigger.due_kinds(user, at: at).map(&:first) : KINDS
       seed = Zlib.crc32("#{user.public_id}:#{MIXED}:#{user.word_drills.count}:#{at.to_i}")
       queues = {}
       learned = 0
@@ -71,7 +72,9 @@ module Learning
         # first, one card each. Taken straight from the word memory: no builder in between that picks its own ten and caps them, no
         # "shown in a sentence at your level" filter (a word the learner got wrong was shown). No fillers: less to review, shorter drill.
         lemmas = stats.select { |_, st| needed?(st, at) }.sort_by { |l, st| [ -WordMemory.priority(st, at), l ] }.map(&:first)
-        queues[k] = lemmas.filter_map { |l| review_card(k, l, stats[l], rng)&.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil) }
+        queues[k] = lemmas.filter_map do |l|
+          review_card(k, l, stats[l], rng)&.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil, "_risk" => miss_risk(stats[l]))
+        end
       end
       cards = intro_cards.first(MIXED_SIZE)
       while cards.size < MIXED_SIZE && queues.values.any?(&:any?)
@@ -79,7 +82,11 @@ module Learning
       end
       return nil if cards.empty?
 
-      cards = fresh_last(cards, user, at, MIXED)
+      # the cards most likely to be missed first, so their retries and checks fit inside the drill instead of piling up at its end
+      # (owner, 2026-12-05); words seen in the last minutes still go last
+      intro_part, review = cards.partition { |c| c["new"] }
+      review = review.sort_by.with_index { |c, i| [ -c["_risk"].to_f, i ] }
+      cards = fresh_last(intro_part + review, user, at, MIXED).map { |c| c.except("_risk") }
       WordDrill.create!(user: user, kind: MIXED, cards: cards, size: cards.size, learned_before: learned, reason: reason.to_s, started_at: at)
     end
 
@@ -98,7 +105,29 @@ module Learning
     # A word worth a card: one the learner has got WRONG at least once, and missed last time or due again by its spacing. A word only ever
     # answered right is not drilled (the sentences keep it fresh): reviewing everything met once turned the drill into an alphabetical tour
     # of easy words (owner, 2026-12-03: "are you showing me words I make mistakes on? plenty are easy").
-    def needed?(stat, at) = WordMemory.seen?(stat) && stat.wrong.to_i.positive? && (stat.last_result == false || WordMemory.due?(stat, at))
+    # A word learned again (right on LEARNED_STREAK separate days since its last miss) leaves the drill: the sentences keep checking it, and
+    # a miss there brings it back (owner, 2026-12-05: "das Rathaus … well mastered, shouldn't have been shown again").
+    def needed?(stat, at)
+      return false unless WordMemory.seen?(stat) && stat.wrong.to_i.positive?
+      return true if stat.last_result == false
+
+      WordMemory.due?(stat, at) && !WordMemory.learned?(stat) && !settled?(stat)
+    end
+
+    # Right on 2 separate days since the last miss and rarely wrong lately (error average under SETTLED_ERROR), or a single slip right on 2
+    # days since: the sentences check it from here (owner, 2026-12-05: "der Praktikant … well mastered and it keeps on showing").
+    SETTLED_ERROR = 0.2
+
+    def settled?(stat)
+      stat.streak.to_i >= 2 && (stat.ewma_error.to_f < SETTLED_ERROR || stat.wrong.to_i == 1)
+    end
+
+    # How likely the next answer is wrong: the error average, more when the last answer was wrong, more for a word missed often.
+    def miss_risk(stat)
+      return 0.3 unless stat
+
+      stat.ewma_error.to_f + (stat.last_result == false ? 0.5 : 0) + stat.wrong.to_f / [ stat.attempts.to_i, 1 ].max
+    end
 
     FRESH_MINUTES = 30
 
@@ -308,7 +337,7 @@ module Learning
         return nil unless trained_words(kind, drill.user).any? { |w| w.lemma == lemma }
         CaseWords.card_for(word).merge(again)
       elsif kind == "adj"
-        AdjCards.card_for(lemma)&.merge(again)
+        (AdjCards.sibling_for(lemma, rng: Random.new(drill.cards.size)) || AdjCards.card_for(lemma))&.merge(again)
       elsif kind == "plural"
         word = CorpusPlural.find(lemma) or return nil
         word.to_card(seed: drill.cards.size).merge(again) # other wrong plurals than the first time

@@ -8,7 +8,7 @@ class Learning::DrillSizeTest < ActiveSupport::TestCase
     lemmas = Learning::GenderWords.all.map(&:lemma) & %w[Tisch Lampe Auto Stuhl Buch Hund]
     a, b = lemmas.first(2)
     WordStat.create!(user_id: user.id, lemma: a, kind: "gender", attempts: 2, wrong: 1, streak: 0, last_result: false, last_seen_at: now - 1.hour, due_at: now - 1.hour)
-    WordStat.create!(user_id: user.id, lemma: b, kind: "gender", attempts: 3, wrong: 1, streak: 2, last_result: true, last_seen_at: now - 5.days, due_at: now - 1.day)
+    WordStat.create!(user_id: user.id, lemma: b, kind: "gender", attempts: 3, wrong: 1, streak: 1, last_result: true, last_seen_at: now - 5.days, due_at: now - 1.day)
     # due, but never got wrong: not drilled (the sentences keep it fresh)
     WordStat.create!(user_id: user.id, lemma: lemmas[2], kind: "gender", attempts: 1, wrong: 0, streak: 1, last_result: true, last_seen_at: now - 5.days, due_at: now - 1.day)
     WordStat.create!(user_id: user.id, lemma: "Haus", kind: "gender", attempts: 3, wrong: 0, streak: 3, last_result: true, last_seen_at: now - 1.day, due_at: now + 3.days)

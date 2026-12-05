@@ -5,8 +5,8 @@ class GenderCheckTest < Minitest::Test
 
   def paradigms = @paradigms ||= Grammar::Paradigms.load
 
-  def token_info(case_:, gn:, det_type: "def", lemma: "der")
-    [ { "role" => "det", "lemma" => lemma, "facets" => [ { "word_class" => "art", "det_type" => det_type, "case" => case_, "gn" => gn } ] },
+  def token_info(case_:, gn:, det_type: "def", lemma: "der", form: nil)
+    [ { "role" => "det", "lemma" => lemma, "form" => form, "facets" => [ { "word_class" => "art", "det_type" => det_type, "case" => case_, "gn" => gn } ] },
       { "role" => "noun", "lemma" => "Auto", "facets" => [] } ]
   end
 
@@ -33,6 +33,12 @@ class GenderCheckTest < Minitest::Test
     assert_nil verdict("dne Auto", case_: "akk", gn: "n")   # typo
     assert_nil verdict("", case_: "akk", gn: "n")
     assert_nil verdict("dem Auto", case_: "dat", gn: "n")   # dem fits masculine and neuter: no way to tell
+  end
+
+  def test_a_bare_ein_word_is_a_missing_ending_not_a_gender_mistake
+    assert_nil verdict("mein Neffe", case_: "akk", gn: "m", det_type: "poss", lemma: "mein", form: "meinen")
+    assert_nil verdict("ein Lampe", case_: "nom", gn: "f", det_type: "indef", lemma: "ein", form: "eine")
+    assert_equal :wrong, verdict("einen Auto", case_: "akk", gn: "n", det_type: "indef", lemma: "ein", form: "ein")
   end
 
   def test_exercises_without_a_gender_article_are_ignored

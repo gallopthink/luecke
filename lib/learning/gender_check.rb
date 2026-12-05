@@ -23,8 +23,18 @@ module Learning
       # masculine noun, so it says nothing about das/der (owner feedback 2026-11-30, same as "gegenüber der Kollegin").
       return(matching == [ expected ] ? :ok : nil) if correct
       return nil if matching.empty? || matching.include?(expected)
+      # "mein Neffe" for "meinen Neffen", "ein Lampe" for "eine Lampe": the bare ein-word with its ending missing is the owner's known
+      # ending slip, not a sign that the noun is neuter (owner, 2026-12-05: hunt for mistakes counted under the wrong heading)
+      return nil if bare_ein_word?(typed, det["form"])
 
       :wrong
+    end
+
+    EIN_WORDS = %w[ein kein mein dein sein ihr unser euer].freeze
+
+    def bare_ein_word?(typed, expected_form)
+      expected = expected_form.to_s.downcase
+      EIN_WORDS.include?(typed) && expected.start_with?(typed) && expected.length > typed.length
     end
 
     def forms(paradigms, facet, lemma, gn)
