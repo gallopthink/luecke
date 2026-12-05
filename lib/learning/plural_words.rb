@@ -56,7 +56,7 @@ module Learning
       stem_e = lemma.end_with?("e") ? lemma : "#{lemma}e"
       en = lemma.match?(/(e|el|er)\z/) ? "#{lemma}n" : "#{lemma}en"
       list = [ stem_e, en, "#{lemma}s", lemma ]
-      list << "#{lemma}er" unless lemma.end_with?("er")
+      list << (lemma.end_with?("e") ? "#{lemma}r" : "#{lemma}er") unless lemma.end_with?("er") # Reise -> Reiser, never "Reiseer"
       list += [ "#{u}e", u ] if u
       list << "#{u}er" if u && !u.end_with?("er")
       list << "#{lemma}nen" if lemma.end_with?("in")

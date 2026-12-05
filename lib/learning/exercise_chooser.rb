@@ -178,9 +178,28 @@ module Learning
     end
 
     def skeleton_counts(env)
-      env.state.recent_served.first(SKELETON_WINDOW).each_with_object(Hash.new(0)) do |s, h|
+      recent = env.state.recent_served
+      counts = recent.first(SKELETON_WINDOW).each_with_object(Hash.new(0)) do |s, h|
         skeleton_keys(s.text_key).each { |k| h[k] += 1 }
       end
+      recent.first(CARRIER_WINDOW).each { |s| (k = carrier_key(s.text_key)) && counts[k] += 1 }
+      counts
+    end
+
+    # The two words right before the gap and the word right after it: "unterstützen wir ___ gern". Sentences of one template keep this core
+    # even when their opening changes ("Im Alltag …" / "Im neuen Projekt …"), so it is remembered over a longer stretch than the opening
+    # (owner, 2026-12-05: "unterstützen is coming up a lot").
+    CARRIER_WINDOW = 200
+
+    def carrier_key(text_key)
+      return nil unless text_key
+
+      before, after = text_key.split("___", 2)
+      left = before.to_s.gsub(/[[:punct:]]/, " ").split.last(2)
+      right = after.to_s.gsub(/[[:punct:]]/, " ").split.first
+      return nil if left.size < 2 || right.nil?
+
+      "c:#{left.join(' ')}|#{right}".downcase
     end
 
     def soft_score(cand, rc_code, desired_tier, work_deficit, lemma_counts = {}, skeleton_counts = {})
@@ -189,7 +208,7 @@ module Learning
       score += cand.work ? work_deficit : -work_deficit
       # vocabulary spread: a head word the learner has met often (Kollege, Freund ...) loses against one they have met less, in any rule-context
       score -= LEMMA_REPEAT_PENALTY * [ lemma_counts.fetch(cand.head_lemma, 0), LEMMA_REPEAT_CAP ].min if cand.head_lemma
-      repeats = skeleton_keys(cand.text_key).sum { |k| skeleton_counts.fetch(k, 0) }
+      repeats = (skeleton_keys(cand.text_key) + [ carrier_key(cand.text_key) ].compact).sum { |k| skeleton_counts.fetch(k, 0) }
       score -= SKELETON_REPEAT_PENALTY * [ repeats, SKELETON_REPEAT_CAP ].min
       score - (0.05 * cand.served_count) - (0.3 * cand.reports_count)
     end

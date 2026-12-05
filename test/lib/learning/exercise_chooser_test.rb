@@ -292,4 +292,12 @@ class Learning::ExerciseChooserTest < ActiveSupport::TestCase
     assert_equal "own", choice.candidate.id, "replenish is off by default: the old relaxation applies"
     assert_empty off.calls
   end
+
+  test "one template with a different opening still counts as a repeat: the words around the gap are its key" do
+    a = Learning::ExerciseChooser.carrier_key(Learning::TextKey.call("Im Alltag unterstützen wir", "gern."))
+    b = Learning::ExerciseChooser.carrier_key(Learning::TextKey.call("Im neuen Projekt unterstützen wir", "gern."))
+    assert_equal "c:unterstützen wir|gern", a
+    assert_equal a, b
+    assert_nil Learning::ExerciseChooser.carrier_key(Learning::TextKey.call("Hilf", "."))
+  end
 end

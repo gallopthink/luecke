@@ -31,4 +31,22 @@ class Learning::PluralWordsTest < ActiveSupport::TestCase
     assert_equal [ false, { "Gast" => false } ], Learning::WordDrillPlay.grade(card, wrong)
     assert_nil Learning::WordDrillPlay.grade(card, "Gästen")
   end
+
+  test "nouns ending in -e never get an -eer plural on the card" do
+    %w[Reise Mühe Lampe].each do |lemma|
+      list = Learning::PluralWords.distractors(lemma, "#{lemma}n")
+      refute list.any? { |f| f.end_with?("eer") }, list.inspect
+      assert_includes list, "#{lemma}r"
+    end
+  end
+
+  test "a missing Dativ-Plural -n is not a wrong plural for the word memory" do
+    ex = Struct.new(:token_info, :answers).new(
+      [ { "role" => "adj", "form" => "schwarzen" }, { "role" => "noun", "form" => "Haaren", "facets" => [ { "phenomenon" => "dat_pl_n" } ] } ],
+      [ "schwarzen Haaren" ]
+    )
+    assert Learning::RecordAttempt.plural_form_right?(ex, "schwarzen Haare")
+    refute Learning::RecordAttempt.plural_form_right?(ex, "schwarzen Haar")
+    refute Learning::RecordAttempt.plural_form_right?(Struct.new(:token_info, :answers).new([ { "role" => "noun", "form" => "Häuser" } ], [ "Häuser" ]), "Haus")
+  end
 end

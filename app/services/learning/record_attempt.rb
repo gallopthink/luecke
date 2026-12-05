@@ -98,7 +98,7 @@ module Learning
       WordTracker.record!(user, exercise.head_lemma, gender == :ok, at: at, kind: "gender") if gender
       # the plural of the noun: judged by its own rule-context (NOUN.PL.*), so a wrong article does not count against the plural
       plural = grading.outcomes.select { |o| o.rc_code.start_with?("NOUN.PL.") }
-      WordTracker.record!(user, exercise.head_lemma, plural.all?(&:correct), at: at, kind: "plural") if plural.any?
+      WordTracker.record!(user, exercise.head_lemma, plural.all?(&:correct) || self.class.plural_form_right?(exercise, raw_answer), at: at, kind: "plural") if plural.any?
       # the adjective ending, per sentence (Learning::AdjCards): a miss makes it a drill card; later answers update it
       adj = grading.outcomes.select { |o| o.rc_code.start_with?("ADJ.") }
       if adj.any? && (slot = AdjCards.adj_slot(exercise))
@@ -108,6 +108,16 @@ module Learning
       end
     rescue StandardError => e
       Rails.logger.warn("track_word failed: #{e.class}: #{e.message}")
+    end
+
+    # The plural itself was right and only the Dativ-Plural -n is missing ("mit schwarzen Haare"): not a plural mistake for the word memory
+    # (owner, 2026-12-03: "could it be you mix up the error with plural?").
+    def self.plural_form_right?(exercise, raw_answer)
+      info = Array(exercise.token_info)
+      slot = info.index { |t| t["role"] == "noun" && Array(t["facets"]).any? { |f| f["phenomenon"] == "dat_pl_n" } } or return false
+      expected = (info[slot]["form"].presence || Array(exercise.answers).first.to_s.split[slot]).to_s
+      given = raw_answer.to_s.split[slot].to_s
+      expected.end_with?("n") && given.casecmp?(expected.chop)
     end
 
     def bump_counters(user, session, exercise, correct, points, at)
