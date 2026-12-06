@@ -28,8 +28,6 @@ services:
         value: "0"
       - key: RUN_PREPARE_ON_BOOT      # migrations + grammar data on every start (no pre-deploy command on the free plan)
         value: "1"
-      - key: MOCK_POOL_PER_RC         # no corpus and no AI key online: generated sentences from the frames fill the pool
-        value: "10"
       - key: HTTP_PORT                # Render's default port for web services
         value: "10000"
       - key: TRUSTED_PROXY

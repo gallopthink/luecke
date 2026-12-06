@@ -16,20 +16,25 @@ module Learning
     # The same ending in ANOTHER sentence: same declension, case and gender of the adjective ("ein ehrlicher Lieferant" -> "mein neuer
     # Kollege"), so a retry tests the rule, not the memory of one sentence (owner, 2026-12-05). The card keeps the original key, so the
     # word memory stays on the learner's own missed sentence. nil when no other sentence has that ending.
-    def sibling_for(key, rng: Random.new)
+    def sibling_for(key, rng: Random.new, exclude: [])
       _, pid, slot = key.to_s.split(":")
       ex = Exercise.find_by(public_id: pid) or return nil
       f = Array(Array(ex.token_info)[slot.to_i]&.dig("facets")).first or return nil
       pattern = %("decl":"#{f['decl']}","case":"#{f['case']}","gn":"#{f['gn']}")
-      # hand-written sentences of the seed bank only: corpus and generated sentences can read oddly ("Zu ___ Fieber führt oft falsche Planung")
-      ids = Exercise.servable.where(source: "seed").where.not(id: ex.id).where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%").limit(400).pluck(:id)
-      ids.shuffle(random: rng).first(30).each do |id|
+      # hand-written sentences of the seed bank first, generated ones only where the seed bank has none; never corpus sentences, which can
+      # read oddly out of context ("Zu ___ Fieber führt oft falsche Planung")
+      scope = Exercise.servable.where.not(id: ex.id).where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%")
+      seeds = scope.where(source: "seed").limit(400).pluck(:id).shuffle(random: rng)
+      mocks = scope.where(source: "mock").limit(400).pluck(:id).shuffle(random: rng)
+      (seeds + mocks).first(40).each do |id|
         other = Exercise.find(id)
         s = adj_slot(other) or next
         next unless Array(other.token_info)[s].dig("facets", 0)&.slice("decl", "case", "gn") == f.slice("decl", "case", "gn")
         next if other.head_lemma.present? && other.head_lemma == ex.head_lemma
 
         card = card_for(key(other, s)) or next
+        next if exclude.include?(card["sentence"])
+
         return card.merge("lemma" => key)
       end
       nil

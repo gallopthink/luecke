@@ -158,7 +158,9 @@ module Learning
         # the same for prepositions with the article ("Wir laufen durch ___ Park. (der)": den/dem)
         (kind == "prep" ? PrepCards.card_for(lemma, rng: rng) : PronounCards.card_for(lemma, rng: rng)) || CaseWords.card_for(word, rng: rng)
       elsif kind == "plural" then CorpusPlural.find(lemma)&.to_card(seed: rng.rand(1_000))
-      elsif kind == "adj" then AdjCards.card_for(lemma)
+      # the rule (same declension, case, gender) in ANOTHER sentence each time: the learner's own sentence is recognised, not practised
+      # (owner, 2026-12-06: "you show me this 3 times … this is supposed to match the correct case/gender, not the exact same sentence")
+      elsif kind == "adj" then AdjCards.sibling_for(lemma, rng: rng) || AdjCards.card_for(lemma)
       elsif kind == "gender" then GenderWords.find(lemma)&.to_card
       else WordDrillBuilder.card_for(lemma, rng: rng) # n-Deklination nouns only; look-alikes return nil
       end
@@ -340,7 +342,8 @@ module Learning
         return nil unless trained_words(kind, drill.user).any? { |w| w.lemma == lemma }
         CaseWords.card_for(word).merge(again)
       elsif kind == "adj"
-        (AdjCards.sibling_for(lemma, rng: Random.new(drill.cards.size)) || AdjCards.card_for(lemma))&.merge(again)
+        seen = drill.cards.select { |c| c["lemma"] == lemma }.map { |c| c["sentence"] }
+        (AdjCards.sibling_for(lemma, rng: Random.new(drill.cards.size), exclude: seen) || AdjCards.card_for(lemma))&.merge(again)
       elsif kind == "plural"
         word = CorpusPlural.find(lemma) or return nil
         word.to_card(seed: drill.cards.size).merge(again) # other wrong plurals than the first time
