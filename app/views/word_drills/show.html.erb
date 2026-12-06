@@ -23,6 +23,7 @@
     <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p lang="de"><b><%= card["full"] %></b></p>
+      <% if card["why"].present? %><p lang="de"><%= card["why"] %></p><% end %>
       <% if card["case"] %><p><%= adj_fact(card) %></p><% end %>
     <% end %>
     <%= choice_strip(card) %>
@@ -106,7 +107,7 @@
   <% end %>
 <% elsif card["format"] == "adj" %>
   <h1 class="drill__prompt"><%= t("ui.drill.adj_prompt") %></h1>
-  <p class="drill__word" lang="de"><%= card["sentence"] %> <span class="muted">(<%= card["word"] %>)</span></p>
+  <p class="drill__word" lang="de"><%= drill_sentence(card) %> <span class="muted">(<%= card["word"] %>)</span></p>
   <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices drill__choices--grid" } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <% card["options"].each_with_index do |form, i| %>

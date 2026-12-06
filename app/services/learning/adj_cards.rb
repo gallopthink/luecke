@@ -21,7 +21,8 @@ module Learning
       ex = Exercise.find_by(public_id: pid) or return nil
       f = Array(Array(ex.token_info)[slot.to_i]&.dig("facets")).first or return nil
       pattern = %("decl":"#{f['decl']}","case":"#{f['case']}","gn":"#{f['gn']}")
-      ids = Exercise.servable.where.not(id: ex.id).where("token_info LIKE ?", "%#{pattern}%").limit(400).pluck(:id)
+      # hand-written sentences of the seed bank only: corpus and generated sentences can read oddly ("Zu ___ Fieber führt oft falsche Planung")
+      ids = Exercise.servable.where(source: "seed").where.not(id: ex.id).where("token_info LIKE ?", "%#{pattern}%").limit(400).pluck(:id)
       ids.shuffle(random: rng).first(30).each do |id|
         other = Exercise.find(id)
         s = adj_slot(other) or next
@@ -32,6 +33,17 @@ module Learning
         return card.merge("lemma" => key)
       end
       nil
+    end
+
+    # Why that case: the reason of the sentence when a preposition or verb asks for it ("„nach“ verlangt immer den Dativ."), so the ending
+    # comes with its cause (owner, 2026-12-06: "this doesn't say that nach requires dative"). nil for a case nothing in the sentence asks for.
+    def why(ex, kase)
+      kind, lemma = ex.trigger_key.to_s.split(":", 2)
+      return nil if ex.trigger_text_de.blank? || %w[nom].include?(kase.to_s)
+
+      word = %w[verb prep].include?(kind) && CaseWords.find(kind, lemma) or return nil
+      fits = word.klass == kase.to_s || (word.klass == "wechsel" && %w[akk dat].include?(kase.to_s)) || (word.klass == "datakk" && %w[akk dat].include?(kase.to_s))
+      fits ? ex.trigger_text_de : nil
     end
 
     def card_for(key, rng: nil)
@@ -54,7 +66,7 @@ module Learning
       endings = SHOWN.dup
       endings[2] = "em" if ending == "em" # -em (mit kaltem Wasser) takes the place of -er
       f = Array(t["facets"]).first || {}
-      { "format" => "adj", "lemma" => key, "word" => t["lemma"], "sentence" => sentence, "form" => form, "ending" => ending,
+      { "why" => why(ex, f["case"]), "format" => "adj", "lemma" => key, "word" => t["lemma"], "sentence" => sentence, "form" => form, "ending" => ending,
         "options" => endings.map { |e| stem + e }, "full" => sentence.sub("___", form),
         "case" => f["case"], "gn" => f["gn"], "decl" => f["decl"], "result" => nil, "answer" => nil }
     end

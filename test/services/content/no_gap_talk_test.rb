@@ -10,6 +10,16 @@ class Content::NoGapTalkTest < ActiveSupport::TestCase
     end
   end
 
+  # "Hier braucht man den Dativ" says nothing: the reason names the word that asks for the case (owner, 2026-12-01 "jemandem … wtf",
+  # 2026-12-06 "schwindelig … this is no explanation"). Seeds are loaded over their frames, so both files are checked.
+  test "indefinite-pronoun reasons name the verb, adjective or preposition" do
+    generic = /Braucht der Satz|Hier braucht man den|Präposition oder Verb|Hier ist es das Objekt/
+    %w[frames.yaml seed_sentences.yaml].each do |f|
+      offenders = File.readlines(Rails.root.join("data/grammar", f)).grep(/id: indefinitpronomen, text_de:/).grep(generic)
+      assert_empty offenders.first(3), "#{f}: #{offenders.size} generic reasons"
+    end
+  end
+
   test "rule cards, word explanations and feedback templates do not mention the gap" do
     files = Dir[Rails.root.join("data/grammar/rulecards*.yaml")] + Dir[Rails.root.join("config/locales/de/{explain,feedback,notes}*.yml")]
     files.each { |f| assert_no_match(/Lücke/, File.read(f), f) }

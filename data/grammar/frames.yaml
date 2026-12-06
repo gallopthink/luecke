@@ -9184,28 +9184,6 @@ frames:
     register: neutral
     case_locked: true
     direction: null
-  - id: pron.gen.gedenken.team.01
-    text: "{pre} Wir gedenken ___ mit Respekt."
-    slots: {pre: {"3sg_m": Er hat die Firma gegründet., "3sg_f": Sie war Mitgründerin der Firma., "3pl": Die Gründer der Firma sind gestorben.}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["3sg_m", "3sg_f", "3pl"]}
-    number_cue: {kind: fixed}
-    trigger: {kind: verb, id: gedenken, text_de: "„gedenken“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [arbeit_team, gesellschaft]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: pron.gen.gedenken.verein.01
-    text: "{pre} Der Verein gedenkt ___ jedes Jahr."
-    slots: {pre: {"3sg_m": Unser Gründer ist vor zehn Jahren gestorben., "3sg_f": Unsere Gründerin ist vor zehn Jahren gestorben., "3pl": Unsere Gründer sind vor zehn Jahren gestorben.}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["3sg_m", "3sg_f", "3pl"]}
-    number_cue: {kind: fixed}
-    trigger: {kind: verb, id: gedenken, text_de: "„gedenken“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [gesellschaft, kultur]
-    register: formal
-    case_locked: true
-    direction: null
   - id: refl.akk.freuen.alltag.01
     text: "{s} ___ auf das Wochenende."
     slots: {s: {"1sg": Ich freue, "2sg": Du freust, "3sg_m": Der Chef freut, "3sg_f": Die Kollegin freut, "3sg_n": Das Team freut, "1pl": Wir freuen, "2pl": Ihr freut}}
@@ -10226,39 +10204,6 @@ frames:
     trigger: {kind: verb, id: erklären, text_de: "„erklären“ hat zwei Objekte: die Person im Dativ, das Objekt im Akkusativ."}
     cefr: A2
     domains: [gesundheit]
-    register: neutral
-    case_locked: true
-    direction: null
-  - id: pron.gen.erinnern.projekt.01
-    text: "{pre} Das Team erinnert sich ___ gern."
-    slots: {pre: {"1sg": "Ich habe zehn Jahre in dieser Abteilung gearbeitet.", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "3sg_f": Lena leitet das Projekt., "1pl": "Wir haben zehn Jahre in dieser Abteilung gearbeitet.", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "3sg_f", "1pl", "2pl", "3pl", formal]}
-    number_cue: {kind: fixed}
-    trigger: {kind: construction, id: sich_erinnern, text_de: "Bei „sich erinnern“ kann der Genitiv stehen (gehoben): „sich seiner erinnern“."}
-    cefr: C1
-    domains: [arbeit_projekt, arbeit_team]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: pron.gen.annehmen.team.01
-    text: "{pre} Die Chefin nimmt sich ___ an."
-    slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "3sg_f": Lena leitet das Projekt., "1pl": "", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "3sg_f", "1pl", "2pl", "3pl", formal]}
-    number_cue: {kind: fixed}
-    trigger: {kind: construction, id: sich_annehmen, text_de: "„sich annehmen“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [arbeit_team, arbeit_feedback]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: pron.gen.statt.meeting.01
-    text: "{pre} Statt ___ kommt heute die Kollegin zum Treffen."
-    slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "1pl": "", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "1pl", "2pl", "3pl", formal]}
-    number_cue: {kind: fixed}
-    trigger: {kind: prep, id: statt, text_de: "„statt“ verlangt den Genitiv."}
-    cefr: B2
-    domains: [arbeit_meeting, arbeit_team]
     register: neutral
     case_locked: true
     direction: null
@@ -11667,17 +11612,6 @@ frames:
     trigger: {kind: construction, id: demonstrativ, text_de: "Das Pronomen zeigt den Besitzer: Genitiv („dessen“ oder „deren“)."}
     cefr: C1
     domains: [arbeit_team, arbeit_buero]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: pron.gen.gedenken.01
-    text: "{pre} Die Stadt gedenkt ___ am Jahrestag."
-    slots: {pre: {"1sg": "", "2sg": "Hallo Lena!", "3sg_m": Jonas leitet das Projekt., "3sg_f": Lena leitet das Projekt., "1pl": "", "2pl": "Hallo zusammen!", "3pl": Die Experten leiten das Projekt., formal: "Guten Tag, Frau Weber."}}
-    gap: {type: pron, pron_type: personal, case: gen, person: ["1sg", "2sg", "3sg_m", "3sg_f", "1pl", "2pl", "3pl", formal]}
-    number_cue: {kind: fixed}
-    trigger: {kind: verb, id: gedenken, text_de: "„gedenken“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [gesellschaft, kultur]
     register: formal
     case_locked: true
     direction: null
@@ -13898,7 +13832,7 @@ frames:
     slots: {q: {m: "Hast du einen Stift? – Ja, ich habe", f: "Hast du eine Schere? – Ja, ich habe", "n": "Hast du ein Ladekabel? – Ja, ich habe", pl: "Hast du Briefmarken? – Ja, ich habe"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„haben“ hat ein Objekt im Akkusativ (was?). „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [arbeit_buero, alltag]
     register: neutral
@@ -13909,7 +13843,7 @@ frames:
     slots: {q: {m: "Hast du einen Stift? – Nein, ich habe", f: "Hast du eine Schere? – Nein, ich habe", "n": "Hast du ein Ladekabel? – Nein, ich habe", pl: "Hast du Briefmarken? – Nein, ich habe"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„haben“ hat ein Objekt im Akkusativ (was?). „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [arbeit_buero, alltag]
     register: neutral
@@ -13920,7 +13854,7 @@ frames:
     slots: {q: {m: "Wir brauchen noch einen Tisch. – Kein Problem, ich bringe", f: "Wir brauchen noch eine Lampe. – Kein Problem, ich bringe", "n": "Wir brauchen noch ein Kissen. – Kein Problem, ich bringe", pl: "Wir brauchen noch Stühle. – Kein Problem, ich bringe"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„mitbringen“ hat ein Objekt im Akkusativ (was?). „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [party, wohnen]
     register: neutral
@@ -13931,7 +13865,7 @@ frames:
     slots: {q: {m: "Kaufst du dir einen Fernseher? – Nein, ich brauche", f: "Kaufst du dir eine Mikrowelle? – Nein, ich brauche", "n": "Kaufst du dir ein Auto? – Nein, ich brauche", pl: "Kaufst du dir neue Möbel? – Nein, ich brauche"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„brauchen“ hat ein Objekt im Akkusativ (was?). „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [einkauf, wohnen]
     register: neutral
@@ -13942,7 +13876,7 @@ frames:
     slots: {q: {m: "Möchtest du einen Apfel? – Ja, ich nehme gern", f: "Möchtest du eine Banane? – Ja, ich nehme gern", "n": "Möchtest du ein Stück Kuchen? – Ja, ich nehme gern", pl: "Möchtest du Kekse? – Ja, ich nehme gern"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„nehmen“ hat ein Objekt im Akkusativ (was?). „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [essen, party]
     register: neutral
@@ -13953,7 +13887,7 @@ frames:
     slots: {q: {m: "Siehst du hier einen Parkplatz? – Nein, ich sehe", f: "Siehst du hier eine Tankstelle? – Nein, ich sehe", "n": "Siehst du hier ein Taxi? – Nein, ich sehe", pl: "Siehst du hier Schilder? – Nein, ich sehe"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„sehen“ hat ein Objekt im Akkusativ (was?). „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [mobilitaet, stadt]
     register: neutral
@@ -13975,7 +13909,7 @@ frames:
     slots: {q: {m: "Mit welchem Kollegen hast du gesprochen? – Mit", f: "Mit welcher Kollegin hast du gesprochen? – Mit", "n": "Mit welchem Teammitglied hast du gesprochen? – Mit", pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [keiner], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier verlangen Präposition oder Verb den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„mit“ verlangt den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
     cefr: B1
     domains: [arbeit_team, arbeit_meeting]
     register: neutral
@@ -14536,7 +14470,7 @@ frames:
     slots: {q: {m: "Du brauchst einen Kuli? – Warte, ich gebe dir", f: "Du brauchst eine Tüte? – Warte, ich gebe dir", "n": "Du brauchst ein Handtuch? – Warte, ich gebe dir", pl: "Du brauchst Servietten? – Warte, ich gebe dir"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„geben“: die Sache steht im Akkusativ (was?). „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [alltag, einkauf]
     register: neutral
@@ -14547,7 +14481,7 @@ frames:
     slots: {q: {m: "Hast du einen Hund? – Nein, wir haben", f: "Hast du eine Katze? – Nein, wir haben", "n": "Hast du ein Haustier? – Nein, wir haben", pl: "Hast du Haustiere? – Nein, wir haben"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„haben“ hat ein Objekt im Akkusativ (was?). „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [familie, wohnen]
     register: neutral
@@ -14558,7 +14492,7 @@ frames:
     slots: {q: {m: "Suchst du einen Job? – Ja, ich suche dringend", f: "Suchst du eine Wohnung? – Ja, ich suche dringend", "n": "Suchst du ein Zimmer? – Ja, ich suche dringend", pl: "Suchst du Mitbewohner? – Ja, ich suche dringend"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„suchen“ hat ein Objekt im Akkusativ (was?). „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [wohnen, arbeit_bewerbung]
     register: neutral
@@ -14569,7 +14503,7 @@ frames:
     slots: {q: {m: "Kennst du einen guten Arzt hier? – Nein, ich kenne", f: "Kennst du eine gute Ärztin hier? – Nein, ich kenne", "n": "Kennst du ein gutes Restaurant hier? – Nein, ich kenne", pl: "Kennst du gute Friseure hier? – Nein, ich kenne"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„kennen“ hat ein Objekt im Akkusativ (was?). „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [gesundheit, stadt]
     register: neutral
@@ -14580,7 +14514,7 @@ frames:
     slots: {q: {m: "Wo bekomme ich einen Fahrschein? – Am Automaten kannst du", f: "Wo bekomme ich eine Fahrkarte? – Am Automaten kannst du", "n": "Wo bekomme ich ein Ticket? – Am Automaten kannst du", pl: "Wo bekomme ich Briefmarken? – Am Automaten kannst du"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„kaufen“ hat ein Objekt im Akkusativ (was?). „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [mobilitaet, reisen]
     register: neutral
@@ -14591,7 +14525,7 @@ frames:
     slots: {q: {m: "Hast du einen Termin bekommen? – Nein, ich habe", f: "Hast du eine Antwort bekommen? – Nein, ich habe", "n": "Hast du ein Angebot bekommen? – Nein, ich habe", pl: "Hast du Rückmeldungen bekommen? – Nein, ich habe"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„bekommen“ hat ein Objekt im Akkusativ (was?). „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [arbeit_bewerbung, behoerde]
     register: neutral
@@ -14602,7 +14536,7 @@ frames:
     slots: {q: {m: "Ich habe keinen Regenschirm dabei. – Ich leihe dir", f: "Ich habe keine Jacke dabei. – Ich leihe dir", "n": "Ich habe kein Ladekabel dabei. – Ich leihe dir", pl: "Ich habe keine Handschuhe dabei. – Ich leihe dir"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„leihen“: die Sache steht im Akkusativ (was?). „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [freunde, alltag]
     register: neutral
@@ -14613,7 +14547,7 @@ frames:
     slots: {q: {m: "Brauchst du einen Rat? – Nein danke, ich brauche", f: "Brauchst du eine Pause? – Nein danke, ich brauche", "n": "Brauchst du ein Taxi? – Nein danke, ich brauche", pl: "Brauchst du Tipps? – Nein danke, ich brauche"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„brauchen“ hat ein Objekt im Akkusativ (was?). „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [freunde, arbeit_team]
     register: neutral
@@ -14624,7 +14558,7 @@ frames:
     slots: {q: {m: "Habt ihr schon einen Weihnachtsbaum? – Nein, wir kaufen morgen", f: "Habt ihr schon eine Weihnachtskarte für Oma? – Nein, wir kaufen morgen", "n": "Habt ihr schon ein Geschenk für Mama? – Nein, wir kaufen morgen", pl: "Habt ihr schon Kerzen? – Nein, wir kaufen morgen"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [einer], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„kaufen“ hat ein Objekt im Akkusativ (was?). „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     cefr: A2
     domains: [familie, einkauf]
     register: neutral
@@ -14635,7 +14569,7 @@ frames:
     slots: {q: {m: "Siehst du einen Kellner? – Nein, ich sehe", f: "Siehst du eine Kellnerin? – Nein, ich sehe", "n": "Siehst du ein freies Taxi? – Nein, ich sehe", pl: "Siehst du freie Plätze? – Nein, ich sehe"}}
     gap: {type: pron, pron_type: indefinite, case: akk, lemma: [keiner], gn: [m, f, "n", pl]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Objekt: Akkusativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„sehen“ hat ein Objekt im Akkusativ (was?). „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     cefr: A2
     domains: [essen, stadt]
     register: neutral
@@ -14679,7 +14613,7 @@ frames:
     slots: {q: {m: "Von welchem Kunden kam die Beschwerde? – Von", f: "Von welcher Kundin kam die Beschwerde? – Von", "n": "Von welchem Unternehmen kam die Beschwerde? – Von", pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [keiner], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier verlangen Präposition oder Verb den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„von“ verlangt den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
     cefr: B1
     domains: [arbeit_kunden, handel]
     register: neutral
@@ -14723,7 +14657,7 @@ frames:
     slots: {q: {m: "Zu welchem Termin kommst du mit? – Zu", f: "Zu welcher Feier kommst du mit? – Zu", "n": "Zu welchem Fest kommst du mit? – Zu", pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [keiner], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier verlangen Präposition oder Verb den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„zu“ verlangt den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
     cefr: B1
     domains: [party, freunde]
     register: neutral
@@ -14767,7 +14701,7 @@ frames:
     slots: {q: {m: "In welchem Supermarkt kaufst du ein? – In", f: "In welcher Bäckerei kaufst du ein? – In", "n": "In welchem Geschäft hier kaufst du ein? – In", pl: ""}}
     gap: {type: pron, pron_type: indefinite, case: dat, lemma: [keiner], gn: [m, f, "n"]}
     number_cue: {kind: fixed}
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier verlangen Präposition oder Verb den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„in“ fragt hier „wo?“ und verlangt den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
     cefr: B1
     domains: [einkauf, alltag]
     register: neutral

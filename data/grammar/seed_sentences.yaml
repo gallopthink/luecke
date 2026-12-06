@@ -2674,62 +2674,6 @@ sentences:
     register: informal
     frame: seed.0193
     lemmas: [Uhr]
-  - id: seed.0194
-    sentence: Die Gründer der Firma sind gestorben. Wir gedenken ___ in Dankbarkeit.
-    gap: {type: pron, pron_type: personal, person: "3pl", case: gen}
-    answers: [ihrer]
-    chips: [sie]
-    rc: [PRON.PERS.GEN.ALL]
-    primary: PRON.PERS.GEN.ALL
-    trigger: {kind: verb, id: gedenken, text_de: "„gedenken“ verlangt den Genitiv."}
-    number_forced_by: {kind: fixed}
-    cefr: C1
-    domain: gesellschaft
-    register: formal
-    frame: pron.gen.gedenken.verein.01
-    lemmas: [Firma]
-  - id: seed.0195
-    sentence: Unsere Kolleginnen von damals sind nicht mehr da. Wir gedenken ___ mit Respekt.
-    gap: {type: pron, pron_type: personal, person: "3pl", case: gen}
-    answers: [ihrer]
-    chips: [sie]
-    rc: [PRON.PERS.GEN.ALL]
-    primary: PRON.PERS.GEN.ALL
-    trigger: {kind: verb, id: gedenken, text_de: "„gedenken“ verlangt den Genitiv."}
-    number_forced_by: {kind: fixed}
-    cefr: C1
-    domain: gesellschaft
-    register: formal
-    frame: pron.gen.gedenken.team.01
-    lemmas: [Kollegin]
-  - id: seed.0197
-    sentence: Sie war Mitgründerin der Firma. Wir gedenken ___.
-    gap: {type: pron, pron_type: personal, person: "3sg_f", case: gen}
-    answers: [ihrer]
-    chips: [sie]
-    rc: [PRON.PERS.GEN.ALL]
-    primary: PRON.PERS.GEN.ALL
-    trigger: {kind: verb, id: gedenken, text_de: "„gedenken“ verlangt den Genitiv."}
-    number_forced_by: {kind: fixed}
-    cefr: C1
-    domain: arbeit_team
-    register: formal
-    frame: pron.gen.gedenken.01
-    lemmas: [Firma]
-  - id: seed.0198
-    sentence: Er hat die Firma gegründet. Wir gedenken ___ mit Respekt.
-    gap: {type: pron, pron_type: personal, person: "3sg_m", case: gen}
-    answers: [seiner]
-    chips: [er]
-    rc: [PRON.PERS.GEN.ALL]
-    primary: PRON.PERS.GEN.ALL
-    trigger: {kind: verb, id: gedenken, text_de: "„gedenken“ verlangt den Genitiv."}
-    number_forced_by: {kind: fixed}
-    cefr: C1
-    domain: arbeit_team
-    register: formal
-    frame: seed.0198
-    lemmas: [Firma]
   - id: seed.0199
     sentence: Morgen beginnt ___ im Team.
     gap: {type: np, case: nom, number: sg, det: {type: def}, adj: [neu], noun: Kollege}
@@ -13139,7 +13083,7 @@ sentences:
     chips: [ein]
     rc: [PRON.INDEF.EINER.AKK]
     primary: PRON.INDEF.EINER.AKK
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„haben“ hat ein Objekt im Akkusativ (was?). „einer“ steht allein für das Nomen davor und hat dessen Genus: einen, eine, eins, Plural welche."}
     number_forced_by: {kind: fixed}
     cefr: A2
     domain: arbeit_buero
@@ -13153,7 +13097,7 @@ sentences:
     chips: [kein]
     rc: [PRON.INDEF.EINER.AKK]
     primary: PRON.INDEF.EINER.AKK
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine. Hier ist es das Objekt: Akkusativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„haben“ hat ein Objekt im Akkusativ (was?). „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinen, keine, keins, Plural keine."}
     number_forced_by: {kind: fixed}
     cefr: A2
     domain: arbeit_buero
@@ -13167,7 +13111,7 @@ sentences:
     chips: [ein]
     rc: [PRON.INDEF.EINER.DAT]
     primary: PRON.INDEF.EINER.DAT
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„bei“ verlangt den Dativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einem, einer, einem."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: familie
@@ -13181,7 +13125,7 @@ sentences:
     chips: [kein]
     rc: [PRON.INDEF.EINER.DAT]
     primary: PRON.INDEF.EINER.DAT
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem. Hier verlangen Präposition oder Verb den Dativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„mit“ verlangt den Dativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keinem, keiner, keinem."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_team
@@ -13195,7 +13139,7 @@ sentences:
     chips: [ein]
     rc: [PRON.INDEF.EINER.NOM]
     primary: PRON.INDEF.EINER.NOM
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „einer“ steht allein für das Nomen davor und hat dessen Genus: einer, eine, eins, Plural welche."}
     number_forced_by: {kind: fixed}
     cefr: A2
     domain: stadt
@@ -13209,7 +13153,7 @@ sentences:
     chips: [kein]
     rc: [PRON.INDEF.EINER.NOM]
     primary: PRON.INDEF.EINER.NOM
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine. Hier ist es das Subjekt: Nominativ."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier ist es das Subjekt: Nominativ. „keiner“ steht allein für das Nomen davor und hat dessen Genus: keiner, keine, keins, Plural keine."}
     number_forced_by: {kind: fixed}
     cefr: A2
     domain: arbeit_buero
@@ -13223,7 +13167,7 @@ sentences:
     chips: [jemand]
     rc: [PRON.INDEF.JEMAND.AKK]
     primary: PRON.INDEF.JEMAND.AKK
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier braucht man den Akkusativ. „jemand“ und „niemand“ bekommen im Akkusativ -en: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„kennen“ hat ein Objekt im Akkusativ (wen?). „jemand“ → „jemanden“."}
     number_forced_by: {kind: fixed}
     cefr: A2
     domain: freunde
@@ -13237,7 +13181,7 @@ sentences:
     chips: [jemand]
     rc: [PRON.INDEF.JEMAND.AKK]
     primary: PRON.INDEF.JEMAND.AKK
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier braucht man den Akkusativ. „jemand“ und „niemand“ bekommen im Akkusativ -en: jemanden, niemanden."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„suchen“ hat ein Objekt im Akkusativ (wen?). „jemand“ → „jemanden“."}
     number_forced_by: {kind: fixed}
     cefr: A2
     domain: wohnen
@@ -13251,7 +13195,7 @@ sentences:
     chips: [jemand]
     rc: [PRON.INDEF.JEMAND.DAT]
     primary: PRON.INDEF.JEMAND.DAT
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier braucht man den Dativ. „jemand“ und „niemand“ bekommen im Dativ -em: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„erzählen“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (das). „jemand“ → „jemandem“."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: freunde
@@ -13265,7 +13209,7 @@ sentences:
     chips: [jemand]
     rc: [PRON.INDEF.JEMAND.DAT]
     primary: PRON.INDEF.JEMAND.DAT
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "Hier braucht man den Dativ. „jemand“ und „niemand“ bekommen im Dativ -em: jemandem, niemandem."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„verraten“ hat zwei Objekte: die Person im Dativ (wem?), die Sache im Akkusativ (das Geheimnis). „jemand“ → „jemandem“."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: freunde
@@ -13279,7 +13223,7 @@ sentences:
     chips: [man]
     rc: [PRON.INDEF.MAN.AKK]
     primary: PRON.INDEF.MAN.AKK
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„müde machen“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_buero
@@ -13293,7 +13237,7 @@ sentences:
     chips: [man]
     rc: [PRON.INDEF.MAN.AKK]
     primary: PRON.INDEF.MAN.AKK
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Akkusativ, sagt man „einen“: Das macht einen müde."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„nerven“ hat ein Objekt im Akkusativ (wen?). „man“ gibt es nur im Nominativ; im Akkusativ heißt es „einen“."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: nachbarn
@@ -13307,7 +13251,7 @@ sentences:
     chips: [man]
     rc: [PRON.INDEF.MAN.DAT]
     primary: PRON.INDEF.MAN.DAT
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "„passieren“ verlangt den Dativ: Wem passiert das? „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_team
@@ -13321,7 +13265,7 @@ sentences:
     chips: [man]
     rc: [PRON.INDEF.MAN.DAT]
     primary: PRON.INDEF.MAN.DAT
-    trigger: {kind: construction, id: indefinitpronomen, text_de: "„man“ gibt es nur im Nominativ. Braucht der Satz einen Dativ, sagt man „einem“: Das kann einem passieren."}
+    trigger: {kind: construction, id: indefinitpronomen, text_de: "Wie es jemandem geht, steht im Dativ: Wem wird schwindelig? (mir wird schwindelig) „man“ gibt es nur im Nominativ; im Dativ heißt es „einem“."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: gesundheit

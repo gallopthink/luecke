@@ -331,7 +331,10 @@ module Learning
       again["drill_kind"] = kind if card["drill_kind"]
       if card["format"] == "pron"
         cards = kind == "prep" ? PrepCards : PronounCards
-        return cards.card_for(lemma, rng: Random.new(drill.cards.size)).merge(again) # another person / sentence than the first time, most likely
+        # another person / sentence than the first time (owner, 2026-12-06: "still repeating the exact same sentence")
+        tries = (0..7).filter_map { |i| cards.card_for(lemma, rng: Random.new(drill.cards.size * 31 + i)) }
+        other = tries.find { |c| c["sentence"] != card["sentence"] } || tries.first
+        return other&.merge(again)
       elsif CaseWords::CLASSES.key?(kind)
         word = CaseWords.find(kind, lemma) or return nil
         return nil unless trained_words(kind, drill.user).any? { |w| w.lemma == lemma }

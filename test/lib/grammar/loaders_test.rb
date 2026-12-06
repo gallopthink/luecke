@@ -93,6 +93,8 @@ class GrammarLoadersTest < Minitest::Test
   def test_frames_reach_every_rule_context
     fr = registry.frames
     framed = registry.taxonomy.rcs.reject { |rc| %w[verb syntax].include?(rc.attrs["word_class"]) } # werden and word order are seed-only
+    # Genitiv personal pronouns ("Wir gedenken seiner") are elevated, rare German: no sentences on purpose (owner, 2026-12-06)
+    framed = framed.reject { |rc| rc.code == "PRON.PERS.GEN.ALL" }
     framed.each { |rc| assert_operator fr.for_rc(rc.code).size, :>=, 12, "#{rc.code} has fewer than 12 frames" }
     cov = registry.frame_coverage
     framed.each { |rc| assert_equal cov.fetch(rc.code)["frames_total"], fr.for_rc(rc.code).size, "#{rc.code} disagrees with frame_coverage.yaml" }

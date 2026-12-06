@@ -134,7 +134,6 @@ coverage:
   PRON.PERS.DAT.3SG_M: {cefr: A2, seeds: 4, frames_total: 42, frames_band: 26, window: 15, texts: 86, capacity: 86}
   PRON.PERS.DAT.3SG_N: {cefr: A2, seeds: 3, frames_total: 42, frames_band: 26, window: 15, texts: 42, capacity: 42}
   PRON.PERS.DAT.FORMAL: {cefr: A2, seeds: 4, frames_total: 26, frames_band: 19, window: 15, texts: 78, capacity: 78}
-  PRON.PERS.GEN.ALL: {cefr: C1, seeds: 5, frames_total: 17, frames_band: 16, window: 15, texts: 107, capacity: 51}
   PRON.PERS.NOM.PL: {cefr: A1, seeds: 9, frames_total: 27, frames_band: 25, window: 15, texts: 198, capacity: 81}
   PRON.PERS.NOM.SG: {cefr: A1, seeds: 13, frames_total: 27, frames_band: 25, window: 15, texts: 255, capacity: 81}
   PRON.POSS.AKK: {cefr: B1, seeds: 4, frames_total: 18, frames_band: 18, window: 15, texts: 72, capacity: 54}

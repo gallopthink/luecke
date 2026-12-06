@@ -26,14 +26,24 @@ module WordDrillHelper
     end
   end
 
-  def drill_eyebrow(drill, card)
-    return t("ui.drill.eyebrow_retry") if card["retry"]
+  # A drill sentence with its gap; a plural gap gets the Plural pill and flashes like in the sentences (owner, 2026-12-06: "there was no
+  # flashing here").
+  def drill_sentence(card)
+    before, after = card["sentence"].to_s.split("___", 2)
+    plural = card["gn"] == "pl"
+    pill = plural ? content_tag(:span, content_tag(:span, t("ui.exercise.number_label.pl"), class: "gap__tag gap__tag--pl"), class: "gap__tags", "aria-hidden": "true") : "".html_safe
+    gap = content_tag(:span, pill, class: [ "gap", ("gap--pl" if plural) ].compact.join(" "), role: "img", "aria-label": t("ui.exercise.gap"))
+    safe_join([ before.to_s, gap, after.to_s ])
+  end
 
+  # The kind of word practised; a retry says nothing about being a retry (omakase, owner 2026-12-02).
+  def drill_eyebrow(drill, card)
     case card["drill_kind"] || drill.kind
     when "gender" then t("ui.drill.eyebrow_gender")
     when "plural" then t("ui.drill.eyebrow_plural")
     when "verb" then t("ui.drill.eyebrow_verb")
     when "prep" then t("ui.drill.eyebrow_prep")
+    when "adj" then t("ui.drill.eyebrow_adj")
     else t("ui.drill.eyebrow")
     end
   end

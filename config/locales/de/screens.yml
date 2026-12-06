@@ -120,7 +120,7 @@ de:
           gen: Genitiv
           nom: Nominativ
         decl:
-          mixed: nach ein / kein / mein
+          mixed: nach ein / kein / mein / unser …
           strong: ohne Artikel
           weak: nach der / dieser
         gn:
@@ -151,7 +151,7 @@ de:
       eyebrow_plural: 'Wortübung: Plural'
       eyebrow_prep: 'Wortübung: Präpositionen'
       eyebrow_verb: 'Wortübung: Verben'
-      eyebrow_retry: 'Noch einmal: dieses Wort war vorhin falsch.'
+      eyebrow_adj: 'Wortübung: Adjektivendungen'
       fact_no: "%{word} hat keine n-Deklination."
       fact_yes: "%{word} hat die n-Deklination."
       gender_fact: "Richtig ist: %{word}."
