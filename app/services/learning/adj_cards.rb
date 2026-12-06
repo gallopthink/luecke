@@ -54,6 +54,11 @@ module Learning
       t = tokens[slot] or return nil
       return nil unless t["role"] == "adj"
 
+      return nil unless ex.status == "active" # a retired sentence (odd, or "ein Glas kalten Wassers") is not practised again
+      f0 = Array(t["facets"]).first || {}
+      # the Genitiv after a measure word ("ein Glas kalten Wassers") is old-fashioned; today one says "ein Glas kaltes Wasser" (owner, 2026-12-06)
+      return nil if f0["case"] == "gen" && Content::GenitiveReason.measure?(Content::GenitiveReason.head_before(ex.sentence_before))
+
       words = Array(ex.answers).first.to_s.split
       return nil unless words.size == tokens.size
 
