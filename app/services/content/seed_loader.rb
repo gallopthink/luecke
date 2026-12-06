@@ -101,7 +101,7 @@ module Content
         sentence_before: candidate.sentence_before, sentence_after: candidate.sentence_after, chips: d[:chips], gap: d[:gap], answers: d[:answers],
         token_info: d[:token_info], head_lemma: d[:head_lemma], lemmas: candidate.lemmas, domain: candidate.domain, register: candidate.register,
         cefr: candidate.cefr, tier: d[:tier], trap: d[:trap], trigger_key: "#{candidate.trigger['kind']}:#{candidate.trigger['id']}"[0, 80],
-        trigger_text_de: candidate.trigger["text_de"].to_s[0, 200].presence, frame_id: d[:frame_id], normalized_digest: d[:digest], sentence_key: Pool.sentence_key(candidate.sentence_before, d[:answers].first, candidate.sentence_after),
+        trigger_text_de: candidate.trigger["text_de"].to_s.presence, frame_id: d[:frame_id], normalized_digest: d[:digest], sentence_key: Pool.sentence_key(candidate.sentence_before, d[:answers].first, candidate.sentence_after),
         primary_rule_context_id: rcs.fetch(d[:primary_rc]).id
       }
       tags = d[:rc_codes].to_h { |code| [ code, d[:by_token].select { |_i, codes| codes.include?(code) }.keys.sort ] }

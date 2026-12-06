@@ -206,7 +206,7 @@ module Content
     # A genitive attribute is explained with the noun it belongs to in this very sentence ("Wessen Menge?"), not with the frame's general line.
     def trigger_text(candidate)
       text = candidate.trigger["id"].to_s == "genitivattribut" ? Corpus::Importer.genitive_text(candidate.sentence_before) : nil
-      (text || candidate.trigger["text_de"].to_s)[0, 200].presence
+      (text || candidate.trigger["text_de"].to_s).presence
     end
 
     # The sentence has a tail clause that is no longer part of its frame's template.

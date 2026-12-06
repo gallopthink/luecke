@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_06_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_06_140000) do
   create_table "attempt_rule_contexts", force: :cascade do |t|
     t.integer "attempt_id", null: false
     t.integer "rule_context_id", null: false
@@ -139,7 +139,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_06_130000) do
     t.integer "tier", null: false
     t.boolean "trap", default: false, null: false
     t.string "trigger_key", limit: 80
-    t.string "trigger_text_de", limit: 200
+    t.text "trigger_text_de"
     t.integer "primary_rule_context_id", null: false
     t.integer "points_band", null: false
     t.string "normalized_digest", limit: 64, null: false
