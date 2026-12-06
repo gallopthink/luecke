@@ -22,7 +22,7 @@ module Learning
       f = Array(Array(ex.token_info)[slot.to_i]&.dig("facets")).first or return nil
       pattern = %("decl":"#{f['decl']}","case":"#{f['case']}","gn":"#{f['gn']}")
       # hand-written sentences of the seed bank only: corpus and generated sentences can read oddly ("Zu ___ Fieber führt oft falsche Planung")
-      ids = Exercise.servable.where(source: "seed").where.not(id: ex.id).where("token_info LIKE ?", "%#{pattern}%").limit(400).pluck(:id)
+      ids = Exercise.servable.where(source: "seed").where.not(id: ex.id).where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%").limit(400).pluck(:id)
       ids.shuffle(random: rng).first(30).each do |id|
         other = Exercise.find(id)
         s = adj_slot(other) or next

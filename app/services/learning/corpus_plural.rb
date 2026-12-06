@@ -14,7 +14,7 @@ module Learning
 
     def from_exercises(lemma)
       gender = GenderWords.find(lemma)&.gender or return nil
-      Exercise.where(head_lemma: lemma).where("token_info LIKE ?", "%plural_formation%").limit(30).pluck(:token_info).each do |info|
+      Exercise.where(head_lemma: lemma).where("CAST(token_info AS TEXT) LIKE ?", "%plural_formation%").limit(30).pluck(:token_info).each do |info|
         Array(info).each do |t|
           next unless t["role"] == "noun" && t["lemma"] == lemma
 

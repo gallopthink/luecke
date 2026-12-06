@@ -1,24 +1,23 @@
-# Render Blueprint. UNVERIFIED: not deployed from the build environment. Plan names and prices change, check the Render docs.
-# New > Blueprint > pick the repository. Fill the variables marked sync: false in the dashboard.
+# Render Blueprint, free plan (owner, 2026-12-06): a free web service (sleeps after 15 idle minutes, first visit then takes ~1 min) and
+# a free Postgres (Render deletes free databases after their free period, check the dashboard). Free instances have no pre-deploy
+# command, so the container prepares the database itself on boot (RUN_PREPARE_ON_BOOT). APP_HOST falls back to the service's own
+# onrender.com host name (config/environments/production.rb).
 services:
   - type: web
-    name: lucke
+    name: luecke
     runtime: docker
     region: frankfurt
-    plan: starter                    # keep ONE instance: rate-limit counters and the leaderboard cache are in-process
-    numInstances: 1
+    plan: free
+    numInstances: 1                  # keep ONE instance: rate-limit counters and the leaderboard cache are in-process
     dockerfilePath: ./Dockerfile
     healthCheckPath: /up
-    preDeployCommand: bin/rails db:prepare grammar:sync grammar:seed
     envVars:
       - key: DATABASE_URL
         fromDatabase:
-          name: lucke-db
+          name: luecke-db
           property: connectionString
       - key: SECRET_KEY_BASE          # RAILS_MASTER_KEY is not needed: the app has no encrypted credentials
         generateValue: true
-      - key: APP_HOST                 # required: public host name without scheme, e.g. lucke.onrender.com or your custom domain
-        sync: false
       - key: RAILS_ENV
         value: production
       - key: SOLID_QUEUE_IN_PUMA
@@ -27,13 +26,12 @@ services:
         value: "5"
       - key: WEB_CONCURRENCY
         value: "0"
-      - key: RUN_PREPARE_ON_BOOT
-        value: "0"
+      - key: RUN_PREPARE_ON_BOOT      # migrations + grammar data on every start (no pre-deploy command on the free plan)
+        value: "1"
+      - key: MOCK_POOL_PER_RC         # no corpus and no AI key online: generated sentences from the frames fill the pool
+        value: "10"
       - key: HTTP_PORT                # Render's default port for web services
         value: "10000"
-      # Client IP for the rate limiter. UNVERIFIED for Render: check the docs for the header that carries the real client IP
-      # (X-Forwarded-For, first hop, or True-Client-IP). Leave TRUSTED_PROXY at 0 until you have confirmed it; the app then
-      # uses Rails' remote_ip, which already reads X-Forwarded-For from private proxies.
       - key: TRUSTED_PROXY
         value: "0"
       - key: CLIENT_IP_HEADER
@@ -41,21 +39,9 @@ services:
       - key: GENERATION_DAILY_BUDGET_USD
         value: "0.50"
       - key: MOCK_FALLBACK
-        value: "false"                # "true" only for a demo deployment
-      - key: ANTHROPIC_API_KEY        # optional; without it only the seed sentences and the stored pool are served
-        sync: false
-      - key: LLM_PRICES               # JSON, required together with the key, see README
-        sync: false
-      - key: SMTP_ADDRESS             # optional; without it password-reset mails are only written to the log
-        sync: false
-      - key: SMTP_USERNAME
-        sync: false
-      - key: SMTP_PASSWORD
-        sync: false
-      - key: MAIL_FROM
-        sync: false
+        value: "false"
 
 databases:
-  - name: lucke-db
+  - name: luecke-db
     region: frankfurt
-    plan: basic-256mb
+    plan: free

@@ -23,6 +23,8 @@ Rails.application.configure do
 
   # APP_HOST feeds the mailer links and the host allow-list; running without it would mail links to nowhere and accept any Host
   # header. Asset precompilation (SECRET_KEY_BASE_DUMMY=1, e.g. in a Docker build) has no runtime environment and is exempt.
+  # On Render the service's own onrender.com host name stands in when no APP_HOST is set.
+  ENV["APP_HOST"] = ENV["RENDER_EXTERNAL_HOSTNAME"] if ENV["APP_HOST"].blank? && ENV["RENDER_EXTERNAL_HOSTNAME"].present?
   if ENV["APP_HOST"].blank? && ENV["SECRET_KEY_BASE_DUMMY"].blank?
     raise "APP_HOST is required in production (the public host name, e.g. lucke.example.org)"
   end
