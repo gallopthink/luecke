@@ -100,6 +100,24 @@ module WordDrillHelper
                            decl: t("ui.drill.adj.decl.#{card["decl"]}", default: ""), ending: card["ending"])
   end
 
+  DEF_ARTICLE = { "nom" => { "m" => "der", "f" => "die", "n" => "das", "pl" => "die" }, "akk" => { "m" => "den", "f" => "die", "n" => "das", "pl" => "die" },
+                  "dat" => { "m" => "dem", "f" => "der", "n" => "dem", "pl" => "den" }, "gen" => { "m" => "des", "f" => "der", "n" => "des", "pl" => "der" } }.freeze
+
+  # Why THIS ending: the one idea behind adjective endings (whoever shows the case - article, adjective or the noun's -s), so -en and -er
+  # in the Genitiv stop looking random (owner, 2026-12-06: "I don't understand why adjectives sometimes take -en or -er in the Genitiv").
+  def adj_rule(card)
+    kase, gn, ending = card["case"].to_s, card["gn"].to_s, card["ending"].to_s
+    article = DEF_ARTICLE.dig(kase, gn) or return nil
+    case card["decl"]
+    when "strong"
+      if kase == "gen" then t(%w[m n].include?(gn) ? "ui.drill.adj.rule.strong_gen" : "ui.drill.adj.rule.strong_gen_fpl")
+      else t("ui.drill.adj.rule.strong", article: article, ending: ending)
+      end
+    when "weak" then t("ui.drill.adj.rule.weak")
+    when "mixed" then %w[er es].include?(ending) ? t("ui.drill.adj.rule.mixed_strong", article: article, ending: ending) : t("ui.drill.adj.rule.mixed_weak")
+    end
+  end
+
   # "mit verlangt den Dativ." / "helfen verlangt den Dativ."
   def case_fact(card) = t("ui.drill.case_fact.#{card["klass"]}", word: card["lemma"])
 end

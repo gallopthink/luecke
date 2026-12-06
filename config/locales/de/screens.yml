@@ -128,6 +128,13 @@ de:
           m: maskulin
           n: neutral
           pl: Plural
+        rule:
+          strong: "Ohne Artikel zeigt das Adjektiv den Fall: Es bekommt die Endung des Artikels. „%{article}“ → -%{ending}."
+          strong_gen: "Ohne Artikel bekommt das Adjektiv sonst die Endung des Artikels, aber im Genitiv maskulin und neutral zeigt schon das Nomen den Fall (-s): darum nur -en. Feminin und Plural: -er."
+          strong_gen_fpl: "Ohne Artikel zeigt das Adjektiv den Fall: Es bekommt die Endung des Artikels. „der“ → -er. Mit Artikel zeigt ihn der Artikel, dann nur -en: wegen der technischen Probleme."
+          weak: "Der Artikel zeigt den Fall schon: Das Adjektiv bekommt nur -e oder -en."
+          mixed_strong: "„ein“ / „mein“ hat hier keine Endung, darum zeigt das Adjektiv den Fall: -%{ending} wie „%{article}“."
+          mixed_weak: "„ein“ / „mein“ hat hier eine Endung und zeigt den Fall: Das Adjektiv bekommt nur -e oder -en."
       adj_fact: "%{case} %{gn}, %{decl}: -%{ending}"
       adj_prompt: Welche Endung passt?
       case_fact:

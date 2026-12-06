@@ -25,6 +25,7 @@
       <p lang="de"><b><%= card["full"] %></b></p>
       <% if card["why"].present? %><p lang="de"><%= card["why"] %></p><% end %>
       <% if card["case"] %><p><%= adj_fact(card) %></p><% end %>
+      <% if (rule = adj_rule(card)) %><p class="small"><%= rule %></p><% end %>
     <% end %>
     <%= choice_strip(card) %>
   <% elsif card["format"] == "pron" %>
