@@ -26,7 +26,8 @@ module Learning
       return [ WordDrillPlay::MIXED, :intro ] if intro_words(user, at).any?
 
       last_round = user.learning_sessions.completed.maximum(:completed_at)
-      in_a_row = last_round ? user.word_drills.completed.where("completed_at > ?", last_round).count : user.word_drills.completed.count
+      drills = user.word_drills.completed.where("word_drills.reason IS NULL OR word_drills.reason <> ?", GenderProbe::REASON) # a probe between sentences is not a drill between rounds
+      in_a_row = last_round ? drills.where("completed_at > ?", last_round).count : drills.count
       return nil if in_a_row >= MAX_IN_A_ROW
 
       due = due_kinds(user, at: at)
@@ -35,7 +36,7 @@ module Learning
 
     # [[kind, reason, last drill of that kind], ...], the longest-undrilled kind first. A mixed drill counts as a drill of every kind.
     def due_kinds(user, at: Time.current)
-      last = ->(kind) { user.word_drills.completed.where(kind: [ kind, WordDrillPlay::MIXED ]).maximum(:completed_at) }
+      last = ->(kind) { user.word_drills.completed.where("word_drills.reason IS NULL OR word_drills.reason <> ?", GenderProbe::REASON).where(kind: [ kind, WordDrillPlay::MIXED ]).maximum(:completed_at) }
       due = []
       last_ndecl = last.call("ndecl")
       reason = ndecl_reason(user, last_ndecl, at)

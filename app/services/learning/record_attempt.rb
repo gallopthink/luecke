@@ -74,6 +74,7 @@ module Learning
                      Points.eszett_typed?(typed: raw_answer, expected: grading.matched_variant)
       breakdown = Points.breakdown(correct: grading.correct, band: exercise.points_band, eszett_typed: typed_eszett,
                                    eszett_bonus: params.points.eszett_bonus, outcomes: grading.outcomes, cefr_of: Points.cefr_lookup(CatalogCache.fetch))
+      breakdown = partial_for_wrong(breakdown, grading) unless grading.correct
       return breakdown if breakdown[:awarded].zero?
 
       event = PointsEvent.create!(user: user, attempt: attempt, points: breakdown[:awarded], base_points: breakdown[:base],
@@ -84,6 +85,19 @@ module Learning
       end
       Leaderboards::Query.invalidate!
       breakdown
+    end
+
+    # A wrong answer earns its right skills, but never the whole sentence: when the mistake sits on a word no skill of the sentence covers
+    # ("einer Minuten": the article skill was right, the noun has none) it earned full points, so 8 of 10 right filled the points bar
+    # (owner, 2026-12-07: "how can I get all the points if I got two answers wrong?"). The skill points are scaled by the share of
+    # right words.
+    def partial_for_wrong(breakdown, grading)
+      slots = Array(grading.diagnosis.to_h.deep_symbolize_keys[:slot_outcomes])
+      return breakdown if slots.empty?
+
+      share = slots.count { |o| o[:correct] }.fdiv(slots.size)
+      base = (breakdown[:base] * share).floor
+      breakdown.merge(base: base, awarded: base)
     end
 
     # Per-word memory: how this learner does with this head word, whatever the rule (cosmetic for the attempt: never breaks it).
@@ -100,8 +114,15 @@ module Learning
       if grading.correct
         gender = GenderCheck.verdict(token_info: exercise.token_info, raw_answer: raw_answer, correct: true, paradigms: Grammar::Registry.current.paradigms)
         WordTracker.record!(user, exercise.head_lemma, true, at: at, kind: "gender") if gender == :ok
-      elsif cause[:gender] || (cause[:maybe_gender] && WordStat.find_by(user_id: user.id, kind: "gender", lemma: exercise.head_lemma.to_s.first(80))&.streak.to_i < 2)
+      elsif cause[:gender]
         WordTracker.record!(user, exercise.head_lemma, false, at: at, kind: "gender")
+      elsif cause[:maybe_gender]
+        # gender or a dropped ending? one gender card next settles it (Learning::GenderProbe); without a card, a noun whose gender is not
+        # settled yet (right twice in a row) counts it as a gender miss
+        unless GenderProbe.create!(user, exercise.head_lemma, at: at)
+          stat = WordStat.find_by(user_id: user.id, kind: "gender", lemma: exercise.head_lemma.to_s.first(80))
+          WordTracker.record!(user, exercise.head_lemma, false, at: at, kind: "gender") if stat&.streak.to_i < 2
+        end
       end
       # the plural of the noun: only a plural formed wrongly or a singular for a plural counts against it
       plural = grading.outcomes.select { |o| o.rc_code.start_with?("NOUN.PL.") }

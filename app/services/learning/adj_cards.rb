@@ -26,7 +26,9 @@ module Learning
       scope = Exercise.servable.where.not(id: ex.id).where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%")
       seeds = scope.where(source: "seed").limit(400).pluck(:id).shuffle(random: rng)
       mocks = scope.where(source: "mock").limit(400).pluck(:id).shuffle(random: rng)
-      (seeds + mocks).first(40).each do |id|
+      # seeds and generated sentences together: the seed bank alone has 2–19 per ending, which loops (owner, 2026-12-07: "the same 5 in a
+      # loop"); hand-written ones still come first in each shuffle half
+      (seeds.first(20) + mocks.first(20)).shuffle(random: rng).each do |id|
         other = Exercise.find(id)
         s = adj_slot(other) or next
         next unless Array(other.token_info)[s].dig("facets", 0)&.slice("decl", "case", "gn") == f.slice("decl", "case", "gn")

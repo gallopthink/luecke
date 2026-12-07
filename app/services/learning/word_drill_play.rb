@@ -22,7 +22,7 @@ module Learning
     # The drill the next "Üben" should open, or nil for a normal round: an unfinished drill first, then a new one when the trigger says so
     # (only when no normal round is open: that one is finished first).
     def next_for(user, at: Time.current)
-      open = user.word_drills.in_progress.where("started_at > ?", at - RESUME_HOURS.hours).order(:id).last
+      open = user.word_drills.in_progress.where("word_drills.reason IS NULL OR word_drills.reason <> ?", GenderProbe::REASON).where("started_at > ?", at - RESUME_HOURS.hours).order(:id).last
       return open if open
       return nil if Session.current(user, now: at)
 

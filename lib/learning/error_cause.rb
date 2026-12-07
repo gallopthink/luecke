@@ -31,6 +31,9 @@ module Learning
   #     :gen_s           Genitiv without -(e)s             des Wetter → Wetters                           noun endings
   #     :n_decl          n-Deklination ending missing      den Assistent → Assistenten                    n-Deklination
   #                      or added where none belongs        der Kollegen → Kollege (Nom)
+  #     :ending_added    an ending the noun does not take, einer Minuten → Minute (feminine: no     noun endings (not plural)
+  #                      with the rest of the phrase        ending in the singular), des Tischen → Tisch
+  #                      singular
   #     :plural_form     plural built wrongly              die Cheffen → Chefs, Wahlen ok, Mütters        plural of the noun
   #     :number          singular for plural or back       die Chef → die Chefs                           plural of the noun
   #   any word
@@ -89,7 +92,7 @@ module Learning
         plural: (kinds & %i[plural_form number]).any?,
         ndecl: kinds.include?(:n_decl),
         adj: (kinds & %i[declension adj_ending]).any?,
-        noun: (kinds & %i[n_decl plural_form number dat_pl_n gen_s]).any?
+        noun: (kinds & %i[n_decl plural_form number dat_pl_n gen_s ending_added]).any?
       }
     end
 
@@ -195,7 +198,22 @@ module Learning
     def slot_cause(i, g, t, exp, rs, best, tie, want, inflector, given, info)
       role = t["role"].to_s
       base = { slot: i, role: role, given: g, expected: exp, alternatives: [] }
-      return base.merge(cause: noun_cause(g, t, exp, inflector)) if role == "noun"
+      if role == "noun"
+        # "einer Minuten" for "einer Minute": the article stays singular, so the -n is an ending added to the noun (taken for a Genitiv /
+        # Dativ ending), not a plural (owner, 2026-12-07: "I thought this was the genitive ending, not plural")
+        others_sg = given.each_index.any? { |j| j != i && %w[det adj].include?(info[j]["role"].to_s) } &&
+                    given.each_index.reject { |j| j == i || !%w[det adj].include?(info[j]["role"].to_s) }.all? { |j| readings_for(given[j], info[j], inflector, given, info).none? { |_, gn| gn == "pl" } }
+        gf, ef = fold(g), fold(exp)
+        reading = [ best && best[:case], best && best[:gn] ]
+        others_wrong = given.each_index.any? { |j| j != i && %w[det adj].include?(info[j]["role"].to_s) && fold(given[j]) != fold(info[j]["form"].to_s) }
+        if others_wrong && best && rs.include?(reading) && (d = distance(reading, want)).any? && !tie
+          # the noun agrees with the phrase the learner built ("jedes Falls" for "jeden Fall"): one mistake, the phrase's
+          return base.merge(cause: cause_from(d), alternatives: d)
+        end
+        return base.merge(cause: :ending_added) if others_sg && (gf == "#{ef}n" || gf == "#{ef}en" || gf == "#{ef}s" || gf == "#{ef}es")
+
+        return base.merge(cause: noun_cause(g, t, exp, inflector))
+      end
 
       if %w[det pron].include?(role) && fold(exp).start_with?(fold(g)) && fold(exp).length > fold(g).length
         return base.merge(cause: :ending_dropped)

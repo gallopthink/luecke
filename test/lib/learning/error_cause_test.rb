@@ -43,4 +43,9 @@ class Learning::ErrorCauseTest < ActiveSupport::TestCase
   test "a wrong number of words is one cause for the whole answer" do
     assert_equal [ :word_count ], causes("den", np("den", nil, "Tisch", "akk", "m", nil))
   end
+
+  test "an ending added to a noun whose article stays singular is not a plural mistake" do
+    minute = np("einer", nil, "Minute", "dat", "f", nil, det_type: "indef", det_lemma: "ein")
+    assert_equal [ :ending_added ], causes("einer Minuten", minute)
+  end
 end

@@ -43,7 +43,7 @@ class RoundsController < ApplicationController
       Learning::Play.next_item(session)
     rescue AppError => e
       case e.code
-      when "session_completed" then return redirect_to(round_recap_path(session.public_id), status: :see_other)
+      when "session_completed" then return redirect_to(probe_or(round_recap_path(session.public_id)), status: :see_other)
       when "not_found" then nil # abandoned or expired meanwhile: the exercise page explains it
       when "pool_empty"
         @screen = Ui::ExerciseScreen.new(round_id: session.public_id, state: :no_sentence,
@@ -52,10 +52,17 @@ class RoundsController < ApplicationController
       else raise
       end
     end
-    redirect_to round_exercise_path(session.public_id), status: :see_other
+    redirect_to(probe_or(round_exercise_path(session.public_id)), status: :see_other)
   end
 
   private
+
+  # A gender card waiting after the last answer (Learning::GenderProbe) comes first; the round goes on where it was after it.
+  def probe_or(path)
+    probe = Learning::GenderProbe.pending(current_user) or return path
+    probe.update!(cards: probe.cards.map { |c| c.merge("return_to" => path) }) unless probe.cards.first["return_to"]
+    word_drill_path(probe.public_id)
+  end
 
   def save_translation_language(lang)
     lang = lang.to_s

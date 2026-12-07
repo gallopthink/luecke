@@ -31,6 +31,8 @@ class WordDrillsController < ApplicationController
 
   def recap
     return redirect_to(word_drill_path(@drill.public_id), status: :see_other) unless @drill.completed?
+    # a gender probe between two sentences has no recap: straight back to the round
+    return redirect_to(@drill.cards.first["return_to"].presence || rounds_path, status: :see_other) if Learning::GenderProbe.probe?(@drill)
 
     @recap = Learning::WordDrillPlay.recap(@drill)
     @confetti = confetti_for(@recap)
