@@ -304,6 +304,11 @@ module Learning
           WordTracker.record!(drill.user, noun, false, at: at, kind: "gender")
           touched = {}
         end
+        # an ending right for another case is ALSO a case mistake of the verb / preposition that asks for the case ("starker Kaffee" after
+        # „trinken“); the adjective card keeps its own miss: the ending of that case is what it practises
+        if card["format"] == "adj" && !correct && (slip = AdjCards.case_slip(card, answer))
+          WordTracker.record!(drill.user, slip.last, false, at: at, kind: slip.first)
+        end
         touched.each { |lemma, ok| WordTracker.record!(drill.user, lemma, ok, at: at, kind: stats_kind_for(card_kind(drill, card))) }
 
         drill.position += 1

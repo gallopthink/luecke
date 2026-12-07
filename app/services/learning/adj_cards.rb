@@ -80,11 +80,25 @@ module Learning
       f = Array(t["facets"]).first || {}
       { "why" => why(ex, f["case"]), "format" => "adj", "lemma" => key, "word" => t["lemma"], "sentence" => sentence, "form" => form, "ending" => ending,
         "options" => endings.map { |e| stem + e }, "full" => sentence.sub("___", form),
-        "case" => f["case"], "gn" => f["gn"], "decl" => f["decl"], "noun" => ex.head_lemma, "result" => nil, "answer" => nil }
+        "case" => f["case"], "gn" => f["gn"], "decl" => f["decl"], "noun" => ex.head_lemma, "trigger" => (ex.trigger_key if why(ex, f["case"])),
+        "result" => nil, "answer" => nil }
     end
 
     # The noun whose GENDER the learner got wrong, when the picked ending is right for the case and declension but another gender
     # ("gutes Musik": -es is neuter Akkusativ, Musik is feminine; owner, 2026-12-07); nil when the ending is wrong for another reason.
+    # [kind, lemma] of the verb / preposition whose CASE the learner missed, when the picked ending is right for the gender and declension
+    # but another case ("starker Kaffee" after „trinken“: -er is the Nominativ; owner, 2026-12-07); nil otherwise or without a trigger.
+    def case_slip(card, answer)
+      kind, lemma = card["trigger"].to_s.split(":", 2)
+      return nil unless %w[verb prep].include?(kind) && answer != card["form"]
+
+      stem = card["form"].to_s.delete_suffix(card["ending"].to_s)
+      ending = answer.to_s.delete_prefix(stem)
+      paradigms = Grammar::Registry.current.paradigms
+      other = %w[nom akk dat gen].reject { |k| k == card["case"] }
+      other.any? { |k| paradigms.adj_ending(card["decl"], k, card["gn"]) == ending } ? [ kind, lemma ] : nil
+    end
+
     def gender_slip(card, answer)
       return nil if card["noun"].blank? || answer == card["form"]
 

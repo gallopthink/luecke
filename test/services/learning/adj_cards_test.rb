@@ -51,4 +51,12 @@ class Learning::AdjCardsTest < ActionDispatch::IntegrationTest
     weak = card.merge("decl" => "weak", "form" => "gute", "options" => %w[gute guten guter gutes])
     assert_nil Learning::AdjCards.gender_slip(weak, "guter"), "-er is no weak Akkusativ ending of any gender"
   end
+
+  test "an ending right for another case is a case slip of the verb that asks for the case (starker Kaffee after trinken)" do
+    card = { "noun" => "Kaffee", "form" => "starken", "ending" => "en", "options" => %w[starke starken starker starkes], "case" => "akk",
+             "gn" => "m", "decl" => "strong", "trigger" => "verb:trinken" }
+    assert_equal %w[verb trinken], Learning::AdjCards.case_slip(card, "starker")
+    assert_nil Learning::AdjCards.gender_slip(card, "starker"), "-er is no strong Akkusativ ending of another gender"
+    assert_nil Learning::AdjCards.case_slip(card.merge("trigger" => nil), "starker")
+  end
 end
