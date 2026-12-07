@@ -80,7 +80,19 @@ module Learning
       f = Array(t["facets"]).first || {}
       { "why" => why(ex, f["case"]), "format" => "adj", "lemma" => key, "word" => t["lemma"], "sentence" => sentence, "form" => form, "ending" => ending,
         "options" => endings.map { |e| stem + e }, "full" => sentence.sub("___", form),
-        "case" => f["case"], "gn" => f["gn"], "decl" => f["decl"], "result" => nil, "answer" => nil }
+        "case" => f["case"], "gn" => f["gn"], "decl" => f["decl"], "noun" => ex.head_lemma, "result" => nil, "answer" => nil }
+    end
+
+    # The noun whose GENDER the learner got wrong, when the picked ending is right for the case and declension but another gender
+    # ("gutes Musik": -es is neuter Akkusativ, Musik is feminine; owner, 2026-12-07); nil when the ending is wrong for another reason.
+    def gender_slip(card, answer)
+      return nil if card["noun"].blank? || answer == card["form"]
+
+      stem = card["form"].to_s.delete_suffix(card["ending"].to_s)
+      ending = answer.to_s.delete_prefix(stem)
+      paradigms = Grammar::Registry.current.paradigms
+      others = %w[m f n].reject { |gn| gn == card["gn"] }
+      others.any? { |gn| paradigms.adj_ending(card["decl"], card["case"], gn) == ending } ? card["noun"] : nil
     end
   end
 end

@@ -43,4 +43,12 @@ class Learning::AdjCardsTest < ActionDispatch::IntegrationTest
     assert_select ".casebar__c--ok", text: /#{card["form"]}/
     assert_select ".casebar__c--bad", text: /#{wrong}/
   end
+
+  test "an ending that is right for another gender is a gender slip of the noun (gutes Musik)" do
+    card = { "noun" => "Musik", "form" => "gute", "ending" => "e", "options" => %w[gute guten guter gutes], "case" => "akk", "gn" => "f", "decl" => "strong" }
+    assert_equal "Musik", Learning::AdjCards.gender_slip(card, "gutes")
+    assert_nil Learning::AdjCards.gender_slip(card, "gute")
+    weak = card.merge("decl" => "weak", "form" => "gute", "options" => %w[gute guten guter gutes])
+    assert_nil Learning::AdjCards.gender_slip(weak, "guter"), "-er is no weak Akkusativ ending of any gender"
+  end
 end

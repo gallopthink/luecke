@@ -208,6 +208,10 @@ module Learning
       score += cand.work ? work_deficit : -work_deficit
       # vocabulary spread: a head word the learner has met often (Kollege, Freund ...) loses against one they have met less, in any rule-context
       score -= LEMMA_REPEAT_PENALTY * [ lemma_counts.fetch(cand.head_lemma, 0), LEMMA_REPEAT_CAP ].min if cand.head_lemma
+      # ... and so do the other nouns of the sentence (owner, 2026-12-07: "the vocabulary used is too limited"): pronoun and jemand/man
+      # sentences have no noun in the gap, their context nouns were never counted
+      context = context_nouns(cand.text_key)
+      score -= CONTEXT_REPEAT_PENALTY * [ context.sum { |n| lemma_counts.fetch("ctx:#{n}", 0) }, CONTEXT_REPEAT_CAP ].min
       repeats = (skeleton_keys(cand.text_key) + [ carrier_key(cand.text_key) ].compact).sum { |k| skeleton_counts.fetch(k, 0) }
       score -= SKELETON_REPEAT_PENALTY * [ repeats, SKELETON_REPEAT_CAP ].min
       score - (0.05 * cand.served_count) - (0.3 * cand.reports_count)
@@ -215,7 +219,28 @@ module Learning
 
     # How often each head word appears in the learner's loaded history (every rule-context, newest 300 items).
     def lemma_counts(env)
-      env.state.recent_served.each_with_object(Hash.new(0)) { |s, h| h[s.head_lemma] += 1 if s.head_lemma }
+      env.state.recent_served.first(CONTEXT_WINDOW).each_with_object(Hash.new(0)) do |s, h|
+        h[s.head_lemma] += 1 if s.head_lemma
+        context_nouns(s.text_key).each { |n| h["ctx:#{n}"] += 1 }
+      end.tap do |h|
+        env.state.recent_served.drop(CONTEXT_WINDOW).each { |s| h[s.head_lemma] += 1 if s.head_lemma }
+      end
+    end
+
+    CONTEXT_REPEAT_PENALTY = 0.25
+    CONTEXT_REPEAT_CAP = 4
+    CONTEXT_WINDOW = 100
+
+    # The nouns around the gap ("im alltag unterstützen wir ___ beim umzug gern" -> alltag, umzug): words of the text key (lower case) that
+    # are a lexicon noun or its plural.
+    def context_nouns(text_key)
+      return [] unless text_key
+
+      text_key.to_s.dup.force_encoding(Encoding::UTF_8).split(/[^[:alpha:]]+/).select { |w| noun_words.include?(w) }.uniq
+    end
+
+    def noun_words
+      @noun_words ||= Grammar::Registry.current.lexicon.nouns.flat_map { |n| [ n.lemma, n.plural ].compact }.map(&:downcase).to_set
     end
 
     # Positive when work-related sentences are under-represented among the last 20 served.

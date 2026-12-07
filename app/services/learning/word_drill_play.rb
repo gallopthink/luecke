@@ -299,6 +299,11 @@ module Learning
         correct, touched = graded
         card["answer"] = answer
         card["result"] = correct
+        # an adjective ending that is right for another gender is a gender mistake of the noun, not an ending mistake (Learning::AdjCards)
+        if card["format"] == "adj" && !correct && (noun = AdjCards.gender_slip(card, answer))
+          WordTracker.record!(drill.user, noun, false, at: at, kind: "gender")
+          touched = {}
+        end
         touched.each { |lemma, ok| WordTracker.record!(drill.user, lemma, ok, at: at, kind: stats_kind_for(card_kind(drill, card))) }
 
         drill.position += 1
