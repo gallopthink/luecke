@@ -29,6 +29,7 @@ module Learning
     def update(state, correct:, at:, params: Params.default, weight: 1.0)
       state ||= initial(params)
       w = weight.to_f
+      return state if w.zero? # a mistake that belongs to another rule (Learning::CauseAttribution): no evidence either way
       warm = correct && warm_retest?(state, at, params)
       w *= params.cold.weight if warm
       succ = (params.gamma * state.succ) + (correct ? w : 0.0)

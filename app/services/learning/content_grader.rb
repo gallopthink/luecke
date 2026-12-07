@@ -23,7 +23,13 @@ module Learning
         ok = Attribution::CORRECT.include?(result)
         rc_slots.keys.map { |c| Attribution::Outcome.new(c, ok, 1.0) }
       else
-        Attribution.outcomes(verdict: result, rc_slots: rc_slots, slot_outcomes: diag[:slot_outcomes] || [], unattributable: unattributable?(verdict))
+        list = Attribution.outcomes(verdict: result, rc_slots: rc_slots, slot_outcomes: diag[:slot_outcomes] || [], unattributable: unattributable?(verdict))
+        # which rule the mistake really hurts (Learning::CauseAttribution): "mit den Tage" is a Dativ -n, not a plural mistake
+        if result == "incorrect" && !unattributable?(verdict)
+          causes = (ErrorCause.call(token_info: exercise.token_info, raw_answer: typed, inflector: inflector)[:causes] rescue [])
+          list = CauseAttribution.adjust(list, rc_slots, causes)
+        end
+        list
       end
       Grading.build(verdict: result, outcomes: outcomes, normalized: verdict.normalized, matched_variant: verdict.matched_variant,
                     diagnosis: { token_diff: verdict.token_diff, errors: diag[:errors] }, hint: verdict.hint,
