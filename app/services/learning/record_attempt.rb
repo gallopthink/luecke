@@ -90,16 +90,22 @@ module Learning
     # For an n-Deklination exercise the word is judged by its own rule-context (did the learner get the -n/-en right?), not by the whole
     # answer: a wrong article must not count against the noun.
     def track_word(user, exercise, grading, raw_answer, at)
+      # WHY the answer was wrong, word by word (Learning::ErrorCause: the matrix of likely causes); each memory counts only its own cause
+      cause = grading.correct ? nil : ErrorCause.memory(ErrorCause.call(token_info: exercise.token_info, raw_answer: raw_answer, inflector: Grammar::Registry.current.inflector))
       ndecl = grading.outcomes.select { |o| o.rc_code.start_with?("NOUN.NDECL.") }
-      # without an NDECL rule-context, the noun is judged by its own slot: "mein ehrliche Nachbar" is an adjective slip, not a miss of "Nachbar"
-      correct = ndecl.empty? ? (grading.correct || noun_right?(grading)) : ndecl.all?(&:correct)
+      correct = grading.correct || (ndecl.any? ? !cause[:ndecl] : !cause[:noun])
       WordTracker.record!(user, exercise.head_lemma, correct, at: at)
-      # the gender of the noun, apart from the case: only answers whose article shows it count (Learning::GenderCheck)
-      gender = GenderCheck.verdict(token_info: exercise.token_info, raw_answer: raw_answer, correct: grading.correct, paradigms: Grammar::Registry.current.paradigms)
-      WordTracker.record!(user, exercise.head_lemma, gender == :ok, at: at, kind: "gender") if gender
-      # the plural of the noun: judged by its own rule-context (NOUN.PL.*), so a wrong article does not count against the plural
+      # gender: a right answer counts when its article shows the gender (Learning::GenderCheck); a wrong one when the cause is gender, or
+      # maybe-gender ("diese Chef": dropped ending or feminine?) for a noun whose gender is not yet settled (streak under 2)
+      if grading.correct
+        gender = GenderCheck.verdict(token_info: exercise.token_info, raw_answer: raw_answer, correct: true, paradigms: Grammar::Registry.current.paradigms)
+        WordTracker.record!(user, exercise.head_lemma, true, at: at, kind: "gender") if gender == :ok
+      elsif cause[:gender] || (cause[:maybe_gender] && WordStat.find_by(user_id: user.id, kind: "gender", lemma: exercise.head_lemma.to_s.first(80))&.streak.to_i < 2)
+        WordTracker.record!(user, exercise.head_lemma, false, at: at, kind: "gender")
+      end
+      # the plural of the noun: only a plural formed wrongly or a singular for a plural counts against it
       plural = grading.outcomes.select { |o| o.rc_code.start_with?("NOUN.PL.") }
-      WordTracker.record!(user, exercise.head_lemma, plural.all?(&:correct) || self.class.plural_form_right?(exercise, raw_answer), at: at, kind: "plural") if plural.any?
+      WordTracker.record!(user, exercise.head_lemma, grading.correct || !cause[:plural], at: at, kind: "plural") if plural.any?
       # the adjective ending, per sentence (Learning::AdjCards): a miss makes it a drill card; later answers update it
       adj = grading.outcomes.select { |o| o.rc_code.start_with?("ADJ.") }
       if adj.any? && (slot = AdjCards.adj_slot(exercise))

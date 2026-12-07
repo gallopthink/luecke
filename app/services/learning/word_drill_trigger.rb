@@ -142,8 +142,10 @@ module Learning
              .where(user_id: user.id, correct: false, counts_for_mastery: true)
              .where("exercises.trigger_key LIKE ?", "#{kind}:%")
              .where("attempts.answered_at > ?", since)
-             .pluck("exercises.trigger_key", :diagnosis, "exercises.token_info")
-             .select { |_, diagnosis, info| CaseSlip.case_error?(diagnosis, info.is_a?(String) ? JSON.parse(info) : info) } # Learning::CaseSlip
+             .pluck("exercises.trigger_key", :diagnosis, "exercises.token_info", :raw_answer)
+             .select do |_, diagnosis, info, raw| # Learning::CaseSlip
+               CaseSlip.case_error?(diagnosis, info.is_a?(String) ? JSON.parse(info) : info, raw_answer: raw, inflector: Grammar::Registry.current.inflector)
+             end
              .map(&:first).uniq.size
     end
 

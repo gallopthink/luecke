@@ -63,10 +63,11 @@ module Learning
       inflector = Grammar::Registry.current.inflector
       ambiguous = Hash.new { |h, (id, gap)| h[[ id, gap ]] = Content::CaseEvidence.ambiguous?(gap, inflector) }
       Attempt.where(user_id: user.id, counts_for_mastery: true).joins(:exercise).where(TRIGGER_LIKE).order(answered_at: :desc, id: :desc).limit(3_000)
-             .pluck("exercises.trigger_key", :correct, :answered_at, "exercises.id", "exercises.gap", :diagnosis, "exercises.token_info")
-             .each do |key, correct, at, ex_id, gap, diagnosis, token_info|
+             .pluck("exercises.trigger_key", :correct, :answered_at, "exercises.id", "exercises.gap", :diagnosis, "exercises.token_info", :raw_answer)
+             .each do |key, correct, at, ex_id, gap, diagnosis, token_info, raw|
         # a wrong answer whose case was right (plural, gender, an ending) says nothing about the verb / preposition (Learning::CaseSlip)
-        next if !correct && !CaseSlip.case_error?(diagnosis, token_info.is_a?(String) ? JSON.parse(token_info) : token_info)
+        next if !correct && !CaseSlip.case_error?(diagnosis, token_info.is_a?(String) ? JSON.parse(token_info) : token_info,
+                                                  raw_answer: raw, inflector: Grammar::Registry.current.inflector)
 
         s = (stats[key] ||= { n: 0, correct: 0, last_at: at, recent: [] })
         gap = JSON.parse(gap) if gap.is_a?(String)

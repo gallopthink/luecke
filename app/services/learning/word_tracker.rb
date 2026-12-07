@@ -49,14 +49,14 @@ module Learning
 
       rows = Attempt.where(user_id: user.id, counts_for_mastery: true).joins(:exercise)
                     .where("exercises.trigger_key LIKE ?", "#{kind}:%")
-                    .order(:answered_at, :id).pluck("exercises.trigger_key", :correct, :answered_at, "exercises.gap", :diagnosis, "exercises.token_info")
+                    .order(:answered_at, :id).pluck("exercises.trigger_key", :correct, :answered_at, "exercises.gap", :diagnosis, "exercises.token_info", :raw_answer)
       states = {}
       inflector = Grammar::Registry.current.inflector
-      rows.each do |key, correct, at, gap, diagnosis, token_info|
+      rows.each do |key, correct, at, gap, diagnosis, token_info, raw|
         lemma = key.to_s.split(":", 2).last
         next if lemma.blank? || CaseWords.find(kind, lemma).nil?
         # a wrong answer whose case was right (plural, gender, an ending) is no mistake of the verb / preposition (Learning::CaseSlip)
-        next if !correct && !CaseSlip.case_error?(diagnosis, token_info.is_a?(String) ? JSON.parse(token_info) : token_info)
+        next if !correct && !CaseSlip.case_error?(diagnosis, token_info.is_a?(String) ? JSON.parse(token_info) : token_info, raw_answer: raw, inflector: inflector)
         # a right answer that is right in another case too ("gegenüber der Kollegin") says nothing about the word's case
         next if correct && Content::CaseEvidence.ambiguous?(gap.is_a?(String) ? JSON.parse(gap) : gap, inflector)
 

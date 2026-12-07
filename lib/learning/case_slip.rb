@@ -10,7 +10,14 @@ module Learning
   module CaseSlip
     module_function
 
-    def case_error?(diagnosis, token_info)
+    # With the typed answer and an inflector, the cause matrix decides (Learning::ErrorCause: :case or :case_and_gender); the stored
+    # diagnosis is the fallback for callers that have neither.
+    def case_error?(diagnosis, token_info, raw_answer: nil, inflector: nil)
+      if raw_answer && inflector
+        r = ErrorCause.call(token_info: token_info, raw_answer: raw_answer, inflector: inflector)
+        return r[:causes].any? { |c| c[:cause] == :word_count } || ErrorCause.memory(r)[:case]
+      end
+
       d = diagnosis.is_a?(String) ? (JSON.parse(diagnosis) rescue nil) : diagnosis
       return true unless d.respond_to?(:to_h)
 
