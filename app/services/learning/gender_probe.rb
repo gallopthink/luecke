@@ -4,6 +4,8 @@ module Learning
   # right, it was the ending, and the gender memory counts a right answer (owner, 2026-12-07: "add a single MC in the middle to check if the
   # user knows the gender and be sure what the problem is"). Omakase: the card appears between two sentences, without a word about why.
   #
+  # Flow: wrong sentence → this card (AnswersController redirects before showing the correction) → its own short feedback → back to the
+  # sentence, whose correction is shown then.
   # Stored as a one-card WordDrill with reason "probe": it is not one of the drills between rounds (WordDrillTrigger leaves it out) and
   # after its last card the learner goes straight back to the round (WordDrillsController#recap).
   module GenderProbe

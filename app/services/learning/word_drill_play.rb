@@ -305,7 +305,8 @@ module Learning
         drill.correct_count += 1 if correct && !card["retry"]
         card["points"] = award_points!(drill, drill.position - 1, at) if correct && !card["retry"]
         reasks = cards.count { |c| c["retry"] && lemma_of(c) == lemma_of(card) && card_kind(drill, c) == card_kind(drill, card) }
-        again_at = if !correct then RETRY_GAP
+        again_at = if GenderProbe.probe?(drill) then nil # one question, no relearning inside it: the drills do that later
+                   elsif !correct then RETRY_GAP
                    elsif card["retry"] && !card["check"] then CHECK_GAP # right after a miss: one more check later in the drill
                    end
         if again_at && reasks < MAX_REASKS && (retry_card = retry_card_for(drill, card))

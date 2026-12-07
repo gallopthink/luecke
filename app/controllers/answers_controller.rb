@@ -7,6 +7,12 @@ class AnswersController < ApplicationController
     raise AppError.new("not_found") unless item.learning_session.public_id == params[:id]
 
     result = Learning::Play.answer(item: item, answer: params[:answer], client_attempt_id: params[:client_attempt_id])
+    # Gender or a dropped ending? The gender card comes BEFORE the correction, which would give the answer away (owner, 2026-12-07:
+    # "the flow is: failure, quick MC, then the correction of the original mistake"). Back on the round page the correction is shown.
+    if (probe = Learning::GenderProbe.pending(current_user)) && probe.cards.first["return_to"].blank?
+      probe.update!(cards: probe.cards.map { |c| c.merge("return_to" => round_exercise_path(params[:id])) })
+      return redirect_to(word_drill_path(probe.public_id), status: :see_other)
+    end
     @screen = Ui::ExerciseScreen.new(round_id: params[:id], state: :answered, item: ItemPresenter.call(result.item.reload),
                                      feedback: FeedbackPresenter.for_result(result))
     respond_to do |format|
