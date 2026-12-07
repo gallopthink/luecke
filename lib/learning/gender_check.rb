@@ -25,7 +25,8 @@ module Learning
       return nil if matching.empty? || matching.include?(expected)
       # "mein Neffe" for "meinen Neffen", "ein Lampe" for "eine Lampe": the bare ein-word with its ending missing is the owner's known
       # ending slip, not a sign that the noun is neuter (owner, 2026-12-05: hunt for mistakes counted under the wrong heading)
-      return nil if bare_ein_word?(typed, det["form"])
+      # Likewise any article cut short: "diese neue Chef" for "dieser neue Chef" (owner, 2026-12-07: "I know Chef is masculine").
+      return nil if bare_ein_word?(typed, det["form"]) || cut_short?(typed, det["form"])
 
       :wrong
     end
@@ -35,6 +36,12 @@ module Learning
     def bare_ein_word?(typed, expected_form)
       expected = expected_form.to_s.downcase
       EIN_WORDS.include?(typed) && expected.start_with?(typed) && expected.length > typed.length
+    end
+
+    # The typed article is the expected one minus its last letter(s): an ending dropped, not a gender chosen.
+    def cut_short?(typed, expected_form)
+      expected = expected_form.to_s.downcase
+      typed.length >= 3 && expected.start_with?(typed) && expected.length > typed.length
     end
 
     def forms(paradigms, facet, lemma, gn)

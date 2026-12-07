@@ -39,6 +39,7 @@ class GenderCheckTest < Minitest::Test
     assert_nil verdict("mein Neffe", case_: "akk", gn: "m", det_type: "poss", lemma: "mein", form: "meinen")
     assert_nil verdict("ein Lampe", case_: "nom", gn: "f", det_type: "indef", lemma: "ein", form: "eine")
     assert_equal :wrong, verdict("einen Auto", case_: "akk", gn: "n", det_type: "indef", lemma: "ein", form: "ein")
+    assert_nil verdict("diese Chef", case_: "nom", gn: "m", det_type: "dem", lemma: "dieser", form: "dieser")
   end
 
   def test_exercises_without_a_gender_article_are_ignored
