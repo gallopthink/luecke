@@ -27,6 +27,9 @@ module Learning
       # ending slip, not a sign that the noun is neuter (owner, 2026-12-05: hunt for mistakes counted under the wrong heading)
       # Likewise any article cut short: "diese neue Chef" for "dieser neue Chef" (owner, 2026-12-07: "I know Chef is masculine").
       return nil if bare_ein_word?(typed, det["form"]) || cut_short?(typed, det["form"])
+      # The typed article IS a form of the right gender, only of another case ("der Patient" for "des Patienten", "dieses Menschen" for
+      # "diesen Menschen"): a case slip, not a gender one (owner, 2026-12-07: "this heavily depends on the context").
+      return nil if %w[nom akk dat gen].any? { |k| forms(paradigms, facet.merge("case" => k), det["lemma"], expected).include?(typed) }
 
       :wrong
     end

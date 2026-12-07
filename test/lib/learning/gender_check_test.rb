@@ -42,6 +42,11 @@ class GenderCheckTest < Minitest::Test
     assert_nil verdict("diese Chef", case_: "nom", gn: "m", det_type: "dem", lemma: "dieser", form: "dieser")
   end
 
+  def test_an_article_of_the_right_gender_in_another_case_is_a_case_slip
+    assert_nil verdict("der Patient", case_: "gen", gn: "m")
+    assert_equal :wrong, verdict("den Rathaus", case_: "akk", gn: "n")
+  end
+
   def test_exercises_without_a_gender_article_are_ignored
     assert_nil G.verdict(token_info: [ { "role" => "noun", "facets" => [] } ], raw_answer: "x", correct: false, paradigms: paradigms)
     assert_nil verdict("die Autos", case_: "nom", gn: "pl")
