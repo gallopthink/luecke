@@ -34,6 +34,7 @@ class RoundsController < ApplicationController
 
     item = Learning::Play.visible_item(session) || Learning::Play.next_item(session)
     @screen = exercise_screen(session, item)
+    @turbo = turbo_title(session)
   end
 
   # "Weiter": binds the next item (idempotent while unanswered); after the 10th answer the recap.
@@ -56,6 +57,12 @@ class RoundsController < ApplicationController
   end
 
   private
+
+  # The rule of a turbo round (Learning::Turbo), for the turbo look; nil for a normal round.
+  def turbo_title(session)
+    code = session.plan.is_a?(Hash) && session.plan["turbo"]
+    code && Learning::Turbo.title(code)
+  end
 
   # A gender card waiting after the last answer (Learning::GenderProbe) comes first; the round goes on where it was after it.
   def probe_or(path)

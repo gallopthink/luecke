@@ -108,6 +108,10 @@ de:
       subtitle_c1: Ich bin ein Berliner.
       next: "Nächstes Ziel: %{next}. Dazu gehören %{rules} Regeln."
       title: Neues Niveau %{level}
+    turbo:
+      label: Turbo-Runde
+      kicker: TURBO · eine Regel, die ganze Runde
+      done: TURBO geschafft
     drill:
       again: Weiter
       answer_no: Nein, keine n-Deklination

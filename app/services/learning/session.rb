@@ -26,6 +26,10 @@ module Learning
         state = StateLoader.call(user, now: now, params: params)
         rng = Random.new(Zlib.crc32("#{user.public_id}:#{user.attempts_count}:#{now.to_i}"))
         plan = Selection.plan_session(state: state, rng: rng, params: params)
+        # a rule that does not get in gets a whole round (Learning::Turbo): every slot on it
+        if (turbo = Turbo.pick(user, state, params, now: now))
+          plan = plan.merge(slots: Array.new(plan[:slots].size, "drill"), turbo: turbo)
+        end
         session = LearningSession.create!(user: user, status: "in_progress", size: plan[:slots].size, placement: state.placement?(params),
                                           plan: stored_plan(plan, state, params, user), started_at: now, last_activity_at: now)
         Started.new(session: session, item: bind_next(session, now: now, params: params, pool: pool, state: state))
@@ -119,7 +123,7 @@ module Learning
         { slots: raw, focus: [], eff0: {}, path0: nil }
       else
         raw ||= {}
-        { slots: Array(raw["slots"]), focus: Array(raw["focus"]), eff0: raw["eff0"] || {}, path0: raw["path0"] }
+        { slots: Array(raw["slots"]), focus: Array(raw["focus"]), eff0: raw["eff0"] || {}, path0: raw["path0"], turbo: raw["turbo"] }
       end
     end
 
@@ -130,13 +134,14 @@ module Learning
       eff0 = state.states.keys.to_h { |code| [ code, est.effective(code, state.now).round(4) ] }
       # path0: where the learner stood on the way to the next level, replayed on the recap screen (RecapProgress)
       path0 = RecapProgress.snapshot(user, states: state.states, at: state.now, params: params, catalog: state.catalog)
-      { "slots" => plan[:slots], "focus" => plan[:focus], "eff0" => eff0, "path0" => path0 }.compact
+      { "slots" => plan[:slots], "focus" => plan[:focus], "eff0" => eff0, "path0" => path0, "turbo" => plan[:turbo] }.compact
     end
 
     def bind_next(session, now:, params:, pool:, state: nil)
       position = session.session_items.where.not(status: "replaced").count + 1
-      kind = plan_of(session)[:slots][position - 1] or raise AppError.new("session_completed")
-      bind(session, position, kind, nil, at: now, params: params, pool: pool, state: state)
+      plan = plan_of(session)
+      kind = plan[:slots][position - 1] or raise AppError.new("session_completed")
+      bind(session, position, kind, plan[:turbo], at: now, params: params, pool: pool, state: state)
     end
 
     # Selects and inserts the session item for `position`. `target_rc` pins the rule-context (replacement of a reported item).

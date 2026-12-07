@@ -15,7 +15,8 @@
   <% page_title t("ui.exercise.title", position: s.position, of: s.of) %>
   <% chrome(topbar: :session, progress: { position: s.position, of: s.of }, tabs: false, footer: false) %>
 
-  <div data-controller="answer-form"
+  <% if @turbo %><%= render "rounds/turbo_banner", title: @turbo %><% end %>
+  <div data-controller="answer-form"<%= raw ' class="turbo"' if @turbo %>
        data-answer-form-empty-value="<%= t("ui.exercise.empty") %>"
        data-answer-form-busy-value="<%= t("ui.exercise.checking") %>"
        data-answer-form-checking-value="<%= t("ui.exercise.checking_sr") %>">

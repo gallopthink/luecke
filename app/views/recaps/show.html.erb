@@ -3,6 +3,7 @@
 <% page_title t("ui.recap.title") %>
 <% chrome(topbar: :brand, title: t("ui.recap.title"), tab: :practice) %>
 
+<% if @turbo %><%= render "rounds/turbo_banner", title: @turbo, done: true %><% end %>
 <h1 id="recap-h" class="rise<%= " grand" if s.perfect? %>" tabindex="-1" data-controller="focus" data-autofocus><%= s.headline %></h1>
 <p class="rise rise--late"><%= s.subline %></p>
 

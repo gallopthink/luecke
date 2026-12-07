@@ -562,3 +562,27 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .levelup__hello { text-align: center; font-size: clamp(2rem, 8vw, 3rem); margin: var(--s-4) 0 0; }
 .levelup__lead { text-align: center; font-size: 1.15rem; margin: var(--s-1) 0 0; }
 @media (prefers-reduced-motion: reduce) { .levelup__stage .levelup__img { animation: none; } .levelup__w { opacity: 1; transform: none; animation: none; } }
+
+/* ---------- Turbo round (Learning::Turbo): one stuck rule, a whole round ---------- */
+.turbo-banner {
+  display: flex; align-items: center; gap: .75rem;
+  margin: 0 0 1rem; padding: .8rem 1rem;
+  border-radius: var(--r-lg, 14px);
+  background: repeating-linear-gradient(135deg, #17181C 0 14px, #1F2127 14px 28px);
+  color: #FFF4E0;
+  border: 2px solid #F59E0B;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, .18);
+}
+.turbo-banner__bolt {
+  display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; flex: none;
+  border-radius: 999px; background: #F59E0B; color: #17181C;
+  animation: turbo-pulse 1.6s ease-in-out infinite;
+}
+.turbo-banner__text { display: grid; gap: .1rem; min-width: 0; }
+.turbo-banner__kicker { font-size: .75rem; font-weight: 800; letter-spacing: .12em; color: #FBBF24; }
+.turbo-banner__rule { font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+.turbo-banner--done .turbo-banner__bolt { animation: none; }
+@keyframes turbo-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, .55); } 50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); } }
+@media (prefers-reduced-motion: reduce) { .turbo-banner__bolt { animation: none; } }
+/* inside a turbo round the primary colour turns amber-dark, so every button says "turbo" */
+.turbo { --c-primary: #B45309; --c-primary-hover: #92400E; --c-primary-soft: #FEF3C7; --c-on-primary-soft: #78350F; --c-focus: #B45309; }

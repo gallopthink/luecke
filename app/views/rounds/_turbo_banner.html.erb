@@ -1,0 +1,11 @@
+<%# Turbo round (Learning::Turbo): one rule, a whole round. Distinct on purpose: dark band, amber bolt, the rule named. %>
+<% done = local_assigns[:done] %>
+<section class="turbo-banner<%= " turbo-banner--done" if done %>" aria-label="<%= t("ui.turbo.label") %>">
+  <span class="turbo-banner__bolt" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg>
+  </span>
+  <span class="turbo-banner__text">
+    <span class="turbo-banner__kicker"><%= t(done ? "ui.turbo.done" : "ui.turbo.kicker") %></span>
+    <span class="turbo-banner__rule" lang="de"><%= title %></span>
+  </span>
+</section>
