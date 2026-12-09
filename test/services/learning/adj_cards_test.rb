@@ -59,4 +59,11 @@ class Learning::AdjCardsTest < ActionDispatch::IntegrationTest
     assert_nil Learning::AdjCards.gender_slip(card, "starker"), "-er is no strong Akkusativ ending of another gender"
     assert_nil Learning::AdjCards.case_slip(card.merge("trigger" => nil), "starker")
   end
+
+  test "a plural noun never gets a gender slip (zwei neuen Mitarbeiter)" do
+    card = { "noun" => "Mitarbeiter", "form" => "neue", "ending" => "e", "options" => %w[neue neuen neuer neues], "case" => "akk", "gn" => "pl",
+             "decl" => "strong", "trigger" => "verb:suchen" }
+    assert_nil Learning::AdjCards.gender_slip(card, "neuen")
+    assert_equal %w[verb suchen], Learning::AdjCards.case_slip(card, "neuen")
+  end
 end

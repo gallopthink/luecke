@@ -101,6 +101,8 @@ module Learning
 
     def gender_slip(card, answer)
       return nil if card["noun"].blank? || answer == card["form"]
+      # a plural noun has no gender in the phrase: "zwei neuen Mitarbeiter" is a case or declension slip, never a gender one (owner, 2026-12-09)
+      return nil if card["gn"] == "pl"
 
       stem = card["form"].to_s.delete_suffix(card["ending"].to_s)
       ending = answer.to_s.delete_prefix(stem)
