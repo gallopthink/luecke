@@ -12,12 +12,12 @@ class PronounDrillCardTest < ActionDispatch::IntegrationTest
     card = Learning::PronounCards.card_for("helfen", rng: Random.new(2)).merge("drill_kind" => "verb")
     drill = user.word_drills.create!(public_id: "wdr_#{SecureRandom.hex(8)}", status: "in_progress", cards: [ card, card.merge("lemma" => "helfen") ],
                                      size: 2, kind: "mixed", started_at: Time.current)
-    get "/woerter/#{drill.public_id}"
+    get "/quiz/#{drill.public_id}"
     assert_response :success
     assert_select ".drill__word", text: /Ich helfe ___ gern\./
     assert_select "button[name=answer]", 2
     wrong = (card["options"] - [ card["form"] ]).first
-    post "/woerter/#{drill.public_id}/antworten", params: { card: 0, answer: wrong }
+    post "/quiz/#{drill.public_id}/antworten", params: { card: 0, answer: wrong }
     follow_redirect! if response.redirect?
     assert_response :success
     assert_select "b", text: card["full"]

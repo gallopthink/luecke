@@ -21,10 +21,15 @@ Rails.application.routes.draw do
   get "runden/:id/auswertung", to: "recaps#show", as: :round_recap
 
   # n-Deklination word drill ("Wortübung"), opened by the normal Üben button when the learner keeps missing these words
-  post "woerter", to: "word_drills#create", as: :word_drills
-  get "woerter/:id", to: "word_drills#show", as: :word_drill
-  post "woerter/:id/antworten", to: "word_drills#answer", as: :word_drill_answers
-  get "woerter/:id/auswertung", to: "word_drills#recap", as: :word_drill_recap
+  # The multiple-choice drill covers cases, prepositions, adjectives and genders, not only words: /quiz, not /woerter (owner, 2026-12-09).
+  post "quiz", to: "word_drills#create", as: :word_drills
+  get "quiz/:id", to: "word_drills#show", as: :word_drill
+  post "quiz/:id/antworten", to: "word_drills#answer", as: :word_drill_answers
+  get "quiz/:id/auswertung", to: "word_drills#recap", as: :word_drill_recap
+  # Old /woerter links (open tabs, history) still land on the same quiz.
+  get "woerter/:id", to: redirect { |p, req| "/quiz/#{p[:id]}#{"?#{req.query_string}" if req.query_string.present?}" }
+  get "woerter/:id/auswertung", to: redirect { |p, req| "/quiz/#{p[:id]}/auswertung#{"?#{req.query_string}" if req.query_string.present?}" }
+  post "woerter/:id/antworten", to: "word_drills#answer"
 
   # Reports ("Fehler melden")
   get "fehler-melden", to: "reports#new", as: :new_report

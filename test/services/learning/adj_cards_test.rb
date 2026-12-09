@@ -33,11 +33,11 @@ class Learning::AdjCardsTest < ActionDispatch::IntegrationTest
     card = Exercise.all.lazy.filter_map { |e| (slot = Learning::AdjCards.adj_slot(e)) && Learning::AdjCards.card_for(Learning::AdjCards.key(e, slot)) }.first
     card = card.merge("drill_kind" => "adj")
     drill = user.word_drills.create!(public_id: "wdr_#{SecureRandom.hex(8)}", status: "in_progress", cards: [ card, card ], size: 2, kind: "mixed", started_at: Time.current)
-    get "/woerter/#{drill.public_id}"
+    get "/quiz/#{drill.public_id}"
     assert_response :success
     assert_select ".drill__choices--grid button[name=answer]", 4
     wrong = (card["options"] - [ card["form"] ]).first
-    post "/woerter/#{drill.public_id}/antworten", params: { card: 0, answer: wrong }
+    post "/quiz/#{drill.public_id}/antworten", params: { card: 0, answer: wrong }
     follow_redirect! if response.redirect?
     assert_select "b", text: card["full"]
     assert_select ".casebar__c--ok", text: /#{card["form"]}/

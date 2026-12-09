@@ -1,4 +1,4 @@
-# GET /woerter/:id (current card, or the feedback of the card just answered), POST /woerter/:id/antworten, GET /woerter/:id/auswertung.
+# GET /quiz/:id (current card, or the feedback of the card just answered), POST /quiz/:id/antworten, GET /quiz/:id/auswertung.
 class WordDrillsController < ApplicationController
   before_action :require_user!
   before_action :load_drill, except: :create
