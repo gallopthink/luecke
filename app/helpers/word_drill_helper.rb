@@ -64,6 +64,14 @@ module WordDrillHelper
 
   # The choices of a gender or plural card as one bar, like the case grid of a sentence: the right one green, the learner's wrong pick red.
   # gender: "der Tisch | die Tisch | das Tisch" with the real article green; plural: the four offered forms.
+  # DO NOT REMOVE (owner requirement, 2026-12-09): the declension grid of an adjective card, see word_drills/show.html.erb.
+  def drill_adj_table(card)
+    return nil unless card["format"] == "adj" && card["decl"] && card["case"] && card["gn"]
+
+    picked = card["result"] == false ? card["answer"] : nil
+    Content::WordExplainer.adj_grid(decl: card["decl"], kase: card["case"], gn: card["gn"], given: picked)
+  end
+
   def choice_strip(card)
     if card["format"] == "gender"
       choices = %w[der die das].map { |a| [ a, "#{a} #{card["lemma"]}" ] }

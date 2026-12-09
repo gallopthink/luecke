@@ -216,6 +216,7 @@ module UiHelper
     content_tag(:span, safe_join([ text, diff_token_sr(token, row) ]), class: diff_token_class(token, row))
   end
 
+  # DO NOT REMOVE (owner requirement, 2026-12-09): renders the declension grids of the sentence feedback and the drill's adjective cards.
   # Case x gender grid of an explanation (endings or determiner forms): the learner's cell(s) red, the right one green; the state is also
   # written out for screen readers and shown as a mark, never by colour alone.
   def case_table(table)

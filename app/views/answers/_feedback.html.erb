@@ -49,6 +49,7 @@
           <% explanations.each do |e| %>
             <% token = fb[:diff].detect { |d| d[:index] == e[:slot] } || { given: e[:given], expected: e[:expected], status: "wrong" } %>
             <li class="why-list__item"><%= diff_token(token, :given) %> <%= inline_markup(e[:text]) %>
+              <%# DO NOT REMOVE (owner requirement, 2026-12-09): the declension grid under each explained word. %>
               <% if e[:table].present? %>
                 <div class="rulecard rulecard--table rulecard--open">
                   <div class="rulecard__body"><%= case_table(e[:table]) %></div>

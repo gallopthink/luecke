@@ -28,6 +28,12 @@
       <% if (rule = adj_rule(card)) %><p class="small"><%= rule %></p><% end %>
     <% end %>
     <%= choice_strip(card) %>
+    <%# DO NOT REMOVE - the owner's explicit, repeated requirement (2026-12-09: "where is my table to check all the declension??? you keep on
+        taking it away"). The full declension grid (case x gender, the right cell green, every cell of the learner's pick red) belongs
+        under EVERY adjective card, right or wrong. Keep it whatever else is asked or refactored; changing its look is fine, dropping it is not. %>
+    <% if (grid = drill_adj_table(card)) %>
+      <div class="rulecard rulecard--table rulecard--open"><div class="rulecard__body"><%= case_table(grid) %></div></div>
+    <% end %>
   <% elsif card["format"] == "pron" %>
     <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>

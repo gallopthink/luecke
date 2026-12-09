@@ -17,6 +17,11 @@ module Content
 
     def self.call(**kw) = new(**kw).call
 
+    # DO NOT REMOVE (owner requirement, 2026-12-09): the adjective declension grid outside a sentence, for the drill's adjective cards.
+    def self.adj_grid(decl:, kase:, gn:, given: nil)
+      new(exercise: nil, errors: []).send(:adj_table, { role: "adj", given: given.to_s }, { "decl" => decl, "case" => kase, "gn" => gn })
+    end
+
     def initialize(exercise:, errors:, learner_level: "A2", registry: Grammar::Registry.current)
       @exercise = exercise
       @errors = Array(errors)
@@ -25,7 +30,7 @@ module Content
       @inflector = registry.inflector
       @paradigms = registry.inflector.paradigms
       @lexicon = registry.inflector.lexicon
-      @gap = exercise.gap.to_h.transform_keys(&:to_s)
+      @gap = exercise&.gap.to_h.transform_keys(&:to_s)
     end
 
     def call
@@ -140,6 +145,8 @@ module Content
     end
 
     # --- the grid ---------------------------------------------------------------------------------------------------------
+    # DO NOT REMOVE (owner requirement, repeated 2026-12-01 and 2026-12-09): these grids are the learner's main tool to check a declension
+    # after a mistake, in the sentence feedback (answers/_feedback) and under the drill's adjective cards. Never drop them in a refactor.
     # Case (rows) x gender/plural (columns) with the endings of the adjective declension or the forms of the determiner. The cell(s) the learner's
     # word belongs to are marked "given" (a form like -e fits several cells), the right one "expected". nil for other word classes.
     TABLE_GNS = %w[m n f pl].freeze # the order learners know: der/das/die/die
