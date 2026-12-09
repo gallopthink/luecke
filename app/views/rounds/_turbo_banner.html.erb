@@ -1,6 +1,8 @@
 <%# Turbo round (Learning::Turbo): one rule, a whole round. Distinct on purpose: dark band, amber bolt, the rule named. %>
 <% done = local_assigns[:done] %>
-<section class="turbo-banner<%= " turbo-banner--done" if done %>" aria-label="<%= t("ui.turbo.label") %>">
+<% timer = !done %>
+<section class="turbo-banner<%= " turbo-banner--done" if done %>" aria-label="<%= t("ui.turbo.label") %>"
+  <% if timer %>data-controller="turbo-timer" data-turbo-timer-seconds-value="<%= Learning::Turbo::SECONDS %>" data-turbo-timer-running-value="<%= !local_assigns[:answered] %>"<% end %>>
   <span class="turbo-banner__bolt" aria-hidden="true">
     <svg viewBox="0 0 24 24" width="22" height="22"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg>
   </span>
@@ -8,4 +10,5 @@
     <span class="turbo-banner__kicker"><%= t(done ? "ui.turbo.done" : "ui.turbo.kicker") %></span>
     <span class="turbo-banner__rule" lang="de"><%= title %></span>
   </span>
+  <% if timer %><span class="turbo-banner__clock" aria-hidden="true"><span class="turbo-banner__bar" data-turbo-timer-target="bar"></span></span><% end %>
 </section>

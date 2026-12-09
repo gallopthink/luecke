@@ -610,3 +610,12 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .drill-grid .case-table td.case-table__given { background: transparent; border: 1px dashed var(--c-error-border); color: var(--c-error-text); font-weight: 600; }
 .drill-grid .case-table td.case-table__expected { border: 2px solid var(--c-success-border); font-weight: 700; }
 .drill-grid .case-table__legend { justify-content: flex-end; font-size: .8rem; margin-top: var(--s-2); }
+/* turbo countdown: a bar along the bottom of the banner that shrinks for each sentence */
+.turbo-banner { position: relative; overflow: hidden; padding-bottom: calc(.8rem + 6px); }
+.turbo-banner__clock { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: rgba(255, 255, 255, .12); }
+.turbo-banner__bar { display: block; height: 100%; background: linear-gradient(90deg, #F59E0B, #FBBF24); transform-origin: left center; transform: scaleX(1); }
+.turbo-banner.is-hurry .turbo-banner__bar { background: #EF4444; }
+.turbo-banner.is-out .turbo-banner__clock { animation: turbo-out 0.8s ease-in-out infinite; background: rgba(239, 68, 68, .5); }
+.turbo-banner.is-stopped .turbo-banner__bar { opacity: .45; }
+@keyframes turbo-out { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .turbo-banner.is-out .turbo-banner__clock { animation: none; } }

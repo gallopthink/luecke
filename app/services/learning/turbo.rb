@@ -13,6 +13,7 @@ module Learning
     ROUNDS_BETWEEN = 2
     COOLDOWN_HOURS = 20
     MIN_SUPPLY = 8
+    SECONDS = 25 # the countdown per sentence on the turbo banner (turbo_timer_controller.js)
 
     module_function
 
