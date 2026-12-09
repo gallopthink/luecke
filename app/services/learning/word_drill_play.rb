@@ -299,15 +299,28 @@ module Learning
         correct, touched = graded
         card["answer"] = answer
         card["result"] = correct
-        # an adjective ending that is right for another gender is a gender mistake of the noun, not an ending mistake (Learning::AdjCards)
-        if card["format"] == "adj" && !correct && (noun = AdjCards.gender_slip(card, answer))
-          WordTracker.record!(drill.user, noun, false, at: at, kind: "gender")
-          touched = {}
+        # Why was the adjective ending wrong? (owner, 2026-12-07/09)
+        #   right for another gender ("gutes Musik")            -> a gender miss of the noun, not an ending miss
+        #   right for another case ("starker Kaffee", trinken)   -> ALSO a case miss of the verb / preposition; the card keeps its ending miss
+        #   right for both ("ein neuen Gesetz": masculine Akk or neuter Dativ) -> neither is counted yet: a gender card for the noun comes
+        #     next and settles it (wrong: the gender card counts the gender miss; right: it was the case, counted then)
+        probe = nil
+        if card["format"] == "adj" && !correct
+          noun = AdjCards.gender_slip(card, answer)
+          slip = AdjCards.case_slip(card, answer)
+          if noun && slip && (gc = GenderWords.find(noun)&.to_card)
+            probe = gc.merge("drill_kind" => "gender", "new" => false, "result" => nil, "answer" => nil, "case_slip" => slip)
+            touched = {}
+          elsif noun
+            WordTracker.record!(drill.user, noun, false, at: at, kind: "gender")
+            touched = {}
+          elsif slip
+            WordTracker.record!(drill.user, slip.last, false, at: at, kind: slip.first)
+          end
         end
-        # an ending right for another case is ALSO a case mistake of the verb / preposition that asks for the case ("starker Kaffee" after
-        # „trinken“); the adjective card keeps its own miss: the ending of that case is what it practises
-        if card["format"] == "adj" && !correct && (slip = AdjCards.case_slip(card, answer))
-          WordTracker.record!(drill.user, slip.last, false, at: at, kind: slip.first)
+        # the answer to such a gender card: right means the gender was known, so the slip was the case
+        if card["case_slip"] && correct
+          WordTracker.record!(drill.user, card["case_slip"].last, false, at: at, kind: card["case_slip"].first)
         end
         touched.each { |lemma, ok| WordTracker.record!(drill.user, lemma, ok, at: at, kind: stats_kind_for(card_kind(drill, card))) }
 
@@ -322,6 +335,10 @@ module Learning
         if again_at && reasks < MAX_REASKS && (retry_card = retry_card_for(drill, card))
           retry_card["check"] = true if correct
           cards.insert([ drill.position + again_at, cards.size ].min, retry_card)
+          drill.size += 1
+        end
+        if probe
+          cards.insert(drill.position, probe)
           drill.size += 1
         end
         drill.cards = cards
