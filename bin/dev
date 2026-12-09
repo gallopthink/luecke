@@ -23,4 +23,20 @@ unless ENV["SKIP_PREPARE"] == "1"
   system({ "REASON" => "start" }, "./bin/rails", "db:backup") || warn("bin/dev: database backup failed (see above), starting anyway")
   system("./bin/rails", "db:prepare", "grammar:sync", "grammar:seed") || warn("bin/dev: preparation failed, starting anyway")
 end
+
+# A server left over from an earlier start (e.g. Solid Queue processes forked by Puma that outlived a restart and still hold the
+# listening socket) makes the new one die with "Address already in use" (2026-12-09). Stop whatever listens on the port if it runs
+# from THIS project folder; anything else on the port is left alone.
+port = (ARGV.each_cons(2).find { |a, _| %w[-p --port].include?(a) }&.last || ENV.fetch("PORT", "3000")).to_s
+root = File.expand_path("..", __dir__)
+stale = `lsof -nP -iTCP:#{port} -sTCP:LISTEN -t 2>/dev/null`.split.map(&:to_i).uniq.select do |pid|
+  `lsof -a -p #{pid} -d cwd -Fn 2>/dev/null`.lines.any? { |l| l.start_with?("n") && File.expand_path(l[1..].strip) == root }
+end
+unless stale.empty?
+  puts "bin/dev: stopping a leftover server on port #{port} (pid #{stale.join(", ")})"
+  stale.each { |pid| Process.kill("TERM", pid) rescue nil }
+  20.times { break if stale.none? { |pid| Process.kill(0, pid) rescue false }; sleep 0.25 }
+  stale.each { |pid| Process.kill("KILL", pid) rescue nil }
+end
+
 exec "./bin/rails", "server", *ARGV

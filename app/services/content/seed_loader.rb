@@ -119,6 +119,12 @@ module Content
         end
       end
       res.updated += 1
+    rescue ActiveRecord::RecordInvalid => e
+      # Another stored exercise already has this sentence (same digest): keep that one and go on, instead of aborting the whole seed
+      # (2026-12-09: "Normalized digest ist bereits vergeben" stopped bin/dev's preparation).
+      raise unless e.record.errors.of_kind?(:normalized_digest, :taken)
+
+      res.failed << { id: row.try(:seed_id) || row.public_id, reason: "duplicate" }
     end
   end
 end
