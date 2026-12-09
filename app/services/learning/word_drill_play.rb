@@ -58,6 +58,10 @@ module Learning
       queues = {}
       learned = 0
       rng = Random.new(seed)
+      # adjective cards take their sentence from a pool shared by every missed sentence with the same ending: without this, one sentence
+      # ("Auf dem Sofa schläft ein müder Papa") came back in drill after drill and was known by heart (owner, 2026-12-09). Sentences of the
+      # last RECENT_DAYS of drills, and those already taken in this one, are left out while others exist.
+      @shown = user.word_drills.where("created_at > ?", at - RECENT_DAYS * 86_400).flat_map { |d| Array(d.cards).map { |c| c["sentence"] } }.compact.to_set
       # new verbs / prepositions first: two cards each (two persons / sentences), before anything due
       intro = reason.to_s == "intro" ? WordDrillTrigger.intro_words(user, at) : []
       intro_cards = intro.flat_map do |k, l|
@@ -160,7 +164,11 @@ module Learning
       elsif kind == "plural" then CorpusPlural.find(lemma)&.to_card(seed: rng.rand(1_000))
       # the rule (same declension, case, gender) in ANOTHER sentence each time: the learner's own sentence is recognised, not practised
       # (owner, 2026-12-06: "you show me this 3 times … this is supposed to match the correct case/gender, not the exact same sentence")
-      elsif kind == "adj" then AdjCards.sibling_for(lemma, rng: rng) || AdjCards.card_for(lemma)
+      elsif kind == "adj"
+        shown = (@shown ||= Set.new)
+        card = AdjCards.sibling_for(lemma, rng: rng, exclude: shown.to_a) || AdjCards.sibling_for(lemma, rng: rng) || AdjCards.card_for(lemma)
+        shown << card["sentence"] if card
+        card
       elsif kind == "gender" then GenderWords.find(lemma)&.to_card
       else WordDrillBuilder.card_for(lemma, rng: rng) # n-Deklination nouns only; look-alikes return nil
       end
@@ -349,6 +357,7 @@ module Learning
     end
 
     MIN_SEEN = 8
+    RECENT_DAYS = 3
 
     MIN_NOUNS = 24
 
