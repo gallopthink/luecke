@@ -102,10 +102,25 @@ module WordDrillHelper
   # "Dativ", "Dativ + Akkusativ", "Wechsel: Akkusativ oder Dativ"
   def case_class_label(klass) = t("ui.drill.klass.#{klass}")
 
-  # "Genitiv maskulin, ohne Artikel: -en"
+  # "Genitiv maskulin, ohne Artikel: -en" / "Akkusativ Plural, nach „einige“: -e"
   def adj_fact(card)
+    q = adj_quantifier(card)
+    decl = q ? t("ui.drill.adj.decl.after", word: q) : t("ui.drill.adj.decl.#{card["decl"]}", default: "")
     t("ui.drill.adj_fact", case: t("ui.drill.adj.case.#{card["case"]}", default: card["case"].to_s), gn: t("ui.drill.adj.gn.#{card["gn"]}", default: card["gn"].to_s),
-                           decl: t("ui.drill.adj.decl.#{card["decl"]}", default: ""), ending: card["ending"])
+                           decl: decl, ending: card["ending"])
+  end
+
+  # einige / viele / wenige / mehrere ... are not articles: they take the strong ending themselves and the adjective takes the SAME one
+  # (einige frische Produkte, mit vielen neuen Kollegen). "Ohne Artikel" read as wrong with "einige" right in front of the gap (owner,
+  # 2026-12-09: "einige is already showing the e ending right?"), so the explanation names the word. alle / beide work like "die" and are
+  # not in this list (alle frischen Produkte).
+  QUANTIFIERS = %w[einige viele wenige mehrere andere einzelne zahlreiche etliche verschiedene].freeze
+
+  def adj_quantifier(card)
+    return nil unless card["decl"] == "strong"
+
+    before = card["sentence"].to_s.split("___").first.to_s.split(/\s+/).last.to_s.downcase
+    QUANTIFIERS.find { |q| [ q, q.delete_suffix("e") + "en", q.delete_suffix("e") + "er", q.delete_suffix("e") + "em" ].include?(before) } && before
   end
 
   DEF_ARTICLE = { "nom" => { "m" => "der", "f" => "die", "n" => "das", "pl" => "die" }, "akk" => { "m" => "den", "f" => "die", "n" => "das", "pl" => "die" },
@@ -116,6 +131,10 @@ module WordDrillHelper
   def adj_rule(card)
     kase, gn, ending = card["case"].to_s, card["gn"].to_s, card["ending"].to_s
     article = DEF_ARTICLE.dig(kase, gn) or return nil
+    if (q = adj_quantifier(card))
+      return t("ui.drill.adj.rule.after_quantifier", word: q, ending: ending, example: card["full"].to_s[/#{Regexp.escape(q)} #{Regexp.escape(card["form"].to_s)} [[:alpha:]]+/i] || "#{q} #{card["form"]}")
+    end
+
     case card["decl"]
     when "strong"
       if kase == "gen" then t(%w[m n].include?(gn) ? "ui.drill.adj.rule.strong_gen" : "ui.drill.adj.rule.strong_gen_fpl")

@@ -126,6 +126,7 @@ de:
         decl:
           mixed: nach ein / kein / mein / unser …
           strong: ohne Artikel
+          after: nach „%{word}“
           weak: nach der / dieser
         gn:
           f: feminin
@@ -134,6 +135,7 @@ de:
           pl: Plural
         rule:
           strong: "Ohne Artikel zeigt das Adjektiv den Fall: Es bekommt die Endung des Artikels. „%{article}“ → -%{ending}."
+          after_quantifier: "„%{word}“ ist kein Artikel: Es hat selbst die Endung, und das Adjektiv bekommt dieselbe (-%{ending}): %{example}. Anders nach „alle“ und „beide“, die wie „die“ wirken: alle frischen Produkte."
           strong_gen: "Ohne Artikel bekommt das Adjektiv sonst die Endung des Artikels, aber im Genitiv maskulin und neutral zeigt schon das Nomen den Fall (-s): darum nur -en. Feminin und Plural: -er."
           strong_gen_fpl: "Ohne Artikel zeigt das Adjektiv den Fall: Es bekommt die Endung des Artikels. „der“ → -er. Mit Artikel zeigt ihn der Artikel, dann nur -en: wegen der technischen Probleme."
           weak: "Der Artikel zeigt den Fall schon: Das Adjektiv bekommt nur -e oder -en."
