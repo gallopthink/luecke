@@ -596,3 +596,7 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .turbo-banner.is-stopped .turbo-banner__bar { opacity: .45; }
 @keyframes turbo-out { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .turbo-banner.is-out .turbo-banner__clock { animation: none; } }
+/* the declension grid under a drill card (DO NOT REMOVE, owner requirement 2026-12-09): a white card with a border, so it stands off
+   the page background like the choices above it */
+.rulecard--boxed { background: var(--c-surface); border: 1px solid var(--c-border-strong); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); margin: var(--s-4) 0; }
+.rulecard--boxed .case-table { margin: 0; max-width: none; }
