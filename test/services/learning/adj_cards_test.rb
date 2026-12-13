@@ -79,7 +79,6 @@ class Learning::AdjCardsTest < ActionDispatch::IntegrationTest
     tokens = [ { "role" => "det", "lemma" => "der", "form" => "den", "facets" => [ { "det_type" => "def", "case" => "akk", "gn" => "m" } ] },
                { "role" => "adj", "lemma" => "neu", "form" => "neuen" }, { "role" => "noun", "lemma" => "Tisch", "form" => "Tisch" } ]
     ph = Learning::AdjCards.np_phrases(tokens, 1, "neu", { "decl" => "weak", "case" => "akk", "gn" => "m" })
-    skip "this noun's cards ask the gender" if ph[:genders].any?
     assert_equal [ 0, 2 ], [ ph[:from], ph[:to] ]
     assert_equal "den neuen Tisch", ph[:right]
     assert_includes ph[:options], "dem neuen Tisch"
@@ -139,5 +138,14 @@ class Learning::AdjCardsTest < ActionDispatch::IntegrationTest
       ph && ph[:genders].any?
     end
     assert hit, "some feminine nouns get a masculine or neuter article among the choices"
+  end
+
+  test "a singular card with an article hides both case and gender: three articles x two endings (der / die / dem kaputte Steckdose)" do
+    toks = [ { "role" => "det", "lemma" => "der", "form" => "der", "facets" => [ { "det_type" => "def", "case" => "dat", "gn" => "f" } ] },
+             { "role" => "adj", "lemma" => "kaputt", "form" => "kaputten" }, { "role" => "noun", "lemma" => "Steckdose", "form" => "Steckdose" } ]
+    ph = Learning::AdjCards.np_phrases(toks, 1, "kaputt", { "decl" => "weak", "case" => "dat", "gn" => "f" })
+    assert_equal 6, ph[:options].size
+    assert_equal %w[dem der die], ph[:options].map { |o| o.split.first }.uniq.sort
+    assert ph[:options].map { |o| o.split.first }.tally.values.all?(2), "each article twice"
   end
 end

@@ -293,12 +293,25 @@ module Learning
       # Every other card asks the gender instead of the case: the article of another gender in the same case ("diesen vollen Bahn"
       # next to "diese volle Bahn"), so the choices do not tell the noun's gender (owner, 2026-12-13: "I thought Bahn was masculine,
       # but from the choices I could tell it's feminine"). Which of the two a card asks is fixed by the noun and the case.
-      rival_gender = if det && gn != "pl" && Zlib.crc32("#{noun&.dig("lemma")}:#{kase}").even?
-                       (%w[m n f] - [ gn ]).find { |g| (x = build.call(kase, nil, g)) && x.split.first.casecmp?(right.split.first) == false }
+      # A singular card with an article asks the case AND the gender at once: three articles (right; another case of this gender;
+      # this case of another gender) x two endings, six choices, each article twice and each ending three times. Two articles of one
+      # gender gave the gender away ("der / die kaputte Steckdose": both feminine; owner, 2026-12-13).
+      case_det = rival_case && build.call(rival_case)&.split&.first
+      rival_gender = if det && gn != "pl"
+                       (%w[m n f] - [ gn ]).find do |g|
+                         (x = build.call(kase, nil, g)) && !x.split.first.casecmp?(right.split.first) && !x.split.first.casecmp?(case_det.to_s)
+                       end
                      end
       genders = {}
       pool =
-        if rival_gender && rival_ending
+        if rival_gender && rival_case && rival_ending
+          second = (o = paradigms.adj_ending(decl, rival_case, gn)) && o != own ? o : rival_ending
+          g_own = build.call(kase, own, rival_gender)
+          g_second = build.call(kase, second, rival_gender)
+          genders = { g_own => rival_gender, g_second => rival_gender }
+          [ [ right, kase ], [ build.call(kase, second), kase ], [ build.call(rival_case, own), rival_case ], [ build.call(rival_case, second), rival_case ],
+            [ g_own, kase ], [ g_second, kase ] ]
+        elsif rival_gender && rival_ending
           other_own = paradigms.adj_ending(decl, kase, rival_gender)
           second = other_own && other_own != own ? other_own : rival_ending
           g_right = build.call(kase, own, rival_gender)
@@ -312,7 +325,7 @@ module Learning
         else
           ([ [ right, kase ] ] + competing_endings(decl, kase, gn, own).filter_map { |e| (x = build.call(kase, e)) && [ x, kase ] })
         end
-      pool = pool.select(&:first).uniq { |o, _| o.downcase }.first(4)
+      pool = pool.select(&:first).uniq { |o, _| o.downcase }.first(6)
       return nil if pool.size < 2
 
       { from: from, to: to, right: right, options: pool.map(&:first).sort_by(&:downcase), cases: pool.to_h, det: det && right.split.first,
