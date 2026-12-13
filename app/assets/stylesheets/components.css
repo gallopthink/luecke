@@ -609,3 +609,17 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .drill__type { display: grid; gap: .75rem; }
 .drill__typeline { display: grid; gap: .4rem; font-size: 1.1rem; }
 .drill__typeinput { font-size: 1.1rem; }
+
+/* Analyse (Learning::Dashboard): plain tables, one-hue heat for the causes, 2px sparklines. */
+.ana { margin: 1.5rem 0; }
+.ana__scroll { overflow-x: auto; }
+.ana__table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.ana__table th, .ana__table td { padding: .35rem .5rem; border-bottom: 1px solid var(--line, #E5E7EB); text-align: left; vertical-align: top; }
+.ana__table thead th { font-weight: 600; font-size: .8rem; color: var(--muted, #6B7280); }
+.ana__heat td { text-align: center; min-width: 2.4rem; }
+.ana__heat .heat-1 { background: #cce3fd; } .ana__heat .heat-2 { background: #84b9f3; }
+.ana__heat .heat-3 { background: #338ced; color: #fff; } .ana__heat .heat-4 { background: #1757ac; color: #fff; }
+.ana__kind { margin: .5rem 0; } .ana__kind summary { cursor: pointer; padding: .4rem 0; }
+.ana__dots .dot--ok { color: #008a17; } .ana__dots .dot--bad { color: #ec4647; }
+.spark__line { fill: none; stroke: #257de0; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.spark__dot { fill: #257de0; }

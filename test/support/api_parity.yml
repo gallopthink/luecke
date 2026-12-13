@@ -20,6 +20,7 @@ html_routes:
   word_drills#recap: { exempt: "the quiz (multiple-choice drill) is HTML-only so far, no API operation yet" }
   accounts#language: { exempt: "translation-language prompt screen; the setting itself is HTML-only so far" }
   accounts#update_translation_language: { exempt: "translation-language setting, HTML-only so far" }
+  analyses#show: { exempt: "error and progress dashboard, HTML-only so far" }
   level_ups#show: { exempt: "celebration screen; the level itself is in getProgress" }
   strengths#show: [getMastery, getProgress]
   rule_cards#index: listRuleCards

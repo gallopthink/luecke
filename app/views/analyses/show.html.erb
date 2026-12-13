@@ -1,0 +1,79 @@
+<% d = @data %>
+<% page_title "Analyse" %>
+<% chrome(topbar: :brand, title: "Analyse", tab: :strengths) %>
+
+<h1>Fehler und Fortschritt</h1>
+<p class="muted small">Wie die App deine Antworten liest und was sie daraus macht. Die letzten <%= d[:weeks].size %> Wochen.</p>
+
+<section class="ana">
+  <h2>Aktivität pro Woche</h2>
+  <div class="ana__scroll">
+  <table class="ana__table">
+    <thead><tr><th></th><% d[:weeks].each do |w| %><th><%= l(w, format: "%d.%m.") %></th><% end %></tr></thead>
+    <tbody>
+      <tr><th>Sätze</th><% d[:weeks].each do |w| %><% a = d[:activity][w] %><td><%= a[:sentences] %><br><span class="muted small"><%= pct(a[:sentences].positive? ? a[:sentences_right].fdiv(a[:sentences]) : nil) %></span></td><% end %></tr>
+      <tr><th>Quizkarten</th><% d[:weeks].each do |w| %><% a = d[:activity][w] %><td><%= a[:cards] %><br><span class="muted small"><%= pct(a[:cards].positive? ? a[:cards_right].fdiv(a[:cards]) : nil) %></span></td><% end %></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted small">Anzahl und Anteil richtig.</p>
+</section>
+
+<section class="ana">
+  <h2>Welche Art von Fehler</h2>
+  <p class="muted small">Jede falsche Satzantwort, gelesen von der Fehler-Matrix (ein Satz kann mehrere Ursachen haben).</p>
+  <% max = d[:causes].values.flat_map(&:values).max.to_i %>
+  <div class="ana__scroll">
+  <table class="ana__table ana__heat">
+    <thead><tr><th></th><% d[:weeks].each do |w| %><th><%= l(w, format: "%d.%m.") %></th><% end %><th>Summe</th></tr></thead>
+    <tbody>
+      <% d[:causes].each do |cause, by_week| %>
+        <tr><th><%= cause_name(cause) %></th>
+          <% d[:weeks].each do |w| %><% n = by_week[w].to_i %><td class="heat-<%= heat(n, max) %>" title="<%= cause_name(cause) %>, Woche ab <%= l(w, format: "%d.%m.") %>: <%= n %>"><%= n.zero? ? "" : n %></td><% end %>
+          <td><b><%= by_week.values.sum %></b></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="ana">
+  <h2>Wörter und Muster im Gedächtnis</h2>
+  <p class="muted small"><b>wird geübt</b>: kommt ins Quiz (falsch oder fällig) · <b>im Gedächtnis</b>: wartet auf die nächste Wiederholung · <b>gelernt</b>: aus dem Quiz, die Sätze prüfen es weiter.</p>
+  <% d[:words].each do |kind, w| %>
+    <details class="ana__kind">
+      <summary><b><%= kind_name(kind) %></b> <span class="muted small">— <%= w[:in_practice] %> wird geübt · <%= w[:learning] %> im Gedächtnis · <%= w[:learned] %> gelernt</span></summary>
+      <% if w[:items].any? %>
+      <div class="ana__scroll">
+      <table class="ana__table">
+        <thead><tr><th>schwierigste zuerst</th><th>Versuche</th><th>falsch</th><th>Serie</th><th>Fehlerquote</th><th>Stand</th><th>nächste Wiederholung</th></tr></thead>
+        <tbody>
+          <% w[:items].each do |i| %>
+            <tr><td lang="de"><%= i[:label] %></td><td><%= i[:attempts] %></td><td><%= i[:wrong] %></td><td><%= i[:streak] %></td><td><%= pct(i[:error]) %></td>
+                <td><%= AnalysesHelper::STATE_NAMES[i[:state]] %></td>
+                <td><%= i[:due_at] ? l(i[:due_at], format: "%d.%m. %H:%M") : "–" %></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+      </div>
+      <% end %>
+    </details>
+  <% end %>
+</section>
+
+<section class="ana">
+  <h2>Regeln</h2>
+  <p class="muted small">Schwächste zuerst. Wöchentlicher Anteil richtig als Linie; die letzten Ergebnisse: ● richtig ○ falsch.</p>
+  <div class="ana__scroll">
+  <table class="ana__table">
+    <thead><tr><th>Regel</th><th>Antworten</th><th>richtig</th><th>zuletzt</th><th>Verlauf</th><th>nächste Wiederholung</th></tr></thead>
+    <tbody>
+      <% d[:rules].each do |r| %>
+        <tr><td><%= r[:title] %> <span class="muted small"><%= r[:code] %></span></td><td><%= r[:attempts] %></td><td><%= pct(r[:share]) %></td>
+            <td class="ana__dots"><%= recent_dots(r[:recent]) %></td><td><%= sparkline(r[:weekly]) %></td>
+            <td><%= r[:due_at] ? l(r[:due_at], format: "%d.%m.") : "–" %></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+  </div>
+</section>
