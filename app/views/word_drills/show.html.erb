@@ -253,7 +253,7 @@
   <% end %>
 <% elsif card["format"] == "pron" %>
   <h1 class="drill__prompt"><%= t("ui.drill.pron_prompt") %></h1>
-  <p class="drill__word" lang="de"><%= drill_glossed_gap(card["sentence"]) %> <span class="muted">(<%= glossed(card["person"].to_s) %>)</span></p>
+  <p class="drill__word" lang="de"><%= drill_glossed_gap(card["sentence"]) %><% unless card["no_hint"] %> <span class="muted">(<%= glossed(card["person"].to_s) %>)</span><% end %></p>
   <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: ["drill__choices", ("drill__choices--grid" if card["options"].size == 4)].compact.join(" ") } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <% card["options"].each_with_index do |form, i| %>

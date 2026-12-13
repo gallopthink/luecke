@@ -568,8 +568,11 @@ module Learning
       if card["format"] == "pron"
         cards = kind == "prep" ? PrepCards : PronounCards
         # another person / sentence than the first time (owner, 2026-12-06: "still repeating the exact same sentence")
-        tries = (0..7).filter_map { |i| cards.card_for(lemma, rng: Random.new(drill.cards.size * 31 + i)) }
-        other = tries.find { |c| c["sentence"] != card["sentence"] } || tries.first
+        tries = (0..15).filter_map { |i| cards.card_for(lemma, rng: Random.new(drill.cards.size * 31 + i)) }
+        # a miss is retried in the case that was missed ("in den Rucksack" missed -> another Wohin? sentence, not a Wo? one; owner,
+        # 2026-12-13: "I messed up the Akkusativ, next time I got the Dativ variant")
+        same_case = tries.select { |c| c["form_case"].nil? || c["form_case"] == card["form_case"] }
+        other = same_case.find { |c| c["sentence"] != card["sentence"] } || tries.find { |c| c["sentence"] != card["sentence"] } || tries.first
         return other&.merge(again)
       elsif CaseWords::CLASSES.key?(kind)
         word = CaseWords.find(kind, lemma) or return nil

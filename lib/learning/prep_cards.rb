@@ -58,7 +58,8 @@ module Learning
       end
       form = forms.fetch(kase)
       { "format" => "pron", "lemma" => lemma.to_s, "klass" => WECHSEL.include?(lemma.to_s) ? "wechsel" : kase, "form_case" => kase,
-        "cases" => forms.invert, "sentence" => sentence, "person" => person, "form" => form,
+        # no "(dieser Garten)" hint: the choices show the article and noun, and knowing the gender is part of the task (owner, 2026-12-13)
+        "cases" => forms.invert, "sentence" => sentence, "person" => person, "no_hint" => true, "form" => form,
         "options" => CASES.map { |c| forms.fetch(c) }, "full" => sentence.sub("___", form), "result" => nil, "answer" => nil }
     end
 
