@@ -127,6 +127,7 @@ de:
           mixed: nach ein / kein / mein / unser …
           strong: ohne Artikel
           after: nach „%{word}“
+          after_article_like: nach „%{word}“ (wirkt wie „die“)
           weak: nach der / dieser
         gn:
           f: feminin

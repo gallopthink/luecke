@@ -150,9 +150,22 @@ module WordDrillHelper
   def case_class_label(klass) = t("ui.drill.klass.#{klass}")
 
   # "Genitiv maskulin, ohne Artikel: -en" / "Akkusativ Plural, nach „einige“: -e"
+  # alle / beide / sämtliche work like "die" (alle fleißigen Kollegen), unlike viele / einige (viele fleißige Kollegen): named, so the
+  # two are not confused (owner, 2026-12-13: "this one -en but the viele sentence had -e???")
+  ARTICLE_LIKE = %w[alle allen aller beide beiden beider sämtliche sämtlichen sämtlicher].freeze
+
+  def adj_article_like(card)
+    before = card["sentence"].to_s.split("___").first.to_s.split(/\s+/).last.to_s.downcase
+    ARTICLE_LIKE.include?(before) ? before : nil
+  end
+
   def adj_fact(card)
     q = adj_quantifier(card)
-    decl = q ? t("ui.drill.adj.decl.after", word: q) : t("ui.drill.adj.decl.#{card["decl"]}", default: "")
+    al = adj_article_like(card)
+    decl = if q then t("ui.drill.adj.decl.after", word: q)
+           elsif al then t("ui.drill.adj.decl.after_article_like", word: al)
+           else t("ui.drill.adj.decl.#{card["decl"]}", default: "")
+           end
     t("ui.drill.adj_fact", case: t("ui.drill.adj.case.#{card["case"]}", default: card["case"].to_s), gn: t("ui.drill.adj.gn.#{card["gn"]}", default: card["gn"].to_s),
                            decl: decl, ending: card["ending"])
   end
