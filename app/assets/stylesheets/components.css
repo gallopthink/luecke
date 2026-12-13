@@ -517,9 +517,9 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
    Hover, tap (the span is focusable) and keyboard focus all open it. */
 /* Clickable: dotted underline, a tint on hover; the translation opens only on click / Enter (.is-open), so a look-up is a choice that
    is recorded as vocabulary (owner, 2026-12-13). */
-.gl { position: relative; cursor: pointer; border-radius: 3px; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
-      text-underline-offset: 3px; transition: background-color .12s; }
-.gl:hover { background: color-mix(in srgb, var(--c-focus, #257de0) 14%, transparent); text-decoration-color: currentColor; }
+/* no underline at rest: the hover (and focus) highlight alone says the word is clickable (owner, 2026-12-13) */
+.gl { position: relative; cursor: pointer; border-radius: 3px; transition: background-color .12s; }
+.gl:hover { background: color-mix(in srgb, var(--c-focus, #257de0) 14%, transparent); }
 .gl:focus-visible { outline: 2px solid var(--c-focus, currentColor); outline-offset: 2px; }
 .gl.is-open { background: color-mix(in srgb, var(--c-focus, #257de0) 18%, transparent); }
 .gl.is-open::after {

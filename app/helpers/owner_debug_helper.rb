@@ -21,6 +21,15 @@ module OwnerDebugHelper
 
   def dbg_kind(kind) = KIND_NAMES.fetch(kind.to_s, kind.to_s)
 
+  # A memory key in words: "ex:<exercise>:<slot>" (an adjective card: the exercise's id and the adjective's position) shows as its phrase
+  # ("dieser neuen Wohnung"), not the raw id (owner, 2026-12-13: "what is this ex:ex_T7F5…?"). The raw key stays in the tooltip.
+  def dbg_lemma(lemma)
+    label = Learning::Dashboard.label_for(nil, lemma)
+    content_tag(:b, label, lang: "de", title: (lemma.to_s if label.to_s != lemma.to_s))
+  rescue StandardError
+    content_tag(:b, lemma, lang: "de")
+  end
+
   # "wird geübt" / "im Gedächtnis" / "gelernt" from a DebugLog.stat_line
   def dbg_state(line)
     return "neu (noch kein Eintrag)" if line.blank?

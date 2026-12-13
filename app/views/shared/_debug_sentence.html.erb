@@ -22,7 +22,7 @@
     <thead><tr><th>Lernwort</th><th>Ergebnis</th><th>danach: Versuche / falsch</th><th>Nächste Wiederholung</th></tr></thead>
     <tbody>
       <% Array(debug["recorded"]).each do |r| %>
-        <tr><td><%= dbg_kind(r["kind"]) %>: <b lang="de"><%= r["lemma"] %></b></td><td><%= dbg_result(r["ok"]) %></td>
+        <tr><td><%= dbg_kind(r["kind"]) %>: <%= dbg_lemma(r["lemma"]) %></td><td><%= dbg_result(r["ok"]) %></td>
             <td><%= r.dig("after", "attempts") %> / <%= r.dig("after", "wrong") %></td><td><%= dbg_time(r.dig("after", "due")) %></td></tr>
       <% end %>
       <% if Array(debug["recorded"]).empty? %><tr><td colspan="4">nichts</td></tr><% end %>
