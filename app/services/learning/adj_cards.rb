@@ -126,6 +126,8 @@ module Learning
     def focus(card, answer)
       if (slip = case_slip(card, answer)) then slip
       elsif (noun = gender_slip(card, answer)) then [ "gender", noun ]
+      elsif declension_slip_answer?(card, answer) && (pair = ContrastCards.key_for(card["decl"], card["case"], card["gn"]))
+        [ "adj", pair ] # "ein müde Mann": the look-alike pair side by side (Learning::ContrastCards)
       elsif quantifier(card) && declension_slip_answer?(card, answer) then [ "adj", "q:#{card["case"]}" ]
       else [ "adj", card["lemma"] ]
       end

@@ -105,7 +105,8 @@ module Learning
     # answer: a wrong article must not count against the noun.
     def track_word(user, exercise, grading, raw_answer, at)
       # WHY the answer was wrong, word by word (Learning::ErrorCause: the matrix of likely causes); each memory counts only its own cause
-      cause = grading.correct ? nil : ErrorCause.memory(ErrorCause.call(token_info: exercise.token_info, raw_answer: raw_answer, inflector: Grammar::Registry.current.inflector))
+      reading = grading.correct ? nil : ErrorCause.call(token_info: exercise.token_info, raw_answer: raw_answer, inflector: Grammar::Registry.current.inflector)
+      cause = reading && ErrorCause.memory(reading)
       ndecl = grading.outcomes.select { |o| o.rc_code.start_with?("NOUN.NDECL.") }
       correct = grading.correct || (ndecl.any? ? !cause[:ndecl] : !cause[:noun])
       WordTracker.record!(user, exercise.head_lemma, correct, at: at)
@@ -133,9 +134,22 @@ module Learning
         key = AdjCards.key(exercise, slot)
         ok = adj.all?(&:correct)
         WordTracker.record!(user, key, ok, at: at, kind: "adj") if !ok || WordStat.exists?(user_id: user.id, kind: "adj", lemma: key)
+        track_pair(user, exercise, slot, ok, reading, at)
       end
     rescue StandardError => e
       Rails.logger.warn("track_word failed: #{e.class}: #{e.message}")
+    end
+
+    # "ein müde Mann" in a sentence: the ending of the look-alike article type (Learning::ContrastCards) counts against the pair, so the
+    # quiz brings the two side by side; a right ending of a cell whose pair is in practice counts for it.
+    def track_pair(user, exercise, slot, ok, reading, at)
+      f = Array(Array(exercise.token_info)[slot]&.dig("facets")).first or return
+      pair = ContrastCards.key_for(f["decl"], f["case"], f["gn"]) or return
+      if ok
+        WordTracker.record!(user, pair, true, at: at, kind: "adj") if WordStat.exists?(user_id: user.id, kind: "adj", lemma: pair)
+      elsif Array(reading&.dig(:causes)).any? { |c| c[:slot] == slot && c[:cause] == :declension }
+        WordTracker.record!(user, pair, false, at: at, kind: "adj")
+      end
     end
 
     # The plural itself was right and only the Dativ-Plural -n is missing ("mit schwarzen Haare"): not a plural mistake for the word memory

@@ -75,7 +75,8 @@ module Learning
         # Only what needs practice: every word of this kind the learner got wrong before that is missed or due now (needed?), most urgent
         # first, one card each. Taken straight from the word memory: no builder in between that picks its own ten and caps them, no
         # "shown in a sentence at your level" filter (a word the learner got wrong was shown). No fillers: less to review, shorter drill.
-        lemmas = stats.select { |_, st| needed?(st, at) }.sort_by { |l, st| [ -WordMemory.priority(st, at), l ] }.map(&:first)
+        # look-alike pairs first among the adjectives: one pair card covers two rules, side by side (Learning::ContrastCards)
+        lemmas = stats.select { |_, st| needed?(st, at) }.sort_by { |l, st| [ l.to_s.start_with?("pair:") ? 0 : 1, -WordMemory.priority(st, at), l ] }.map(&:first)
         queues[k] = lemmas.filter_map do |l|
           review_card(k, l, stats[l], rng)&.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil, "_risk" => miss_risk(stats[l]))
         end
@@ -194,6 +195,11 @@ module Learning
       elsif kind == "plural" then CorpusPlural.find(lemma)&.to_card(seed: rng.rand(1_000))
       # the rule (same declension, case, gender) in ANOTHER sentence each time: the learner's own sentence is recognised, not practised
       # (owner, 2026-12-06: "you show me this 3 times … this is supposed to match the correct case/gender, not the exact same sentence")
+      elsif kind == "adj" && lemma.to_s.start_with?("pair:")
+        shown = (@shown ||= Set.new)
+        card = ContrastCards.card_for(lemma, rng: rng, exclude: shown.to_a)
+        shown << card["lines"].first["full"] if card
+        card
       elsif kind == "adj" && lemma.to_s.start_with?("q:")
         shown = (@shown ||= Set.new)
         card = AdjCards.quantifier_card(lemma, rng: rng, exclude: shown.to_a)
@@ -380,6 +386,9 @@ module Learning
           if card["focus"]&.first == "adj" && card["focus"].last.start_with?("q:")
             WordTracker.record!(drill.user, card["focus"].last, false, at: at, kind: "adj")
             touched = {}
+          elsif card["focus"]&.first == "adj" && card["focus"].last.start_with?("pair:")
+            # the sentence's own ending AND the look-alike pair: reviews then bring both, mixed (Learning::ContrastCards)
+            WordTracker.record!(drill.user, card["focus"].last, false, at: at, kind: "adj")
           end
         end
         # the answer to such a gender card: right means the gender was known, so the slip was the case
@@ -420,7 +429,10 @@ module Learning
       when "prep" then PrepCards.card_for(lemma, rng: rng)
       when "verb" then PronounCards.card_for(lemma, rng: rng) || (w = CaseWords.find("verb", lemma)) && CaseWords.card_for(w)
       when "gender" then GenderWords.find(lemma)&.to_card
-      when "adj" then lemma.start_with?("q:") ? AdjCards.quantifier_card(lemma, rng: rng, exclude: seen) : nil
+      when "adj"
+        if lemma.start_with?("q:") then AdjCards.quantifier_card(lemma, rng: rng, exclude: seen)
+        elsif lemma.start_with?("pair:") then ContrastCards.card_for(lemma, rng: rng, exclude: drill.cards.filter_map { |c| c.dig("lines", 0, "full") })
+        end
       end
     end
 
@@ -456,6 +468,9 @@ module Learning
         word = CaseWords.find(kind, lemma) or return nil
         return nil unless trained_words(kind, drill.user).any? { |w| w.lemma == lemma }
         CaseWords.card_for(word).merge(again)
+      elsif kind == "adj" && lemma.to_s.start_with?("pair:")
+        seen = drill.cards.filter_map { |c| c.dig("lines", 0, "full") }
+        ContrastCards.card_for(lemma, rng: Random.new(drill.cards.size), exclude: seen)&.merge(again)
       elsif kind == "adj"
         seen = drill.cards.select { |c| c["lemma"] == lemma }.map { |c| c["sentence"] }
         (AdjCards.sibling_for(lemma, rng: Random.new(drill.cards.size), exclude: seen) || AdjCards.card_for(lemma))&.merge(again)
@@ -484,6 +499,10 @@ module Learning
 
         correct = answer == card["klass"]
         [ correct, { card["lemma"] => correct } ]
+      when "pair"
+        graded = ContrastCards.grade(card, answer) or return nil
+        card["line_results"] = graded.last
+        [ graded.first, { card["lemma"] => graded.first } ]
       when VerbFinal::KIND
         return nil if answer.to_s.strip.empty?
 

@@ -215,6 +215,13 @@ de:
       wrong: Nicht ganz.
       too_slow: Zu langsam.
       eyebrow_vfinal: 'Satzbau: das Verb ans Ende'
+      pair:
+        prompt: Zwei fast gleiche Sätze. Welche Endung passt jeweils?
+        compare: "Vergleich:"
+        reason:
+          mixed-weak: "„ein“ / „mein“ / „kein“ hat hier keine Endung, darum zeigt das Adjektiv sie (ein müder Mann, ein kleines Kind). Nach „der“ / „das“ zeigt der Artikel den Fall: nur -e (der müde Mann, das kleine Kind)."
+          strong-weak: "Nach „die“ (Plural) bekommt das Adjektiv -en (die alten Freunde). Nach viele / einige / mehrere oder ohne Artikel bekommt es die Endung des Artikels (viele alte Freunde, alte Freunde)."
+          mixed-strong: "Nach „meine“ / „keine“ (Plural) bekommt das Adjektiv -en (meine alten Freunde). Nach viele / einige / mehrere oder ohne Artikel bekommt es die Endung des Artikels (viele alte Freunde)."
       vfinal:
         prompt: Verbinde die beiden Sätze.
         input_label: "Der Rest des Satzes nach „%{conj}“"

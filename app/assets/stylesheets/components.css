@@ -637,3 +637,11 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .ana__bar > span { display: block; height: 100%; background: #257de0; border-radius: 999px; }
 .ana__num { font-variant-numeric: tabular-nums; }
 .ana__weak { color: #b42318; }
+/* Look-alike pair card (Learning::ContrastCards): two sentences, an ending to pick in each. */
+.drill__pair { gap: 1rem; }
+.drill__pairline { border: 1px solid var(--line, #E5E7EB); border-radius: 12px; padding: .75rem; margin: 0; }
+.drill__pairline legend { padding: 0 .25rem; }
+.drill__pairopts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .5rem; }
+.drill__radio { display: flex; align-items: center; gap: .4rem; cursor: pointer; }
+.drill__radio:has(input:checked) { outline: 2px solid #257de0; }
+.drill__contrast { margin-top: .5rem; }
