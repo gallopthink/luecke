@@ -143,7 +143,7 @@ module Learning
 
     def award_points!(drill, index, at)
       pts = card_points(drill.cards[index] || {})
-      PointsEvent.create!(user: drill.user, word_drill: drill, card_index: index, points: pts, base_points: CARD_POINTS, band: pts,
+      PointsEvent.create!(user: drill.user, word_drill: drill, card_index: index, points: pts, base_points: CARD_POINTS, band: 1,
                           week_key: Leaderboards::Period.week_key(at), occurred_at: at)
       User.update_counters(drill.user_id, points_total: pts)
       Leaderboards::Query.invalidate!

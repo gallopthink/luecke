@@ -32,4 +32,15 @@ class VerbFinalCardTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select ".rbar[aria-label=Punkte] [data-to='0']"
   end
+
+  test "a right level-3 clause under the clock is saved with its 4 points (band stays 1..3)" do
+    user = users(:mara)
+    post "/anmelden", params: { email: user.email, password: FixtureTokens::PASSWORD }
+    item = Learning::VerbFinal.items.find { |i| i["level"] == 3 }
+    card = Learning::VerbFinal.card(item, {}).merge("seconds" => 30)
+    drill = user.word_drills.create!(public_id: "wdr_#{SecureRandom.hex(8)}", status: "in_progress", cards: [ card ], size: 1, kind: "mixed", started_at: Time.current)
+    post "/quiz/#{drill.public_id}/antworten", params: { card: 0, answer: item["answer"] }
+    assert_response :see_other
+    assert_equal 4, PointsEvent.where(word_drill: drill).sum(:points)
+  end
 end
