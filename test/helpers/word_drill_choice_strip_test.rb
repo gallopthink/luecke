@@ -83,14 +83,17 @@ class PrepCardsTest < ActiveSupport::TestCase
 
   test "Genitiv preposition offers des against the everyday dem" do
     c = P.card_for("wegen", rng: Random.new(1))
-    assert_equal "des", c["form"]
-    assert_equal %w[dem den der des], c["options"].sort
+    assert_equal "des", c["form"].split.first
+    assert_equal %w[dem den der des], c["options"].map { |o| o.split.first }.sort
+    # the noun is in the gap with its ending, so the -s does not give the Genitiv away (owner, 2026-12-13)
+    refute_match(/___ \w+s\b/, c["sentence"])
+    assert c["form"].split.last.end_with?("s"), c["form"]
   end
 
   test "Wechselpräposition: Wo? -> Dativ, Wohin? -> Akkusativ" do
     cards = 30.times.map { |i| P.card_for("auf", rng: Random.new(i)) }
-    assert_equal %w[dem den], cards.map { |c| c["form"] }.uniq.sort, "Wo? sentences ask dem, Wohin? sentences den"
-    cards.each { |c| assert_equal(c["form"] == "dem" ? "dat" : "akk", c["case"]) if c["case"] }
+    assert_equal %w[dem den], cards.map { |c| c["form"].split.first }.uniq.sort, "Wo? sentences ask dem, Wohin? sentences den"
+    cards.each { |c| assert_equal(c["form"].start_with?("dem") ? "dat" : "akk", c["case"]) if c["case"] }
   end
 
   test "every preposition of the drill has a sentence, one gap each, two different forms" do

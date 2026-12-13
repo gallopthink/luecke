@@ -47,10 +47,48 @@ module Learning
       list = TEMPLATES[lemma.to_s] or return nil
       kase, sentence, det = list.sample(random: rng)
       forms = FORMS.fetch(det)
+      person = det
+      # the noun goes into the gap with the article: "Mithilfe ___ Computers" gave the Genitiv away by the -s (owner, 2026-12-13: "still
+      # gives the Genitiv away"). The choices are whole phrases: der Computer / den Computer / dem Computer / des Computers.
+      if (noun = gap_noun(sentence, kase))
+        nom, word, by_case = noun
+        sentence = sentence.sub(/___ #{Regexp.escape(word)}/, "___")
+        forms = CASES.to_h { |c| [ c, "#{forms.fetch(c)} #{by_case.fetch(c)}" ] }
+        person = "#{det} #{nom}"
+      end
       form = forms.fetch(kase)
       { "format" => "pron", "lemma" => lemma.to_s, "klass" => WECHSEL.include?(lemma.to_s) ? "wechsel" : kase, "form_case" => kase,
-        "cases" => forms.invert, "sentence" => sentence, "person" => det, "form" => form,
+        "cases" => forms.invert, "sentence" => sentence, "person" => person, "form" => form,
         "options" => CASES.map { |c| forms.fetch(c) }, "full" => sentence.sub("___", form), "result" => nil, "answer" => nil }
+    end
+
+    # Genitiv nouns of the templates the lexicon does not know: word in the sentence => nominative (the other cases are the nominative).
+    GEN_NOM = { "Busses" => "Bus", "Briefs" => "Brief", "Zeitraums" => "Zeitraum", "Zentrums" => "Zentrum", "Erfolgs" => "Erfolg",
+                "Stadtplans" => "Stadtplan", "Geburtstags" => "Geburtstag", "Abschieds" => "Abschied", "Sturms" => "Sturm", "Codes" => "Code",
+                "Umweltschutzes" => "Umweltschutz" }.freeze
+
+    # [nominative, the word as it stands, {case => form}] of the noun right after the gap, when its forms are known and the word is the
+    # form of the sentence's case; nil otherwise (the card then keeps the article-only gap).
+    def gap_noun(sentence, kase)
+      word = sentence[/___ ([[:alpha:]-]+)/, 1] or return nil
+      if kase == "gen" && (nom = GEN_NOM[word])
+        return [ nom, word, CASES.to_h { |c| [ c, c == "gen" ? word : nom ] } ]
+      end
+
+      nouns = (@nouns ||= Grammar::Registry.current.inflector.lexicon.nouns.select { |n| n.gender == "m" }.group_by(&:lemma).transform_values(&:first))
+      lexeme = [ word, word.delete_suffix("es"), word.delete_suffix("s"), word.delete_suffix("en"), word.delete_suffix("n") ].uniq.filter_map { |w| nouns[w] }.first
+      return nil unless lexeme
+
+      by_case = CASES.to_h { |c| [ c, noun_form(lexeme, c) ] }
+      return nil unless by_case.values.all? && by_case[kase] == word
+
+      [ lexeme.lemma, word, by_case ]
+    end
+
+    def noun_form(lexeme, kase)
+      Grammar::Registry.current.inflector.noun_forms(lexeme, kase, "sg").first.first
+    rescue StandardError
+      nil
     end
   end
 end
