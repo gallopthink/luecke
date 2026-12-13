@@ -99,12 +99,12 @@
         The ONE exception, asked by the owner himself (2026-12-13): when the wrong ending is the one of another article type ("kurzen
         Schulungen" for "kurze"), the table of the article types side by side (drill_decl_contrast_table) takes its place. %>
     <% if (dgrid = drill_det_table(card)) %>
-      <div class="rulecard rulecard--table rulecard--open rulecard--boxed"><div class="rulecard__body"><%= case_table(dgrid) %></div></div>
+      <div class="rulecard rulecard--table rulecard--open rulecard--boxed"><div class="rulecard__body"><%= case_table(dgrid.merge(recall: drill_table_recall(card))) %></div></div>
     <% end %>
     <% if (contrast_grid = drill_decl_contrast_table(card)) %>
-      <div class="rulecard rulecard--table rulecard--open rulecard--boxed"><div class="rulecard__body"><%= case_table(contrast_grid) %></div></div>
+      <div class="rulecard rulecard--table rulecard--open rulecard--boxed"><div class="rulecard__body"><%= case_table(contrast_grid.merge(recall: drill_table_recall(card))) %></div></div>
     <% elsif (grid = drill_adj_table(card)) %>
-      <div class="rulecard rulecard--table rulecard--open rulecard--boxed"><div class="rulecard__body"><%= case_table(grid) %></div></div>
+      <div class="rulecard rulecard--table rulecard--open rulecard--boxed"><div class="rulecard__body"><%= case_table(grid.merge(recall: drill_table_recall(card))) %></div></div>
     <% end %>
   <% elsif card["format"] == "pron" %>
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>

@@ -218,7 +218,6 @@ de:
       too_slow: Zu langsam.
       eyebrow_vfinal: 'Satzbau: das Verb ans Ende'
       eyebrow_vocab: 'Wortschatz: nachgeschlagene Wörter'
-      your_choice: deine Wahl
       vocab_prompt: Was heißt das?
       decl_table:
         caption: "Mit oder ohne Artikel? (%{gn})"
@@ -322,6 +321,9 @@ de:
       table_unmatched: "✗ „%{given}“ gibt es in dieser Tabelle nicht."
       table_given_sr: "(dein Wort)"
       table_expected: Richtig
+      table_asked: "Gesucht:"
+      table_yours: "deine Wahl:"
+      table_right: "richtig:"
       with_eszett_html: 'Mit ß: <b>%{word}</b>'
       wrong: Nicht ganz.
       wrong_sr: "(falsch)"

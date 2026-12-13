@@ -237,7 +237,19 @@ module UiHelper
     legend = tag.p(safe_join([ tag.span(t("ui.feedback.table_given"), class: "case-table__key case-table__key--given"),
                                tag.span(t("ui.feedback.table_expected"), class: "case-table__key case-table__key--expected") ]), class: "case-table__legend")
     unmatched = (tag.p(t("ui.feedback.table_unmatched", given: table[:unmatched]), class: "case-table__unmatched") if table[:unmatched].present?)
-    tag.div(safe_join([ tag.table(safe_join([ tag.caption(table[:caption]), tag.thead(head), tag.tbody(safe_join(body)) ])), unmatched, legend ].compact), class: [ "case-table", ("case-table--wide" if table[:headers].size > 5) ].compact.join(" "))
+    recall = case_table_recall(table[:recall])
+    tag.div(safe_join([ recall, tag.table(safe_join([ tag.caption(table[:caption]), tag.thead(head), tag.tbody(safe_join(body)) ])), unmatched, legend ].compact), class: [ "case-table", ("case-table--wide" if table[:headers].size > 5) ].compact.join(" "))
+  end
+
+  # "Gesucht: Dativ · feminin / ✗ du: einem schweren Tür / ✓ richtig: einer schweren Tür", on top of a grid of the quiz
+  def case_table_recall(recall)
+    return nil if recall.blank?
+
+    recall = recall.to_h.with_indifferent_access
+    parts = [ tag.span(safe_join([ t("ui.feedback.table_asked"), " ", tag.b(recall[:asked]) ]), class: "case-table__asked") ]
+    parts << tag.span(safe_join([ t("ui.feedback.table_yours"), " ", tag.b(recall[:given], lang: "de") ]), class: "case-table__key--given") if recall[:given].present?
+    parts << tag.span(safe_join([ t("ui.feedback.table_right"), " ", tag.b(recall[:expected], lang: "de") ]), class: "case-table__key--expected")
+    tag.p(safe_join(parts), class: "case-table__recall")
   end
 
   def date_de(time) = time ? l(time.to_date, format: "%d.%m.%Y") : ""

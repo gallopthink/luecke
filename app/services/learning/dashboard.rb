@@ -139,9 +139,7 @@ module Learning
     end
 
     # A readable name for a memory key: "ex:<id>:<slot>" -> the sentence's phrase, "q:akk" -> the quantifier rule, "vf:w1" -> the clause.
-    def label_for(kind, lemma) = self.class.label_for(kind, lemma)
-
-    def self.label_for(_kind, lemma)
+    def label_for(kind, lemma)
       case lemma.to_s
       when /\Aex:/ then (c = AdjCards.card_for(lemma)) ? c["full"] : lemma
       when /\Aq:(\w+)/ then "viele / einige + Adjektiv (#{I18n.t("ui.drill.adj.case.#{$1}", default: $1)} Plural)"

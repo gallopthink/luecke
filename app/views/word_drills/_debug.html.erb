@@ -8,7 +8,7 @@
   <table><tbody>
     <tr><th>Karte</th><td><%= drill.cards.index(card).to_i + 1 %> von <%= drill.cards.size %> · <%= card["format"] %></td></tr>
     <tr><th>Grund</th><td><%= dbg_why(card, drill) %></td></tr>
-    <tr><th>Lernwort</th><td><%= dbg_kind(kind) %>: <%= dbg_lemma(card["lemma"]) %></td></tr>
+    <tr><th>Lernwort</th><td><%= dbg_kind(kind) %>: <b lang="de"><%= card["lemma"] %></b></td></tr>
     <% if card["case"] %>
       <tr><th>Regel der Lücke</th><td><%= [ t("ui.drill.adj.case.#{card["case"]}", default: card["case"]), t("ui.drill.adj.gn.#{card["gn"]}", default: card["gn"]), card["decl"] ].compact.join(" · ") %></td></tr>
     <% end %>
@@ -17,7 +17,7 @@
     <% if card["seconds"] %><tr><th>Zeit</th><td><%= card["seconds"] %> s</td></tr><% end %>
   </tbody></table>
 
-  <h3>Wortgedächtnis jetzt (<%= dbg_kind(kind) %>: <%= dbg_lemma(card["lemma"]) %>)</h3>
+  <h3>Wortgedächtnis jetzt (<%= dbg_kind(kind) %>: <%= card["lemma"] %>)</h3>
   <table><tbody>
     <% dbg_memory_rows(Learning::DebugLog.stat_line(stat)).each do |label, value| %><tr><th><%= label %></th><td><%= value %></td></tr><% end %>
   </tbody></table>
@@ -34,7 +34,7 @@
         <tr><th>„-en“ als Standard</th><td><%= dbg_bool(dbg["en_habit"]) %></td></tr>
         <tr><th>Kurzfragen</th><td><%= Array(dbg["checks"]).join(", ").presence || "keine (ein Grund eindeutig)" %></td></tr>
       <% end %>
-      <% if card["focus"] %><tr><th>Geübt wird jetzt</th><td><%= dbg_kind(card["focus"].first) %>: <%= dbg_lemma(card["focus"].last) %></td></tr><% end %>
+      <% if card["focus"] %><tr><th>Geübt wird jetzt</th><td><%= dbg_kind(card["focus"].first) %>: <%= card["focus"].last %></td></tr><% end %>
       <% if card["cause"] %><tr><th>Ursache</th><td><%= card["cause"] %></td></tr><% end %>
     </tbody></table>
     <h3>Gespeichert</h3>
@@ -42,7 +42,7 @@
       <thead><tr><th>Lernwort</th><th>Ergebnis</th><th>danach: Versuche / falsch</th><th>Serie</th><th>Nächste Wiederholung</th></tr></thead>
       <tbody>
         <% Array(dbg["recorded"]).each do |r| %>
-          <tr><td><%= dbg_kind(r["kind"]) %>: <%= dbg_lemma(r["lemma"]) %></td><td><%= dbg_result(r["ok"]) %></td>
+          <tr><td><%= dbg_kind(r["kind"]) %>: <b lang="de"><%= r["lemma"] %></b></td><td><%= dbg_result(r["ok"]) %></td>
               <td><%= r.dig("after", "attempts") %> / <%= r.dig("after", "wrong") %></td><td><%= r.dig("after", "streak") %></td><td><%= dbg_time(r.dig("after", "due")) %></td></tr>
         <% end %>
         <% if Array(dbg["recorded"]).empty? %><tr><td colspan="5">nichts</td></tr><% end %>

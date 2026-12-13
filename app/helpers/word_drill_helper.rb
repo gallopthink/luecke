@@ -142,6 +142,15 @@ module WordDrillHelper
     { caption: t("ui.drill.decl_table.caption", gn: t("ui.drill.adj.gn.#{gn}")), headers: headers, rows: rows }
   end
 
+  # The line on top of a card's grid: what was asked, what was picked, what was right. The choices and the sentence are often scrolled
+  # away by the time the grids are read, and with two grids it is easy to lose which word was yours (owner, 2026-12-13).
+  def drill_table_recall(card)
+    return nil unless card["format"] == "adj" && card["case"] && card["gn"]
+
+    asked = [ t("ui.drill.adj.case.#{card["case"]}", default: card["case"]), t("ui.drill.adj.gn.#{card["gn"]}", default: card["gn"]) ].join(" · ")
+    { asked: asked, given: (card["answer"].to_s if card["result"] == false), expected: card["form"].to_s }
+  end
+
   def decl_confusion_known?(card)
     user = respond_to?(:current_user) ? current_user : nil
     return false unless user
@@ -180,10 +189,8 @@ module WordDrillHelper
     cells = choices.map do |value, text|
       state = value == right ? "ok" : (value == picked ? "bad" : nil)
       sr = { "ok" => t("ui.feedback.right_sr"), "bad" => t("ui.feedback.table_given_sr") }[state]
-      # the learner's own choice is labelled, right or wrong (owner, 2026-12-13: "make clear which answer was selected")
-      mine = value == picked ? content_tag(:span, t("ui.drill.your_choice"), class: "casebar__mine") : nil
-      content_tag(:li, safe_join([ text, mine, (content_tag(:span, " #{sr}", class: "vh") if sr) ].compact),
-                  class: [ "casebar__c", ("casebar__c--#{state}" if state), ("casebar__c--mine" if mine) ].compact.join(" "), lang: "de")
+      content_tag(:li, safe_join([ text, (content_tag(:span, " #{sr}", class: "vh") if sr) ].compact),
+                  class: [ "casebar__c", ("casebar__c--#{state}" if state) ].compact.join(" "), lang: "de")
     end
     content_tag(:ul, safe_join(cells), class: "casebar casebar--words")
   end
