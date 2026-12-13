@@ -111,7 +111,8 @@ module Learning
     # automatization step of skill acquisition (DeKeyser 2007); an item still being learned is never timed (accuracy first).
     STRESS_PER_DRILL = 4
     STRESS_DAYS = 1
-    STRESS_SECONDS = { "gender" => 3, "plural" => 5, "verb" => 5, "prep" => 6, "adj" => 7 }.freeze
+    # a tad longer than the first try (owner, 2026-12-13: "a tad too short"); adjective cards now have six choices
+    STRESS_SECONDS = { "gender" => 4, "plural" => 6, "verb" => 6, "prep" => 7, "adj" => 9 }.freeze
     TIMED_REVIEW_STREAK = 2
 
     def timed_review(card, kind, stat)
