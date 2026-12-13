@@ -15,3 +15,12 @@ try {
 } catch (_) { /* ignore */ }
 
 registerServiceWorker()
+
+// An answer inside the exercise frame can lead to a whole page (the gender check of the quiz, 2026-12-13: "Content missing"). When the
+// response has no matching frame, show that page in full instead of Turbo's "Content missing".
+document.addEventListener("turbo:frame-missing", (event) => {
+  const { response, visit } = event.detail
+  if (!response) return
+  event.preventDefault()
+  visit(response.url)
+})
