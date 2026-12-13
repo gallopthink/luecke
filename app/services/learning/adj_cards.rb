@@ -93,6 +93,8 @@ module Learning
       sentence = [ ex.sentence_before, shown, ex.sentence_after ].join(" ").gsub(/\s+([.,!?;:])/, '\1').squeeze(" ").strip
       { "why" => why(ex, f["case"]), "format" => "adj", "lemma" => key, "word" => t["lemma"], "sentence" => sentence, "form" => form, "ending" => ending,
         "det" => phrase && phrase[:det], "adj_index" => phrase ? slot - open_from : 0, "phrase_cases" => phrase && phrase[:cases],
+        # the base form of every word in the gap ("schön, Wetter"), as the hint: the noun is in the gap too (owner, 2026-12-13)
+        "hint" => (open_from..open_to).map { |i| tokens[i]["lemma"].presence || words[i] }.join(", "),
         "det_lemma" => (phrase && phrase[:det] ? tokens[slot - 1]["lemma"] : nil),
         "det_type" => (phrase && phrase[:det] ? Array(tokens[slot - 1]["facets"]).first&.dig("det_type") : nil),
         "options" => options, "full" => sentence.sub("___", form),

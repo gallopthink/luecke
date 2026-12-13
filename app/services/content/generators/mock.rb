@@ -120,7 +120,7 @@ module Content
         end
         gap = cands[rng.rand(cands.size)].first.dup
         if gap["type"] == "np"
-          gap["adj"] = pick_adjectives(gap, spec, rng) or return nil
+          gap["adj"] = pick_adjectives(gap, spec, rng, tone: frame.gap.to_h["adj_tone"]) or return nil
         end
         compose(frame, gap, spec, rng)
       end
@@ -128,13 +128,17 @@ module Content
       def noun_level(id) = Grammar::Data::CEFR.index(@registry.lexicon.noun(id).cefr)
 
       # Adjectives that suit the noun (Plausibility); two only as a natural pair of different dimensions. nil when none fit.
-      def pick_adjectives(gap, spec, rng)
+      # tone: the frame's adj_tone. "negative" for a gap that names a trouble ("Wegen ___ musste das Fest ausfallen": not "schönen Wetters"),
+      # "positive" for one that names something liked ("Im Urlaub genießen wir ___": not "schlechtes Wetter"). Owner, 2026-12-13: "makes no sense".
+      def pick_adjectives(gap, spec, rng, tone: nil)
         n = Array(gap["adj"]).size
         return [] if n.zero?
 
         noun = @registry.lexicon.noun(gap["noun"])
         lvl = Grammar::Data::CEFR.index(spec.cefr)
         pool = @rules.adjectives_for(noun, level: lvl, banned: spec.lexical["banned_lemmas"])
+        pool = pool.select { |a| Plausibility::NEGATIVE_TONE.include?(a.lemma) } if tone == "negative"
+        pool = pool.reject { |a| Plausibility::UNPLEASANT.include?(a.lemma) } if tone == "positive"
         by_domain = spec.domain ? pool.select { |a| a.domains.include?(spec.domain) } : []
         pool = by_domain if by_domain.size >= 3
         return nil if pool.size < n

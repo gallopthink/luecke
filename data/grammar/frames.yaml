@@ -532,7 +532,7 @@ frames:
     direction: null
   - id: nom.gefallen.winter.mass.01
     text: Im Winter gefällt mir ___ besonders.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Schnee, Wetter, Eis, Frühstück, Obst, Kaffee, Yoga, Musik, Sport], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Schnee, Wetter, Eis, Frühstück, Obst, Kaffee, Yoga, Musik, Sport], adj_sem_ok: true, adj_tone: positive}
     number_cue: {kind: verb_agreement, text: gefällt, forces: sg}
     trigger: {kind: verb, id: gefallen, text_de: "Bei „gefallen“ steht das Subjekt im Nominativ."}
     cefr: A2
@@ -1412,7 +1412,7 @@ frames:
     direction: null
   - id: nom.stoeren.buero.mass.01
     text: Im Büro stört ___ viele Kollegen.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Lärm, Stress, Hitze, Kälte, Verkehr, Plastik, Müll, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Lärm, Stress, Hitze, Kälte, Verkehr, Plastik, Müll, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: verb_agreement, text: stört, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -2602,7 +2602,7 @@ frames:
     direction: null
   - id: akk.geniessen.mass.01
     text: Im Urlaub genießen wir ___.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Sport, Kaffee, Schnee, Musik, Sonne, Frühstück, Eis, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Sport, Kaffee, Schnee, Musik, Sonne, Frühstück, Eis, Wetter], adj_sem_ok: true, adj_tone: positive}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: genießen, text_de: "„genießen“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: A2
@@ -4702,7 +4702,7 @@ frames:
     direction: null
   - id: dat.bei.leiden.mass.01
     text: Bei ___ arbeiten wir im Homeoffice.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Schnee, Regen, Lärm, Hitze, Kälte, Fieber, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Schnee, Regen, Lärm, Hitze, Kälte, Fieber, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: bei, text_de: "„bei“ verlangt immer den Dativ."}
     cefr: B1
@@ -4712,7 +4712,7 @@ frames:
     direction: null
   - id: dat.bei.mass.01
     text: Bei ___ bleibe ich lieber zu Hause.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Schnee, Lärm, Grippe, Hitze, Kälte, Fieber, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Schnee, Lärm, Grippe, Hitze, Kälte, Fieber, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: bei, text_de: "„bei“ verlangt immer den Dativ."}
     cefr: A2
@@ -4732,7 +4732,7 @@ frames:
     direction: null
   - id: dat.bei.wetter.strong.mass.01
     text: Bei ___ bleibe ich zu Hause.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Regen, Schnee, Lärm, Grippe, Hitze, Kälte, Fieber, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Regen, Schnee, Lärm, Grippe, Hitze, Kälte, Fieber, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: bei, text_de: "„bei“ verlangt immer den Dativ."}
     cefr: B1
@@ -6112,7 +6112,7 @@ frames:
     direction: null
   - id: dat.zufrieden.mass.01
     text: Mit ___ sind wir sehr zufrieden.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Datenschutz, Unterricht, Kaffee, Feedback, Lob, Internet, Engagement, Frühstück, Wetter, Personal], adj_sem_ok: true}
+    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Datenschutz, Unterricht, Kaffee, Feedback, Lob, Internet, Engagement, Frühstück, Wetter, Personal], adj_sem_ok: true, adj_tone: positive}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: mit, text_de: "„mit“ verlangt immer den Dativ."}
     cefr: B1
@@ -8232,7 +8232,7 @@ frames:
     direction: null
   - id: gen.aufgrund.mass.02
     text: Aufgrund ___ bleibt die Brücke gesperrt.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Schnee, Regen, Lärm, Hitze, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Schnee, Regen, Lärm, Hitze, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: aufgrund, text_de: "„aufgrund“ verlangt den Genitiv."}
     cefr: B2
@@ -8302,7 +8302,7 @@ frames:
     direction: null
   - id: gen.aufgrund.strong.mass.01
     text: Aufgrund ___ bleibt die Brücke gesperrt.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Schnee, Regen, Lärm, Hitze, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Schnee, Regen, Lärm, Hitze, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: aufgrund, text_de: "„aufgrund“ verlangt den Genitiv."}
     cefr: C1
@@ -8322,7 +8322,7 @@ frames:
     direction: null
   - id: gen.aufgrund.zug.mass.02
     text: Aufgrund ___ ist der Zug verspätet.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Schnee, Regen, Lärm, Hitze, Kälte, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Schnee, Regen, Lärm, Hitze, Kälte, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: aufgrund, text_de: "„aufgrund“ verlangt den Genitiv."}
     cefr: B2
@@ -8442,7 +8442,7 @@ frames:
     direction: null
   - id: gen.infolge.mass.02
     text: Infolge ___ fällt der Strom aus.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Schnee, Lärm, Hitze, Kälte, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Schnee, Lärm, Hitze, Kälte, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: infolge, text_de: "„infolge“ verlangt den Genitiv."}
     cefr: C1
@@ -8602,7 +8602,7 @@ frames:
     direction: null
   - id: gen.trotz.c1.mass.02
     text: Trotz ___ blieb das Ergebnis gut.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Wissen, Internet, Wasser, Eis, Obst, Wetter, Personal], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Wissen, Internet, Wasser, Eis, Obst, Wetter, Personal], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: trotz, text_de: "„trotz“ verlangt den Genitiv."}
     cefr: C1
@@ -8682,7 +8682,7 @@ frames:
     direction: null
   - id: gen.trotz.stimmung.mass.02
     text: Trotz ___ bleibt die Stimmung gut.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Lärm, Regen, Schnee, Arbeitsbelastung, Kälte, Hitze, Fieber, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Lärm, Regen, Schnee, Arbeitsbelastung, Kälte, Hitze, Fieber, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: trotz, text_de: "„trotz“ verlangt den Genitiv."}
     cefr: B2
@@ -8692,7 +8692,7 @@ frames:
     direction: null
   - id: gen.trotz.strong.mass.01
     text: Trotz ___ erreicht das Team sein Ziel.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Regen, Arbeitsbelastung, Kälte, Hitze, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Regen, Arbeitsbelastung, Kälte, Hitze, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: trotz, text_de: "„trotz“ verlangt den Genitiv."}
     cefr: B2
@@ -8712,7 +8712,7 @@ frames:
     direction: null
   - id: gen.ungeachtet.c1.mass.02
     text: Ungeachtet ___ sinkt die Zahl der Anfragen.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Wissen, Internet, Obst, Wasser, Eis, Wetter, Personal], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Wissen, Internet, Obst, Wasser, Eis, Wetter, Personal], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: ungeachtet, text_de: "„ungeachtet“ verlangt den Genitiv."}
     cefr: C1
@@ -8722,7 +8722,7 @@ frames:
     direction: null
   - id: gen.ungeachtet.mass.02
     text: Ungeachtet ___ arbeiten wir weiter.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Regen, Schnee, Lärm, Arbeitsbelastung, Kälte, Hitze, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Regen, Schnee, Lärm, Arbeitsbelastung, Kälte, Hitze, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: ungeachtet, text_de: "„ungeachtet“ verlangt den Genitiv."}
     cefr: C1
@@ -8862,7 +8862,7 @@ frames:
     direction: null
   - id: gen.wegen.c1.mass.02
     text: Wegen ___ musste die Firma Kosten senken.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Wissen, Internet, Wasser, Eis, Obst, Wetter, Personal], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Wissen, Internet, Wasser, Eis, Obst, Wetter, Personal], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: wegen, text_de: "„wegen“ verlangt den Genitiv."}
     cefr: C1
@@ -8872,7 +8872,7 @@ frames:
     direction: null
   - id: gen.wegen.fest.mass.02
     text: Wegen ___ musste das Fest ausfallen.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Schnee, Grippe, Hitze, Kälte, Fieber, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Schnee, Grippe, Hitze, Kälte, Fieber, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: wegen, text_de: "„wegen“ verlangt den Genitiv."}
     cefr: B1
@@ -8912,7 +8912,7 @@ frames:
     direction: null
   - id: gen.wegen.mass.02
     text: Wegen ___ bleibt das Büro geschlossen.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Schnee, Regen, Lärm, Grippe, Hitze, Kälte, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Schnee, Regen, Lärm, Grippe, Hitze, Kälte, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: wegen, text_de: "„wegen“ verlangt den Genitiv."}
     cefr: B1
@@ -8992,7 +8992,7 @@ frames:
     direction: null
   - id: gen.wegen.strong.mass.01
     text: Wegen ___ bleibt das Büro heute geschlossen.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Schnee, Regen, Lärm, Grippe, Hitze, Kälte, Fieber, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Schnee, Regen, Lärm, Grippe, Hitze, Kälte, Fieber, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: wegen, text_de: "„wegen“ verlangt den Genitiv."}
     cefr: B2

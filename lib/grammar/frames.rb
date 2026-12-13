@@ -12,7 +12,7 @@ module Grammar
     end
 
     KEYS = %w[id text gap number_cue trigger cefr domains register case_locked direction slots].freeze
-    GAP_KEYS = %w[type case number det adj_count noun_sem noun_cefr_max adj_sem_ok nouns pron_type person gn lemma].freeze
+    GAP_KEYS = %w[type case number det adj_count noun_sem noun_cefr_max adj_sem_ok adj_tone nouns pron_type person gn lemma].freeze
 
     attr_reader :frames
 

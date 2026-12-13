@@ -146,6 +146,11 @@ module Content
       adjective.sem_fit.include?("any") ? SAFE_ANY.include?(lemma) : adjective.sem_fit.include?(sem)
     end
 
+    # Frame gap adj_tone: "negative" (the gap names a trouble) takes only adjectives that make or intensify one; "positive" (the gap
+    # names something liked) takes none that make it unpleasant.
+    NEGATIVE_TONE = %w[schlecht stark schwer kalt hoch heftig extrem eisig dicht nass laut teuer gefährlich groß].freeze
+    UNPLEASANT = %w[schlecht gefährlich langweilig hässlich kaputt].freeze
+
     def adjectives_for(noun, level:, banned: [])
       lexicon.adjectives.select do |a|
         Grammar::Data::CEFR.index(a.cefr) <= level && !banned.include?(a.lemma) && adjective_fits?(a, noun)

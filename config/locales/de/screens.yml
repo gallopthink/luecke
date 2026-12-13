@@ -145,6 +145,7 @@ de:
       vfinal_item: "Satzbau: %{conj} … %{verbs}"
       quantifier_item: "Nach viele / einige / mehrere: dieselbe Endung wie das Wort davor (%{case} Plural)"
       adj_prompt: Welche Endung passt?
+      adj_phrase_prompt: Welche Form passt?
       case_fact:
         akk: "%{word} verlangt den Akkusativ."
         dat: "%{word} verlangt den Dativ."
