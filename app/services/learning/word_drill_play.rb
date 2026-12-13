@@ -504,7 +504,20 @@ module Learning
         if card["case_slip"] && correct
           WordTracker.record!(drill.user, card["case_slip"].last, false, at: at, kind: card["case_slip"].first)
         end
-        touched.each { |lemma, ok| WordTracker.record!(drill.user, lemma, ok, at: at, kind: stats_kind_for(card_kind(drill, card))) }
+        # A repeat inside the same quiz (a few cards after a miss) is practice, not proof: answered right it does not move the next review
+        # out, only a right first try in a later quiz does (successive relearning, Rawson & Dunlosky 2011). "das Limit" was missed on the
+        # first try in 8 quizzes in a row, each time "learned" again by its in-quiz repeat (owner, 2026-12-13).
+        in_quiz_repeat = card["retry"] || card["check"]
+        touched.each do |lemma, ok|
+          next if ok && in_quiz_repeat
+
+          WordTracker.record!(drill.user, lemma, ok, at: at, kind: stats_kind_for(card_kind(drill, card)))
+        end
+        # the noun's gender, from any card whose article shows it (a phrase card "diesem neuen Mitglied"): every context counts for the
+        # same word memory, not only the der/die/das card (owner, 2026-12-13: "whatever exercise it is shown in, update the repetition")
+        if (g = gender_reading(card, answer)) && !(g == true && in_quiz_repeat)
+          WordTracker.record!(drill.user, card["noun"], g, at: at, kind: "gender")
+        end
 
         drill.position += 1
         drill.correct_count += 1 if correct && !card["retry"]
@@ -644,6 +657,15 @@ module Learning
         card = WordDrillBuilder.card_for(lemma, rng: Random.new(drill.cards.size)) or return nil # other look-alikes than the first time
         card.merge(again)
       end
+    end
+
+    # true / false when the picked phrase settles the noun's gender (an article of the noun's own gender, any case / another gender's
+    # article), nil when it says nothing (no article, plural, a one-word card).
+    def gender_reading(card, answer)
+      return nil unless card["format"] == "adj" && card["noun"].present? && card["det"].present? && card["gn"] != "pl" && card["phrase_cases"]
+      return false if card.dig("phrase_genders", answer)
+
+      card["phrase_cases"].key?(answer) ? true : nil
     end
 
     # [correct, { lemma => right? }] or nil for an invalid answer. A wrong pick of a look-alike marks that look-alike as missed too.
