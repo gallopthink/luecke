@@ -217,6 +217,7 @@ de:
       wrong: Nicht ganz.
       too_slow: Zu langsam.
       eyebrow_vfinal: Satzbau
+      noun_form: "Artikel und Adjektiv stimmen. Nur das Nomen: %{case} %{number} heißt es „%{expected}“, nicht „%{given}“ (-n bekommt das Nomen nur im Dativ Plural)."
       eyebrow_vocab: 'Wortschatz: nachgeschlagene Wörter'
       vocab_prompt: Was heißt das?
       decl_table:

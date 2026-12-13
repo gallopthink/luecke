@@ -74,6 +74,9 @@
       <% if card["why"].present? %><p lang="de"><%= card["why"] %></p><% end %>
       <% if card["case"] %><p><%= adj_fact(card) %></p><% end %>
       <% if (rule = adj_rule(card)) %><p class="small"><%= rule %></p><% end %>
+      <% if !correct && Learning::AdjCards.noun_slip?(card, card["answer"]) %>
+        <p class="small" lang="de"><%= t("ui.drill.noun_form", given: card["answer"].to_s.split.last, expected: card["form"].to_s.split.last, case: t("ui.drill.adj.case.#{card["case"]}", default: card["case"]), number: card["gn"] == "pl" ? "Plural" : "Singular") %></p>
+      <% end %>
       <%# the look-alike next to it (ein müder Mann <-> der müde Mann), so a wrong ending is seen as a comparison (owner, 2026-12-13) %>
       <% if !correct && Learning::AdjCards.declension_slip_answer?(card, card["answer"]) && (contrast = Learning::ContrastCards.contrast_for(card)) %>
         <p lang="de" class="drill__contrast"><%= t("ui.drill.pair.compare") %> <b><%= contrast[0] %></b> ↔ <b><%= contrast[1] %></b></p>

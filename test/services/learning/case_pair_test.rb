@@ -24,4 +24,14 @@ class CasePairTest < ActiveSupport::TestCase
     assert Learning::AdjCards.hypotheses(card, "neuen Mitbewohner").key?(:decl)
     assert_equal "adj", Learning::AdjCards.focus(card, "neuen Mitbewohner").first
   end
+
+  test "technischer Problemen for technischer Probleme: the noun's form, not a case slip" do
+    card = { "format" => "adj", "decl" => "strong", "case" => "gen", "gn" => "pl", "form" => "technischer Probleme", "ending" => "er", "adj_index" => 0,
+             "trigger" => "prep:wegen", "noun" => "Problem",
+             "phrase_cases" => { "technischer Probleme" => "gen", "technischen Probleme" => "gen", "technischer Problemen" => "dat", "technischen Problemen" => "dat" } }
+    assert Learning::AdjCards.noun_slip?(card, "technischer Problemen")
+    assert_nil Learning::AdjCards.case_slip(card, "technischer Problemen")
+    assert_equal({}, Learning::AdjCards.hypotheses(card, "technischer Problemen"))
+    assert_not Learning::AdjCards.noun_slip?(card, "technischen Problemen"), "the adjective is off too: not only the noun"
+  end
 end

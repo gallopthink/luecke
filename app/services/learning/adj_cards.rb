@@ -162,6 +162,7 @@ module Learning
       paradigms = Grammar::Registry.current.paradigms
       decl, kase, gn = card.values_at("decl", "case", "gn")
       det_known = card["det"].present? && answer.to_s.split.first.to_s.casecmp?(card["det"].to_s)
+      return {} if noun_slip?(card, answer) # the noun's form only: not a case, gender or ending belief
       return { case: true } if (k = phrase_case(card, answer)) && k != kase && !only_ending_differs?(card, answer)
       return { gender: true } if card.dig("phrase_genders", answer)
 
@@ -189,7 +190,19 @@ module Learning
       want.size == got.size && want.each_index.all? { |j| j == i || want[j].casecmp?(got[j]) }
     end
 
+    # Article and adjective right, only the noun's form off ("technischer Problemen" for "technischer Probleme": the case was right,
+    # the Dativ-plural -n was put on the noun; owner, 2026-12-13: "I got the case right but you miscategorised the ending on the noun").
+    def noun_slip?(card, answer)
+      want = card["form"].to_s.split
+      got = answer.to_s.split
+      return false unless want.size == got.size && want.size > card["adj_index"].to_i + 1
+
+      last = want.size - 1
+      !want[last].casecmp?(got[last]) && want.each_index.all? { |j| j == last || want[j].casecmp?(got[j]) }
+    end
+
     def declension_slip_answer?(card, answer)
+      return false if noun_slip?(card, answer)
       return false if (k = phrase_case(card, answer)) && k != card["case"] && !only_ending_differs?(card, answer)
       return false if card.dig("phrase_genders", answer)
 
@@ -377,6 +390,7 @@ module Learning
       # the phrase of another case was picked ("dem neuen Schrank" after "an" + Wohin?); when the article and the noun are the right ones
       # and only the adjective's ending differs, the ending decides below (owner, 2026-12-13: "von neuen Mitbewohner: the mistake is the
       # ending, the case shouldn't be flagged")
+      return nil if noun_slip?(card, answer)
       if (k = phrase_case(card, answer)) && k != card["case"] && !only_ending_differs?(card, answer)
         return [ kind, lemma ]
       end
