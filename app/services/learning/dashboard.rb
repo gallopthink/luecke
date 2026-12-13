@@ -23,7 +23,38 @@ module Learning
     end
 
     def call
-      { weeks: @weeks, activity: activity, causes: causes, rules: rules, words: words }
+      { weeks: @weeks, activity: activity, causes: causes, tree: tree(rules), words: words }
+    end
+
+    # Topic -> rule -> rule context, as in data/grammar/taxonomy.yaml (owner, 2026-12-13: "a simple tree, so things have a hierarchy"):
+    # each level sums the answers below it; topics in the taxonomy's order, rules and contexts weakest first.
+    def tree(rows)
+      tax = Grammar::Registry.current.taxonomy
+      by_rule = rows.group_by { |r| tax.rc(r[:code])&.rule }
+      tax.topics.sort_by(&:position).filter_map do |topic|
+        rules = tax.rules.select { |ru| ru.topic == topic.id }.sort_by(&:position).filter_map do |ru|
+          leaves = by_rule[ru.id] or next
+          node(ru.title_de, leaves).merge(id: ru.id, contexts: leaves.sort_by { |r| [ r[:share] || 1, -r[:attempts] ] })
+        end
+        next if rules.empty?
+
+        node(topic.title_de, rules).merge(id: topic.id, rules: rules.sort_by { |r| [ r[:share] || 1, -r[:attempts] ] })
+      end
+    end
+
+    # Sums of a level: answers, right, share, weekly share (weighted by answers), how many below it are weak (under 60 % right).
+    def node(title, children)
+      attempts = children.sum { |c| c[:attempts] }
+      correct = children.sum { |c| c[:correct] }
+      weekly = @weeks.each_index.map do |i|
+        num = children.sum { |c| c[:weekly_num][i] }
+        den = children.sum { |c| c[:weekly_den][i] }
+        den.positive? ? num / den : nil
+      end
+      weak = children.sum { |c| c.key?(:weak) ? c[:weak] : (c[:share] && c[:share] < 0.6 ? 1 : 0) }
+      { title: title, attempts: attempts, correct: correct, share: attempts.positive? ? correct.fdiv(attempts) : nil, weekly: weekly,
+        weekly_num: @weeks.each_index.map { |i| children.sum { |c| c[:weekly_num][i] } },
+        weekly_den: @weeks.each_index.map { |i| children.sum { |c| c[:weekly_den][i] } }, weak: weak }
     end
 
     private
@@ -80,7 +111,8 @@ module Learning
           code: rc.code, title: rc.title_de.presence || rc.code, attempts: m.n_attempts, correct: m.n_correct,
           share: m.n_attempts.positive? ? m.n_correct.fdiv(m.n_attempts) : nil, recent: m.recent_results.to_s,
           due_at: m.due_at, last_seen_at: m.last_seen_at,
-          weekly: @weeks.map { |w| (c = weekly[rc.id][w]) && c[1].positive? ? c[0] / c[1] : nil }
+          weekly: @weeks.map { |w| (c = weekly[rc.id][w]) && c[1].positive? ? c[0] / c[1] : nil },
+          weekly_num: @weeks.map { |w| weekly[rc.id][w][0] }, weekly_den: @weeks.map { |w| weekly[rc.id][w][1] }
         }
       end.sort_by { |r| [ r[:share] || 1, -r[:attempts] ] }
     end

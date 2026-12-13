@@ -63,17 +63,26 @@
 
 <section class="ana">
   <h2>Regeln</h2>
-  <p class="muted small">Schwächste zuerst. Wöchentlicher Anteil richtig als Linie; die letzten Ergebnisse: ● richtig ○ falsch.</p>
-  <div class="ana__scroll">
-  <table class="ana__table">
-    <thead><tr><th>Regel</th><th>Antworten</th><th>richtig</th><th>zuletzt</th><th>Verlauf</th><th>nächste Wiederholung</th></tr></thead>
-    <tbody>
-      <% d[:rules].each do |r| %>
-        <tr><td><%= r[:title] %> <span class="muted small"><%= r[:code] %></span></td><td><%= r[:attempts] %></td><td><%= pct(r[:share]) %></td>
-            <td class="ana__dots"><%= recent_dots(r[:recent]) %></td><td><%= sparkline(r[:weekly]) %></td>
-            <td><%= r[:due_at] ? l(r[:due_at], format: "%d.%m.") : "–" %></td></tr>
+  <p class="muted small">Thema → Regel → Fall. Jede Ebene zählt alles darunter zusammen; innen die schwächsten zuerst. Linie: Anteil richtig pro Woche. ● richtig ○ falsch (die letzten Ergebnisse).</p>
+  <% d[:tree].each do |topic| %>
+    <details class="ana__node ana__node--topic">
+      <summary><%= render "analyses/node_line", node: topic, level: :topic %></summary>
+      <% topic[:rules].each do |rule| %>
+        <details class="ana__node ana__node--rule">
+          <summary><%= render "analyses/node_line", node: rule, level: :rule %></summary>
+          <div class="ana__scroll">
+          <table class="ana__table">
+            <tbody>
+              <% rule[:contexts].each do |r| %>
+                <tr><td><%= r[:title] %></td><td class="ana__num"><%= r[:attempts] %></td><td class="ana__num"><%= pct(r[:share]) %></td>
+                    <td class="ana__dots"><%= recent_dots(r[:recent]) %></td><td><%= sparkline(r[:weekly]) %></td>
+                    <td class="muted small"><%= r[:due_at] ? "wieder ab #{l(r[:due_at], format: "%d.%m.")}" : "" %></td></tr>
+              <% end %>
+            </tbody>
+          </table>
+          </div>
+        </details>
       <% end %>
-    </tbody>
-  </table>
-  </div>
+    </details>
+  <% end %>
 </section>

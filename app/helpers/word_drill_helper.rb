@@ -33,7 +33,16 @@ module WordDrillHelper
     plural = card["gn"] == "pl"
     pill = plural ? content_tag(:span, content_tag(:span, t("ui.exercise.number_label.pl"), class: "gap__tag gap__tag--pl"), class: "gap__tags", "aria-hidden": "true") : "".html_safe
     gap = content_tag(:span, pill, class: [ "gap", ("gap--pl" if plural) ].compact.join(" "), role: "img", "aria-label": t("ui.exercise.gap"))
-    safe_join([ before.to_s, gap, after.to_s ])
+    safe_join([ glossed(before.to_s), gap, glossed(after.to_s) ])
+  end
+
+  # A quiz sentence with one gap ("___") and the word popovers of the learner's language around it (as in the sentence rounds; owner,
+  # 2026-12-13: "the translation on the quiz seems broken": the quiz had none).
+  def drill_glossed_gap(sentence)
+    before, after = sentence.to_s.split("___", 2)
+    return glossed(sentence.to_s) if after.nil?
+
+    safe_join([ glossed(before.to_s), "___", glossed(after.to_s) ])
   end
 
   # "Richtig!", "Nicht ganz." or, when the clock ran out, "Zu langsam."

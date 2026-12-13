@@ -118,7 +118,7 @@
   </div>
 <% elsif card["format"] == "yn" %>
   <h1 class="drill__prompt"><%= t("ui.drill.yn_prompt") %></h1>
-  <p class="drill__word" lang="de"><%= card["forms"]["nom"] %></p>
+  <p class="drill__word" lang="de"><%= glossed(card["forms"]["nom"].to_s) %></p>
   <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices" } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <button class="btn btn--primary btn--block btn--lg" type="submit" name="answer" value="yes" data-shortcut-target="key" data-key="j" aria-keyshortcuts="J"><%= t("ui.drill.answer_yes") %> <kbd class="key" aria-hidden="true">J</kbd></button>
@@ -126,7 +126,7 @@
   <% end %>
 <% elsif card["format"] == "case" %>
   <h1 class="drill__prompt"><%= t("ui.drill.case_prompt_#{card["kind"]}") %></h1>
-  <p class="drill__word" lang="de"><%= card["lemma"] %></p>
+  <p class="drill__word" lang="de"><%= glossed(card["lemma"].to_s) %></p>
   <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices" } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <% card["options"].each_with_index do |klass, i| %>
@@ -135,7 +135,7 @@
   <% end %>
 <% elsif card["format"] == "vfinal" %>
   <h1 class="drill__prompt"><%= t("ui.drill.vfinal.prompt") %></h1>
-  <p class="drill__word" lang="de"><%= card["main"] %> <span class="muted"><%= card["clause"] %></span></p>
+  <p class="drill__word" lang="de"><%= glossed(card["main"]) %> <span class="muted"><%= glossed(card["clause"]) %></span></p>
   <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__type" } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <label class="drill__typeline" lang="de">
@@ -147,7 +147,7 @@
   <% end %>
 <% elsif card["format"] == "adj" %>
   <h1 class="drill__prompt"><%= t("ui.drill.adj_prompt") %></h1>
-  <p class="drill__word" lang="de"><%= drill_sentence(card) %> <span class="muted">(<%= card["word"] %>)</span></p>
+  <p class="drill__word" lang="de"><%= drill_sentence(card) %> <span class="muted">(<%= glossed(card["word"].to_s) %>)</span></p>
   <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices drill__choices--grid" } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <% card["options"].each_with_index do |form, i| %>
@@ -156,7 +156,7 @@
   <% end %>
 <% elsif card["format"] == "pron" %>
   <h1 class="drill__prompt"><%= t("ui.drill.pron_prompt") %></h1>
-  <p class="drill__word" lang="de"><%= card["sentence"] %> <span class="muted">(<%= card["person"] %>)</span></p>
+  <p class="drill__word" lang="de"><%= drill_glossed_gap(card["sentence"]) %> <span class="muted">(<%= glossed(card["person"].to_s) %>)</span></p>
   <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: ["drill__choices", ("drill__choices--grid" if card["options"].size == 4)].compact.join(" ") } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <% card["options"].each_with_index do |form, i| %>
@@ -165,7 +165,7 @@
   <% end %>
 <% elsif card["format"] == "plural" %>
   <h1 class="drill__prompt"><%= t("ui.drill.plural_prompt") %></h1>
-  <p class="drill__word" lang="de"><%= card["article"] %> <%= card["lemma"] %></p>
+  <p class="drill__word" lang="de"><%= card["article"] %> <%= glossed(card["lemma"]) %></p>
   <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices" } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <% card["options"].each_with_index do |form, i| %>
@@ -174,7 +174,7 @@
   <% end %>
 <% elsif card["format"] == "gender" %>
   <h1 class="drill__prompt"><%= t("ui.drill.gender_prompt") %></h1>
-  <p class="drill__word" lang="de"><%= card["lemma"] %></p>
+  <p class="drill__word" lang="de"><%= glossed(card["lemma"]) %></p>
   <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices" } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <% %w[der die das].each_with_index do |article, i| %>

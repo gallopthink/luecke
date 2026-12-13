@@ -623,3 +623,17 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .ana__dots .dot--ok { color: #008a17; } .ana__dots .dot--bad { color: #ec4647; }
 .spark__line { fill: none; stroke: #257de0; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .spark__dot { fill: #257de0; }
+.ana__node { border-bottom: 1px solid var(--line, #E5E7EB); }
+.ana__node > summary { cursor: pointer; padding: .5rem 0; list-style: none; }
+.ana__node > summary::-webkit-details-marker { display: none; }
+.ana__node > summary::before { content: "▸"; display: inline-block; width: 1rem; color: var(--muted, #6B7280); }
+.ana__node[open] > summary::before { content: "▾"; }
+.ana__node--rule { margin-left: 1.25rem; border-bottom: none; }
+.ana__node--rule .ana__table { margin-left: 1.25rem; width: calc(100% - 1.25rem); }
+.ana__line { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.ana__line--topic .ana__name { font-weight: 700; min-width: 12rem; }
+.ana__line--rule .ana__name { min-width: 11rem; }
+.ana__bar { display: inline-block; width: 64px; height: 6px; border-radius: 999px; background: var(--line, #E5E7EB); overflow: hidden; }
+.ana__bar > span { display: block; height: 100%; background: #257de0; border-radius: 999px; }
+.ana__num { font-variant-numeric: tabular-nums; }
+.ana__weak { color: #b42318; }
