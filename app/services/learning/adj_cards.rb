@@ -16,6 +16,10 @@ module Learning
     # The same ending in ANOTHER sentence: same declension, case and gender of the adjective ("ein ehrlicher Lieferant" -> "mein neuer
     # Kollege"), so a retry tests the rule, not the memory of one sentence (owner, 2026-12-05). The card keeps the original key, so the
     # word memory stays on the learner's own missed sentence. nil when no other sentence has that ending.
+    # a corpus sentence that reads well alone: does not open with a pronoun or adverb that refers back ("Er …", "Das …", "Dort …", "Dann …")
+    BACK_REFERENCES = %w[Er Sie Es Das Dies Diese Dieser Dort Dann Da Damit Deshalb Darum Trotzdem Ihm Ihn Ihr Ihnen Sein Seine].freeze
+    STANDALONE_SQL = "NOT (#{BACK_REFERENCES.map { |w| "exercises.sentence_before LIKE '#{w} %'" }.join(" OR ")})".freeze
+
     def sibling_for(key, rng: Random.new, exclude: [])
       _, pid, slot = key.to_s.split(":")
       ex = Exercise.find_by(public_id: pid) or return nil
@@ -26,9 +30,12 @@ module Learning
       scope = Exercise.servable.where.not(id: ex.id).where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%")
       seeds = scope.where(source: "seed").limit(400).pluck(:id).shuffle(random: rng)
       mocks = scope.where(source: "mock").limit(400).pluck(:id).shuffle(random: rng)
+      # real corpus sentences too, the ones that stand on their own (short, not opening with a word that points back to a sentence
+      # before): far more nouns and adjectives than the frames have (owner, 2026-12-13: "komplettes Chaos too often, vocabulary too limited")
+      corpus = scope.where(source: "corpus").where(STANDALONE_SQL).limit(400).pluck(:id).shuffle(random: rng)
       # seeds and generated sentences together: the seed bank alone has 2–19 per ending, which loops (owner, 2026-12-07: "the same 5 in a
       # loop"); hand-written ones still come first in each shuffle half
-      (seeds.first(20) + mocks.first(20)).shuffle(random: rng).each do |id|
+      (seeds.first(15) + mocks.first(15) + corpus.first(15)).shuffle(random: rng).each do |id|
         other = Exercise.find(id)
         s = adj_slot(other) or next
         next unless Array(other.token_info)[s].dig("facets", 0)&.slice("decl", "case", "gn") == f.slice("decl", "case", "gn")
@@ -51,6 +58,70 @@ module Learning
       word = %w[verb prep].include?(kind) && CaseWords.find(kind, lemma) or return nil
       fits = word.klass == kase.to_s || (word.klass == "wechsel" && %w[akk dat].include?(kase.to_s)) || (word.klass == "datakk" && %w[akk dat].include?(kase.to_s))
       fits ? ex.trigger_text_de : nil
+    end
+
+    # A phrase card with this noun after an article in the singular ("neben ___" -> "der kaputten Steckdose"): the noun's gender asked
+    # inside a sentence, not as der/die/das alone. nil when the bank has no such sentence.
+    def noun_card(noun, rng: Random.new, exclude: [])
+      ids = Exercise.servable.where(head_lemma: noun.to_s).limit(80).pluck(:id).shuffle(random: rng)
+      ids.first(25).each do |id|
+        ex = Exercise.find(id)
+        slot = adj_slot(ex) or next
+        card = card_for(key(ex, slot)) or next
+        next unless card["det"].present? && card["gn"] != "pl" && card["noun"] == noun && card["phrase_cases"].present?
+        next if exclude.include?(card["sentence"])
+
+        return card
+      end
+      nil
+    end
+
+    # The noun with its article in a sentence ("Wir haben ___ erreicht." -> das Limit / den Limit / der Limit / dem Limit): for nouns the
+    # bank has no adjective sentence for. Choices: the right article, the same article in another case, and the articles of the other
+    # genders in this case, so neither the gender nor the case can be read off them. A "pron"-format card (the choice view of the case
+    # cards) carrying phrase_cases / phrase_genders for the gender reading.
+    def noun_det_card(noun, rng: Random.new, exclude: [])
+      paradigms = Grammar::Registry.current.paradigms
+      inflector = Grammar::Registry.current.inflector
+      ids = Exercise.servable.where(head_lemma: noun.to_s).limit(80).pluck(:id).shuffle(random: rng)
+      ids.first(25).each do |id|
+        ex = Exercise.find(id)
+        tokens = Array(ex.token_info)
+        i = tokens.index { |t| t["role"] == "noun" && t["lemma"] == noun } or next
+        next unless i.positive? && tokens[i - 1]["role"] == "det"
+
+        det = tokens[i - 1]
+        f = Array(det["facets"]).first || {}
+        kase, gn, dtype = f["case"], f["gn"], f["det_type"]
+        next if gn.blank? || gn == "pl" || kase.blank?
+
+        words = Array(ex.answers).first.to_s.split
+        next unless words.size == tokens.size
+
+        lexeme = noun_lexeme(noun) or next
+        noun_in = ->(k) { k == kase ? tokens[i]["form"] : (inflector.noun_forms(lexeme, k, "sg").first.first rescue nil) }
+        phrase = lambda do |k, g|
+          d = det_forms(det["lemma"], dtype, k, g, paradigms).first or return nil
+          d = d.capitalize if det["form"].to_s.match?(/\A[[:upper:]]/)
+          (n = noun_in.call(k)) && "#{d} #{n}"
+        end
+        right = "#{det["form"]} #{tokens[i]["form"]}"
+        other_case = (%w[akk dat nom gen] - [ kase ]).map { |k| [ phrase.call(k, gn), k ] }.find { |x, _| x && !x.split.first.casecmp?(det["form"]) }
+        genders = (%w[m f n] - [ gn ]).filter_map { |g| (x = phrase.call(kase, g)) && !x.split.first.casecmp?(det["form"]) && [ x, g ] }
+        pool = ([ [ right, kase, nil ], (other_case && [ other_case[0], other_case[1], nil ]) ] + genders.map { |x, g| [ x, kase, g ] }).compact.uniq { |x, _, _| x.downcase }
+        next if pool.size < 3
+
+        shown = words.each_with_index.filter_map { |w, j| j == i - 1 ? "___" : (j == i ? nil : w) }.join(" ")
+        sentence = [ ex.sentence_before, shown, ex.sentence_after ].join(" ").gsub(/\s+([.,!?;:])/, '\1').squeeze(" ").strip
+        next if exclude.include?(sentence)
+
+        return { "format" => "pron", "lemma" => noun, "noun" => noun, "det" => det["form"], "gn" => gn, "case" => kase, "form_case" => kase,
+                 "klass" => kase, "sentence" => sentence, "form" => right, "options" => pool.map(&:first).shuffle(random: rng),
+                 "cases" => pool.to_h { |x, k, _| [ x, k ] }, "phrase_cases" => pool.to_h { |x, k, _| [ x, k ] },
+                 "phrase_genders" => pool.select { |_, _, g| g }.to_h { |x, _, g| [ x, g ] }, "no_hint" => true,
+                 "full" => sentence.sub("___", right), "result" => nil, "answer" => nil }
+      end
+      nil
     end
 
     def card_for(key, rng: nil)

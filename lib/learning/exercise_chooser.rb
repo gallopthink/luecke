@@ -144,7 +144,8 @@ module Learning
       deficit = work_deficit(env)
       lemmas = lemma_counts(env)
       skeletons = skeleton_counts(env)
-      scored = cands.map { |c| [ soft_score(c, rc_code, desired_tier, deficit, lemmas, skeletons), c ] }
+      due = env.state.respond_to?(:due_words) ? env.state.due_words : Set.new
+      scored = cands.map { |c| [ soft_score(c, rc_code, desired_tier, deficit, lemmas, skeletons, due), c ] }
       top = scored.sort_by { |score, c| [ -score, c.id.to_s ] }.first(sel.top_k)
       weights = top.each_index.map { |i| top.size - i }
       roll = env.rng.rand * weights.sum
@@ -202,8 +203,12 @@ module Learning
       "c:#{left.join(' ')}|#{right}".downcase
     end
 
-    def soft_score(cand, rc_code, desired_tier, work_deficit, lemma_counts = {}, skeleton_counts = {})
+    DUE_WORD_BONUS = 1.5
+
+    def soft_score(cand, rc_code, desired_tier, work_deficit, lemma_counts = {}, skeleton_counts = {}, due_words = Set.new)
       score = cand.primary_rc == rc_code ? 2.0 : 0.0
+      # a word the learner is relearning (missed or due in the word memory) is brought into the sentences: the same word, another context
+      score += DUE_WORD_BONUS if due_words.any? && (due_words.include?(cand.head_lemma) || due_words.include?(cand.trigger_key))
       score += 1.0 / (1 + (cand.tier - desired_tier).abs)
       score += cand.work ? work_deficit : -work_deficit
       # vocabulary spread: a head word the learner has met often (Kollege, Freund ...) loses against one they have met less, in any rule-context

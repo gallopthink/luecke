@@ -76,8 +76,9 @@ class PrepCardsTest < ActiveSupport::TestCase
 
   test "Akkusativ preposition: durch ___ Park (der) -> den, out of der / den / dem / des" do
     c = P.card_for("durch", rng: Random.new(1))
-    assert_equal %w[der den dem des], c["options"]
-    assert_equal "den", c["form"]
+    # the noun goes into the gap with the article when the lexicon knows it ("durch den Tunnel")
+    assert_equal %w[der den dem des], c["options"].map { |o| o.split.first }
+    assert_equal "den", c["form"].split.first
     assert_match(/durch den \w+/, c["full"])
   end
 

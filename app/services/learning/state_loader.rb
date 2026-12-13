@@ -15,8 +15,20 @@ module Learning
         recent_served: recent_served(user, params),
         excluded_ids: Exclusions.exercise_ids_for(user).to_set,
         now: now,
-        focus_triggers: focus_triggers(user, now, params)
+        focus_triggers: focus_triggers(user, now, params),
+        due_words: due_words(user, now)
       )
+    end
+
+    # Words missed or due in the word memory (gender, plural, n-Deklination, verbs, prepositions): nouns by lemma, verbs and prepositions
+    # as their trigger key ("verb:helfen"). Learning::ExerciseChooser prefers sentences with them.
+    DUE_KINDS = { "gender" => nil, "plural" => nil, "word" => nil, "verb" => "verb", "prep" => "prep" }.freeze
+
+    def due_words(user, now)
+      WordStat.where(user_id: user.id, kind: DUE_KINDS.keys).where("wrong > 0").where("last_result = ? OR due_at <= ?", false, now)
+              .limit(400).pluck(:kind, :lemma).map { |k, l| DUE_KINDS[k] ? "#{DUE_KINDS[k]}:#{l}" : l }.to_set
+    rescue StandardError
+      Set.new
     end
 
     # Exercises the learner has seen, newest first and capped: the "never served" rule only needs the history that can still

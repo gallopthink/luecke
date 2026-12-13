@@ -276,7 +276,18 @@ module Learning
         card = AdjCards.sibling_for(lemma, rng: rng, exclude: shown.to_a) || AdjCards.sibling_for(lemma, rng: rng) || AdjCards.card_for(lemma)
         shown << card["sentence"] << card["form"] if card
         card
-      elsif kind == "gender" then GenderWords.find(lemma)&.to_card
+      elsif kind == "gender"
+        # the noun's gender from different angles, in turn (owner, 2026-12-13: "drill each word from many different angles, no word only
+        # ever seen as a der/die/das test"): every other review is a phrase card with that noun in a sentence (article + adjective + noun);
+        # its answer counts for the gender only (grade: "review_of"). The sentence rounds bring the noun as well (Selector, due words).
+        shown = (@shown ||= Set.new)
+        if stat && stat.attempts.to_i.odd? &&
+           (pc = AdjCards.noun_card(lemma, rng: rng, exclude: shown.to_a) || AdjCards.noun_det_card(lemma, rng: rng, exclude: shown.to_a))
+          shown << pc["sentence"]
+          pc.merge("review_of" => "gender", "lemma" => lemma, "drill_kind" => "gender")
+        else
+          GenderWords.find(lemma)&.to_card
+        end
       else WordDrillBuilder.card_for(lemma, rng: rng) # n-Deklination nouns only; look-alikes return nil
       end
     end
@@ -515,7 +526,7 @@ module Learning
         end
         # the noun's gender, from any card whose article shows it (a phrase card "diesem neuen Mitglied"): every context counts for the
         # same word memory, not only the der/die/das card (owner, 2026-12-13: "whatever exercise it is shown in, update the repetition")
-        if (g = gender_reading(card, answer)) && !(g == true && in_quiz_repeat)
+        if card["review_of"].nil? && !(g = gender_reading(card, answer)).nil? && !(g == true && in_quiz_repeat)
           WordTracker.record!(drill.user, card["noun"], g, at: at, kind: "gender")
         end
 
@@ -662,7 +673,7 @@ module Learning
     # true / false when the picked phrase settles the noun's gender (an article of the noun's own gender, any case / another gender's
     # article), nil when it says nothing (no article, plural, a one-word card).
     def gender_reading(card, answer)
-      return nil unless card["format"] == "adj" && card["noun"].present? && card["det"].present? && card["gn"] != "pl" && card["phrase_cases"]
+      return nil unless %w[adj pron].include?(card["format"]) && card["noun"].present? && card["det"].present? && card["gn"] != "pl" && card["phrase_cases"]
       return false if card.dig("phrase_genders", answer)
 
       card["phrase_cases"].key?(answer) ? true : nil
@@ -701,6 +712,9 @@ module Learning
         return nil unless card["options"].include?(answer)
 
         correct = answer == card["form"]
+        # a phrase card asked for a gender review: the noun's gender is what counts (an article of its own gender, any case)
+        return [ correct, { card["noun"] => gender_reading(card, answer) != false } ] if card["review_of"] == "gender"
+
         [ correct, { card["lemma"] => correct, card["pair_key"] => correct }.compact.except(nil) ]
       when "plural"
         return nil unless card["options"].include?(answer)

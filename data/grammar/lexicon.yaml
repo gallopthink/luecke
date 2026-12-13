@@ -14706,6 +14706,7596 @@ nouns:
     register: [neutral]
     sem: [person]
     plural_affinity: normal
+  # frequent nouns of the Tatoeba corpus (data/corpus/unknown_words.tsv), so its sentences with them can be imported (owner, 2026-12-13: "the vocabulary is still too limited")
+  - lemma: Herz
+    gender: "n"
+    plural: Herzen
+    plural_class: en
+    gen_sg: [Herzens]
+    n_decl: false
+    cefr: A2
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Erfolg
+    gender: m
+    plural: Erfolge
+    plural_class: e
+    gen_sg: [Erfolgs]
+    n_decl: false
+    cefr: A2
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Seite
+    gender: f
+    plural: Seiten
+    plural_class: "n"
+    gen_sg: [Seite]
+    n_decl: false
+    cefr: A1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Gedanke
+    gender: m
+    plural: Gedanken
+    plural_class: "n"
+    gen_sg: [Gedankens]
+    n_decl: true
+    cefr: B1
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    overrides: {gen_sg: Gedankens}
+  - lemma: Alter
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Alters]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Rat
+    gender: m
+    plural: Ratschläge
+    plural_class: irregular
+    gen_sg: [Rates, Rats]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Sinn
+    gender: m
+    plural: Sinne
+    plural_class: e
+    gen_sg: [Sinnes, Sinns]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Boden
+    gender: m
+    plural: Böden
+    plural_class: umlaut
+    gen_sg: [Bodens]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Dank
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Dankes, Danks]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Situation
+    gender: f
+    plural: Situationen
+    plural_class: en
+    gen_sg: [Situation]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Schwierigkeit
+    gender: f
+    plural: Schwierigkeiten
+    plural_class: en
+    gen_sg: [Schwierigkeit]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Blick
+    gender: m
+    plural: Blicke
+    plural_class: e
+    gen_sg: [Blickes, Blicks]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Ahnung
+    gender: f
+    plural: Ahnungen
+    plural_class: en
+    gen_sg: [Ahnung]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Regel
+    gender: f
+    plural: Regeln
+    plural_class: "n"
+    gen_sg: [Regel]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Verhalten
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Verhaltens]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Tat
+    gender: f
+    plural: Taten
+    plural_class: en
+    gen_sg: [Tat]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Macht
+    gender: f
+    plural: Mächte
+    plural_class: umlaut_e
+    gen_sg: [Macht]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Rolle
+    gender: f
+    plural: Rollen
+    plural_class: "n"
+    gen_sg: [Rolle]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Menschheit
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Menschheit]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Loch
+    gender: "n"
+    plural: Löcher
+    plural_class: umlaut_er
+    gen_sg: [Loches, Lochs]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Gedächtnis
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Gedächtnisses]
+    n_decl: false
+    cefr: B1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Stock
+    gender: m
+    plural: Stöcke
+    plural_class: umlaut_e
+    gen_sg: [Stockes, Stocks]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Wolf
+    gender: m
+    plural: Wölfe
+    plural_class: umlaut_e
+    gen_sg: [Wolfes, Wolfs]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Amerikaner
+    gender: m
+    plural: Amerikaner
+    plural_class: zero
+    gen_sg: [Amerikaners]
+    n_decl: false
+    cefr: A2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Weile
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Weile]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [time]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Dunkelheit
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Dunkelheit]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Information
+    gender: f
+    plural: Informationen
+    plural_class: en
+    gen_sg: [Information]
+    n_decl: false
+    cefr: A2
+    domains: [medien]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Ferne
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Ferne]
+    n_decl: false
+    cefr: B2
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Eichhörnchen
+    gender: "n"
+    plural: Eichhörnchen
+    plural_class: zero
+    gen_sg: [Eichhörnchens]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Rose
+    gender: f
+    plural: Rosen
+    plural_class: "n"
+    gen_sg: [Rose]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+  - lemma: Hölle
+    gender: f
+    plural: Höllen
+    plural_class: "n"
+    gen_sg: [Hölle]
+    n_decl: false
+    cefr: B2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Prozent
+    gender: "n"
+    plural: Prozente
+    plural_class: e
+    gen_sg: [Prozents]
+    n_decl: false
+    cefr: A2
+    domains: [arbeit_finanzen]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Rechner
+    gender: m
+    plural: Rechner
+    plural_class: zero
+    gen_sg: [Rechners]
+    n_decl: false
+    cefr: A2
+    domains: [tech]
+    register: [informal, neutral, formal]
+    sem: [device]
+    plural_affinity: normal
+  - lemma: Not
+    gender: f
+    plural: Nöte
+    plural_class: umlaut_e
+    gen_sg: [Not]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Frucht
+    gender: f
+    plural: Früchte
+    plural_class: umlaut_e
+    gen_sg: [Frucht]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Wirtschaft
+    gender: f
+    plural: Wirtschaften
+    plural_class: en
+    gen_sg: [Wirtschaft]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Dichter
+    gender: m
+    plural: Dichter
+    plural_class: zero
+    gen_sg: [Dichters]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Grenze
+    gender: f
+    plural: Grenzen
+    plural_class: "n"
+    gen_sg: [Grenze]
+    n_decl: false
+    cefr: B1
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Gegenwart
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Gegenwart]
+    n_decl: false
+    cefr: B2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [time]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Japaner
+    gender: m
+    plural: Japaner
+    plural_class: zero
+    gen_sg: [Japaners]
+    n_decl: false
+    cefr: A2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Million
+    gender: f
+    plural: Millionen
+    plural_class: en
+    gen_sg: [Million]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Wesen
+    gender: "n"
+    plural: Wesen
+    plural_class: zero
+    gen_sg: [Wesens]
+    n_decl: false
+    cefr: B2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Ruf
+    gender: m
+    plural: Rufe
+    plural_class: e
+    gen_sg: [Rufes, Rufs]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Schatz
+    gender: m
+    plural: Schätze
+    plural_class: umlaut_e
+    gen_sg: [Schatzes]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Wille
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Willens]
+    n_decl: true
+    cefr: B1
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    overrides: {gen_sg: Willens}
+    singular_only: true
+  - lemma: Verfügung
+    gender: f
+    plural: Verfügungen
+    plural_class: en
+    gen_sg: [Verfügung]
+    n_decl: false
+    cefr: B2
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Schluss
+    gender: m
+    plural: Schlüsse
+    plural_class: umlaut_e
+    gen_sg: [Schlusses]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Bevölkerung
+    gender: f
+    plural: Bevölkerungen
+    plural_class: en
+    gen_sg: [Bevölkerung]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Feld
+    gender: "n"
+    plural: Felder
+    plural_class: er
+    gen_sg: [Feldes, Felds]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Kartoffel
+    gender: f
+    plural: Kartoffeln
+    plural_class: "n"
+    gen_sg: [Kartoffel]
+    n_decl: false
+    cefr: A1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Lügner
+    gender: m
+    plural: Lügner
+    plural_class: zero
+    gen_sg: [Lügners]
+    n_decl: false
+    cefr: B1
+    domains: [freunde]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Motor
+    gender: m
+    plural: Motoren
+    plural_class: en
+    gen_sg: [Motors]
+    n_decl: false
+    cefr: B1
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Nerv
+    gender: m
+    plural: Nerven
+    plural_class: en
+    gen_sg: [Nervs, Nerven]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Ofen
+    gender: m
+    plural: Öfen
+    plural_class: umlaut
+    gen_sg: [Ofens]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Pass
+    gender: m
+    plural: Pässe
+    plural_class: umlaut_e
+    gen_sg: [Passes]
+    n_decl: false
+    cefr: A2
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Rad
+    gender: "n"
+    plural: Räder
+    plural_class: umlaut_er
+    gen_sg: [Rades, Rads]
+    n_decl: false
+    cefr: A2
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [vehicle]
+    plural_affinity: normal
+  - lemma: Respekt
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Respekts]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Socke
+    gender: f
+    plural: Socken
+    plural_class: "n"
+    gen_sg: [Socke]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Hof
+    gender: m
+    plural: Höfe
+    plural_class: umlaut_e
+    gen_sg: [Hofes, Hofs]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Kuss
+    gender: m
+    plural: Küsse
+    plural_class: umlaut_e
+    gen_sg: [Kusses]
+    n_decl: false
+    cefr: A2
+    domains: [freunde]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Meister
+    gender: m
+    plural: Meister
+    plural_class: zero
+    gen_sg: [Meisters]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Öffentlichkeit
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Öffentlichkeit]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Ehefrau
+    gender: f
+    plural: Ehefrauen
+    plural_class: en
+    gen_sg: [Ehefrau]
+    n_decl: false
+    cefr: A2
+    domains: [familie]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Flügel
+    gender: m
+    plural: Flügel
+    plural_class: zero
+    gen_sg: [Flügels]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Königin
+    gender: f
+    plural: Königinnen
+    plural_class: nen
+    gen_sg: [Königin]
+    n_decl: false
+    cefr: A2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Neuigkeit
+    gender: f
+    plural: Neuigkeiten
+    plural_class: en
+    gen_sg: [Neuigkeit]
+    n_decl: false
+    cefr: B1
+    domains: [medien]
+    register: [informal, neutral, formal]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Süden
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Südens]
+    n_decl: false
+    cefr: A2
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Geburt
+    gender: f
+    plural: Geburten
+    plural_class: en
+    gen_sg: [Geburt]
+    n_decl: false
+    cefr: B1
+    domains: [familie]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Mangel
+    gender: m
+    plural: Mängel
+    plural_class: umlaut
+    gen_sg: [Mangels]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Schauspielerin
+    gender: f
+    plural: Schauspielerinnen
+    plural_class: nen
+    gen_sg: [Schauspielerin]
+    n_decl: false
+    cefr: A2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Zeitpunkt
+    gender: m
+    plural: Zeitpunkte
+    plural_class: e
+    gen_sg: [Zeitpunkts]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [time]
+    plural_affinity: normal
+  - lemma: Schwanz
+    gender: m
+    plural: Schwänze
+    plural_class: umlaut_e
+    gen_sg: [Schwanzes]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Schwert
+    gender: "n"
+    plural: Schwerter
+    plural_class: er
+    gen_sg: [Schwertes, Schwerts]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Einfluss
+    gender: m
+    plural: Einflüsse
+    plural_class: umlaut_e
+    gen_sg: [Einflusses]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Furcht
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Furcht]
+    n_decl: false
+    cefr: B2
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Realität
+    gender: f
+    plural: Realitäten
+    plural_class: en
+    gen_sg: [Realität]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: System
+    gender: "n"
+    plural: Systeme
+    plural_class: e
+    gen_sg: [Systems]
+    n_decl: false
+    cefr: B1
+    domains: [tech]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Tugend
+    gender: f
+    plural: Tugenden
+    plural_class: en
+    gen_sg: [Tugend]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Öl
+    gender: "n"
+    plural: Öle
+    plural_class: e
+    gen_sg: [Öles, Öls]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Bewegung
+    gender: f
+    plural: Bewegungen
+    plural_class: en
+    gen_sg: [Bewegung]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Schach
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Schaches, Schachs]
+    n_decl: false
+    cefr: A2
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Vernunft
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Vernunft]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Wunde
+    gender: f
+    plural: Wunden
+    plural_class: "n"
+    gen_sg: [Wunde]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Aussicht
+    gender: f
+    plural: Aussichten
+    plural_class: en
+    gen_sg: [Aussicht]
+    n_decl: false
+    cefr: B1
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Sicht
+    gender: f
+    plural: Sichten
+    plural_class: en
+    gen_sg: [Sicht]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Staub
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Staubes, Staubs]
+    n_decl: false
+    cefr: B1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Sänger
+    gender: m
+    plural: Sänger
+    plural_class: zero
+    gen_sg: [Sängers]
+    n_decl: false
+    cefr: A2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Fakt
+    gender: m
+    plural: Fakten
+    plural_class: en
+    gen_sg: [Fakts, Faktes]
+    n_decl: false
+    cefr: B1
+    domains: [medien]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Gipfel
+    gender: m
+    plural: Gipfel
+    plural_class: zero
+    gen_sg: [Gipfels]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Anblick
+    gender: m
+    plural: Anblicke
+    plural_class: e
+    gen_sg: [Anblicks]
+    n_decl: false
+    cefr: B2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Ausländer
+    gender: m
+    plural: Ausländer
+    plural_class: zero
+    gen_sg: [Ausländers]
+    n_decl: false
+    cefr: A2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Kaninchen
+    gender: "n"
+    plural: Kaninchen
+    plural_class: zero
+    gen_sg: [Kaninchens]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Werk
+    gender: "n"
+    plural: Werke
+    plural_class: e
+    gen_sg: [Werkes, Werks]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Gebiet
+    gender: "n"
+    plural: Gebiete
+    plural_class: e
+    gen_sg: [Gebiets]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Rätsel
+    gender: "n"
+    plural: Rätsel
+    plural_class: zero
+    gen_sg: [Rätsels]
+    n_decl: false
+    cefr: B1
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Schaf
+    gender: "n"
+    plural: Schafe
+    plural_class: e
+    gen_sg: [Schafes, Schafs]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Universum
+    gender: "n"
+    plural: Universen
+    plural_class: irregular
+    gen_sg: [Universums]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+  - lemma: Zweck
+    gender: m
+    plural: Zwecke
+    plural_class: e
+    gen_sg: [Zweckes, Zwecks]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Appetit
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Appetits]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Duft
+    gender: m
+    plural: Düfte
+    plural_class: umlaut_e
+    gen_sg: [Duftes, Dufts]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Engel
+    gender: m
+    plural: Engel
+    plural_class: zero
+    gen_sg: [Engels]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Fremdsprache
+    gender: f
+    plural: Fremdsprachen
+    plural_class: "n"
+    gen_sg: [Fremdsprache]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Möbel
+    gender: "n"
+    plural: Möbel
+    plural_class: zero
+    gen_sg: [Möbels]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Sack
+    gender: m
+    plural: Säcke
+    plural_class: umlaut_e
+    gen_sg: [Sackes, Sacks]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Wüste
+    gender: f
+    plural: Wüsten
+    plural_class: "n"
+    gen_sg: [Wüste]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Freizeit
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Freizeit]
+    n_decl: false
+    cefr: A1
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [time]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Kontrolle
+    gender: f
+    plural: Kontrollen
+    plural_class: "n"
+    gen_sg: [Kontrolle]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Umgebung
+    gender: f
+    plural: Umgebungen
+    plural_class: en
+    gen_sg: [Umgebung]
+    n_decl: false
+    cefr: B1
+    domains: [stadt]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Vorteil
+    gender: m
+    plural: Vorteile
+    plural_class: e
+    gen_sg: [Vorteils]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Horizont
+    gender: m
+    plural: Horizonte
+    plural_class: e
+    gen_sg: [Horizonts]
+    n_decl: false
+    cefr: B2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Rock
+    gender: m
+    plural: Röcke
+    plural_class: umlaut_e
+    gen_sg: [Rockes, Rocks]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Tagebuch
+    gender: "n"
+    plural: Tagebücher
+    plural_class: umlaut_er
+    gen_sg: [Tagebuchs]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Vorstellung
+    gender: f
+    plural: Vorstellungen
+    plural_class: en
+    gen_sg: [Vorstellung]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Westen
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Westens]
+    n_decl: false
+    cefr: A2
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Ankunft
+    gender: f
+    plural: Ankünfte
+    plural_class: umlaut_e
+    gen_sg: [Ankunft]
+    n_decl: false
+    cefr: A2
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Leidenschaft
+    gender: f
+    plural: Leidenschaften
+    plural_class: en
+    gen_sg: [Leidenschaft]
+    n_decl: false
+    cefr: B2
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+  - lemma: Toilette
+    gender: f
+    plural: Toiletten
+    plural_class: "n"
+    gen_sg: [Toilette]
+    n_decl: false
+    cefr: A1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Bau
+    gender: m
+    plural: Bauten
+    plural_class: irregular
+    gen_sg: [Baues, Baus]
+    n_decl: false
+    cefr: B1
+    domains: [stadt]
+    register: [informal, neutral, formal]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Glaube
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Glaubens]
+    n_decl: true
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    overrides: {gen_sg: Glaubens}
+    singular_only: true
+  - lemma: Puppe
+    gender: f
+    plural: Puppen
+    plural_class: "n"
+    gen_sg: [Puppe]
+    n_decl: false
+    cefr: A2
+    domains: [familie]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Stoff
+    gender: m
+    plural: Stoffe
+    plural_class: e
+    gen_sg: [Stoffes, Stoffs]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Eile
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Eile]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Krise
+    gender: f
+    plural: Krisen
+    plural_class: "n"
+    gen_sg: [Krise]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Zahnarzt
+    gender: m
+    plural: Zahnärzte
+    plural_class: umlaut_e
+    gen_sg: [Zahnarzts]
+    n_decl: false
+    cefr: A2
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Angewohnheit
+    gender: f
+    plural: Angewohnheiten
+    plural_class: en
+    gen_sg: [Angewohnheit]
+    n_decl: false
+    cefr: B2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Buchstabe
+    gender: m
+    plural: Buchstaben
+    plural_class: "n"
+    gen_sg: [Buchstabens]
+    n_decl: true
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    overrides: {gen_sg: Buchstabens}
+  - lemma: Huhn
+    gender: "n"
+    plural: Hühner
+    plural_class: umlaut_er
+    gen_sg: [Huhnes, Huhns]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Kanadier
+    gender: m
+    plural: Kanadier
+    plural_class: zero
+    gen_sg: [Kanadiers]
+    n_decl: false
+    cefr: A2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Fantasie
+    gender: f
+    plural: Fantasien
+    plural_class: "n"
+    gen_sg: [Fantasie]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Versammlung
+    gender: f
+    plural: Versammlungen
+    plural_class: en
+    gen_sg: [Versammlung]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Scherz
+    gender: m
+    plural: Scherze
+    plural_class: e
+    gen_sg: [Scherzes]
+    n_decl: false
+    cefr: B1
+    domains: [freunde]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Schwein
+    gender: "n"
+    plural: Schweine
+    plural_class: e
+    gen_sg: [Schweines, Schweins]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Armee
+    gender: f
+    plural: Armeen
+    plural_class: "n"
+    gen_sg: [Armee]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Gerechtigkeit
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Gerechtigkeit]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Knochen
+    gender: m
+    plural: Knochen
+    plural_class: zero
+    gen_sg: [Knochens]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Lippe
+    gender: f
+    plural: Lippen
+    plural_class: "n"
+    gen_sg: [Lippe]
+    n_decl: false
+    cefr: A2
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Ring
+    gender: m
+    plural: Ringe
+    plural_class: e
+    gen_sg: [Rings]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Spielzeug
+    gender: "n"
+    plural: Spielzeuge
+    plural_class: e
+    gen_sg: [Spielzeugs]
+    n_decl: false
+    cefr: A2
+    domains: [familie]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Temperatur
+    gender: f
+    plural: Temperaturen
+    plural_class: en
+    gen_sg: [Temperatur]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Aussehen
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Aussehens]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Bauer
+    gender: m
+    plural: Bauern
+    plural_class: "n"
+    gen_sg: [Bauern]
+    n_decl: true
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Bemühung
+    gender: f
+    plural: Bemühungen
+    plural_class: en
+    gen_sg: [Bemühung]
+    n_decl: false
+    cefr: B2
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Frosch
+    gender: m
+    plural: Frösche
+    plural_class: umlaut_e
+    gen_sg: [Frosches, Froschs]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Leid
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Leides, Leids]
+    n_decl: false
+    cefr: B2
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Richter
+    gender: m
+    plural: Richter
+    plural_class: zero
+    gen_sg: [Richters]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Stille
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Stille]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Ursache
+    gender: f
+    plural: Ursachen
+    plural_class: "n"
+    gen_sg: [Ursache]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Affe
+    gender: m
+    plural: Affen
+    plural_class: "n"
+    gen_sg: [Affen]
+    n_decl: true
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Armbanduhr
+    gender: f
+    plural: Armbanduhren
+    plural_class: en
+    gen_sg: [Armbanduhr]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Grad
+    gender: m
+    plural: Grade
+    plural_class: e
+    gen_sg: [Grades, Grads]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Vase
+    gender: f
+    plural: Vasen
+    plural_class: "n"
+    gen_sg: [Vase]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Knie
+    gender: "n"
+    plural: Knie
+    plural_class: zero
+    gen_sg: [Knies]
+    n_decl: false
+    cefr: A2
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Mehrheit
+    gender: f
+    plural: Mehrheiten
+    plural_class: en
+    gen_sg: [Mehrheit]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Küste
+    gender: f
+    plural: Küsten
+    plural_class: "n"
+    gen_sg: [Küste]
+    n_decl: false
+    cefr: A2
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Moschee
+    gender: f
+    plural: Moscheen
+    plural_class: "n"
+    gen_sg: [Moschee]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Nahrung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Nahrung]
+    n_decl: false
+    cefr: B1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Norden
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Nordens]
+    n_decl: false
+    cefr: A2
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Aussprache
+    gender: f
+    plural: Aussprachen
+    plural_class: "n"
+    gen_sg: [Aussprache]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Gewohnheit
+    gender: f
+    plural: Gewohnheiten
+    plural_class: en
+    gen_sg: [Gewohnheit]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Grammatik
+    gender: f
+    plural: Grammatiken
+    plural_class: en
+    gen_sg: [Grammatik]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Kapitän
+    gender: m
+    plural: Kapitäne
+    plural_class: e
+    gen_sg: [Kapitäns]
+    n_decl: false
+    cefr: B1
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Summe
+    gender: f
+    plural: Summen
+    plural_class: "n"
+    gen_sg: [Summe]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_finanzen]
+    register: [informal, neutral, formal]
+    sem: [money]
+    plural_affinity: normal
+  - lemma: Tempel
+    gender: m
+    plural: Tempel
+    plural_class: zero
+    gen_sg: [Tempels]
+    n_decl: false
+    cefr: A2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Falle
+    gender: f
+    plural: Fallen
+    plural_class: "n"
+    gen_sg: [Falle]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Keks
+    gender: m
+    plural: Kekse
+    plural_class: e
+    gen_sg: [Kekses]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Last
+    gender: f
+    plural: Lasten
+    plural_class: en
+    gen_sg: [Last]
+    n_decl: false
+    cefr: B2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Nutzen
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Nutzens]
+    n_decl: false
+    cefr: B2
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Paradies
+    gender: "n"
+    plural: Paradiese
+    plural_class: e
+    gen_sg: [Paradieses]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Portemonnaie
+    gender: "n"
+    plural: Portemonnaies
+    plural_class: s
+    gen_sg: [Portemonnaies]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Anzahl
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Anzahl]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Hahn
+    gender: m
+    plural: Hähne
+    plural_class: umlaut_e
+    gen_sg: [Hahnes, Hahns]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Jäger
+    gender: m
+    plural: Jäger
+    plural_class: zero
+    gen_sg: [Jägers]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Unschuld
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Unschuld]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Zeug
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Zeuges, Zeugs]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Abschied
+    gender: m
+    plural: Abschiede
+    plural_class: e
+    gen_sg: [Abschieds]
+    n_decl: false
+    cefr: B1
+    domains: [freunde]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Aufsatz
+    gender: m
+    plural: Aufsätze
+    plural_class: umlaut_e
+    gen_sg: [Aufsatzes]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Generation
+    gender: f
+    plural: Generationen
+    plural_class: en
+    gen_sg: [Generation]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Geschirr
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Geschirrs]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Jahrhundert
+    gender: "n"
+    plural: Jahrhunderte
+    plural_class: e
+    gen_sg: [Jahrhunderts]
+    n_decl: false
+    cefr: A2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [time]
+    plural_affinity: normal
+  - lemma: Lastwagen
+    gender: m
+    plural: Lastwagen
+    plural_class: zero
+    gen_sg: [Lastwagens]
+    n_decl: false
+    cefr: A2
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [vehicle]
+    plural_affinity: normal
+  - lemma: Motorrad
+    gender: "n"
+    plural: Motorräder
+    plural_class: umlaut_er
+    gen_sg: [Motorrads]
+    n_decl: false
+    cefr: A2
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [vehicle]
+    plural_affinity: normal
+  - lemma: Ozean
+    gender: m
+    plural: Ozeane
+    plural_class: e
+    gen_sg: [Ozeans]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Parlament
+    gender: "n"
+    plural: Parlamente
+    plural_class: e
+    gen_sg: [Parlaments]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Koch
+    gender: m
+    plural: Köche
+    plural_class: umlaut_e
+    gen_sg: [Koches, Kochs]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Revolution
+    gender: f
+    plural: Revolutionen
+    plural_class: en
+    gen_sg: [Revolution]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Ton
+    gender: m
+    plural: Töne
+    plural_class: umlaut_e
+    gen_sg: [Tones, Tons]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Umstand
+    gender: m
+    plural: Umstände
+    plural_class: umlaut_e
+    gen_sg: [Umstands]
+    n_decl: false
+    cefr: B2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Begriff
+    gender: m
+    plural: Begriffe
+    plural_class: e
+    gen_sg: [Begriffs]
+    n_decl: false
+    cefr: B1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Benehmen
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Benehmens]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Hass
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Hasses]
+    n_decl: false
+    cefr: B1
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Löwe
+    gender: m
+    plural: Löwen
+    plural_class: "n"
+    gen_sg: [Löwen]
+    n_decl: true
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Schande
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Schande]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Biene
+    gender: f
+    plural: Bienen
+    plural_class: "n"
+    gen_sg: [Biene]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Ewigkeit
+    gender: f
+    plural: Ewigkeiten
+    plural_class: en
+    gen_sg: [Ewigkeit]
+    n_decl: false
+    cefr: B2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [time]
+    plural_affinity: normal
+  - lemma: Gebrauch
+    gender: m
+    plural: Gebräuche
+    plural_class: umlaut_e
+    gen_sg: [Gebrauchs]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Irrtum
+    gender: m
+    plural: Irrtümer
+    plural_class: umlaut_er
+    gen_sg: [Irrtums]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Mörder
+    gender: m
+    plural: Mörder
+    plural_class: zero
+    gen_sg: [Mörders]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Schmetterling
+    gender: m
+    plural: Schmetterlinge
+    plural_class: e
+    gen_sg: [Schmetterlings]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Wahnsinn
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Wahnsinns]
+    n_decl: false
+    cefr: B1
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Kontakt
+    gender: m
+    plural: Kontakte
+    plural_class: e
+    gen_sg: [Kontakts]
+    n_decl: false
+    cefr: A2
+    domains: [freunde]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Krankenschwester
+    gender: f
+    plural: Krankenschwestern
+    plural_class: "n"
+    gen_sg: [Krankenschwester]
+    n_decl: false
+    cefr: A2
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Märchen
+    gender: "n"
+    plural: Märchen
+    plural_class: zero
+    gen_sg: [Märchens]
+    n_decl: false
+    cefr: A2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Narr
+    gender: m
+    plural: Narren
+    plural_class: en
+    gen_sg: [Narren]
+    n_decl: true
+    cefr: B2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Zuhause
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Zuhauses]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Abwesenheit
+    gender: f
+    plural: Abwesenheiten
+    plural_class: en
+    gen_sg: [Abwesenheit]
+    n_decl: false
+    cefr: B2
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Bushaltestelle
+    gender: f
+    plural: Bushaltestellen
+    plural_class: "n"
+    gen_sg: [Bushaltestelle]
+    n_decl: false
+    cefr: A1
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Flagge
+    gender: f
+    plural: Flaggen
+    plural_class: "n"
+    gen_sg: [Flagge]
+    n_decl: false
+    cefr: A2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Korb
+    gender: m
+    plural: Körbe
+    plural_class: umlaut_e
+    gen_sg: [Korbes, Korbs]
+    n_decl: false
+    cefr: A2
+    domains: [einkauf]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Literatur
+    gender: f
+    plural: Literaturen
+    plural_class: en
+    gen_sg: [Literatur]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Nation
+    gender: f
+    plural: Nationen
+    plural_class: en
+    gen_sg: [Nation]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Sonnenuntergang
+    gender: m
+    plural: Sonnenuntergänge
+    plural_class: umlaut_e
+    gen_sg: [Sonnenuntergangs]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Stich
+    gender: m
+    plural: Stiche
+    plural_class: e
+    gen_sg: [Stiches, Stichs]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Stil
+    gender: m
+    plural: Stile
+    plural_class: e
+    gen_sg: [Stiles, Stils]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Wirkung
+    gender: f
+    plural: Wirkungen
+    plural_class: en
+    gen_sg: [Wirkung]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Beweis
+    gender: m
+    plural: Beweise
+    plural_class: e
+    gen_sg: [Beweises]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Druck
+    gender: m
+    plural: Drücke
+    plural_class: umlaut_e
+    gen_sg: [Druckes, Drucks]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Seil
+    gender: "n"
+    plural: Seile
+    plural_class: e
+    gen_sg: [Seiles, Seils]
+    n_decl: false
+    cefr: B1
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Sängerin
+    gender: f
+    plural: Sängerinnen
+    plural_class: nen
+    gen_sg: [Sängerin]
+    n_decl: false
+    cefr: A2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Vergleich
+    gender: m
+    plural: Vergleiche
+    plural_class: e
+    gen_sg: [Vergleichs]
+    n_decl: false
+    cefr: B1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Verständnis
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Verständnisses]
+    n_decl: false
+    cefr: B1
+    domains: [freunde]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Höhle
+    gender: f
+    plural: Höhlen
+    plural_class: "n"
+    gen_sg: [Höhle]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Hütte
+    gender: f
+    plural: Hütten
+    plural_class: "n"
+    gen_sg: [Hütte]
+    n_decl: false
+    cefr: B1
+    domains: [urlaub]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Welle
+    gender: f
+    plural: Wellen
+    plural_class: "n"
+    gen_sg: [Welle]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+  - lemma: Ausnahme
+    gender: f
+    plural: Ausnahmen
+    plural_class: "n"
+    gen_sg: [Ausnahme]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Bedingung
+    gender: f
+    plural: Bedingungen
+    plural_class: en
+    gen_sg: [Bedingung]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Dummkopf
+    gender: m
+    plural: Dummköpfe
+    plural_class: umlaut_e
+    gen_sg: [Dummkopfs]
+    n_decl: false
+    cefr: B1
+    domains: [freunde]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Fliege
+    gender: f
+    plural: Fliegen
+    plural_class: "n"
+    gen_sg: [Fliege]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Gegner
+    gender: m
+    plural: Gegner
+    plural_class: zero
+    gen_sg: [Gegners]
+    n_decl: false
+    cefr: B1
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Kätzchen
+    gender: "n"
+    plural: Kätzchen
+    plural_class: zero
+    gen_sg: [Kätzchens]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Schublade
+    gender: f
+    plural: Schubladen
+    plural_class: "n"
+    gen_sg: [Schublade]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Strafe
+    gender: f
+    plural: Strafen
+    plural_class: "n"
+    gen_sg: [Strafe]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Erdbeere
+    gender: f
+    plural: Erdbeeren
+    plural_class: "n"
+    gen_sg: [Erdbeere]
+    n_decl: false
+    cefr: A1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Fußboden
+    gender: m
+    plural: Fußböden
+    plural_class: umlaut
+    gen_sg: [Fußbodens]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Höhe
+    gender: f
+    plural: Höhen
+    plural_class: "n"
+    gen_sg: [Höhe]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Nest
+    gender: "n"
+    plural: Nester
+    plural_class: er
+    gen_sg: [Nestes, Nests]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Vorfall
+    gender: m
+    plural: Vorfälle
+    plural_class: umlaut_e
+    gen_sg: [Vorfalls]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Zigarette
+    gender: f
+    plural: Zigaretten
+    plural_class: "n"
+    gen_sg: [Zigarette]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Besitz
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Besitzes]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Brust
+    gender: f
+    plural: Brüste
+    plural_class: umlaut_e
+    gen_sg: [Brust]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Bücherei
+    gender: f
+    plural: Büchereien
+    plural_class: en
+    gen_sg: [Bücherei]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Ernte
+    gender: f
+    plural: Ernten
+    plural_class: "n"
+    gen_sg: [Ernte]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Felsen
+    gender: m
+    plural: Felsen
+    plural_class: zero
+    gen_sg: [Felsens]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+  - lemma: Kapitel
+    gender: "n"
+    plural: Kapitel
+    plural_class: zero
+    gen_sg: [Kapitels]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Mütze
+    gender: f
+    plural: Mützen
+    plural_class: "n"
+    gen_sg: [Mütze]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Rasen
+    gender: m
+    plural: Rasen
+    plural_class: zero
+    gen_sg: [Rasens]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+  - lemma: Sekretärin
+    gender: f
+    plural: Sekretärinnen
+    plural_class: nen
+    gen_sg: [Sekretärin]
+    n_decl: false
+    cefr: A2
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Entschluss
+    gender: m
+    plural: Entschlüsse
+    plural_class: umlaut_e
+    gen_sg: [Entschlusses]
+    n_decl: false
+    cefr: B2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Leiche
+    gender: f
+    plural: Leichen
+    plural_class: "n"
+    gen_sg: [Leiche]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Logik
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Logik]
+    n_decl: false
+    cefr: B1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Niederlage
+    gender: f
+    plural: Niederlagen
+    plural_class: "n"
+    gen_sg: [Niederlage]
+    n_decl: false
+    cefr: B1
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Unterhaltung
+    gender: f
+    plural: Unterhaltungen
+    plural_class: en
+    gen_sg: [Unterhaltung]
+    n_decl: false
+    cefr: B1
+    domains: [freunde]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Urteil
+    gender: "n"
+    plural: Urteile
+    plural_class: e
+    gen_sg: [Urteils]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Beginn
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Beginns]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [time]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Tal
+    gender: "n"
+    plural: Täler
+    plural_class: umlaut_er
+    gen_sg: [Tales, Tals]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Katastrophe
+    gender: f
+    plural: Katastrophen
+    plural_class: "n"
+    gen_sg: [Katastrophe]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Klassenzimmer
+    gender: "n"
+    plural: Klassenzimmer
+    plural_class: zero
+    gen_sg: [Klassenzimmers]
+    n_decl: false
+    cefr: A1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Klimaanlage
+    gender: f
+    plural: Klimaanlagen
+    plural_class: "n"
+    gen_sg: [Klimaanlage]
+    n_decl: false
+    cefr: B1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [device]
+    plural_affinity: normal
+  - lemma: Lektion
+    gender: f
+    plural: Lektionen
+    plural_class: en
+    gen_sg: [Lektion]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Sünde
+    gender: f
+    plural: Sünden
+    plural_class: "n"
+    gen_sg: [Sünde]
+    n_decl: false
+    cefr: B2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Aussage
+    gender: f
+    plural: Aussagen
+    plural_class: "n"
+    gen_sg: [Aussage]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Bewusstsein
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Bewusstseins]
+    n_decl: false
+    cefr: B2
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Brand
+    gender: m
+    plural: Brände
+    plural_class: umlaut_e
+    gen_sg: [Brandes, Brands]
+    n_decl: false
+    cefr: B1
+    domains: [stadt]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Einkommen
+    gender: "n"
+    plural: Einkommen
+    plural_class: zero
+    gen_sg: [Einkommens]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_finanzen]
+    register: [informal, neutral, formal]
+    sem: [money]
+    plural_affinity: normal
+  - lemma: Erwartung
+    gender: f
+    plural: Erwartungen
+    plural_class: en
+    gen_sg: [Erwartung]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Haufen
+    gender: m
+    plural: Haufen
+    plural_class: zero
+    gen_sg: [Haufens]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Idiot
+    gender: m
+    plural: Idioten
+    plural_class: en
+    gen_sg: [Idioten]
+    n_decl: true
+    cefr: B1
+    domains: [freunde]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Mehl
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Mehles, Mehls]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Prinz
+    gender: m
+    plural: Prinzen
+    plural_class: en
+    gen_sg: [Prinzen]
+    n_decl: true
+    cefr: A2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Stirn
+    gender: f
+    plural: Stirnen
+    plural_class: en
+    gen_sg: [Stirn]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Symbol
+    gender: "n"
+    plural: Symbole
+    plural_class: e
+    gen_sg: [Symbols]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Argument
+    gender: "n"
+    plural: Argumente
+    plural_class: e
+    gen_sg: [Arguments]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Atmosphäre
+    gender: f
+    plural: Atmosphären
+    plural_class: "n"
+    gen_sg: [Atmosphäre]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Eimer
+    gender: m
+    plural: Eimer
+    plural_class: zero
+    gen_sg: [Eimers]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Erziehung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Erziehung]
+    n_decl: false
+    cefr: B1
+    domains: [familie]
+    register: [informal, neutral, formal]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Handschuh
+    gender: m
+    plural: Handschuhe
+    plural_class: e
+    gen_sg: [Handschuhs]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Spinne
+    gender: f
+    plural: Spinnen
+    plural_class: "n"
+    gen_sg: [Spinne]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Spur
+    gender: f
+    plural: Spuren
+    plural_class: en
+    gen_sg: [Spur]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Turm
+    gender: m
+    plural: Türme
+    plural_class: umlaut_e
+    gen_sg: [Turmes, Turms]
+    n_decl: false
+    cefr: A2
+    domains: [stadt]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Verkehrsunfall
+    gender: m
+    plural: Verkehrsunfälle
+    plural_class: umlaut_e
+    gen_sg: [Verkehrsunfalls]
+    n_decl: false
+    cefr: B1
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Zentrum
+    gender: "n"
+    plural: Zentren
+    plural_class: irregular
+    gen_sg: [Zentrums]
+    n_decl: false
+    cefr: A2
+    domains: [stadt]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Diät
+    gender: f
+    plural: Diäten
+    plural_class: en
+    gen_sg: [Diät]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Dusche
+    gender: f
+    plural: Duschen
+    plural_class: "n"
+    gen_sg: [Dusche]
+    n_decl: false
+    cefr: A1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Flamme
+    gender: f
+    plural: Flammen
+    plural_class: "n"
+    gen_sg: [Flamme]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+  - lemma: Handschrift
+    gender: f
+    plural: Handschriften
+    plural_class: en
+    gen_sg: [Handschrift]
+    n_decl: false
+    cefr: B1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Inhalt
+    gender: m
+    plural: Inhalte
+    plural_class: e
+    gen_sg: [Inhalts]
+    n_decl: false
+    cefr: B1
+    domains: [medien]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Schlacht
+    gender: f
+    plural: Schlachten
+    plural_class: en
+    gen_sg: [Schlacht]
+    n_decl: false
+    cefr: B2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Anweisung
+    gender: f
+    plural: Anweisungen
+    plural_class: en
+    gen_sg: [Anweisung]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Eisen
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Eisens]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Gift
+    gender: "n"
+    plural: Gifte
+    plural_class: e
+    gen_sg: [Giftes, Gifts]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Musiker
+    gender: m
+    plural: Musiker
+    plural_class: zero
+    gen_sg: [Musikers]
+    n_decl: false
+    cefr: A2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Tafel
+    gender: f
+    plural: Tafeln
+    plural_class: "n"
+    gen_sg: [Tafel]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Tiger
+    gender: m
+    plural: Tiger
+    plural_class: zero
+    gen_sg: [Tigers]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Topf
+    gender: m
+    plural: Töpfe
+    plural_class: umlaut_e
+    gen_sg: [Topfes, Topfs]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Ausrede
+    gender: f
+    plural: Ausreden
+    plural_class: "n"
+    gen_sg: [Ausrede]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Bach
+    gender: m
+    plural: Bäche
+    plural_class: umlaut_e
+    gen_sg: [Baches, Bachs]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+  - lemma: Karriere
+    gender: f
+    plural: Karrieren
+    plural_class: "n"
+    gen_sg: [Karriere]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Kellner
+    gender: m
+    plural: Kellner
+    plural_class: zero
+    gen_sg: [Kellners]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Kugel
+    gender: f
+    plural: Kugeln
+    plural_class: "n"
+    gen_sg: [Kugel]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Sekunde
+    gender: f
+    plural: Sekunden
+    plural_class: "n"
+    gen_sg: [Sekunde]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [time]
+    plural_affinity: normal
+  - lemma: Verbrecher
+    gender: m
+    plural: Verbrecher
+    plural_class: zero
+    gen_sg: [Verbrechers]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Zwilling
+    gender: m
+    plural: Zwillinge
+    plural_class: e
+    gen_sg: [Zwillings]
+    n_decl: false
+    cefr: A2
+    domains: [familie]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Asche
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Asche]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Betrieb
+    gender: m
+    plural: Betriebe
+    plural_class: e
+    gen_sg: [Betriebs]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Ehrlichkeit
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Ehrlichkeit]
+    n_decl: false
+    cefr: B1
+    domains: [freunde]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Jahreszeit
+    gender: f
+    plural: Jahreszeiten
+    plural_class: en
+    gen_sg: [Jahreszeit]
+    n_decl: false
+    cefr: A1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [time]
+    plural_affinity: normal
+  - lemma: Komma
+    gender: "n"
+    plural: Kommas
+    plural_class: s
+    gen_sg: [Kommas]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Linie
+    gender: f
+    plural: Linien
+    plural_class: "n"
+    gen_sg: [Linie]
+    n_decl: false
+    cefr: A2
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Maske
+    gender: f
+    plural: Masken
+    plural_class: "n"
+    gen_sg: [Maske]
+    n_decl: false
+    cefr: A2
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Melodie
+    gender: f
+    plural: Melodien
+    plural_class: "n"
+    gen_sg: [Melodie]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Nachtisch
+    gender: m
+    plural: Nachtische
+    plural_class: e
+    gen_sg: [Nachtischs]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Nagel
+    gender: m
+    plural: Nägel
+    plural_class: umlaut
+    gen_sg: [Nagels]
+    n_decl: false
+    cefr: B1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Tomate
+    gender: f
+    plural: Tomaten
+    plural_class: "n"
+    gen_sg: [Tomate]
+    n_decl: false
+    cefr: A1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Verfassung
+    gender: f
+    plural: Verfassungen
+    plural_class: en
+    gen_sg: [Verfassung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Abenteuer
+    gender: "n"
+    plural: Abenteuer
+    plural_class: zero
+    gen_sg: [Abenteuers]
+    n_decl: false
+    cefr: B1
+    domains: [urlaub]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Bibel
+    gender: f
+    plural: Bibeln
+    plural_class: "n"
+    gen_sg: [Bibel]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Briefmarke
+    gender: f
+    plural: Briefmarken
+    plural_class: "n"
+    gen_sg: [Briefmarke]
+    n_decl: false
+    cefr: A2
+    domains: [behoerde]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Eingang
+    gender: m
+    plural: Eingänge
+    plural_class: umlaut_e
+    gen_sg: [Eingangs]
+    n_decl: false
+    cefr: A1
+    domains: [stadt]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Einzelheit
+    gender: f
+    plural: Einzelheiten
+    plural_class: en
+    gen_sg: [Einzelheit]
+    n_decl: false
+    cefr: B2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Grundlage
+    gender: f
+    plural: Grundlagen
+    plural_class: "n"
+    gen_sg: [Grundlage]
+    n_decl: false
+    cefr: B1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Operation
+    gender: f
+    plural: Operationen
+    plural_class: en
+    gen_sg: [Operation]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Picknick
+    gender: "n"
+    plural: Picknicks
+    plural_class: s
+    gen_sg: [Picknicks]
+    n_decl: false
+    cefr: A2
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Burg
+    gender: f
+    plural: Burgen
+    plural_class: en
+    gen_sg: [Burg]
+    n_decl: false
+    cefr: A2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Detail
+    gender: "n"
+    plural: Details
+    plural_class: s
+    gen_sg: [Details]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Philosophie
+    gender: f
+    plural: Philosophien
+    plural_class: "n"
+    gen_sg: [Philosophie]
+    n_decl: false
+    cefr: B1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Rechtsanwalt
+    gender: m
+    plural: Rechtsanwälte
+    plural_class: umlaut_e
+    gen_sg: [Rechtsanwalts]
+    n_decl: false
+    cefr: B1
+    domains: [behoerde]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Redner
+    gender: m
+    plural: Redner
+    plural_class: zero
+    gen_sg: [Redners]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Schock
+    gender: m
+    plural: Schocks
+    plural_class: s
+    gen_sg: [Schockes, Schocks]
+    n_decl: false
+    cefr: B1
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+  - lemma: Spitze
+    gender: f
+    plural: Spitzen
+    plural_class: "n"
+    gen_sg: [Spitze]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Abstand
+    gender: m
+    plural: Abstände
+    plural_class: umlaut_e
+    gen_sg: [Abstands]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Bauernhof
+    gender: m
+    plural: Bauernhöfe
+    plural_class: umlaut_e
+    gen_sg: [Bauernhofs]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Benzin
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Benzins]
+    n_decl: false
+    cefr: A2
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Besitzer
+    gender: m
+    plural: Besitzer
+    plural_class: zero
+    gen_sg: [Besitzers]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Mitleid
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Mitleids]
+    n_decl: false
+    cefr: B1
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Neugier
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Neugier]
+    n_decl: false
+    cefr: B1
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Wange
+    gender: f
+    plural: Wangen
+    plural_class: "n"
+    gen_sg: [Wange]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Anfänger
+    gender: m
+    plural: Anfänger
+    plural_class: zero
+    gen_sg: [Anfängers]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Befehl
+    gender: m
+    plural: Befehle
+    plural_class: e
+    gen_sg: [Befehls]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Freundlichkeit
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Freundlichkeit]
+    n_decl: false
+    cefr: B1
+    domains: [freunde]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Kaiser
+    gender: m
+    plural: Kaiser
+    plural_class: zero
+    gen_sg: [Kaisers]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Klang
+    gender: m
+    plural: Klänge
+    plural_class: umlaut_e
+    gen_sg: [Klanges, Klangs]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Menschenmenge
+    gender: f
+    plural: Menschenmengen
+    plural_class: "n"
+    gen_sg: [Menschenmenge]
+    n_decl: false
+    cefr: B1
+    domains: [stadt]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Pilz
+    gender: m
+    plural: Pilze
+    plural_class: e
+    gen_sg: [Pilzes]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Ereignis
+    gender: "n"
+    plural: Ereignisse
+    plural_class: irregular
+    gen_sg: [Ereignisses]
+    n_decl: false
+    cefr: B1
+    domains: [medien]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Existenz
+    gender: f
+    plural: Existenzen
+    plural_class: en
+    gen_sg: [Existenz]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Kreis
+    gender: m
+    plural: Kreise
+    plural_class: e
+    gen_sg: [Kreises]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Rache
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Rache]
+    n_decl: false
+    cefr: B2
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Sessel
+    gender: m
+    plural: Sessel
+    plural_class: zero
+    gen_sg: [Sessels]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Anwesenheit
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Anwesenheit]
+    n_decl: false
+    cefr: B2
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Neid
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Neides, Neids]
+    n_decl: false
+    cefr: B1
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Tropfen
+    gender: m
+    plural: Tropfen
+    plural_class: zero
+    gen_sg: [Tropfens]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Verkauf
+    gender: m
+    plural: Verkäufe
+    plural_class: umlaut_e
+    gen_sg: [Verkaufs]
+    n_decl: false
+    cefr: B1
+    domains: [einkauf]
+    register: [informal, neutral, formal]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Vortrag
+    gender: m
+    plural: Vorträge
+    plural_class: umlaut_e
+    gen_sg: [Vortrags]
+    n_decl: false
+    cefr: B1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Angriff
+    gender: m
+    plural: Angriffe
+    plural_class: e
+    gen_sg: [Angriffs]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Besucher
+    gender: m
+    plural: Besucher
+    plural_class: zero
+    gen_sg: [Besuchers]
+    n_decl: false
+    cefr: A2
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Fotoapparat
+    gender: m
+    plural: Fotoapparate
+    plural_class: e
+    gen_sg: [Fotoapparats]
+    n_decl: false
+    cefr: A2
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [device]
+    plural_affinity: normal
+  - lemma: Held
+    gender: m
+    plural: Helden
+    plural_class: en
+    gen_sg: [Helden]
+    n_decl: true
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Kopie
+    gender: f
+    plural: Kopien
+    plural_class: "n"
+    gen_sg: [Kopie]
+    n_decl: false
+    cefr: A2
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Kummer
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Kummers]
+    n_decl: false
+    cefr: B2
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Papst
+    gender: m
+    plural: Päpste
+    plural_class: umlaut_e
+    gen_sg: [Papstes, Papsts]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Entfernung
+    gender: f
+    plural: Entfernungen
+    plural_class: en
+    gen_sg: [Entfernung]
+    n_decl: false
+    cefr: B1
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Feuerwehr
+    gender: f
+    plural: Feuerwehren
+    plural_class: en
+    gen_sg: [Feuerwehr]
+    n_decl: false
+    cefr: A2
+    domains: [stadt]
+    register: [informal, neutral, formal]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Passagier
+    gender: m
+    plural: Passagiere
+    plural_class: e
+    gen_sg: [Passagiers]
+    n_decl: false
+    cefr: A2
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Scheidung
+    gender: f
+    plural: Scheidungen
+    plural_class: en
+    gen_sg: [Scheidung]
+    n_decl: false
+    cefr: B1
+    domains: [familie]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Schuss
+    gender: m
+    plural: Schüsse
+    plural_class: umlaut_e
+    gen_sg: [Schusses]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Sonnenaufgang
+    gender: m
+    plural: Sonnenaufgänge
+    plural_class: umlaut_e
+    gen_sg: [Sonnenaufgangs]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Wärme
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Wärme]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Adler
+    gender: m
+    plural: Adler
+    plural_class: zero
+    gen_sg: [Adlers]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Einstellung
+    gender: f
+    plural: Einstellungen
+    plural_class: en
+    gen_sg: [Einstellung]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Feigling
+    gender: m
+    plural: Feiglinge
+    plural_class: e
+    gen_sg: [Feiglings]
+    n_decl: false
+    cefr: B2
+    domains: [freunde]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Geschwindigkeit
+    gender: f
+    plural: Geschwindigkeiten
+    plural_class: en
+    gen_sg: [Geschwindigkeit]
+    n_decl: false
+    cefr: B1
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Klassenkamerad
+    gender: m
+    plural: Klassenkameraden
+    plural_class: en
+    gen_sg: [Klassenkameraden]
+    n_decl: true
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Persönlichkeit
+    gender: f
+    plural: Persönlichkeiten
+    plural_class: en
+    gen_sg: [Persönlichkeit]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Standpunkt
+    gender: m
+    plural: Standpunkte
+    plural_class: e
+    gen_sg: [Standpunkts]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Weizen
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Weizens]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Zorn
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Zornes, Zorns]
+    n_decl: false
+    cefr: B2
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Anlass
+    gender: m
+    plural: Anlässe
+    plural_class: umlaut_e
+    gen_sg: [Anlasses]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Bemerkung
+    gender: f
+    plural: Bemerkungen
+    plural_class: en
+    gen_sg: [Bemerkung]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Braut
+    gender: f
+    plural: Bräute
+    plural_class: umlaut_e
+    gen_sg: [Braut]
+    n_decl: false
+    cefr: B1
+    domains: [familie]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Bühne
+    gender: f
+    plural: Bühnen
+    plural_class: "n"
+    gen_sg: [Bühne]
+    n_decl: false
+    cefr: A2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Drache
+    gender: m
+    plural: Drachen
+    plural_class: "n"
+    gen_sg: [Drachen]
+    n_decl: true
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Kissen
+    gender: "n"
+    plural: Kissen
+    plural_class: zero
+    gen_sg: [Kissens]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Kreuz
+    gender: "n"
+    plural: Kreuze
+    plural_class: e
+    gen_sg: [Kreuzes]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Leser
+    gender: m
+    plural: Leser
+    plural_class: zero
+    gen_sg: [Lesers]
+    n_decl: false
+    cefr: A2
+    domains: [medien]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Liter
+    gender: m
+    plural: Liter
+    plural_class: zero
+    gen_sg: [Liters]
+    n_decl: false
+    cefr: A2
+    domains: [einkauf]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Sklave
+    gender: m
+    plural: Sklaven
+    plural_class: "n"
+    gen_sg: [Sklaven]
+    n_decl: true
+    cefr: B2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Sonnenbrille
+    gender: f
+    plural: Sonnenbrillen
+    plural_class: "n"
+    gen_sg: [Sonnenbrille]
+    n_decl: false
+    cefr: A2
+    domains: [urlaub]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Stiefel
+    gender: m
+    plural: Stiefel
+    plural_class: zero
+    gen_sg: [Stiefels]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Verdacht
+    gender: m
+    plural: Verdachte
+    plural_class: e
+    gen_sg: [Verdachts]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Botschaft
+    gender: f
+    plural: Botschaften
+    plural_class: en
+    gen_sg: [Botschaft]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Einsamkeit
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Einsamkeit]
+    n_decl: false
+    cefr: B1
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Handel
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Handels]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_finanzen]
+    register: [informal, neutral, formal]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Minister
+    gender: m
+    plural: Minister
+    plural_class: zero
+    gen_sg: [Ministers]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Mücke
+    gender: f
+    plural: Mücken
+    plural_class: "n"
+    gen_sg: [Mücke]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Pfeffer
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Pfeffers]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Seife
+    gender: f
+    plural: Seifen
+    plural_class: "n"
+    gen_sg: [Seife]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Virus
+    gender: "n"
+    plural: Viren
+    plural_class: irregular
+    gen_sg: [Virus]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+  - lemma: Werbung
+    gender: f
+    plural: Werbungen
+    plural_class: en
+    gen_sg: [Werbung]
+    n_decl: false
+    cefr: A2
+    domains: [medien]
+    register: [informal, neutral, formal]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Badewanne
+    gender: f
+    plural: Badewannen
+    plural_class: "n"
+    gen_sg: [Badewanne]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Hammer
+    gender: m
+    plural: Hämmer
+    plural_class: umlaut
+    gen_sg: [Hammers]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Sauerstoff
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Sauerstoffs]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Umschlag
+    gender: m
+    plural: Umschläge
+    plural_class: umlaut_e
+    gen_sg: [Umschlags]
+    n_decl: false
+    cefr: A2
+    domains: [behoerde]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Zuhörer
+    gender: m
+    plural: Zuhörer
+    plural_class: zero
+    gen_sg: [Zuhörers]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Aufenthalt
+    gender: m
+    plural: Aufenthalte
+    plural_class: e
+    gen_sg: [Aufenthalts]
+    n_decl: false
+    cefr: B1
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Ausgang
+    gender: m
+    plural: Ausgänge
+    plural_class: umlaut_e
+    gen_sg: [Ausgangs]
+    n_decl: false
+    cefr: A1
+    domains: [stadt]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Autounfall
+    gender: m
+    plural: Autounfälle
+    plural_class: umlaut_e
+    gen_sg: [Autounfalls]
+    n_decl: false
+    cefr: A2
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Einwohner
+    gender: m
+    plural: Einwohner
+    plural_class: zero
+    gen_sg: [Einwohners]
+    n_decl: false
+    cefr: A2
+    domains: [stadt]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Etage
+    gender: f
+    plural: Etagen
+    plural_class: "n"
+    gen_sg: [Etage]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Hase
+    gender: m
+    plural: Hasen
+    plural_class: "n"
+    gen_sg: [Hasen]
+    n_decl: true
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Silber
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Silbers]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Titel
+    gender: m
+    plural: Titel
+    plural_class: zero
+    gen_sg: [Titels]
+    n_decl: false
+    cefr: B1
+    domains: [medien]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Täter
+    gender: m
+    plural: Täter
+    plural_class: zero
+    gen_sg: [Täters]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Verzweiflung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Verzweiflung]
+    n_decl: false
+    cefr: B2
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Widerstand
+    gender: m
+    plural: Widerstände
+    plural_class: umlaut_e
+    gen_sg: [Widerstands]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Alphabet
+    gender: "n"
+    plural: Alphabete
+    plural_class: e
+    gen_sg: [Alphabets]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Ameise
+    gender: f
+    plural: Ameisen
+    plural_class: "n"
+    gen_sg: [Ameise]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Auswahl
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Auswahl]
+    n_decl: false
+    cefr: B1
+    domains: [einkauf]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Blüte
+    gender: f
+    plural: Blüten
+    plural_class: "n"
+    gen_sg: [Blüte]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+  - lemma: Dreck
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Dreckes, Drecks]
+    n_decl: false
+    cefr: B1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Einbrecher
+    gender: m
+    plural: Einbrecher
+    plural_class: zero
+    gen_sg: [Einbrechers]
+    n_decl: false
+    cefr: B1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Entdeckung
+    gender: f
+    plural: Entdeckungen
+    plural_class: en
+    gen_sg: [Entdeckung]
+    n_decl: false
+    cefr: B1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Fell
+    gender: "n"
+    plural: Felle
+    plural_class: e
+    gen_sg: [Felles, Fells]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Friseur
+    gender: m
+    plural: Friseure
+    plural_class: e
+    gen_sg: [Friseurs]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Frost
+    gender: m
+    plural: Fröste
+    plural_class: umlaut_e
+    gen_sg: [Frostes, Frosts]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+  - lemma: Glocke
+    gender: f
+    plural: Glocken
+    plural_class: "n"
+    gen_sg: [Glocke]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Henne
+    gender: f
+    plural: Hennen
+    plural_class: "n"
+    gen_sg: [Henne]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Probe
+    gender: f
+    plural: Proben
+    plural_class: "n"
+    gen_sg: [Probe]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Szene
+    gender: f
+    plural: Szenen
+    plural_class: "n"
+    gen_sg: [Szene]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Tinte
+    gender: f
+    plural: Tinten
+    plural_class: "n"
+    gen_sg: [Tinte]
+    n_decl: false
+    cefr: B1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Warnung
+    gender: f
+    plural: Warnungen
+    plural_class: en
+    gen_sg: [Warnung]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Anstrengung
+    gender: f
+    plural: Anstrengungen
+    plural_class: en
+    gen_sg: [Anstrengung]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Dauer
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Dauer]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [time]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Diener
+    gender: m
+    plural: Diener
+    plural_class: zero
+    gen_sg: [Dieners]
+    n_decl: false
+    cefr: B2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Faden
+    gender: m
+    plural: Fäden
+    plural_class: umlaut
+    gen_sg: [Fadens]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Flut
+    gender: f
+    plural: Fluten
+    plural_class: en
+    gen_sg: [Flut]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+  - lemma: Mord
+    gender: m
+    plural: Morde
+    plural_class: e
+    gen_sg: [Mordes, Mords]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Palast
+    gender: m
+    plural: Paläste
+    plural_class: umlaut_e
+    gen_sg: [Palasts]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Priester
+    gender: m
+    plural: Priester
+    plural_class: zero
+    gen_sg: [Priesters]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Bereich
+    gender: m
+    plural: Bereiche
+    plural_class: e
+    gen_sg: [Bereichs]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Blutdruck
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Blutdrucks]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Brieftasche
+    gender: f
+    plural: Brieftaschen
+    plural_class: "n"
+    gen_sg: [Brieftasche]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Figur
+    gender: f
+    plural: Figuren
+    plural_class: en
+    gen_sg: [Figur]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Fleck
+    gender: m
+    plural: Flecken
+    plural_class: en
+    gen_sg: [Fleckes, Flecks]
+    n_decl: false
+    cefr: B1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Geige
+    gender: f
+    plural: Geigen
+    plural_class: "n"
+    gen_sg: [Geige]
+    n_decl: false
+    cefr: A2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Handlung
+    gender: f
+    plural: Handlungen
+    plural_class: en
+    gen_sg: [Handlung]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Handtasche
+    gender: f
+    plural: Handtaschen
+    plural_class: "n"
+    gen_sg: [Handtasche]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Kette
+    gender: f
+    plural: Ketten
+    plural_class: "n"
+    gen_sg: [Kette]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Münze
+    gender: f
+    plural: Münzen
+    plural_class: "n"
+    gen_sg: [Münze]
+    n_decl: false
+    cefr: A2
+    domains: [einkauf]
+    register: [informal, neutral, formal]
+    sem: [money]
+    plural_affinity: normal
+  - lemma: Oberfläche
+    gender: f
+    plural: Oberflächen
+    plural_class: "n"
+    gen_sg: [Oberfläche]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Postamt
+    gender: "n"
+    plural: Postämter
+    plural_class: umlaut_er
+    gen_sg: [Postamts]
+    n_decl: false
+    cefr: A2
+    domains: [behoerde]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Ruhm
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Ruhmes, Ruhms]
+    n_decl: false
+    cefr: B2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Rückkehr
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Rückkehr]
+    n_decl: false
+    cefr: B1
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Schildkröte
+    gender: f
+    plural: Schildkröten
+    plural_class: "n"
+    gen_sg: [Schildkröte]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Taschenlampe
+    gender: f
+    plural: Taschenlampen
+    plural_class: "n"
+    gen_sg: [Taschenlampe]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [device]
+    plural_affinity: normal
+  - lemma: Zentimeter
+    gender: m
+    plural: Zentimeter
+    plural_class: zero
+    gen_sg: [Zentimeters]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Zwiebel
+    gender: f
+    plural: Zwiebeln
+    plural_class: "n"
+    gen_sg: [Zwiebel]
+    n_decl: false
+    cefr: A1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Albtraum
+    gender: m
+    plural: Albträume
+    plural_class: umlaut_e
+    gen_sg: [Albtraums]
+    n_decl: false
+    cefr: B1
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Banane
+    gender: f
+    plural: Bananen
+    plural_class: "n"
+    gen_sg: [Banane]
+    n_decl: false
+    cefr: A1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Begeisterung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Begeisterung]
+    n_decl: false
+    cefr: B1
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Ente
+    gender: f
+    plural: Enten
+    plural_class: "n"
+    gen_sg: [Ente]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Fahrzeug
+    gender: "n"
+    plural: Fahrzeuge
+    plural_class: e
+    gen_sg: [Fahrzeugs]
+    n_decl: false
+    cefr: B1
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [vehicle]
+    plural_affinity: normal
+  - lemma: Flucht
+    gender: f
+    plural: Fluchten
+    plural_class: en
+    gen_sg: [Flucht]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Gebirge
+    gender: "n"
+    plural: Gebirge
+    plural_class: zero
+    gen_sg: [Gebirges]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Helm
+    gender: m
+    plural: Helme
+    plural_class: e
+    gen_sg: [Helmes, Helms]
+    n_decl: false
+    cefr: A2
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Käfig
+    gender: m
+    plural: Käfige
+    plural_class: e
+    gen_sg: [Käfigs]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Marmelade
+    gender: f
+    plural: Marmeladen
+    plural_class: "n"
+    gen_sg: [Marmelade]
+    n_decl: false
+    cefr: A1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Orange
+    gender: f
+    plural: Orangen
+    plural_class: "n"
+    gen_sg: [Orange]
+    n_decl: false
+    cefr: A1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Physik
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Physik]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Ratte
+    gender: f
+    plural: Ratten
+    plural_class: "n"
+    gen_sg: [Ratte]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Scheibe
+    gender: f
+    plural: Scheiben
+    plural_class: "n"
+    gen_sg: [Scheibe]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Zuschauer
+    gender: m
+    plural: Zuschauer
+    plural_class: zero
+    gen_sg: [Zuschauers]
+    n_decl: false
+    cefr: A2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Ärmel
+    gender: m
+    plural: Ärmel
+    plural_class: zero
+    gen_sg: [Ärmels]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Bombe
+    gender: f
+    plural: Bomben
+    plural_class: "n"
+    gen_sg: [Bombe]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Explosion
+    gender: f
+    plural: Explosionen
+    plural_class: en
+    gen_sg: [Explosion]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Gegensatz
+    gender: m
+    plural: Gegensätze
+    plural_class: umlaut_e
+    gen_sg: [Gegensatzes]
+    n_decl: false
+    cefr: B1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Konflikt
+    gender: m
+    plural: Konflikte
+    plural_class: e
+    gen_sg: [Konflikts]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [conflict]
+    plural_affinity: normal
+  - lemma: Statue
+    gender: f
+    plural: Statuen
+    plural_class: "n"
+    gen_sg: [Statue]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Taube
+    gender: f
+    plural: Tauben
+    plural_class: "n"
+    gen_sg: [Taube]
+    n_decl: false
+    cefr: A2
+    domains: [stadt]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Tätigkeit
+    gender: f
+    plural: Tätigkeiten
+    plural_class: en
+    gen_sg: [Tätigkeit]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Ursprung
+    gender: m
+    plural: Ursprünge
+    plural_class: umlaut_e
+    gen_sg: [Ursprungs]
+    n_decl: false
+    cefr: B2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Vegetarier
+    gender: m
+    plural: Vegetarier
+    plural_class: zero
+    gen_sg: [Vegetariers]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Elend
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Elends]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Kathedrale
+    gender: f
+    plural: Kathedralen
+    plural_class: "n"
+    gen_sg: [Kathedrale]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Kofferraum
+    gender: m
+    plural: Kofferräume
+    plural_class: umlaut_e
+    gen_sg: [Kofferraums]
+    n_decl: false
+    cefr: A2
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Lebewesen
+    gender: "n"
+    plural: Lebewesen
+    plural_class: zero
+    gen_sg: [Lebewesens]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Maler
+    gender: m
+    plural: Maler
+    plural_class: zero
+    gen_sg: [Malers]
+    n_decl: false
+    cefr: A2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Niveau
+    gender: "n"
+    plural: Niveaus
+    plural_class: s
+    gen_sg: [Niveaus]
+    n_decl: false
+    cefr: B1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Sieger
+    gender: m
+    plural: Sieger
+    plural_class: zero
+    gen_sg: [Siegers]
+    n_decl: false
+    cefr: B1
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Station
+    gender: f
+    plural: Stationen
+    plural_class: en
+    gen_sg: [Station]
+    n_decl: false
+    cefr: A2
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Unkraut
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Unkrauts]
+    n_decl: false
+    cefr: B1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Verhandlung
+    gender: f
+    plural: Verhandlungen
+    plural_class: en
+    gen_sg: [Verhandlung]
+    n_decl: false
+    cefr: B2
+    domains: [arbeit_kunden]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Wurzel
+    gender: f
+    plural: Wurzeln
+    plural_class: "n"
+    gen_sg: [Wurzel]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+  - lemma: Übersetzer
+    gender: m
+    plural: Übersetzer
+    plural_class: zero
+    gen_sg: [Übersetzers]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Architektur
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Architektur]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Bäcker
+    gender: m
+    plural: Bäcker
+    plural_class: zero
+    gen_sg: [Bäckers]
+    n_decl: false
+    cefr: A1
+    domains: [einkauf]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Dachboden
+    gender: m
+    plural: Dachböden
+    plural_class: umlaut
+    gen_sg: [Dachbodens]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Husten
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Hustens]
+    n_decl: false
+    cefr: A2
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Kreuzung
+    gender: f
+    plural: Kreuzungen
+    plural_class: en
+    gen_sg: [Kreuzung]
+    n_decl: false
+    cefr: A2
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Pfeil
+    gender: m
+    plural: Pfeile
+    plural_class: e
+    gen_sg: [Pfeiles, Pfeils]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Republik
+    gender: f
+    plural: Republiken
+    plural_class: en
+    gen_sg: [Republik]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Sammlung
+    gender: f
+    plural: Sammlungen
+    plural_class: en
+    gen_sg: [Sammlung]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Wolle
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Wolle]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Donner
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Donners]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Gesang
+    gender: m
+    plural: Gesänge
+    plural_class: umlaut_e
+    gen_sg: [Gesangs]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Hexe
+    gender: f
+    plural: Hexen
+    plural_class: "n"
+    gen_sg: [Hexe]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Küken
+    gender: "n"
+    plural: Küken
+    plural_class: zero
+    gen_sg: [Kükens]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Papagei
+    gender: m
+    plural: Papageien
+    plural_class: en
+    gen_sg: [Papageis]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Rotwein
+    gender: m
+    plural: Rotweine
+    plural_class: e
+    gen_sg: [Rotweins]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Räuber
+    gender: m
+    plural: Räuber
+    plural_class: zero
+    gen_sg: [Räubers]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Sahne
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Sahne]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Schlamm
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Schlammes, Schlamms]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Welpe
+    gender: m
+    plural: Welpen
+    plural_class: "n"
+    gen_sg: [Welpen]
+    n_decl: true
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Ausweg
+    gender: m
+    plural: Auswege
+    plural_class: e
+    gen_sg: [Auswegs]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Birne
+    gender: f
+    plural: Birnen
+    plural_class: "n"
+    gen_sg: [Birne]
+    n_decl: false
+    cefr: A1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Brauch
+    gender: m
+    plural: Bräuche
+    plural_class: umlaut_e
+    gen_sg: [Brauches, Brauchs]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Brett
+    gender: "n"
+    plural: Bretter
+    plural_class: er
+    gen_sg: [Brettes, Bretts]
+    n_decl: false
+    cefr: B1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Faulheit
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Faulheit]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Gebet
+    gender: "n"
+    plural: Gebete
+    plural_class: e
+    gen_sg: [Gebets]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Heirat
+    gender: f
+    plural: Heiraten
+    plural_class: en
+    gen_sg: [Heirat]
+    n_decl: false
+    cefr: B1
+    domains: [familie]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Illusion
+    gender: f
+    plural: Illusionen
+    plural_class: en
+    gen_sg: [Illusion]
+    n_decl: false
+    cefr: B2
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Mittelpunkt
+    gender: m
+    plural: Mittelpunkte
+    plural_class: e
+    gen_sg: [Mittelpunkts]
+    n_decl: false
+    cefr: B1
+    domains: [stadt]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Reparatur
+    gender: f
+    plural: Reparaturen
+    plural_class: en
+    gen_sg: [Reparatur]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Runde
+    gender: f
+    plural: Runden
+    plural_class: "n"
+    gen_sg: [Runde]
+    n_decl: false
+    cefr: A2
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Taschentuch
+    gender: "n"
+    plural: Taschentücher
+    plural_class: umlaut_er
+    gen_sg: [Taschentuchs]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Vorsicht
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Vorsicht]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Daumen
+    gender: m
+    plural: Daumen
+    plural_class: zero
+    gen_sg: [Daumens]
+    n_decl: false
+    cefr: A2
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Flüssigkeit
+    gender: f
+    plural: Flüssigkeiten
+    plural_class: en
+    gen_sg: [Flüssigkeit]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Frisur
+    gender: f
+    plural: Frisuren
+    plural_class: en
+    gen_sg: [Frisur]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Ingenieur
+    gender: m
+    plural: Ingenieure
+    plural_class: e
+    gen_sg: [Ingenieurs]
+    n_decl: false
+    cefr: A2
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Jagd
+    gender: f
+    plural: Jagden
+    plural_class: en
+    gen_sg: [Jagd]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Luxus
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Luxus]
+    n_decl: false
+    cefr: B1
+    domains: [einkauf]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Position
+    gender: f
+    plural: Positionen
+    plural_class: en
+    gen_sg: [Position]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Regenbogen
+    gender: m
+    plural: Regenbögen
+    plural_class: umlaut
+    gen_sg: [Regenbogens]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+  - lemma: Ziege
+    gender: f
+    plural: Ziegen
+    plural_class: "n"
+    gen_sg: [Ziege]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Zustimmung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Zustimmung]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Abreise
+    gender: f
+    plural: Abreisen
+    plural_class: "n"
+    gen_sg: [Abreise]
+    n_decl: false
+    cefr: B1
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Eiche
+    gender: f
+    plural: Eichen
+    plural_class: "n"
+    gen_sg: [Eiche]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [nature]
+    plural_affinity: normal
+  - lemma: Eigentum
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Eigentums]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Gymnasium
+    gender: "n"
+    plural: Gymnasien
+    plural_class: irregular
+    gen_sg: [Gymnasiums]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Krone
+    gender: f
+    plural: Kronen
+    plural_class: "n"
+    gen_sg: [Krone]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Königreich
+    gender: "n"
+    plural: Königreiche
+    plural_class: e
+    gen_sg: [Königreichs]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Pfarrer
+    gender: m
+    plural: Pfarrer
+    plural_class: zero
+    gen_sg: [Pfarrers]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Testament
+    gender: "n"
+    plural: Testamente
+    plural_class: e
+    gen_sg: [Testaments]
+    n_decl: false
+    cefr: B2
+    domains: [familie]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Zitrone
+    gender: f
+    plural: Zitronen
+    plural_class: "n"
+    gen_sg: [Zitrone]
+    n_decl: false
+    cefr: A1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Batterie
+    gender: f
+    plural: Batterien
+    plural_class: "n"
+    gen_sg: [Batterie]
+    n_decl: false
+    cefr: A2
+    domains: [tech]
+    register: [informal, neutral, formal]
+    sem: [device]
+    plural_affinity: normal
+  - lemma: Diamant
+    gender: m
+    plural: Diamanten
+    plural_class: en
+    gen_sg: [Diamanten]
+    n_decl: true
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Feder
+    gender: f
+    plural: Federn
+    plural_class: "n"
+    gen_sg: [Feder]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Funktion
+    gender: f
+    plural: Funktionen
+    plural_class: en
+    gen_sg: [Funktion]
+    n_decl: false
+    cefr: B1
+    domains: [tech]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Kleinigkeit
+    gender: f
+    plural: Kleinigkeiten
+    plural_class: en
+    gen_sg: [Kleinigkeit]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Läufer
+    gender: m
+    plural: Läufer
+    plural_class: zero
+    gen_sg: [Läufers]
+    n_decl: false
+    cefr: B1
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Rand
+    gender: m
+    plural: Ränder
+    plural_class: umlaut_er
+    gen_sg: [Randes, Rands]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Schiedsrichter
+    gender: m
+    plural: Schiedsrichter
+    plural_class: zero
+    gen_sg: [Schiedsrichters]
+    n_decl: false
+    cefr: B1
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Sehnsucht
+    gender: f
+    plural: Sehnsüchte
+    plural_class: umlaut_e
+    gen_sg: [Sehnsucht]
+    n_decl: false
+    cefr: B2
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+  - lemma: Sprung
+    gender: m
+    plural: Sprünge
+    plural_class: umlaut_e
+    gen_sg: [Sprunges, Sprungs]
+    n_decl: false
+    cefr: B1
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Traurigkeit
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Traurigkeit]
+    n_decl: false
+    cefr: B1
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Vorhang
+    gender: m
+    plural: Vorhänge
+    plural_class: umlaut_e
+    gen_sg: [Vorhangs]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Wodka
+    gender: m
+    plural: Wodkas
+    plural_class: s
+    gen_sg: [Wodkas]
+    n_decl: false
+    cefr: B1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Anführer
+    gender: m
+    plural: Anführer
+    plural_class: zero
+    gen_sg: [Anführers]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Beerdigung
+    gender: f
+    plural: Beerdigungen
+    plural_class: en
+    gen_sg: [Beerdigung]
+    n_decl: false
+    cefr: B1
+    domains: [familie]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Besen
+    gender: m
+    plural: Besen
+    plural_class: zero
+    gen_sg: [Besens]
+    n_decl: false
+    cefr: A2
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Grundstück
+    gender: "n"
+    plural: Grundstücke
+    plural_class: e
+    gen_sg: [Grundstücks]
+    n_decl: false
+    cefr: B1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Kamel
+    gender: "n"
+    plural: Kamele
+    plural_class: e
+    gen_sg: [Kamels]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Kindergarten
+    gender: m
+    plural: Kindergärten
+    plural_class: umlaut
+    gen_sg: [Kindergartens]
+    n_decl: false
+    cefr: A1
+    domains: [familie]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Krankenwagen
+    gender: m
+    plural: Krankenwagen
+    plural_class: zero
+    gen_sg: [Krankenwagens]
+    n_decl: false
+    cefr: A2
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [vehicle]
+    plural_affinity: normal
+  - lemma: Metall
+    gender: "n"
+    plural: Metalle
+    plural_class: e
+    gen_sg: [Metalls]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Pfanne
+    gender: f
+    plural: Pfannen
+    plural_class: "n"
+    gen_sg: [Pfanne]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Schild
+    gender: "n"
+    plural: Schilder
+    plural_class: er
+    gen_sg: [Schildes, Schilds]
+    n_decl: false
+    cefr: A2
+    domains: [stadt]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Schnurrbart
+    gender: m
+    plural: Schnurrbärte
+    plural_class: umlaut_e
+    gen_sg: [Schnurrbarts]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Villa
+    gender: f
+    plural: Villen
+    plural_class: irregular
+    gen_sg: [Villa]
+    n_decl: false
+    cefr: B1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Witwe
+    gender: f
+    plural: Witwen
+    plural_class: "n"
+    gen_sg: [Witwe]
+    n_decl: false
+    cefr: B1
+    domains: [familie]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Arznei
+    gender: f
+    plural: Arzneien
+    plural_class: en
+    gen_sg: [Arznei]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Chemie
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Chemie]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Deckel
+    gender: m
+    plural: Deckel
+    plural_class: zero
+    gen_sg: [Deckels]
+    n_decl: false
+    cefr: B1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Kreide
+    gender: f
+    plural: Kreiden
+    plural_class: "n"
+    gen_sg: [Kreide]
+    n_decl: false
+    cefr: B1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Notfall
+    gender: m
+    plural: Notfälle
+    plural_class: umlaut_e
+    gen_sg: [Notfalls]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Ritter
+    gender: m
+    plural: Ritter
+    plural_class: zero
+    gen_sg: [Ritters]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Ruhestand
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Ruhestands]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [time]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Seide
+    gender: f
+    plural: Seiden
+    plural_class: "n"
+    gen_sg: [Seide]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Selbstvertrauen
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Selbstvertrauens]
+    n_decl: false
+    cefr: B1
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Tanz
+    gender: m
+    plural: Tänze
+    plural_class: umlaut_e
+    gen_sg: [Tanzes]
+    n_decl: false
+    cefr: A2
+    domains: [party]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Teig
+    gender: m
+    plural: Teige
+    plural_class: e
+    gen_sg: [Teiges, Teigs]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Traube
+    gender: f
+    plural: Trauben
+    plural_class: "n"
+    gen_sg: [Traube]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Trost
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Trostes, Trosts]
+    n_decl: false
+    cefr: B2
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Zauberer
+    gender: m
+    plural: Zauberer
+    plural_class: zero
+    gen_sg: [Zauberers]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Beleidigung
+    gender: f
+    plural: Beleidigungen
+    plural_class: en
+    gen_sg: [Beleidigung]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Dose
+    gender: f
+    plural: Dosen
+    plural_class: "n"
+    gen_sg: [Dose]
+    n_decl: false
+    cefr: A2
+    domains: [einkauf]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Eule
+    gender: f
+    plural: Eulen
+    plural_class: "n"
+    gen_sg: [Eule]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Futter
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Futters]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Gärtner
+    gender: m
+    plural: Gärtner
+    plural_class: zero
+    gen_sg: [Gärtners]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Heilmittel
+    gender: "n"
+    plural: Heilmittel
+    plural_class: zero
+    gen_sg: [Heilmittels]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Hinweis
+    gender: m
+    plural: Hinweise
+    plural_class: e
+    gen_sg: [Hinweises]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Kamin
+    gender: m
+    plural: Kamine
+    plural_class: e
+    gen_sg: [Kamins]
+    n_decl: false
+    cefr: B1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Kontinent
+    gender: m
+    plural: Kontinente
+    plural_class: e
+    gen_sg: [Kontinents]
+    n_decl: false
+    cefr: A2
+    domains: [reisen]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Nadel
+    gender: f
+    plural: Nadeln
+    plural_class: "n"
+    gen_sg: [Nadel]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Nuss
+    gender: f
+    plural: Nüsse
+    plural_class: umlaut_e
+    gen_sg: [Nuss]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Reaktion
+    gender: f
+    plural: Reaktionen
+    plural_class: en
+    gen_sg: [Reaktion]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Schal
+    gender: m
+    plural: Schals
+    plural_class: s
+    gen_sg: [Schales, Schals]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Schneemann
+    gender: m
+    plural: Schneemänner
+    plural_class: umlaut_er
+    gen_sg: [Schneemanns]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Schrei
+    gender: m
+    plural: Schreie
+    plural_class: e
+    gen_sg: [Schreis]
+    n_decl: false
+    cefr: B1
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Schüssel
+    gender: f
+    plural: Schüsseln
+    plural_class: "n"
+    gen_sg: [Schüssel]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Vulkan
+    gender: m
+    plural: Vulkane
+    plural_class: e
+    gen_sg: [Vulkans]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Bluse
+    gender: f
+    plural: Blusen
+    plural_class: "n"
+    gen_sg: [Bluse]
+    n_decl: false
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Buchladen
+    gender: m
+    plural: Buchläden
+    plural_class: umlaut
+    gen_sg: [Buchladens]
+    n_decl: false
+    cefr: A2
+    domains: [einkauf]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Kragen
+    gender: m
+    plural: Kragen
+    plural_class: zero
+    gen_sg: [Kragens]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Krähe
+    gender: f
+    plural: Krähen
+    plural_class: "n"
+    gen_sg: [Krähe]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Kugelschreiber
+    gender: m
+    plural: Kugelschreiber
+    plural_class: zero
+    gen_sg: [Kugelschreibers]
+    n_decl: false
+    cefr: A1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Lehrbuch
+    gender: "n"
+    plural: Lehrbücher
+    plural_class: umlaut_er
+    gen_sg: [Lehrbuchs]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Modell
+    gender: "n"
+    plural: Modelle
+    plural_class: e
+    gen_sg: [Modells]
+    n_decl: false
+    cefr: B1
+    domains: [tech]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Quadrat
+    gender: "n"
+    plural: Quadrate
+    plural_class: e
+    gen_sg: [Quadrats]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Scheune
+    gender: f
+    plural: Scheunen
+    plural_class: "n"
+    gen_sg: [Scheune]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Schmutz
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Schmutzes]
+    n_decl: false
+    cefr: B1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Stall
+    gender: m
+    plural: Ställe
+    plural_class: umlaut_e
+    gen_sg: [Stalles, Stalls]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Tüte
+    gender: f
+    plural: Tüten
+    plural_class: "n"
+    gen_sg: [Tüte]
+    n_decl: false
+    cefr: A2
+    domains: [einkauf]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Visum
+    gender: "n"
+    plural: Visa
+    plural_class: irregular
+    gen_sg: [Visums]
+    n_decl: false
+    cefr: B1
+    domains: [behoerde]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Wortschatz
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Wortschatzes]
+    n_decl: false
+    cefr: B1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Axt
+    gender: f
+    plural: Äxte
+    plural_class: umlaut_e
+    gen_sg: [Axt]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Beutel
+    gender: m
+    plural: Beutel
+    plural_class: zero
+    gen_sg: [Beutels]
+    n_decl: false
+    cefr: B1
+    domains: [einkauf]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Friedhof
+    gender: m
+    plural: Friedhöfe
+    plural_class: umlaut_e
+    gen_sg: [Friedhofs]
+    n_decl: false
+    cefr: B1
+    domains: [stadt]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Gegenstand
+    gender: m
+    plural: Gegenstände
+    plural_class: umlaut_e
+    gen_sg: [Gegenstands]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Gemeinschaft
+    gender: f
+    plural: Gemeinschaften
+    plural_class: en
+    gen_sg: [Gemeinschaft]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Haustier
+    gender: "n"
+    plural: Haustiere
+    plural_class: e
+    gen_sg: [Haustiers]
+    n_decl: false
+    cefr: A2
+    domains: [familie]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Leder
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Leders]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Länge
+    gender: f
+    plural: Längen
+    plural_class: "n"
+    gen_sg: [Länge]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Mischung
+    gender: f
+    plural: Mischungen
+    plural_class: en
+    gen_sg: [Mischung]
+    n_decl: false
+    cefr: B1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Weltraum
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Weltraums]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Wette
+    gender: f
+    plural: Wetten
+    plural_class: "n"
+    gen_sg: [Wette]
+    n_decl: false
+    cefr: B1
+    domains: [freunde]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Betrag
+    gender: m
+    plural: Beträge
+    plural_class: umlaut_e
+    gen_sg: [Betrags]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_finanzen]
+    register: [informal, neutral, formal]
+    sem: [money]
+    plural_affinity: normal
+  - lemma: Bäckerei
+    gender: f
+    plural: Bäckereien
+    plural_class: en
+    gen_sg: [Bäckerei]
+    n_decl: false
+    cefr: A1
+    domains: [einkauf]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Fass
+    gender: "n"
+    plural: Fässer
+    plural_class: umlaut_er
+    gen_sg: [Fasses]
+    n_decl: false
+    cefr: B1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Gespenst
+    gender: "n"
+    plural: Gespenster
+    plural_class: er
+    gen_sg: [Gespensts]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Halle
+    gender: f
+    plural: Hallen
+    plural_class: "n"
+    gen_sg: [Halle]
+    n_decl: false
+    cefr: A2
+    domains: [stadt]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Millionär
+    gender: m
+    plural: Millionäre
+    plural_class: e
+    gen_sg: [Millionärs]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Nudel
+    gender: f
+    plural: Nudeln
+    plural_class: "n"
+    gen_sg: [Nudel]
+    n_decl: false
+    cefr: A1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Pfad
+    gender: m
+    plural: Pfade
+    plural_class: e
+    gen_sg: [Pfades, Pfads]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Presse
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Presse]
+    n_decl: false
+    cefr: B1
+    domains: [medien]
+    register: [informal, neutral, formal]
+    sem: [organisation]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Puls
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Pulses]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Reihenfolge
+    gender: f
+    plural: Reihenfolgen
+    plural_class: "n"
+    gen_sg: [Reihenfolge]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Schale
+    gender: f
+    plural: Schalen
+    plural_class: "n"
+    gen_sg: [Schale]
+    n_decl: false
+    cefr: B1
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Semester
+    gender: "n"
+    plural: Semester
+    plural_class: zero
+    gen_sg: [Semesters]
+    n_decl: false
+    cefr: A2
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [time]
+    plural_affinity: normal
+  - lemma: Spion
+    gender: m
+    plural: Spione
+    plural_class: e
+    gen_sg: [Spiones, Spions]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Sportler
+    gender: m
+    plural: Sportler
+    plural_class: zero
+    gen_sg: [Sportlers]
+    n_decl: false
+    cefr: A2
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Strecke
+    gender: f
+    plural: Strecken
+    plural_class: "n"
+    gen_sg: [Strecke]
+    n_decl: false
+    cefr: B1
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Tragödie
+    gender: f
+    plural: Tragödien
+    plural_class: "n"
+    gen_sg: [Tragödie]
+    n_decl: false
+    cefr: B2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Tunnel
+    gender: m
+    plural: Tunnel
+    plural_class: zero
+    gen_sg: [Tunnels]
+    n_decl: false
+    cefr: B1
+    domains: [mobilitaet]
+    register: [informal, neutral, formal]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Verletzung
+    gender: f
+    plural: Verletzungen
+    plural_class: en
+    gen_sg: [Verletzung]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Wetterbericht
+    gender: m
+    plural: Wetterberichte
+    plural_class: e
+    gen_sg: [Wetterberichts]
+    n_decl: false
+    cefr: A2
+    domains: [medien]
+    register: [informal, neutral, formal]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Winkel
+    gender: m
+    plural: Winkel
+    plural_class: zero
+    gen_sg: [Winkels]
+    n_decl: false
+    cefr: B1
+    domains: [bildung]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Album
+    gender: "n"
+    plural: Alben
+    plural_class: irregular
+    gen_sg: [Albums]
+    n_decl: false
+    cefr: B1
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Annahme
+    gender: f
+    plural: Annahmen
+    plural_class: "n"
+    gen_sg: [Annahme]
+    n_decl: false
+    cefr: B2
+    domains: [arbeit_team]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Champagner
+    gender: m
+    plural: Champagner
+    plural_class: zero
+    gen_sg: [Champagners]
+    n_decl: false
+    cefr: B1
+    domains: [party]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+  - lemma: Epoche
+    gender: f
+    plural: Epochen
+    plural_class: "n"
+    gen_sg: [Epoche]
+    n_decl: false
+    cefr: B2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [time]
+    plural_affinity: normal
+  - lemma: Fahne
+    gender: f
+    plural: Fahnen
+    plural_class: "n"
+    gen_sg: [Fahne]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Hintergrund
+    gender: m
+    plural: Hintergründe
+    plural_class: umlaut_e
+    gen_sg: [Hintergrunds]
+    n_decl: false
+    cefr: B1
+    domains: [medien]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Kasten
+    gender: m
+    plural: Kästen
+    plural_class: umlaut
+    gen_sg: [Kastens]
+    n_decl: false
+    cefr: B1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Oper
+    gender: f
+    plural: Opern
+    plural_class: "n"
+    gen_sg: [Oper]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Postkarte
+    gender: f
+    plural: Postkarten
+    plural_class: "n"
+    gen_sg: [Postkarte]
+    n_decl: false
+    cefr: A2
+    domains: [urlaub]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Rahmen
+    gender: m
+    plural: Rahmen
+    plural_class: zero
+    gen_sg: [Rahmens]
+    n_decl: false
+    cefr: B1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Schmuck
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Schmuckes, Schmucks]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Schraube
+    gender: f
+    plural: Schrauben
+    plural_class: "n"
+    gen_sg: [Schraube]
+    n_decl: false
+    cefr: B1
+    domains: [wohnen]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Schweiß
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Schweißes]
+    n_decl: false
+    cefr: B1
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [body]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Tuch
+    gender: "n"
+    plural: Tücher
+    plural_class: umlaut_er
+    gen_sg: [Tuches, Tuchs]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Vermutung
+    gender: f
+    plural: Vermutungen
+    plural_class: en
+    gen_sg: [Vermutung]
+    n_decl: false
+    cefr: B2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Bedarf
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Bedarfs]
+    n_decl: false
+    cefr: B2
+    domains: [arbeit_kunden]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Beschreibung
+    gender: f
+    plural: Beschreibungen
+    plural_class: en
+    gen_sg: [Beschreibung]
+    n_decl: false
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Bewunderung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Bewunderung]
+    n_decl: false
+    cefr: B2
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Dankbarkeit
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Dankbarkeit]
+    n_decl: false
+    cefr: B1
+    domains: [gefuehle]
+    register: [informal, neutral, formal]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Eintrittskarte
+    gender: f
+    plural: Eintrittskarten
+    plural_class: "n"
+    gen_sg: [Eintrittskarte]
+    n_decl: false
+    cefr: A2
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Herde
+    gender: f
+    plural: Herden
+    plural_class: "n"
+    gen_sg: [Herde]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Identität
+    gender: f
+    plural: Identitäten
+    plural_class: en
+    gen_sg: [Identität]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Instrument
+    gender: "n"
+    plural: Instrumente
+    plural_class: e
+    gen_sg: [Instruments]
+    n_decl: false
+    cefr: A2
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Kohle
+    gender: f
+    plural: Kohlen
+    plural_class: "n"
+    gen_sg: [Kohle]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Kritiker
+    gender: m
+    plural: Kritiker
+    plural_class: zero
+    gen_sg: [Kritikers]
+    n_decl: false
+    cefr: B1
+    domains: [kultur]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Leine
+    gender: f
+    plural: Leinen
+    plural_class: "n"
+    gen_sg: [Leine]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Perspektive
+    gender: f
+    plural: Perspektiven
+    plural_class: "n"
+    gen_sg: [Perspektive]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Schnecke
+    gender: f
+    plural: Schnecken
+    plural_class: "n"
+    gen_sg: [Schnecke]
+    n_decl: false
+    cefr: A2
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [animal]
+    plural_affinity: normal
+  - lemma: Senf
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Senfes, Senfs]
+    n_decl: false
+    cefr: A2
+    domains: [essen]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Tablette
+    gender: f
+    plural: Tabletten
+    plural_class: "n"
+    gen_sg: [Tablette]
+    n_decl: false
+    cefr: A2
+    domains: [gesundheit]
+    register: [informal, neutral, formal]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Tiefe
+    gender: f
+    plural: Tiefen
+    plural_class: "n"
+    gen_sg: [Tiefe]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Trinkwasser
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Trinkwassers]
+    n_decl: false
+    cefr: B1
+    domains: [natur]
+    register: [informal, neutral, formal]
+    sem: [food]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Verlierer
+    gender: m
+    plural: Verlierer
+    plural_class: zero
+    gen_sg: [Verlierers]
+    n_decl: false
+    cefr: B1
+    domains: [freizeit]
+    register: [informal, neutral, formal]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Version
+    gender: f
+    plural: Versionen
+    plural_class: en
+    gen_sg: [Version]
+    n_decl: false
+    cefr: B1
+    domains: [tech]
+    register: [informal, neutral, formal]
+    sem: [abstract]
+    plural_affinity: normal
 
 adjectives:
   - lemma: klein

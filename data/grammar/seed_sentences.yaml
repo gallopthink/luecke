@@ -3260,7 +3260,7 @@ sentences:
     cefr: B1
     domain: alltag
     register: neutral
-    frame: nom.beginnen.mass.01
+    frame: seed.0241
     lemmas: [Glas]
   - id: seed.0242
     sentence: Für die Pause steht ___ bereit.
@@ -3596,7 +3596,7 @@ sentences:
     cefr: C1
     domain: arbeit_finanzen
     register: formal
-    frame: gen.aufgrund.mass.02
+    frame: seed.0265
     lemmas: [weit, Preis]
   - id: seed.0266
     sentence: "Trotz ___ bleibt die Stimmung gut."
@@ -3638,7 +3638,7 @@ sentences:
     cefr: C1
     domain: arbeit_projekt
     register: formal
-    frame: gen.wegen.c1.mass.02
+    frame: seed.0268
     lemmas: [Weg, Monat]
   - id: seed.0269
     sentence: "Wegen ___ bleibe ich im Homeoffice."
