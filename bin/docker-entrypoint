@@ -6,14 +6,12 @@ if [ -z "${LD_PRELOAD+x}" ]; then
   export LD_PRELOAD
 fi
 
-# RUN_PREPARE_ON_BOOT=1: create/migrate the database and load the grammar data before the server starts (docker compose).
-# On Fly.io and Render leave it at 0: the release step (release_command / preDeployCommand) does the same once per deploy.
-# MOCK_POOL_PER_RC=n (optional, demo only): also fill the pool with offline mock sentences up to n per rule-context.
+# RUN_PREPARE_ON_BOOT=1 (Render free plan, docker compose: no release step): only the database schema before the server starts
+# (create or migrate: seconds), so the port opens at once. The grammar data (rule-contexts, chips, seed sentences, the mock pool) is
+# loaded after the server is up, in the background, and only when it changed (config/initializers/data_sync_on_boot.rb). Before
+# 2026-12-13 the whole data load ran here: minutes on the free instance, and one failing insert stopped the start in a loop.
 if [ "${RUN_PREPARE_ON_BOOT:-0}" = "1" ] && { [ "${@: -2:1}" = "./bin/rails" ] && [ "${@: -1}" = "server" ]; }; then
-  ./bin/rails db:prepare grammar:sync grammar:seed
-  if [ -n "${MOCK_POOL_PER_RC:-}" ]; then
-    PER_RC="${MOCK_POOL_PER_RC}" ./bin/rails pool:fill_mock
-  fi
+  LUECKE_SEED_IN_BACKGROUND=1 ./bin/rails db:prepare
 fi
 
 exec "${@}"

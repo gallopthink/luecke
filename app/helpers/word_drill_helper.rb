@@ -47,7 +47,13 @@ module WordDrillHelper
 
   # One sentence of a look-alike pair card: the word that decides (der / ein / viele, or nothing) underlined, then the gap or, after the
   # answer, the adjective with its ending marked (owner, 2026-12-13: "the UI needs to be improved for the double sentences").
-  def pair_sentence(line, filled: false)
+  # the plural gap carries the same "Plural" tag as the other adjective cards (owner, 2026-12-13)
+  def pair_gap(plural)
+    pill = plural ? content_tag(:span, content_tag(:span, t("ui.exercise.number_label.pl"), class: "gap__tag gap__tag--pl"), class: "gap__tags", "aria-hidden": "true") : "".html_safe
+    content_tag(:span, pill, class: [ "gap", ("gap--pl" if plural) ].compact.join(" "), role: "img", "aria-label": t("ui.exercise.gap"))
+  end
+
+  def pair_sentence(line, filled: false, plural: false)
     before, after = line["sentence"].to_s.split("___", 2)
     det = line["det"].to_s
     before = before.to_s
@@ -56,7 +62,7 @@ module WordDrillHelper
       noun = line["noun_cue"]
       rest = after.to_s.lstrip.delete_prefix(noun)
       middle = filled ? content_tag(:span, safe_join([ line["form"].to_s.delete_suffix(line["ending"].to_s), content_tag(:span, line["ending"], class: "pair__ending") ]), class: "pair__adj")
-                      : content_tag(:span, "", class: "gap", role: "img", "aria-label": t("ui.exercise.gap"))
+                      : pair_gap(plural)
       return safe_join([ glossed(before.to_s), middle, " ", content_tag(:span, noun, class: "pair__cue", lang: "de"), glossed(rest) ])
     end
     cue = if det.present? && before.rstrip.end_with?(det)
@@ -69,7 +75,7 @@ module WordDrillHelper
                stem = line["form"].to_s.delete_suffix(line["ending"].to_s)
                content_tag(:span, safe_join([ stem, content_tag(:span, line["ending"], class: "pair__ending") ]), class: "pair__adj")
              else
-               content_tag(:span, "", class: "gap", role: "img", "aria-label": t("ui.exercise.gap"))
+               pair_gap(plural)
              end
     safe_join([ cue, middle, glossed(after.to_s) ])
   end

@@ -203,7 +203,7 @@
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <% card["lines"].each_with_index do |line, i| %>
       <fieldset class="pair__row">
-        <legend class="pair__text" lang="de"><%= pair_sentence(line) %> <span class="muted small">(<%= line["word"] || card["word"] %>)</span></legend>
+        <legend class="pair__text" lang="de"><%= pair_sentence(line, plural: card["gn"] == "pl") %> <span class="muted small">(<%= line["word"] || card["word"] %>)</span></legend>
         <div class="pair__chips" role="radiogroup">
           <%# keys 1-4 pick in the first sentence, 5-8 in the second (owner, 2026-12-13) %>
           <% line["options"].each_with_index do |form, j| %>

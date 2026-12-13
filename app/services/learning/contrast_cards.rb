@@ -132,7 +132,7 @@ module Learning
         pattern = %("decl":"#{base}","case":"#{kase}","gn":"#{gn}")
         ids = Exercise.servable.where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%").limit(300).pluck(:id, :source)
         ids.sort_by { |_, src| [ src == "seed" ? 0 : 1, rng.rand ] }.first(40).each do |id, _|
-          card = from_exercise(Exercise.find(id), base, (spec[:decls] - [ base ]).first, key) or next
+          card = from_exercise(Exercise.find(id), base, (spec[:decls] - [ base ]).first, key, rng: rng) or next
           next if exclude.include?(card["lines"].first["full"])
 
           return card
@@ -141,7 +141,20 @@ module Learning
       nil
     end
 
-    def from_exercise(ex, decl, twin, key)
+    # Plural words in front of the adjective, by case (nom akk dat gen). Strong side: the adjective takes the article's ending itself;
+    # weak side: they work like "die", so -en. A pair card takes one of each at random, so the same "viele / die" is not the cue every
+    # time (owner, 2026-12-13: "this always shows viele; vary it with everything that takes each ending, thoroughly mixed").
+    # Only words that keep the sentence's meaning ("meine / keine / wenige" changed it: "wegen meiner hohen Preise").
+    PL_STRONG = { "viele" => %w[viele viele vielen vieler], "einige" => %w[einige einige einigen einiger],
+                  "mehrere" => %w[mehrere mehrere mehreren mehrerer], "" => [ "", "", "", "" ] }.freeze
+    PL_WEAK = { "die" => %w[die die den der], "alle" => %w[alle alle allen aller], "diese" => %w[diese diese diesen dieser] }.freeze
+
+    def plural_det(table, kase, rng)
+      i = CASES.index(kase) or return nil
+      table.values.map { |forms| forms[i] }.compact.uniq.sample(random: rng)
+    end
+
+    def from_exercise(ex, decl, twin, key, rng: Random.new)
       tokens = Array(ex.token_info)
       slot = AdjCards.adj_slot(ex) or return nil
       return nil unless tokens[slot + 1]&.dig("role") == "noun"
@@ -162,6 +175,12 @@ module Learning
       stem = adj.delete_suffix(ending)
       return nil if twin == "strong" && gn != "pl" && !(ex.frame_id.to_s.include?(".mass.") && ex.sentence_before.present?)
       other_det = twin_det(det["lemma"], dtype, kase, gn, twin) or return nil
+      own_det = det["form"].to_s
+      if gn == "pl" && twin == "strong"
+        own_det = plural_det(PL_WEAK, kase, rng) || own_det
+        other_det = plural_det(PL_STRONG, kase, rng) || other_det
+        own_det = own_det.capitalize if det["form"].to_s.match?(/\A[[:upper:]]/)
+      end
       other_det = other_det.capitalize if det["form"].to_s.match?(/\A[[:upper:]]/)
       other_ending = paradigms.adj_ending(twin, kase, gn) or return nil
       # one set of endings for both sentences, so the choices themselves say nothing about which is which
@@ -173,8 +192,8 @@ module Learning
         { "sentence" => sentence, "form" => form, "ending" => end_form, "decl" => line_decl, "det" => det_form,
           "options" => shared, "full" => sentence.sub("___", form) }
       end
-      lines = [ line.call(det["form"], ending, decl), line.call(other_det, other_ending, twin) ]
-      lines.reverse! if Zlib.crc32(ex.public_id) .odd? # which comes first is not a cue
+      lines = [ line.call(own_det, ending, decl), line.call(other_det, other_ending, twin) ]
+      lines.reverse! if rng.rand(2).zero? # which comes first is not a cue
       { "format" => "pair", "drill_kind" => "adj", "lemma" => key, "word" => tokens[slot]["lemma"], "case" => kase, "gn" => gn,
         "lines" => lines, "result" => nil, "answer" => nil, "new" => false }
     end

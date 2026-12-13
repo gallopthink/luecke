@@ -7,6 +7,8 @@
 #
 # The test environment never seeds (tests build what they need).
 return if Rails.env.test?
+# the container start (bin/docker-entrypoint) leaves the data to the background job after the server is up (data_sync_on_boot.rb)
+return if ENV["LUECKE_SEED_IN_BACKGROUND"] == "1"
 
 Rails.application.load_tasks unless Rake::Task.task_defined?("grammar:seed")
 Rake::Task["grammar:seed"].invoke

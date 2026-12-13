@@ -51,6 +51,12 @@ module Content
       ex
     rescue ActiveRecord::RecordNotUnique
       raise Duplicate, d[:digest]
+    rescue ActiveRecord::RecordInvalid => e
+      # the model's own uniqueness check ("Normalized digest ist bereits vergeben"): a duplicate too, never a crash (it stopped the
+      # Render boot in a loop, 2026-12-07)
+      raise Duplicate, d[:digest] if e.record.errors.of_kind?(:normalized_digest, :taken) || e.record.errors.of_kind?(:sentence_key, :taken)
+
+      raise
     end
 
     def validator_results(report, candidate)
