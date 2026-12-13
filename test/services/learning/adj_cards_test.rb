@@ -95,7 +95,10 @@ class Learning::AdjCardsTest < ActionDispatch::IntegrationTest
     ph = Learning::AdjCards.np_phrases(tokens, 0, "hoh", { "decl" => "strong", "case" => "gen", "gn" => "m" })
     skip "Stress not in the lexicon" unless ph
     assert_equal "hohen Stresses", ph[:right]
-    assert_includes ph[:options], "hohen Stress"
+    assert_includes ph[:options], "hohem Stress", "the rival case (Dativ) with its own noun form"
+    # a 2 x 2 square: each adjective form and each noun form twice, so neither gives the answer away (owner, 2026-12-13)
+    assert_equal [ 2 ], ph[:options].map { |o| o.split.first }.tally.values.uniq
+    assert_equal [ 2 ], ph[:options].map { |o| o.split.last }.tally.values.uniq
   end
 
   test "the focus of a miss is exactly what went wrong" do
@@ -117,5 +120,13 @@ class Learning::AdjCardsTest < ActionDispatch::IntegrationTest
     assert_nil Learning::AdjCards.gender_slip(card, "meinen gute Freund")
     assert_equal [ "adj", "ex:d:2" ], Learning::AdjCards.focus(card, "meinen gute Freund")
     assert_equal %w[prep neben], Learning::AdjCards.focus(card, "meinem guten Freund")
+  end
+
+  test "no choice can be ruled out by its look: endings of another gender compete (komplett__ Chaos)" do
+    tokens = [ { "role" => "adj", "lemma" => "komplett", "form" => "komplettes" } ]
+    assert_nil Learning::AdjCards.np_phrases(tokens, 0, "komplett", { "decl" => "strong", "case" => "nom", "gn" => "n" })
+    rivals = Learning::AdjCards.competing_endings("strong", "nom", "n", "es").first(3)
+    assert_includes rivals, "er", "-er (masculine) must be offered next to -es (neuter)"
+    assert_includes rivals, "e"
   end
 end

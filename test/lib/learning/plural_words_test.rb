@@ -14,12 +14,15 @@ class Learning::PluralWordsTest < ActiveSupport::TestCase
     words.each do |w|
       card = w.to_card(seed: 3)
       assert_equal "plural", card["format"]
-      assert_equal 4, card["options"].size
+      # three or four: a wrong plural a learner rules out at a glance (Lehrere) is left out (owner, 2026-12-13)
+      assert_includes [ 3, 4 ], card["options"].size
       assert_equal card["options"].uniq, card["options"]
       assert_includes card["options"], w.plural
     end
     assert_includes Learning::PluralWords.distractors("Gast", "Gäste"), "Gaste"
     assert_includes Learning::PluralWords.distractors("Haus", "Häuser"), "Häuse"
+    # umlaut x ending: neither gives the answer away
+    assert_equal %w[Mantel Manteln Mäntel Mänteln], Learning::PluralWords.square("Mantel", "Mäntel").sort
     refute_includes Learning::PluralWords.distractors("Lehrer", "Lehrer"), "Lehrer"
     assert_equal "Häus", Learning::PluralWords.umlauted("Haus")
   end

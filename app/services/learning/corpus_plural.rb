@@ -22,7 +22,7 @@ module Learning
           pl = facets.find { |f| f["phenomenon"] == "plural_formation" } or next
           form = t["form"].to_s
           form = form.chop if facets.any? { |f| f["phenomenon"] == "dat_pl_n" } && !NO_DAT_N.include?(pl["plural_class"]) && form.end_with?("n")
-          next if form.empty? || PluralWords.distractors(lemma, form).size < 3
+          next if form.empty? || (PluralWords.square(lemma, form).nil? && PluralWords.distractors(lemma, form).size < PluralWords::MIN_DISTRACTORS)
 
           return PluralWords::Word.new(lemma: lemma, gender: gender, plural: form, cefr: "B1")
         end

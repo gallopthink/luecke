@@ -74,9 +74,9 @@ module Learning
       stem = form.delete_suffix(ending)
       f = Array(t["facets"]).first || {}
 
-      endings = SHOWN.dup
-      endings[2] = "em" if ending == "em" # -em (mit kaltem Wasser) takes the place of -er
-      options = endings.map { |e| stem + e }
+      # the three wrong endings that compete hardest (another gender, another article type, another case), not a fixed list: with
+      # e/en/er/es offered for "komplett__ Chaos", -es was the only neuter ending and could be guessed (owner, 2026-12-13)
+      options = ([ ending ] + competing_endings(f["decl"], f["case"], f["gn"], ending).first(3)).map { |e| stem + e }.sort
       # Everything in the phrase that gives the case away goes into the gap: the article in front ("an den ___ Schrank" can only be
       # Akkusativ), further adjectives and the noun with its own ending (hohen Stress-es is Genitiv). The choices are whole phrases: the
       # phrase of the other cases (der neue Schrank / dem neuen Schrank) and the right article with a wrong ending (den neue Schrank).
@@ -173,6 +173,22 @@ module Learning
       end
     end
 
+    # The other endings of a cell, the hardest rival first: the ending of another gender in the same case and declension (a gender
+    # slip), of another article type (der/ein/none: a declension slip), of another case; endings that are none of these last.
+    def competing_endings(decl, kase, gn, own)
+      paradigms = Grammar::Registry.current.paradigms
+      score = Hash.new(0)
+      (%w[m f n pl] - [ gn ]).each { |g| (e = paradigms.adj_ending(decl, kase, g)) && score[e] += 3 }
+      (%w[strong weak mixed] - [ decl ]).each { |d| (e = paradigms.adj_ending(d, kase, gn)) && score[e] += 3 }
+      (CASES - [ kase ]).each { |k| (e = paradigms.adj_ending(decl, k, gn)) && score[e] += 1 }
+      (%w[e en er es em] - [ own ]).sort_by { |e| [ -score[e], e ] }
+    end
+
+    # The case most often confused with each one, then the others.
+    RIVAL_CASES = { "nom" => %w[akk dat gen], "akk" => %w[dat nom gen], "dat" => %w[akk nom gen], "gen" => %w[dat akk nom] }.freeze
+
+    def rival_case_for(kase) = RIVAL_CASES.fetch(kase, CASES - [ kase ])
+
     # The whole noun phrase around the adjective, for each case: {from:, to:, right:, options:, det:} or nil when nothing next to the
     # adjective shows the case (no article, no noun that changes). Choices: the right phrase, the right article with a wrong ending, and
     # the phrases of other cases; four at most, no two alike.
@@ -219,9 +235,24 @@ module Learning
 
       right = build.call(kase) or return nil
       own = paradigms.adj_ending(decl, kase, gn)
-      wrong_endings = (SHOWN + [ "em" ] - [ own ]).filter_map { |e| (x = build.call(kase, e)) && [ x, kase ] }
-      others = (CASES - [ kase ]).filter_map { |k| (x = build.call(k)) && [ x, k ] }
-      pool = ([ [ right, kase ] ] + wrong_endings.first(1) + others + wrong_endings.drop(1)).uniq { |o, _| o.downcase }.first(4)
+      rival_ending = competing_endings(decl, kase, gn, own).find { |e| build.call(kase, e) && build.call(kase, e) != right }
+      # The choices form a 2 x 2 square, so no word appears more often than another and none can be ruled out by its look (owner,
+      # 2026-12-13: "look for other issues where the possible solutions give away the answer"): the right case and a rival case (its own
+      # article / noun form) crossed with the right ending and a rival ending. Without an article or a noun that changes, the four
+      # hardest endings.
+      rival_case = rival_case_for(kase).find do |k|
+        x = build.call(k)
+        x && x.split.first(det ? 1 : 0) != right.split.first(det ? 1 : 0) || (x && !det && x.split.last != right.split.last)
+      end
+      pool =
+        if rival_case && rival_ending
+          # the two endings of the square: the rival case's own ending when it differs (hohen/hohem Stress-es), else the hardest rival
+          second = (o = paradigms.adj_ending(decl, rival_case, gn)) && o != own ? o : rival_ending
+          [ [ right, kase ], [ build.call(kase, second), kase ], [ build.call(rival_case, own), rival_case ], [ build.call(rival_case, second), rival_case ] ]
+        else
+          ([ [ right, kase ] ] + competing_endings(decl, kase, gn, own).filter_map { |e| (x = build.call(kase, e)) && [ x, kase ] })
+        end
+      pool = pool.select(&:first).uniq { |o, _| o.downcase }.first(4)
       return nil if pool.size < 2
 
       { from: from, to: to, right: right, options: pool.map(&:first).sort_by(&:downcase), cases: pool.to_h, det: det && right.split.first }
