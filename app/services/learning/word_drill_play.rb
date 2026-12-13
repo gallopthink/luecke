@@ -79,7 +79,8 @@ module Learning
         lemmas = stats.select { |_, st| needed?(st, at) }.sort_by { |l, st| [ l.to_s.start_with?("pair:") ? 0 : 1, -WordMemory.priority(st, at), l ] }.map(&:first)
         lemmas = spread_pairs(lemmas, stats) if k == "adj"
         queues[k] = lemmas.filter_map do |l|
-          review_card(k, l, stats[l], rng)&.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil, "_risk" => miss_risk(stats[l]))
+          card = review_card(k, l, stats[l], rng)&.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil, "_risk" => miss_risk(stats[l]))
+          timed_review(card, k, stats[l])
         end
       end
       cards = intro_cards.first(MIXED_SIZE)
@@ -104,9 +105,21 @@ module Learning
     # Words the learner once got wrong and has since learned, asked again under the clock: knowing a word slowly is not knowing it under
     # load (owner, 2026-12-13: "add those same concepts to other parts of the system, for things that are well mastered, adding stress").
     # A miss or a timeout brings the word back into normal practice. Not more often than every STRESS_DAYS per word.
-    STRESS_PER_DRILL = 2
-    STRESS_DAYS = 3
+    # More of it (owner, 2026-12-13: "the timing is good but not shown enough, to test knowledge under stress"): up to STRESS_PER_DRILL
+    # such checks a drill, every word answered right last time can be one (words once missed first), and a due review of a word already
+    # right twice in a row is asked under the clock too. Retrieval under time pressure of what is already retrieved correctly is the
+    # automatization step of skill acquisition (DeKeyser 2007); an item still being learned is never timed (accuracy first).
+    STRESS_PER_DRILL = 4
+    STRESS_DAYS = 1
     STRESS_SECONDS = { "gender" => 3, "plural" => 5, "verb" => 5, "prep" => 6, "adj" => 7 }.freeze
+    TIMED_REVIEW_STREAK = 2
+
+    def timed_review(card, kind, stat)
+      return card unless card && stat && STRESS_SECONDS.key?(kind) && !%w[pair vfinal].include?(card["format"])
+      return card unless stat.streak.to_i >= TIMED_REVIEW_STREAK && stat.last_result != false
+
+      card.merge("seconds" => STRESS_SECONDS.fetch(kind), "stress" => true)
+    end
 
     def stress_cards(user, at, rng, exclude: [])
       candidates = KINDS.flat_map do |k|
@@ -114,13 +127,13 @@ module Learning
 
         WordTracker.stats_for(user, kind: stats_kind_for(k)).filter_map do |lemma, st|
           next if lemma.to_s.start_with?("q:") || exclude.include?([ k, lemma ])
-          next unless st.wrong.to_i.positive? && (WordMemory.learned?(st) || settled?(st)) && st.last_result != false
+          next unless st.last_result == true && st.attempts.to_i >= 2
           next if st.last_seen_at && st.last_seen_at > at - STRESS_DAYS * 86_400
 
           [ k, lemma, st ]
         end
       end
-      candidates.sort_by { |_, _, st| [ st.last_seen_at || Time.at(0), rng.rand ] }.first(STRESS_PER_DRILL * 2).filter_map do |k, lemma, st|
+      candidates.sort_by { |_, _, st| [ st.wrong.to_i.positive? ? 0 : 1, st.last_seen_at || Time.at(0), rng.rand ] }.first(STRESS_PER_DRILL * 2).filter_map do |k, lemma, st|
         card = review_card(k, lemma, st, rng) or next
         card.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil, "seconds" => STRESS_SECONDS.fetch(k), "stress" => true)
       end.first(STRESS_PER_DRILL)
