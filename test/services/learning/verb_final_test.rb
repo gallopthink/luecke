@@ -20,10 +20,15 @@ class Learning::VerbFinalTest < ActiveSupport::TestCase
 
   test "typos in the given words do not count, and are named (owner, 2026-12-13: weil er keinem Kaffee maf)" do
     card = V.card(V.item("w5"), {})
-    ok, cause, notes = V.grade(card, "weil er keinem Kaffee maf")
+    ok, cause, notes = V.grade(card, "weil er keinen Kaffee maf")
     assert ok
     assert_nil cause
-    assert_equal [ %w[keinem keinen], %w[maf mag] ], notes.map { |n| [ n["given"], n["expected"] ] }
+    assert_equal [ %w[maf mag] ], notes.map { |n| [ n["given"], n["expected"] ] }
+    # keinem for keinen is a wrong ending, not a typo: the card is not right (owner, 2026-12-13)
+    ok, cause, notes = V.grade(card, "weil er keinem Kaffee mag")
+    refute ok
+    assert_equal "form", cause
+    assert notes.first["form"]
     ok, cause, notes = V.grade(card, "er keinen Tee mag")
     refute ok
     assert_equal "other", cause

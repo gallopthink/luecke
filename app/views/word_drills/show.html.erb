@@ -52,7 +52,8 @@
       <% if (notes = Array(card["notes"])).any? %>
         <ul class="small vf-notes" lang="de">
           <% notes.each do |n| %>
-            <li><% if n["given"] %><%= t("ui.drill.vfinal.typo", given: n["given"], expected: n["expected"]) %>
+            <li><% if n["form"] %><b><%= t("ui.drill.vfinal.form_note", given: n["given"], expected: n["expected"]) %></b>
+                <% elsif n["given"] %><%= t("ui.drill.vfinal.typo", given: n["given"], expected: n["expected"]) %>
                 <% elsif n["missing"] %><%= t("ui.drill.vfinal.missing", word: n["missing"]) %>
                 <% else %><%= t("ui.drill.vfinal.extra", word: n["extra"]) %><% end %></li>
           <% end %>

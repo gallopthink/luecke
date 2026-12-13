@@ -94,7 +94,11 @@ module Learning
       notes += missing.map { |w| { "missing" => w } } + extras.map { |w| { "extra" => w } }
       words_ok = missing.empty? && extras.empty?
       seq = mapped.compact
-      return [ true, nil, notes ] if words_ok && seq.last(verbs.size) == verbs
+      forms = notes.select { |n| n["form"] }
+      verb_right = seq.last(verbs.size) == verbs
+      # a wrong ending (keinem for keinen) is a grammar mistake, not a typo: the card is not right (owner, 2026-12-13)
+      return [ false, "form", notes ] if words_ok && verb_right && forms.any?
+      return [ true, nil, notes ] if words_ok && verb_right
       return [ false, "verb_order", notes ] if words_ok && seq.last(verbs.size).sort == verbs.sort
       return [ false, "verb_end", notes ] if words_ok
 
@@ -111,13 +115,28 @@ module Learning
 
         g = given[i]
         best = left.min_by { |w| distance(g, w) }
-        if best && distance(g, best) <= (best.length >= 7 ? 2 : 1)
+        if best && (ending_swap?(g, best) || distance(g, best) <= (best.length >= 7 ? 2 : 1))
           left.delete_at(left.index(best))
-          notes << { "given" => g, "expected" => best }
+          notes << { "given" => g, "expected" => best }.merge(ending_swap?(g, best) ? { "form" => true } : {})
           best
         end
       end
       [ mapped, notes ]
+    end
+
+    ENDINGS = %w[em en er es e n s r m].freeze
+
+    # keinem / keinen, guten / gutes, dem / den, Kindern / Kinder: the same stem, another inflection ending. A grammar mistake, never a
+    # typo. A dropped final -e or -s alone (Kaffe for Kaffee) stays a typo.
+    def ending_swap?(given, expected)
+      return false if given == expected
+
+      stems = ->(w) { [ w ] + ENDINGS.filter_map { |e| w.delete_suffix(e) if w.end_with?(e) && w.length - e.length >= 2 } }
+      (stems.call(given) & stems.call(expected)).any? do |stem|
+        a, b = given.delete_prefix(stem), expected.delete_prefix(stem)
+        pair = [ a, b ].sort
+        a != b && ([ "" ] + ENDINGS).include?(a) && ([ "" ] + ENDINGS).include?(b) && pair != [ "", "e" ] && pair != [ "", "s" ]
+      end
     end
 
     def distance(a, b)
