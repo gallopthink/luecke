@@ -112,9 +112,9 @@
   <% end %>
 <% end %>
 
-<% if s.show_save_banner %>
-  <div class="mt-4 mb-4">
-    <%= render "shared/save_progress" %>
-  </div>
-<% end %>
+<%# on every result page for guests (owner, 2026-12-13: "propose more often to register, on every result page"); the partial shows
+    nothing to registered users %>
+<div class="mt-4 mb-4">
+  <%= render "shared/save_progress" %>
+</div>
 

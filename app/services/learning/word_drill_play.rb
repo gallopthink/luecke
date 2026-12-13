@@ -511,6 +511,10 @@ module Learning
         card["points"] = award_points!(drill, drill.position - 1, at) if correct && !card["retry"]
         reasks = cards.count { |c| c["retry"] && lemma_of(c) == lemma_of(card) && card_kind(drill, c) == card_kind(drill, card) }
         again_at = if GenderProbe.probe?(drill) then nil # one question, no relearning inside it: the drills do that later
+                   # a verb or preposition missed: the next card uses it again, in a sentence (owner, 2026-12-13: "don't show which case it
+                   # is, show a multiple choice: knowing the theory is pointless, the learner should get good at using it"); correction
+                   # followed by an immediate retest of the same item in a new context (Metcalfe 2017), then the usual spacing
+                   elsif !correct && %w[verb prep].include?(card_kind(drill, card)) then 0
                    elsif !correct then RETRY_GAP
                    elsif card["retry"] && !card["check"] then CHECK_GAP # right after a miss: one more check later in the drill
                    end
@@ -619,6 +623,9 @@ module Learning
         return other&.merge(again)
       elsif CaseWords::CLASSES.key?(kind)
         word = CaseWords.find(kind, lemma) or return nil
+        # a sentence to fill in, not the case name again ("Welchen Fall verlangt …?" only when the word has no sentence card)
+        usage = (kind == "prep" ? PrepCards : PronounCards).card_for(lemma, rng: Random.new(drill.cards.size))
+        return usage.merge(again) if usage
         return nil unless trained_words(kind, drill.user).any? { |w| w.lemma == lemma }
         CaseWords.card_for(word).merge(again)
       elsif kind == "adj" && lemma.to_s.start_with?("pair:")

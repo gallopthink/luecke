@@ -21,11 +21,14 @@
   <% if card["format"] == "case" %>
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
-      <p><%= case_fact(card) %></p>
+      <%# a miss shows the word used, not the case name: the next card practises it in a sentence (owner, 2026-12-13) %>
+      <% if correct %><p><%= case_fact(card) %></p><% end %>
     <% end %>
-    <%= case_class_strip(card) %>
-    <p class="drill__cue"><%= t("ui.drill.rule.#{card["kind"]}.#{card["klass"]}") %></p>
     <% example = Learning::CaseWords.example(card["kind"], card["lemma"]) %>
+    <% if correct %>
+      <%= case_class_strip(card) %>
+      <p class="drill__cue"><%= t("ui.drill.rule.#{card["kind"]}.#{card["klass"]}") %></p>
+    <% end %>
     <% if example %><p class="drill__cue" lang="de"><%= example %></p><% end %>
   <% elsif card["format"] == "vocab" %>
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
@@ -113,10 +116,10 @@
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p lang="de"><b><%= glossed(card["full"].to_s) %></b></p>
-      <p><%= case_fact(card) %></p>
+      <% if correct %><p><%= case_fact(card) %></p><% end %>
     <% end %>
     <%= choice_strip(card) %>
-    <p class="drill__cue"><%= t("ui.drill.rule.#{card["drill_kind"] == "prep" ? "prep" : "verb"}.#{card["klass"]}") %></p>
+    <% if correct %><p class="drill__cue"><%= t("ui.drill.rule.#{card["drill_kind"] == "prep" ? "prep" : "verb"}.#{card["klass"]}") %></p><% end %>
   <% elsif card["format"] == "plural" %>
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
