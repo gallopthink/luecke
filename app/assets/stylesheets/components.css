@@ -288,7 +288,8 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .tally__total b { font-variant-numeric: tabular-nums; }
 
 .segs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; list-style: none; padding: 0; margin: 0; }
-.seg { height: 2.25rem; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: var(--fw-bold); font-size: 1.1rem; }
+/* the recap's score squares; scoped to their list: a bare .seg here also restyled the segmented "Diese Woche / Gesamt" toggle (2026-12-13) */
+.segs > .seg { height: 2.25rem; border: 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: var(--fw-bold); font-size: 1.1rem; margin: 0; overflow: visible; }
 .seg--ok { background: var(--c-success-border); }
 .seg--ok::after { content: "\2713"; }
 .seg--bad { background: var(--c-error-border); }
