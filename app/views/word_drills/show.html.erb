@@ -53,7 +53,7 @@
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p lang="de"><b><%= glossed(card["full"].to_s) %></b></p>
-      <% if !correct && card["answer"].present? %><p lang="de" class="small"><%= t("ui.drill.vfinal.yours") %> <%= card["conj"] %> <%= card["answer"] %></p><% end %>
+      <% if !correct && card["answer"].present? %><p lang="de" class="small"><%= t("ui.drill.vfinal.yours") %> <%= card["lead"] || card["conj"] %> <%= card["answer"] %></p><% end %>
       <% if !correct %><p><%= t("ui.drill.vfinal.cause.#{card["late"] ? "late" : (card["cause"] || "other")}", verbs: Array(card["verbs"]).join(" ")) %></p><% end %>
       <%# word by word: typos (not counted), missing and extra words %>
       <% if (notes = Array(card["notes"])).any? %>
@@ -223,16 +223,17 @@
     <%= hidden_field_tag :elapsed_ms, "", id: nil, data: { elapsed_target: "field", word_tiles_target: "elapsed" } %>
     <%# the same field as the sentence rounds (.field input), not a bare input (owner, 2026-12-13: "the style is different, the input has no height") %>
     <div class="field">
-      <label for="vfinal-answer" class="drill__typeline" lang="de"><%= card["main"].sub(/[.?!]\z/, "") %>, <b><%= card["conj"] %></b> …</label>
+      <label for="vfinal-answer" class="drill__typeline" lang="de"><% if card["lead"] && card["type"] == "front" %><b><%= card["lead"] %></b><% else %><%= card["main"].sub(/[.?!]\z/, "") %>, <b><%= card["conj"] %></b><% end %> …</label>
       <%# on a phone the box starts inactive (no keyboard over the cards); a tap on it switches to typing (owner, 2026-12-13) %>
       <input id="vfinal-answer" name="answer" type="text" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
              enterkeyhint="go" autofocus data-autofocus data-controller="focus" placeholder="<%= t("ui.drill.vfinal.placeholder") %>"
-             aria-label="<%= t("ui.drill.vfinal.input_label", conj: card["conj"]) %>"
+             aria-label="<%= t("ui.drill.vfinal.input_label", conj: card["conj"] || card["lead"]) %>"
              data-word-tiles-target="input" data-action="input->word-tiles#sync keydown->word-tiles#typed pointerdown->word-tiles#activate">
     </div>
     <%# the same words as cards, in a shuffled order: click them in the order they belong, or type (owner, 2026-12-13: "typing so much is not
         for every user") %>
-    <% tiles = card["form"].to_s.split.map { |w| w.sub(/[.,?!]\z/, "") }.shuffle(random: Random.new(Zlib.crc32(card["lemma"].to_s))) %>
+    <%# plus one card that does not belong (the verb in another person), so it is not only putting words in order %>
+    <% tiles = (card["form"].to_s.split.map { |w| w.sub(/[.,?!]\z/, "") } + [ card["decoy"] ].compact).shuffle(random: Random.new(Zlib.crc32(card["lemma"].to_s))) %>
     <div class="vtiles" role="group" aria-label="<%= t("ui.drill.vfinal.tiles_label") %>">
       <% tiles.each do |w| %>
         <button type="button" class="vtile" lang="de" data-word-tiles-target="tile" data-word="<%= w %>" data-action="word-tiles#pick"><%= w %></button>

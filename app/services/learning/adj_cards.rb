@@ -162,7 +162,7 @@ module Learning
       paradigms = Grammar::Registry.current.paradigms
       decl, kase, gn = card.values_at("decl", "case", "gn")
       det_known = card["det"].present? && answer.to_s.split.first.to_s.casecmp?(card["det"].to_s)
-      return { case: true } if (k = phrase_case(card, answer)) && k != kase
+      return { case: true } if (k = phrase_case(card, answer)) && k != kase && !only_ending_differs?(card, answer)
       return { gender: true } if card.dig("phrase_genders", answer)
 
       stem = adj_part(card["form"], card).delete_suffix(card["ending"].to_s)
@@ -181,8 +181,16 @@ module Learning
       adj_part(answer, card).delete_prefix(stem) == "en" && card["ending"] != "en"
     end
 
+    # The picked phrase has the right article and noun: only the adjective's ending is off.
+    def only_ending_differs?(card, answer)
+      want = card["form"].to_s.split
+      got = answer.to_s.split
+      i = card["adj_index"].to_i
+      want.size == got.size && want.each_index.all? { |j| j == i || want[j].casecmp?(got[j]) }
+    end
+
     def declension_slip_answer?(card, answer)
-      return false if (k = phrase_case(card, answer)) && k != card["case"]
+      return false if (k = phrase_case(card, answer)) && k != card["case"] && !only_ending_differs?(card, answer)
       return false if card.dig("phrase_genders", answer)
 
       stem = adj_part(card["form"], card).delete_suffix(card["ending"].to_s)
@@ -366,8 +374,10 @@ module Learning
       kind, lemma = card["trigger"].to_s.split(":", 2)
       return nil unless %w[verb prep].include?(kind) && answer != card["form"]
 
-      # the phrase of another case was picked ("dem neuen Schrank" after "an" + Wohin?)
-      if (k = phrase_case(card, answer)) && k != card["case"]
+      # the phrase of another case was picked ("dem neuen Schrank" after "an" + Wohin?); when the article and the noun are the right ones
+      # and only the adjective's ending differs, the ending decides below (owner, 2026-12-13: "von neuen Mitbewohner: the mistake is the
+      # ending, the case shouldn't be flagged")
+      if (k = phrase_case(card, answer)) && k != card["case"] && !only_ending_differs?(card, answer)
         return [ kind, lemma ]
       end
       return nil if card.dig("phrase_genders", answer) # another gender's article: a gender slip, not a case one

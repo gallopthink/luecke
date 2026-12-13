@@ -216,7 +216,7 @@ de:
       words_label: sicher gelernt
       wrong: Nicht ganz.
       too_slow: Zu langsam.
-      eyebrow_vfinal: 'Satzbau: das Verb ans Ende'
+      eyebrow_vfinal: Satzbau
       eyebrow_vocab: 'Wortschatz: nachgeschlagene Wörter'
       vocab_prompt: Was heißt das?
       decl_table:
@@ -257,7 +257,10 @@ de:
           verb_order: "Am Ende steht zuerst das Infinitiv oder Partizip, dann das konjugierte Verb: … %{verbs}."
           other: "Ein Wort fehlt oder steht nicht im Satz."
           form: "Das Verb steht richtig am Ende, aber eine Endung stimmt nicht."
-          late: "Die Zeit war um. Unter Zeitdruck soll das Verb von selbst ans Ende kommen."
+          late: "Die Zeit war um. Unter Zeitdruck soll das Verb von selbst an seinen Platz kommen."
+          v2: "Nach „denn“, „aber“ und „und“ ändert sich nichts: Das Verb bleibt an zweiter Stelle (… %{verbs} …)."
+          inv: "Nach „deshalb“, „trotzdem“ und „dann“ kommt sofort das Verb, danach das Subjekt (… %{verbs} …)."
+          front: "Steht der Nebensatz vorne, beginnt der Hauptsatz mit dem Verb, danach das Subjekt (… %{verbs} …)."
         typo: "Tippfehler, zählt nicht: %{given} → %{expected}"
         form_note: "falsche Endung: %{given} → %{expected}"
         missing: "fehlt: %{word}"

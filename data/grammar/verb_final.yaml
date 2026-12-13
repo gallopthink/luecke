@@ -1,6 +1,13 @@
 # Verb-final practice (Learning::VerbFinal): two sentences joined by a conjunction; the learner types the subordinate clause with the
 # verb(s) at the end. level 1: one verb, short; level 2: one verb after a long middle (more to hold in mind); level 3: two verbs or a
 # separable verb at the end. `verbs`: the words that must close the clause, in order. Owner, 2026-12-13: "I mess this up under cognitive load".
+# type (default end): what the connector does to the word order, so the card can no longer be answered by reflex (owner, 2026-12-13:
+#   "the verb-at-the-end practice suffers from a bad case of Pavlov"):
+#   end    weil / dass / ob / wenn / obwohl / als / damit: the verb at the end
+#   v2     denn / aber / und: nothing changes, the verb stays second
+#   inv    deshalb / trotzdem / dann: the verb right after the connector, then the subject
+#   front  the subordinate clause first ("Weil die Nacht kurz war, …"): the main clause starts with its verb. `lead` is shown before the gap.
+# `verbs`: the verbs whose place is checked (the end, or their position in `answer`).
 items:
   - { id: w1, level: 1, main: "Ich bin müde.", conj: weil, clause: "Die Nacht war kurz.", answer: "die Nacht kurz war", verbs: [war] }
   - { id: w2, level: 1, main: "Wir bleiben zu Hause.", conj: weil, clause: "Es regnet.", answer: "es regnet", verbs: [regnet] }
@@ -50,3 +57,30 @@ items:
   - { id: m3, level: 3, main: "Ich stelle mir einen Wecker.", conj: damit, clause: "Ich kann morgen pünktlich losgehen.", answer: "ich morgen pünktlich losgehen kann", verbs: [losgehen, kann] }
   - { id: v1, level: 3, main: "Wir sind spazieren gegangen.", conj: nachdem, clause: "Wir hatten zu Mittag gegessen.", answer: "wir zu Mittag gegessen hatten", verbs: [gegessen, hatten] }
   - { id: v2, level: 3, main: "Ich räume die Küche auf.", conj: bevor, clause: "Die Gäste kommen um sieben an.", answer: "die Gäste um sieben ankommen", verbs: [ankommen] }
+
+  - { id: k1, level: 1, type: v2, main: "Ich bleibe zu Hause.", conj: denn, clause: "Ich bin krank.", answer: "ich bin krank", verbs: [bin] }
+  - { id: k2, level: 1, type: v2, main: "Wir gehen ins Kino.", conj: aber, clause: "Mein Bruder bleibt hier.", answer: "mein Bruder bleibt hier", verbs: [bleibt] }
+  - { id: k3, level: 1, type: v2, main: "Sie kocht.", conj: und, clause: "Er deckt den Tisch.", answer: "er deckt den Tisch", verbs: [deckt] }
+  - { id: k4, level: 1, type: v2, main: "Er nimmt den Schirm mit.", conj: denn, clause: "Es regnet gleich.", answer: "es regnet gleich", verbs: [regnet] }
+  - { id: k5, level: 2, type: v2, main: "Wir fahren heute nicht ans Meer.", conj: denn, clause: "Das Wetter ist am Wochenende leider schlecht.", answer: "das Wetter ist am Wochenende leider schlecht", verbs: [ist] }
+  - { id: k6, level: 2, type: v2, main: "Ich wollte dich anrufen.", conj: aber, clause: "Mein Handy hatte den ganzen Abend keinen Akku mehr.", answer: "mein Handy hatte den ganzen Abend keinen Akku mehr", verbs: [hatte] }
+  - { id: k7, level: 2, type: v2, main: "Die Kinder spielen im Garten.", conj: und, clause: "Die Eltern trinken auf der Terrasse einen Kaffee.", answer: "die Eltern trinken auf der Terrasse einen Kaffee", verbs: [trinken] }
+  - { id: k8, level: 3, type: v2, main: "Er ist heute sehr müde.", conj: denn, clause: "Er hat letzte Nacht kaum geschlafen.", answer: "er hat letzte Nacht kaum geschlafen", verbs: [hat, geschlafen] }
+
+  - { id: x1, level: 1, type: inv, main: "Die Nacht war kurz.", conj: deshalb, clause: "Ich bin müde.", answer: "bin ich müde", verbs: [bin] }
+  - { id: x2, level: 1, type: inv, main: "Es regnet.", conj: trotzdem, clause: "Wir gehen spazieren.", answer: "gehen wir spazieren", verbs: [gehen] }
+  - { id: x3, level: 1, type: inv, main: "Ich esse zuerst.", conj: dann, clause: "Ich mache die Hausaufgaben.", answer: "mache ich die Hausaufgaben", verbs: [mache] }
+  - { id: x4, level: 1, type: inv, main: "Der Laden ist schon zu.", conj: deshalb, clause: "Wir kaufen morgen ein.", answer: "kaufen wir morgen ein", verbs: [kaufen] }
+  - { id: x5, level: 2, type: inv, main: "Der Zug hatte eine Stunde Verspätung.", conj: deshalb, clause: "Ich habe den Anfang des Meetings verpasst.", answer: "habe ich den Anfang des Meetings verpasst", verbs: [habe, verpasst] }
+  - { id: x6, level: 2, type: inv, main: "Sie hat wenig Zeit.", conj: trotzdem, clause: "Sie hilft jeden Samstag im Tierheim.", answer: "hilft sie jeden Samstag im Tierheim", verbs: [hilft] }
+  - { id: x7, level: 2, type: inv, main: "Wir räumen zuerst die Küche auf.", conj: dann, clause: "Wir gehen alle zusammen in den Park.", answer: "gehen wir alle zusammen in den Park", verbs: [gehen] }
+  - { id: x8, level: 3, type: inv, main: "Mein Auto ist kaputt.", conj: deshalb, clause: "Ich muss morgen mit dem Fahrrad fahren.", answer: "muss ich morgen mit dem Fahrrad fahren", verbs: [muss, fahren] }
+
+  - { id: f1, level: 1, type: front, main: "Die Nacht war kurz.", lead: "Weil die Nacht kurz war,", clause: "Ich bin müde.", answer: "bin ich müde", verbs: [bin] }
+  - { id: f2, level: 1, type: front, main: "Es regnet.", lead: "Wenn es regnet,", clause: "Wir bleiben drinnen.", answer: "bleiben wir drinnen", verbs: [bleiben] }
+  - { id: f3, level: 1, type: front, main: "Er ist krank.", lead: "Obwohl er krank ist,", clause: "Er geht arbeiten.", answer: "geht er arbeiten", verbs: [geht] }
+  - { id: f4, level: 1, type: front, main: "Ich bin fertig.", lead: "Wenn ich fertig bin,", clause: "Ich rufe dich an.", answer: "rufe ich dich an", verbs: [rufe] }
+  - { id: f5, level: 2, type: front, main: "Der Bus kommt heute nicht.", lead: "Weil der Bus heute nicht kommt,", clause: "Wir nehmen ein Taxi zum Bahnhof.", answer: "nehmen wir ein Taxi zum Bahnhof", verbs: [nehmen] }
+  - { id: f6, level: 2, type: front, main: "Ich war ein Kind.", lead: "Als ich ein Kind war,", clause: "Wir fuhren jeden Sommer an die Nordsee.", answer: "fuhren wir jeden Sommer an die Nordsee", verbs: [fuhren] }
+  - { id: f7, level: 2, type: front, main: "Es ist kalt.", lead: "Obwohl es kalt ist,", clause: "Die Kinder spielen den ganzen Nachmittag draußen.", answer: "spielen die Kinder den ganzen Nachmittag draußen", verbs: [spielen] }
+  - { id: f8, level: 3, type: front, main: "Du hast Zeit.", lead: "Wenn du Zeit hast,", clause: "Du kannst uns beim Umzug helfen.", answer: "kannst du uns beim Umzug helfen", verbs: [kannst, helfen] }

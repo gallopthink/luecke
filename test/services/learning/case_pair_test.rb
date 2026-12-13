@@ -16,4 +16,12 @@ class CasePairTest < ActiveSupport::TestCase
   test "the genitive plural pair has no 'vieler': wegen hoher Preise" do
     assert_equal "", C::QUANT["gen"]
   end
+
+  test "von neuen Mitbewohner: only the ending differs, so no case slip; the ending is read (owner, 2026-12-13)" do
+    card = { "format" => "adj", "decl" => "strong", "case" => "dat", "gn" => "m", "form" => "neuem Mitbewohner", "ending" => "em", "adj_index" => 0,
+             "trigger" => "prep:von", "noun" => "Mitbewohner", "phrase_cases" => { "neuem Mitbewohner" => "dat", "neuen Mitbewohner" => "akk" } }
+    assert_nil Learning::AdjCards.case_slip(card, "neuen Mitbewohner")
+    assert Learning::AdjCards.hypotheses(card, "neuen Mitbewohner").key?(:decl)
+    assert_equal "adj", Learning::AdjCards.focus(card, "neuen Mitbewohner").first
+  end
 end

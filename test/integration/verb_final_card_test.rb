@@ -13,7 +13,7 @@ class VerbFinalCardTest < ActionDispatch::IntegrationTest
     assert_select "input[name=answer][type=text]"
     assert_select "[data-controller=answer-timer][data-answer-timer-seconds-value='9'][data-answer-timer-cards-value='4']"
     # the words as cards, besides the typing box (owner, 2026-12-13)
-    assert_equal %w[die kurz Nacht war], css_select(".vtile[data-word]").map { |b| b["data-word"] }.sort_by(&:downcase)
+    assert_equal %w[die kurz Nacht war waren], css_select(".vtile[data-word]").map { |b| b["data-word"] }.sort_by(&:downcase)
 
     post "/quiz/#{drill.public_id}/antworten", params: { card: 0, answer: "die Nacht war kurz" }
     follow_redirect!

@@ -143,7 +143,7 @@ module Learning
       case lemma.to_s
       when /\Aex:/ then (c = AdjCards.card_for(lemma)) ? c["full"] : lemma
       when /\Aq:(\w+)/ then "viele / einige + Adjektiv (#{I18n.t("ui.drill.adj.case.#{$1}", default: $1)} Plural)"
-      when /\Avf:(\w+)/ then (i = VerbFinal.item($1)) ? "#{i["conj"]} … #{i["answer"]}" : lemma
+      when /\Avf:(\w+)/ then (i = VerbFinal.item($1)) ? "#{i["conj"] || i["lead"]} … #{i["answer"]}" : lemma
       when /\Alevel:(\d)/ then "Satzbau Stufe #{$1}"
       else lemma
       end

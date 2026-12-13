@@ -5,7 +5,14 @@ class Learning::VerbFinalTest < ActiveSupport::TestCase
 
   test "every sentence of the bank closes with its verbs and comes in three levels" do
     assert_equal [ 1, 2, 3 ], V.items.map { |i| i["level"] }.uniq.sort
-    V.items.each { |i| assert_equal i["verbs"], i["answer"].split.last(i["verbs"].size), i["id"] }
+    V.items.each do |i|
+      if (i["type"] || "end") == "end"
+        assert_equal i["verbs"], i["answer"].split.last(i["verbs"].size), i["id"]
+      else
+        assert i["verbs"].all? { |v| i["answer"].split.include?(v) }, i["id"]
+      end
+    end
+    assert_equal V.items.size, V.items.map { |i| i["id"] }.uniq.size, "ids are unique"
   end
 
   test "grading: the verb at the end is right, the main-clause order is the verb-end slip" do

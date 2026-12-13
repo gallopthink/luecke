@@ -64,11 +64,15 @@ module Learning
       (usual * margin + 1).ceil
     end
 
+    # The text before the gap: "Ich bin müde, weil …" or, with the subordinate clause first, "Weil die Nacht kurz war, …".
+    def lead(item) = item["lead"].presence || "#{item["main"].sub(/[.?!]\z/, "")}, #{item["conj"]}"
+
     def card(item, stats, cps = DEFAULT_CPS)
       level_stat = stats["level:#{item["level"]}"]
       { "format" => KIND, "drill_kind" => KIND, "lemma" => "vf:#{item["id"]}", "level" => item["level"], "main" => item["main"],
         "conj" => item["conj"], "clause" => item["clause"], "form" => item["answer"], "verbs" => item["verbs"],
-        "full" => "#{item["main"].sub(/[.?!]\z/, "")}, #{item["conj"]} #{item["answer"]}#{item["main"].end_with?("?") ? "?" : "."}",
+        "type" => item["type"] || "end", "lead" => lead(item), "decoy" => decoy(item),
+        "full" => "#{lead(item)} #{item["answer"]}#{item["main"].end_with?("?") && item["lead"].blank? ? "?" : "."}",
         "seconds" => seconds_for(item, level_stat, cps), "result" => nil, "answer" => nil, "new" => false }
     end
 
@@ -84,8 +88,27 @@ module Learning
         st = stats["vf:#{i["id"]}"]
         [ st&.last_result == false ? 0 : (st ? 2 : 1), st&.last_seen_at || Time.at(0) ]
       end
+      # every drill mixes connectors that send the verb to the end with ones that do not, in a shuffled order, so the order has to be
+      # decided each time (interleaving of confusable categories)
+      ends, others = ranked.partition { |i| (i["type"] || "end") == "end" }
+      picked = (ends.first((count + 1) / 2) + others.first(count / 2 + 1)).first(count)
+      picked += (ranked - picked).first(count - picked.size)
       cps = typing_cps(user)
-      ranked.first(count).map { |i| card(i, stats, cps) }
+      picked.shuffle(random: rng).map { |i| card(i, stats, cps) }
+    end
+
+    # One word card that does not belong (the verb in the wrong person: "waren" next to "war"), so the cards are not only put in order.
+    VERB_SWAP = { "ist" => "sind", "sind" => "ist", "war" => "waren", "waren" => "war", "hat" => "haben", "haben" => "hat", "habe" => "hat",
+                  "kann" => "können", "kannst" => "kann", "muss" => "müssen", "will" => "wollen", "bin" => "ist", "bist" => "ist",
+                  "hast" => "hat", "habt" => "habt" }.freeze
+
+    def decoy(item)
+      v = Array(item["verbs"]).last.to_s
+      return nil if v.empty?
+
+      swap = VERB_SWAP[v.downcase] ||
+             (v.end_with?("en") ? "#{v.delete_suffix("en")}t" : (v.end_with?("t") ? "#{v.delete_suffix("t")}en" : "#{v}en"))
+      swap == v || item["answer"].to_s.split.include?(swap) ? nil : swap
     end
 
     # Another sentence of the same level, for a retry.
@@ -118,10 +141,14 @@ module Learning
       words_ok = missing.empty? && extras.empty?
       seq = mapped.compact
       forms = notes.select { |n| n["form"] }
-      verb_right = seq.last(verbs.size) == verbs
+      # the verb(s) at the end, or for the other connectors at their own place in the answer (denn: second, deshalb: right after it)
+      verb_right = if (card["type"] || "end") == "end" then seq.last(verbs.size) == verbs
+                   else verbs.all? { |v| seq.index(v) && seq.index(v) == want.index(v) }
+                   end
       # a wrong ending (keinem for keinen) is a grammar mistake, not a typo: the card is not right (owner, 2026-12-13)
       return [ false, "form", notes ] if words_ok && verb_right && forms.any?
       return [ true, nil, notes ] if words_ok && verb_right
+      return [ false, card["type"], notes ] if words_ok && %w[v2 inv front].include?(card["type"])
       return [ false, "verb_order", notes ] if words_ok && seq.last(verbs.size).sort == verbs.sort
       return [ false, "verb_end", notes ] if words_ok
 
