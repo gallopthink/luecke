@@ -1,0 +1,16 @@
+<%# Guests: what they would lose, in their own numbers, and one button to keep it (owner, 2026-12-13: "try harder to convince users to
+    register and log in"). Loss framing, concrete: points, words and rules the app has learned about them, and where it lives (this browser
+    only). From the third round on, the warning style. %>
+<% u = current_user %>
+<% if u&.guest? %>
+  <% words = WordStat.where(user_id: u.id).count %>
+  <% rules = u.user_masteries.where("n_attempts > 0").count %>
+  <% rounds = u.learning_sessions.where(status: "completed").count %>
+  <%= banner(rounds >= 3 ? :warn : :info, title: t("ui.save_progress.title")) do %>
+    <% n = ->(count, one, many) { "#{count} #{count == 1 ? one : many}" } %>
+    <p><%= t("ui.save_progress.stakes", points: n.(u.points_total.to_i, "Punkt", "Punkte"), words: n.(words, "Wort", "Wörter"), rules: n.(rules, "Regel", "Regeln")) %></p>
+    <p class="small"><%= t("ui.save_progress.risk") %></p>
+    <%= link_to t("ui.save_progress.action"), signup_path, class: "btn btn--primary" %>
+    <p class="small"><%= link_to t("ui.save_progress.login"), login_path %></p>
+  <% end %>
+<% end %>

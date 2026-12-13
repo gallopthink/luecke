@@ -1,0 +1,13 @@
+<%# The owner's debug view (admins only): why this card is here, its word memory, and, after an answer, how it was read and what was
+    recorded (Learning::DebugLog; owner, 2026-12-13: "a debug mode only for me"). %>
+<% kind = Learning::WordDrillPlay.stats_kind_for(card["drill_kind"].presence || card["format"]) %>
+<% stat = WordStat.find_by(user_id: drill.user_id, kind: kind, lemma: card["lemma"].to_s.first(80)) %>
+<% why = { "drill_reason" => drill.reason, "card" => "#{drill.cards.index(card).to_i + 1}/#{drill.cards.size}",
+           "flags" => card.slice("new", "retry", "check", "stress", "diag", "probe_for", "seconds", "late").compact,
+           "memory_key" => "#{kind}:#{card["lemma"]}", "memory_now" => Learning::DebugLog.stat_line(stat),
+           "cell" => card.slice("decl", "case", "gn", "trigger", "noun", "det", "focus").compact } %>
+<details class="debug">
+  <summary>Debug</summary>
+  <pre><%= JSON.pretty_generate(why) %></pre>
+  <% if card["debug"] %><p class="small"><b>Antwort gelesen als</b></p><pre><%= JSON.pretty_generate(card["debug"]) %></pre><% end %>
+</details>

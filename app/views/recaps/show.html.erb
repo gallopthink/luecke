@@ -114,10 +114,7 @@
 
 <% if s.show_save_banner %>
   <div class="mt-4 mb-4">
-    <%= banner(:info, title: t("ui.recap.save_title")) do %>
-      <p><%= t("ui.recap.save_body") %></p>
-      <%= link_to t("ui.recap.save_action"), signup_path, class: "btn" %>
-    <% end %>
+    <%= render "shared/save_progress" %>
   </div>
 <% end %>
 

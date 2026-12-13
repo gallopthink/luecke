@@ -93,3 +93,7 @@
   <p class="center"><%= link_to t("ui.feedback.rule_view_plain"), rule_card_path(cards.first[:slug]), class: "link-btn" %></p>
 <% end %>
 <p class="report-link"><%= link_to t("ui.exercise.report"), new_report_path(satz: screen.item_id), id: "report-link", class: "link-btn", data: { turbo_frame: "modal" } %></p>
+<%# the owner's debug view of a sentence answer (admins only, Learning::RecordAttempt#debug_info) %>
+<% if current_user&.admin? && fb[:debug].present? %>
+  <details class="debug"><summary>Debug</summary><pre><%= JSON.pretty_generate(fb[:debug].to_h) %></pre></details>
+<% end %>

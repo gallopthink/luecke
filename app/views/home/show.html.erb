@@ -31,8 +31,5 @@
 
 <% case screen.banner %>
 <% when :save_progress %>
-  <%= banner(:info, title: t("ui.home.save_title")) do %>
-    <p><%= t("ui.home.save_body") %></p>
-    <%= link_to t("ui.home.save_action"), signup_path, class: "btn" %>
-  <% end %>
+  <%= render "shared/save_progress" %>
 <% end %>

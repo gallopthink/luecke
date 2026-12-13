@@ -344,6 +344,36 @@ module Learning
     # Grades card `card_index` (must be the current one, so a double submit does nothing). Returns a Result, or nil for an answer that does not
     # belong to the card or a card that is not the current one.
     def answer!(drill, answer:, card_index:, at: Time.current, timed_out: false, elapsed_ms: nil)
+      return answer_core!(drill, answer: answer, card_index: card_index, at: at, timed_out: timed_out, elapsed_ms: elapsed_ms) unless drill.user&.admin?
+
+      # the owner's debug view: what this answer recorded and how it was read, kept on the card (Learning::DebugLog)
+      recorded, result = DebugLog.collect { answer_core!(drill, answer: answer, card_index: card_index, at: at, timed_out: timed_out, elapsed_ms: elapsed_ms) }
+      annotate_debug(drill, card_index, answer, recorded, at) if result
+      result
+    end
+
+    def annotate_debug(drill, card_index, answer, recorded, at)
+      begin
+        drill.reload
+        card = drill.cards[card_index]
+        info = { "recorded" => recorded, "at" => at.iso8601 }
+        if card["format"] == "adj" && card["result"] == false
+          info["hypotheses"] = AdjCards.hypotheses(card, answer).keys
+          info["gender_slip"] = AdjCards.gender_slip(card, answer)
+          info["case_slip"] = AdjCards.case_slip(card, answer)
+          info["declension_slip"] = AdjCards.declension_slip_answer?(card, answer)
+          info["en_habit"] = AdjCards.en_habit?(card, answer)
+          info["checks"] = drill.cards.select { |c| c["probe_for"] == card_index }.map { |c| "#{c["format"]}:#{c["lemma"]}" }
+        end
+        cards = drill.cards.map(&:dup)
+        cards[card_index] = card.merge("debug" => info)
+        drill.update_columns(cards: cards)
+      end
+    rescue StandardError => e
+      Rails.logger.warn("debug annotation failed: #{e.class}: #{e.message}")
+    end
+
+    def answer_core!(drill, answer:, card_index:, at: Time.current, timed_out: false, elapsed_ms: nil)
       drill.with_lock do
         return nil unless drill.in_progress? && card_index == drill.position
 

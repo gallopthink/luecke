@@ -255,4 +255,5 @@
     <% end %>
   <% end %>
 <% end %>
+<% if current_user&.admin? && card %><%= render "word_drills/debug", drill: drill, card: (@answered ? drill.cards[@answered] : card) %><% end %>
 </div>

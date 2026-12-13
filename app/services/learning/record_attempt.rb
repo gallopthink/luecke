@@ -52,7 +52,7 @@ module Learning
       deltas = MasteryStore.apply!(user, grading.outcomes, at: at, params: params, states: states)
       points = award_points(user, attempt, exercise, grading, raw_answer, rc_ids, at, params)
       bump_counters(user, session, exercise, grading.correct, points[:awarded], at)
-      track_word(user, exercise, grading, raw_answer, at)
+      recorded, = user.admin? ? DebugLog.collect { track_word(user, exercise, grading, raw_answer, at) } : [ nil, track_word(user, exercise, grading, raw_answer, at) ]
       item.update!(status: "answered", answered_at: at)
       session.reload
       user.reload
@@ -65,8 +65,24 @@ module Learning
                           progress: { answered: session.answered_count, of: session.size, correct: session.correct_count },
                           session_complete: session.completed?, replayed: false, feedback: nil)
       feedback = feedback_builder.call(result)
+      feedback = feedback.merge("debug" => debug_info(exercise, grading, raw_answer, deltas, recorded)) if user.admin?
       attempt.update!(feedback: feedback)
       result.with(feedback: feedback)
+    end
+
+    # The owner's debug view of a sentence answer: how the answer was read (ErrorCause), the rule outcomes and their weights, the mastery
+    # changes, and what word memory recorded (owner, 2026-12-13).
+    def debug_info(exercise, grading, raw_answer, deltas, recorded)
+      reading = grading.correct ? nil : ErrorCause.call(token_info: exercise.token_info, raw_answer: raw_answer, inflector: Grammar::Registry.current.inflector)
+      {
+        "exercise" => exercise.public_id, "frame" => exercise.try(:frame_id), "source" => exercise.source, "verdict" => grading.verdict,
+        "causes" => Array(reading&.dig(:causes)).map { |c| c.transform_keys(&:to_s).transform_values { |v| v.is_a?(Symbol) ? v.to_s : v } },
+        "outcomes" => grading.outcomes.map { |o| { "rc" => o.rc_code, "correct" => o.correct, "weight" => o.weight } },
+        "mastery" => Array(deltas).map { |d| { "rc" => d.rc_code, "state" => d.state.to_h.slice(:score, :n_attempts, :due_at).transform_keys(&:to_s) } rescue d.rc_code },
+        "recorded" => recorded
+      }
+    rescue StandardError => e
+      { "error" => "#{e.class}: #{e.message}" }
     end
 
     def award_points(user, attempt, exercise, grading, raw_answer, rc_ids, at, params)
