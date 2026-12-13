@@ -19,4 +19,14 @@ class DeclensionGridGuardTest < ActionView::TestCase
     assert_includes File.read(Rails.root.join("app/views/word_drills/show.html.erb")), "drill_adj_table(card)"
     assert_includes File.read(Rails.root.join("app/views/answers/_feedback.html.erb")), "case_table(e[:table])"
   end
+
+  test "the one exception: an ending of another article type gets the article types side by side instead (owner, 2026-12-13)" do
+    card = { "format" => "adj", "decl" => "strong", "case" => "nom", "gn" => "pl", "result" => false, "answer" => "kurzen",
+             "form" => "kurze", "ending" => "e" }
+    table = drill_decl_contrast_table(card)
+    nom = table[:rows].find { |r| r[:label] == "Nominativ" }[:cells]
+    assert_equal [ "kurze", "kurzen" ], nom.map { |c| c[:text] }
+    assert_equal [ "expected", "given" ], nom.map { |c| c[:state] }
+    assert_nil drill_decl_contrast_table(card.merge("answer" => "kurzes")), "any other wrong ending keeps the full grid"
+  end
 end

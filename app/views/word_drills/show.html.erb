@@ -88,11 +88,15 @@
     <%= choice_strip(card) %>
     <%# DO NOT REMOVE - the owner's explicit, repeated requirement (2026-12-09: "where is my table to check all the declension??? you keep on
         taking it away"). The full declension grid (case x gender, the right cell green, every cell of the learner's pick red) belongs
-        under EVERY adjective card, right or wrong. Keep it whatever else is asked or refactored; changing its look is fine, dropping it is not. %>
+        under EVERY adjective card, right or wrong. Keep it whatever else is asked or refactored; changing its look is fine, dropping it is not.
+        The ONE exception, asked by the owner himself (2026-12-13): when the wrong ending is the one of another article type ("kurzen
+        Schulungen" for "kurze"), the table of the article types side by side (drill_decl_contrast_table) takes its place. %>
     <% if (dgrid = drill_det_table(card)) %>
       <div class="rulecard rulecard--table rulecard--open rulecard--boxed"><div class="rulecard__body"><%= case_table(dgrid) %></div></div>
     <% end %>
-    <% if (grid = drill_adj_table(card)) %>
+    <% if (contrast_grid = drill_decl_contrast_table(card)) %>
+      <div class="rulecard rulecard--table rulecard--open rulecard--boxed"><div class="rulecard__body"><%= case_table(contrast_grid) %></div></div>
+    <% elsif (grid = drill_adj_table(card)) %>
       <div class="rulecard rulecard--table rulecard--open rulecard--boxed"><div class="rulecard__body"><%= case_table(grid) %></div></div>
     <% end %>
   <% elsif card["format"] == "pron" %>

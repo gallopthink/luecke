@@ -217,6 +217,15 @@ de:
       wrong: Nicht ganz.
       too_slow: Zu langsam.
       eyebrow_vfinal: 'Satzbau: das Verb ans Ende'
+      decl_table:
+        caption: "Mit oder ohne Artikel? (%{gn})"
+        pl:
+          strong: ohne Artikel · viele, einige, zwei
+          weak: nach die, alle, diese, meine
+        sg:
+          strong: ohne Artikel
+          weak: nach der, die, das, dieser
+          mixed: nach ein, kein, mein
       pair:
         prompt: Fast derselbe Satz, zweimal. Achte auf das Wort vor der Lücke.
         compare: "Vergleich:"

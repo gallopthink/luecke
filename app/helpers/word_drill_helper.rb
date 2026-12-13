@@ -110,6 +110,34 @@ module WordDrillHelper
     Content::WordExplainer.adj_grid(decl: card["decl"], kase: card["case"], gn: card["gn"], given: picked)
   end
 
+  # When the wrong ending is the one of another article type ("kurzen Schulungen": the -en of "die kurzen Schulungen"), the grid of one
+  # article type marks cells that say nothing; this table puts the article types side by side for this gender instead: rows the four
+  # cases, columns "no article / viele" | "der, die, alle, diese" | "ein, kein, mein" (singular), the adjective in each (owner, 2026-12-13:
+  # "this error should clearly be identified as the strong/weak thing, so don't show the table of endings; show adjective vs not, die / alle").
+  def drill_decl_contrast_table(card)
+    return nil unless card["format"] == "adj" && card["result"] == false && card["answer"].present?
+    return nil unless Learning::AdjCards.declension_slip_answer?(card, card["answer"]) && !Learning::AdjCards.case_slip(card, card["answer"])
+
+    paradigms = Grammar::Registry.current.paradigms
+    gn = card["gn"]
+    adj = Learning::AdjCards.adj_part(card["form"], card)
+    stem = adj.delete_suffix(card["ending"].to_s)
+    picked = Learning::AdjCards.adj_part(card["answer"], card).delete_prefix(stem)
+    decls = gn == "pl" ? %w[strong weak] : %w[strong weak mixed]
+    headers = decls.map { |d| t("ui.drill.decl_table.#{gn == "pl" ? "pl" : "sg"}.#{d}") }
+    rows = %w[nom akk dat gen].map do |k|
+      cells = decls.map do |d|
+        e = paradigms.adj_ending(d, k, gn)
+        state = if k == card["case"] && d == card["decl"] then "expected"
+                elsif k == card["case"] && e == picked then "given"
+                end
+        { text: e ? "#{stem}#{e}" : "–", state: state }
+      end
+      { label: t("ui.drill.adj.case.#{k}"), cells: cells }
+    end
+    { caption: t("ui.drill.decl_table.caption", gn: t("ui.drill.adj.gn.#{gn}")), headers: headers, rows: rows }
+  end
+
   # The article's own grid on a phrase card ("den neuen Schrank"), above the adjective's: the right form marked, the learner's article red.
   def drill_det_table(card)
     return nil unless card["format"] == "adj" && card["det"].present? && card["det_type"].present?
