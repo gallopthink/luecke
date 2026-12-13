@@ -127,6 +127,12 @@ module Learning
     #   "viele alten Freunde": the ending after "die", read into viele     -> quantifier sentences of that case ("q:akk")
     #   any other wrong ending                                             -> the ending itself: this card's key, same-rule sentences
     def focus(card, answer)
+      # genitive m/n without article answered with the dative's -em or the article's -es (kaltem Wasser, kaltes Wassers): the genitive
+      # exception, practised against the dative in a pair (ContrastCards.gen_dat_card), the preposition aside
+      if ContrastCards.gen_exception?(card["decl"], card["case"], card["gn"]) && %w[em es].include?(answer_ending(card, answer))
+        return [ "adj", ContrastCards.key_for(card["decl"], card["case"], card["gn"]) ]
+      end
+
       if (slip = case_slip(card, answer)) then slip
       elsif (noun = gender_slip(card, answer)) then [ "gender", noun ]
       elsif !card.dig("phrase_genders", answer) && declension_slip_answer?(card, answer) && (pair = ContrastCards.key_for(card["decl"], card["case"], card["gn"]))
@@ -323,6 +329,13 @@ module Learning
 
     # The adjective part of an answer ("dem neuen" -> "neuen"), so endings are compared the same way for one-word and phrase cards.
     def adj_part(answer, card = nil) = answer.to_s.split[card ? card["adj_index"].to_i : -1].to_s
+
+    # the ending of the adjective in an answer ("kaltem Wasser" -> "em"), against the card's own stem
+    def answer_ending(card, answer)
+      stem = adj_part(card["form"], card).delete_suffix(card["ending"].to_s)
+      adj = adj_part(answer, card)
+      adj.start_with?(stem) ? adj.delete_prefix(stem) : nil
+    end
 
     # The noun whose GENDER the learner got wrong, when the picked ending is right for the case and declension but another gender
     # ("gutes Musik": -es is neuter Akkusativ, Musik is feminine; owner, 2026-12-07); nil when the ending is wrong for another reason.

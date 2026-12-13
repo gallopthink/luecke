@@ -35,7 +35,17 @@ module Learning
       own && other && own != other ? twin : nil
     end
 
+    # Genitive masculine / neuter without article: the one cell where the "no article -> the article's ending" rule does not hold
+    # (kalten Wassers, not kaltes / kaltem): the noun's -s already shows the case. Practised against the dative of the same gender
+    # (mit kaltem Wasser), the ending a learner reaches for (owner, 2026-12-13: "Abseits kalten Wassers … I need a comparison exercise
+    # for the weak/strong thing in the genitive"). Key "pair:strong-strong:gen:<m|n>".
+    GEN_GENDERS = %w[m n].freeze
+
+    def gen_exception?(decl, kase, gn) = decl == "strong" && kase == "gen" && GEN_GENDERS.include?(gn)
+
     def key_for(decl, kase, gn)
+      return "pair:strong-strong:gen:#{gn}" if gen_exception?(decl, kase, gn)
+
       twin = twin_decl(decl, kase, gn) or return nil
       "pair:#{[ decl, twin ].sort.join("-")}:#{kase}:#{gn}"
     end
@@ -56,6 +66,8 @@ module Learning
     # "ein müder Mann <-> der müde Mann" for a wrong adjective card, or nil when its cell has no look-alike. [own, twin, reason key].
     def contrast_for(card)
       decl, kase, gn = card.values_at("decl", "case", "gn")
+      return gen_contrast(card) if gen_exception?(decl, kase, gn)
+
       twin = twin_decl(decl, kase, gn) or return nil
       words = card["form"].to_s.split
       i = card["adj_index"].to_i
@@ -71,9 +83,20 @@ module Learning
       [ own, other, [ decl, twin ].sort.join("-") ]
     end
 
+    # "kalten Wassers <-> kaltem Wasser" for a wrong genitive card without article. [own, dative, reason key].
+    def gen_contrast(card)
+      words = card["form"].to_s.split
+      adj = words[card["adj_index"].to_i] or return nil
+      stem = adj.delete_suffix(card["ending"].to_s)
+      noun = card["noun"].presence or return nil
+      [ "#{adj} #{words[card["adj_index"].to_i + 1] || noun}", "mit #{stem}em #{noun}", "strong-gen" ]
+    end
+
     # A pair card for a key: one sentence of the bank, shown twice, once with each article type. nil when the bank has none.
     def card_for(key, rng: Random.new, exclude: [])
       spec = parse(key) or return nil
+      return gen_dat_card(spec[:gn], rng: rng, exclude: exclude) if spec[:decls].uniq == [ "strong" ] && spec[:case] == "gen"
+
       kase, gn = spec[:case], spec[:gn]
       spec[:decls].each do |base|
         # the sentence keeps its own article: weak (der/die) or mixed (ein-word) with a det token in front of the adjective; in the
@@ -158,6 +181,47 @@ module Learning
       lines.reverse! if Zlib.crc32(ex.public_id).odd?
       { "format" => "pair", "drill_kind" => "adj", "lemma" => key, "word" => tokens[slot]["lemma"], "case" => kase, "gn" => gn,
         "lines" => lines, "result" => nil, "answer" => nil, "new" => false }
+    end
+
+    # Two bank sentences without article, same gender: a genitive (abseits kalten Wassers) and a dative (mit kaltem Wasser). Unlike the
+    # other pairs the cue is not the article but the noun: Wassers (-s, genitive) against Wasser.
+    def gen_dat_card(gn, rng: Random.new, exclude: [])
+      gen = bare_line(gn, "gen", rng, exclude) or return nil
+      dat = bare_line(gn, "dat", rng, exclude + [ gen["full"] ]) or return nil
+      lines = [ gen, dat ]
+      lines.reverse! if rng.rand(2).zero? # which comes first is not a cue
+      { "format" => "pair", "drill_kind" => "adj", "lemma" => "pair:strong-strong:gen:#{gn}", "word" => gen["word"], "case" => "gen", "gn" => gn,
+        "kind" => "gen-dat", "lines" => lines, "result" => nil, "answer" => nil, "new" => false }
+    end
+
+    def bare_line(gn, kase, rng, exclude)
+      pattern = %("decl":"strong","case":"#{kase}","gn":"#{gn}")
+      ids = Exercise.servable.where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%").limit(300).pluck(:id, :source)
+      ids.sort_by { |_, src| [ src == "seed" ? 0 : 1, rng.rand ] }.first(40).each do |id, _|
+        ex = Exercise.find(id)
+        tokens = Array(ex.token_info)
+        slot = AdjCards.adj_slot(ex) or next
+        next unless tokens[slot + 1]&.dig("role") == "noun" && !(slot.positive? && tokens[slot - 1]["role"] == "det")
+        next if AdjCards.quantifier({ "decl" => "strong", "sentence" => tokens.first(slot).map { |t| t["form"] }.join(" ") + " ___" })
+
+        words = Array(ex.answers).first.to_s.split
+        next unless words.size == tokens.size
+
+        adj = tokens[slot]["form"].to_s
+        ending = AdjCards::ENDINGS.find { |e| adj.end_with?(e) } or next
+        next unless ending == paradigms.adj_ending("strong", kase, gn)
+
+        stem = adj.delete_suffix(ending)
+        shown = words.each_with_index.map { |w, i| i == slot ? "___" : w }.join(" ")
+        sentence = [ ex.sentence_before, shown, ex.sentence_after ].join(" ").gsub(/\s+([.,!?;:])/, '\1').squeeze(" ").strip
+        full = sentence.sub("___", adj)
+        next if exclude.include?(full)
+
+        return { "sentence" => sentence, "form" => adj, "ending" => ending, "decl" => "strong", "case" => kase, "det" => nil,
+                 "noun_cue" => tokens[slot + 1]["form"].to_s, "options" => %w[en em es er].map { |e| stem + e }, "full" => full,
+                 "word" => tokens[slot]["lemma"] }
+      end
+      nil
     end
 
     # [correct, per-line results] for "picked1|picked2".

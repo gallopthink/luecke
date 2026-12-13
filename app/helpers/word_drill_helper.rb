@@ -51,6 +51,14 @@ module WordDrillHelper
     before, after = line["sentence"].to_s.split("___", 2)
     det = line["det"].to_s
     before = before.to_s
+    # genitive/dative pairs: the cue is the noun after the gap (Wassers / Wasser), not an article
+    if line["noun_cue"].present? && after.to_s.lstrip.start_with?(line["noun_cue"])
+      noun = line["noun_cue"]
+      rest = after.to_s.lstrip.delete_prefix(noun)
+      middle = filled ? content_tag(:span, safe_join([ line["form"].to_s.delete_suffix(line["ending"].to_s), content_tag(:span, line["ending"], class: "pair__ending") ]), class: "pair__adj")
+                      : content_tag(:span, "", class: "gap", role: "img", "aria-label": t("ui.exercise.gap"))
+      return safe_join([ glossed(before.to_s), middle, " ", content_tag(:span, noun, class: "pair__cue", lang: "de"), glossed(rest) ])
+    end
     cue = if det.present? && before.rstrip.end_with?(det)
             head = before.rstrip.delete_suffix(det)
             safe_join([ glossed(head), content_tag(:span, det, class: "pair__cue"), " " ])
