@@ -5,7 +5,7 @@ module Learning
   #   stuck      in reach of the learner's level, at least MIN_ATTEMPTS answers, effective mastery under BELOW
   #   when       at most one turbo round in every ROUNDS_BETWEEN + 1 rounds, the same rule at most once in COOLDOWN_HOURS
   #   supply     at least MIN_SUPPLY active sentences of the rule, or the round would loop
-  #   the round  every slot pinned to the rule (Selection falls back to its neighbours only when nothing is left); the exercise page and
+  #   the round  every slot pinned to the rule, every third one to its look-alike (contrast below) (Selection falls back to its neighbours only when nothing is left); the exercise page and
   #              the recap show the turbo look (rounds/_turbo_banner)
   module Turbo
     MIN_ATTEMPTS = 12
@@ -35,6 +35,33 @@ module Learning
         [ code, eff ] if eff < BELOW
       end
       stuck.sort_by(&:last).map(&:first).find { |code| supply(code) >= MIN_SUPPLY }
+    end
+
+    # A turbo round is not ten sentences of one answer: "Sie" ten times in a row is answered by reflex, not by telling the cases apart
+    # (owner, 2026-12-13: "there was not a single Ihnen in the whole turbo round, those were 100% Akkusativ"). Every third sentence is the
+    # rule it gets confused with: the same form class in another case (PRON.PERS.AKK.FORMAL <-> PRON.PERS.DAT.FORMAL), else the other
+    # article type (ADJ.GEN.N.STRONG <-> ADJ.GEN.N.WEAK). Interleaving confusable categories beats blocked practice (Rohrer & Taylor 2007;
+    # Brunmair & Richter 2019, meta-analysis).
+    CASES = %w[AKK DAT NOM GEN].freeze
+    DECLS = { "STRONG" => %w[WEAK MIXED], "WEAK" => %w[STRONG MIXED], "MIXED" => %w[WEAK STRONG] }.freeze
+    CONTRAST_EVERY = 3
+
+    def contrast(code)
+      parts = code.to_s.split(".")
+      candidates = []
+      if (i = parts.index { |p| CASES.include?(p) })
+        (CASES - [ parts[i] ]).each { |c| candidates << parts.dup.tap { |x| x[i] = c }.join(".") }
+      end
+      if (j = parts.index { |p| DECLS.key?(p) })
+        DECLS[parts[j]].each { |d| candidates << parts.dup.tap { |x| x[j] = d }.join(".") }
+      end
+      candidates.find { |c| supply(c) >= MIN_SUPPLY / 2 }
+    end
+
+    def target_for(code, contrast_code, position)
+      return code if code.nil? || contrast_code.nil?
+
+      (position % CONTRAST_EVERY).zero? ? contrast_code : code
     end
 
     def supply(code)

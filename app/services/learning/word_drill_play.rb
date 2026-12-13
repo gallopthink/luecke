@@ -126,6 +126,8 @@ module Learning
       end.first(STRESS_PER_DRILL)
     end
 
+    SOLO_AFTER = 2 # right pair reviews in a row before one side is asked alone
+
     CARD_POINTS = 1 # a right card on the first try; a retry earns nothing (sentences stay the main source of points)
 
     # Points by difficulty, like the sentences (owner, 2026-12-13: "classify the number of points based on difficulty the same way we do
@@ -218,8 +220,11 @@ module Learning
         card&.merge("lemma" => "habit:en")
       elsif kind == "adj" && lemma.to_s.start_with?("pair:")
         shown = (@shown ||= Set.new)
-        # side by side until the pair comes out right, then one side alone (ContrastCards.solo_card); a miss there brings the pair back
-        solo = stat && stat.streak.to_i >= 1 && ContrastCards.solo_card(lemma, rng: rng, exclude: shown.to_a)
+        # side by side until the pair has come out right in two separate reviews (each one only when due, so days apart), then one side
+        # alone (ContrastCards.solo_card); a miss there brings the pair back. The support fades only after the difference is held over a
+        # gap, not after one right answer (owner, 2026-12-13: "too abrupt, give the user time to memorise"); scaffold fading after
+        # demonstrated mastery (Renkl & Atkinson 2003), successive relearning: a criterion met again in later sessions (Rawson & Dunlosky 2011).
+        solo = stat && stat.streak.to_i >= SOLO_AFTER && ContrastCards.solo_card(lemma, rng: rng, exclude: shown.to_a)
         card = solo || ContrastCards.card_for(lemma, rng: rng, exclude: shown.to_a)
         shown << (solo ? card["sentence"] : card["lines"].first["full"]) if card
         card
