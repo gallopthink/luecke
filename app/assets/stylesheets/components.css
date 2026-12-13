@@ -640,7 +640,8 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .pair { display: grid; gap: .75rem; margin: 0 0 1rem; padding: 0; list-style: none; }
 .pair__row { border: 1px solid var(--line, #E5E7EB); border-radius: 12px; padding: .75rem 1rem; margin: 0; background: #fff; }
 .pair__row legend { float: left; width: 100%; padding: 0; margin-bottom: .6rem; }
-.pair__text { font-size: 1.15rem; line-height: 1.5; }
+.pair__prompt { font-size: .95rem; font-weight: 500; color: var(--muted, #6B7280); margin: 0 0 .75rem; }
+.pair__text { font-size: 1.3rem; line-height: 1.5; }
 .pair__cue { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .pair__cue--none { color: var(--muted, #6B7280); text-decoration: none; font-weight: 400; }
 .pair__chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; clear: both; }
