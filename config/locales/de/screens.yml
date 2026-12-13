@@ -142,6 +142,7 @@ de:
           mixed_strong: "„ein“ / „mein“ hat hier keine Endung, darum zeigt das Adjektiv den Fall: -%{ending} wie „%{article}“."
           mixed_weak: "„ein“ / „mein“ hat hier eine Endung und zeigt den Fall: Das Adjektiv bekommt nur -e oder -en."
       adj_fact: "%{case} %{gn}, %{decl}: -%{ending}"
+      quantifier_item: "Nach viele / einige / mehrere: dieselbe Endung wie das Wort davor (%{case} Plural)"
       adj_prompt: Welche Endung passt?
       case_fact:
         akk: "%{word} verlangt den Akkusativ."

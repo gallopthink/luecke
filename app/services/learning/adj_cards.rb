@@ -100,6 +100,65 @@ module Learning
 
     CASES = %w[nom akk dat gen].freeze
 
+    # einige / viele / wenige / mehrere ... are not articles: they take the strong ending themselves and the adjective takes the SAME one
+    # (einige frische Produkte). alle / beide work like "die" and are not in this list (alle frischen Produkte).
+    QUANTIFIERS = %w[einige viele wenige mehrere andere einzelne zahlreiche etliche verschiedene].freeze
+
+    def quantifier_forms(q) = [ q, q.delete_suffix("e") + "en", q.delete_suffix("e") + "er", q.delete_suffix("e") + "em" ]
+
+    # The quantifier right in front of the gap ("viele ___"), or nil.
+    def quantifier(card)
+      return nil unless card["decl"] == "strong"
+
+      before = card["sentence"].to_s.split("___").first.to_s.split(/\s+/).last.to_s.downcase
+      QUANTIFIERS.find { |q| quantifier_forms(q).include?(before) } && before
+    end
+
+    # What exactly went wrong in a wrong adjective card, as the [kind, lemma] of word memory to practise (owner, 2026-12-13: "design
+    # exercises to practise the very specific failure, not only the generic case/gender; drill it on the adjective or the determiner or
+    # else"):
+    #   the phrase of another case ("dem neuen Schrank" after an + Wohin?) -> the verb / preposition that asks for the case
+    #   an ending right for another gender ("gutes Musik")               -> the noun's gender
+    #   "viele alten Freunde": the ending after "die", read into viele     -> quantifier sentences of that case ("q:akk")
+    #   any other wrong ending                                             -> the ending itself: this card's key, same-rule sentences
+    def focus(card, answer)
+      if (slip = case_slip(card, answer)) then slip
+      elsif (noun = gender_slip(card, answer)) then [ "gender", noun ]
+      elsif quantifier(card) && declension_slip_answer?(card, answer) then [ "adj", "q:#{card["case"]}" ]
+      else [ "adj", card["lemma"] ]
+      end
+    end
+
+    def declension_slip_answer?(card, answer)
+      stem = adj_part(card["form"], card).delete_suffix(card["ending"].to_s)
+      declension_slip?(card, adj_part(answer, card).delete_prefix(stem), Grammar::Registry.current.paradigms)
+    end
+
+    # A card for "q:<case>": a sentence with einige / viele / mehrere ... in front of a plural adjective of that case, a different
+    # one each time (seed sentences first). nil when the bank has none.
+    def quantifier_card(key, rng: Random.new, exclude: [])
+      kase = key.to_s.split(":", 2).last
+      return nil unless CASES.include?(kase)
+
+      forms = QUANTIFIERS.flat_map { |q| quantifier_forms(q) }
+      pattern = %("decl":"strong","case":"#{kase}","gn":"pl")
+      scope = Exercise.servable.where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%")
+      like = forms.map { "LOWER(sentence_before) LIKE ? OR LOWER(sentence_before) = ?" }.join(" OR ")
+      ids = scope.where(like, *forms.flat_map { |f| [ "% #{f}", f ] }).limit(300).pluck(:id, :source)
+      ids = ids.sort_by { |_, src| [ src == "seed" ? 0 : 1, rng.rand ] }.map(&:first)
+      ids.first(40).each do |id|
+        ex = Exercise.find(id)
+        slot = adj_slot(ex) or next
+        next unless slot.zero? # the quantifier is the last word before the gap
+        card = card_for(key(ex, slot)) or next
+        next unless quantifier(card) && !exclude.include?(card["sentence"])
+
+        return card.merge("lemma" => key)
+      end
+      nil
+    end
+
+
     # Forms of the determiner (der / ein / kein / mein / dieser ...) for a case and gender, [] when unknown.
     def det_forms(lemma, det_type, kase, gn, paradigms = Grammar::Registry.current.paradigms)
       if det_type.present? && paradigms.article_lemma(det_type) == lemma then paradigms.article_forms(det_type, kase, gn)
@@ -210,8 +269,11 @@ module Learning
       return nil if card["noun"].blank? || answer == card["form"]
       # a plural noun has no gender in the phrase: "zwei neuen Mitarbeiter" is a case or declension slip, never a gender one (owner, 2026-12-09)
       return nil if card["gn"] == "pl"
-      # phrase cards offer the cases of ONE gender: the phrase of another case is a case slip, never a gender one
+      # phrase cards offer the cases of ONE gender: the phrase of another case is a case slip, never a gender one; and with the right
+      # article picked ("meinen gute Freund"), the article already says masculine: the wrong ending is the adjective's, not the gender
+      # (owner, 2026-12-13: "you should be able to tell I made a mistake specifically on the adjective, but that I knew the case")
       return nil if (k = phrase_case(card, answer)) && k != card["case"]
+      return nil if card["det"].present? && answer.to_s.split.first.to_s.casecmp?(card["det"].to_s)
 
       stem = adj_part(card["form"], card).delete_suffix(card["ending"].to_s)
       ending = adj_part(answer, card).delete_prefix(stem)

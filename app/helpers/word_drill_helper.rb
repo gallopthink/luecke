@@ -110,18 +110,9 @@ module WordDrillHelper
                            decl: decl, ending: card["ending"])
   end
 
-  # einige / viele / wenige / mehrere ... are not articles: they take the strong ending themselves and the adjective takes the SAME one
-  # (einige frische Produkte, mit vielen neuen Kollegen). "Ohne Artikel" read as wrong with "einige" right in front of the gap (owner,
-  # 2026-12-09: "einige is already showing the e ending right?"), so the explanation names the word. alle / beide work like "die" and are
-  # not in this list (alle frischen Produkte).
-  QUANTIFIERS = %w[einige viele wenige mehrere andere einzelne zahlreiche etliche verschiedene].freeze
-
-  def adj_quantifier(card)
-    return nil unless card["decl"] == "strong"
-
-    before = card["sentence"].to_s.split("___").first.to_s.split(/\s+/).last.to_s.downcase
-    QUANTIFIERS.find { |q| [ q, q.delete_suffix("e") + "en", q.delete_suffix("e") + "er", q.delete_suffix("e") + "em" ].include?(before) } && before
-  end
+  # einige / viele / wenige / mehrere ... are not articles: the explanation names the word instead of "ohne Artikel" (owner, 2026-12-09:
+  # "einige is already showing the e ending right?"). The list lives in Learning::AdjCards::QUANTIFIERS.
+  def adj_quantifier(card) = Learning::AdjCards.quantifier(card)
 
   DEF_ARTICLE = { "nom" => { "m" => "der", "f" => "die", "n" => "das", "pl" => "die" }, "akk" => { "m" => "den", "f" => "die", "n" => "das", "pl" => "die" },
                   "dat" => { "m" => "dem", "f" => "der", "n" => "dem", "pl" => "den" }, "gen" => { "m" => "des", "f" => "der", "n" => "des", "pl" => "der" } }.freeze

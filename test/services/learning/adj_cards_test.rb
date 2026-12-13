@@ -97,4 +97,25 @@ class Learning::AdjCardsTest < ActionDispatch::IntegrationTest
     assert_equal "hohen Stresses", ph[:right]
     assert_includes ph[:options], "hohen Stress"
   end
+
+  test "the focus of a miss is exactly what went wrong" do
+    q = { "lemma" => "ex:a:1", "noun" => "Freund", "form" => "alte", "ending" => "e", "case" => "akk", "gn" => "pl", "decl" => "strong",
+          "sentence" => "Auf der Party treffe ich viele ___ Freunde." }
+    assert_equal [ "adj", "q:akk" ], Learning::AdjCards.focus(q, "alten"), "viele alten: the ending after die read into viele"
+    assert_equal [ "adj", "ex:a:1" ], Learning::AdjCards.focus(q, "altes"), "another wrong ending: the ending itself"
+    m = { "lemma" => "ex:b:1", "noun" => "Musik", "form" => "gute", "ending" => "e", "case" => "akk", "gn" => "f", "decl" => "strong", "trigger" => "verb:hören" }
+    assert_equal [ "gender", "Musik" ], Learning::AdjCards.focus(m, "gutes")
+    k = { "lemma" => "ex:c:1", "noun" => "Kaffee", "form" => "starken", "ending" => "en", "case" => "akk", "gn" => "m", "decl" => "strong", "trigger" => "verb:trinken" }
+    assert_equal %w[verb trinken], Learning::AdjCards.focus(k, "starker")
+  end
+
+  test "meinen gute Freund: right article, so the case and the gender were known; the miss is the adjective's ending" do
+    card = { "lemma" => "ex:d:2", "noun" => "Freund", "form" => "meinen guten Freund", "ending" => "en", "case" => "akk", "gn" => "m",
+             "decl" => "mixed", "trigger" => "prep:neben", "det" => "meinen", "adj_index" => 1,
+             "phrase_cases" => { "meinen guten Freund" => "akk", "meinen gute Freund" => "akk", "meinem guten Freund" => "dat", "mein guter Freund" => "nom" } }
+    assert_nil Learning::AdjCards.case_slip(card, "meinen gute Freund")
+    assert_nil Learning::AdjCards.gender_slip(card, "meinen gute Freund")
+    assert_equal [ "adj", "ex:d:2" ], Learning::AdjCards.focus(card, "meinen gute Freund")
+    assert_equal %w[prep neben], Learning::AdjCards.focus(card, "meinem guten Freund")
+  end
 end

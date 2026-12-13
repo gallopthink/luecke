@@ -164,6 +164,11 @@ module Learning
       elsif kind == "plural" then CorpusPlural.find(lemma)&.to_card(seed: rng.rand(1_000))
       # the rule (same declension, case, gender) in ANOTHER sentence each time: the learner's own sentence is recognised, not practised
       # (owner, 2026-12-06: "you show me this 3 times … this is supposed to match the correct case/gender, not the exact same sentence")
+      elsif kind == "adj" && lemma.to_s.start_with?("q:")
+        shown = (@shown ||= Set.new)
+        card = AdjCards.quantifier_card(lemma, rng: rng, exclude: shown.to_a)
+        shown << card["sentence"] if card
+        card
       elsif kind == "adj"
         shown = (@shown ||= Set.new)
         card = AdjCards.sibling_for(lemma, rng: rng, exclude: shown.to_a) || AdjCards.sibling_for(lemma, rng: rng) || AdjCards.card_for(lemma)
@@ -327,6 +332,15 @@ module Learning
             touched = {}
           elsif slip
             WordTracker.record!(drill.user, slip.last, false, at: at, kind: slip.first)
+            # the phrase of another case: the ending was right for that case, the miss is the verb's / preposition's (owner, 2026-12-13)
+            touched = {} if AdjCards.phrase_case(card, answer)
+          end
+          # what the retry and later reviews practise: exactly what went wrong (the preposition, the gender, quantifier sentences or
+          # the same ending in another sentence)
+          card["focus"] = AdjCards.focus(card, answer) unless probe
+          if card["focus"]&.first == "adj" && card["focus"].last.start_with?("q:")
+            WordTracker.record!(drill.user, card["focus"].last, false, at: at, kind: "adj")
+            touched = {}
           end
         end
         # the answer to such a gender card: right means the gender was known, so the slip was the case
@@ -359,6 +373,18 @@ module Learning
       end
     end
 
+    # The card for a focus of a wrong adjective card; nil falls back to the usual retry.
+    def focus_card(drill, kind, lemma)
+      seen = drill.cards.map { |c| c["sentence"] }
+      rng = Random.new(drill.cards.size)
+      case kind
+      when "prep" then PrepCards.card_for(lemma, rng: rng)
+      when "verb" then PronounCards.card_for(lemma, rng: rng) || (w = CaseWords.find("verb", lemma)) && CaseWords.card_for(w)
+      when "gender" then GenderWords.find(lemma)&.to_card
+      when "adj" then lemma.start_with?("q:") ? AdjCards.quantifier_card(lemma, rng: rng, exclude: seen) : nil
+      end
+    end
+
     MIN_SEEN = 8
     RECENT_DAYS = 3
 
@@ -370,6 +396,12 @@ module Learning
       lemma = lemma_of(card)
       kind = card_kind(drill, card)
       again = { "new" => false, "retry" => true, "result" => nil, "answer" => nil }
+      # a wrong adjective card is retried on exactly what went wrong (the preposition, the gender, quantifier sentences)
+      if card["focus"] && card["result"] == false
+        fkind, flemma = card["focus"]
+        focused = focus_card(drill, fkind, flemma)
+        return focused.merge(again).merge("drill_kind" => fkind) if focused
+      end
       again["drill_kind"] = kind if card["drill_kind"]
       if card["format"] == "pron"
         cards = kind == "prep" ? PrepCards : PronounCards
