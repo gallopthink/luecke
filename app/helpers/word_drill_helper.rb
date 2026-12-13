@@ -45,6 +45,27 @@ module WordDrillHelper
     safe_join([ glossed(before.to_s), "___", glossed(after.to_s) ])
   end
 
+  # One sentence of a look-alike pair card: the word that decides (der / ein / viele, or nothing) underlined, then the gap or, after the
+  # answer, the adjective with its ending marked (owner, 2026-12-13: "the UI needs to be improved for the double sentences").
+  def pair_sentence(line, filled: false)
+    before, after = line["sentence"].to_s.split("___", 2)
+    det = line["det"].to_s
+    before = before.to_s
+    cue = if det.present? && before.rstrip.end_with?(det)
+            head = before.rstrip.delete_suffix(det)
+            safe_join([ glossed(head), content_tag(:span, det, class: "pair__cue"), " " ])
+          else
+            safe_join([ glossed(before), content_tag(:span, "∅", class: "pair__cue pair__cue--none", title: t("ui.drill.pair.no_article")), " " ])
+          end
+    middle = if filled
+               stem = line["form"].to_s.delete_suffix(line["ending"].to_s)
+               content_tag(:span, safe_join([ stem, content_tag(:span, line["ending"], class: "pair__ending") ]), class: "pair__adj")
+             else
+               content_tag(:span, "", class: "gap", role: "img", "aria-label": t("ui.exercise.gap"))
+             end
+    safe_join([ cue, middle, glossed(after.to_s) ])
+  end
+
   # "Richtig!", "Nicht ganz." or, when the clock ran out, "Zu langsam."
   def drill_result_title(card, correct)
     return t("ui.drill.right") if correct

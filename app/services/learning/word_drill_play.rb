@@ -195,6 +195,10 @@ module Learning
       elsif kind == "plural" then CorpusPlural.find(lemma)&.to_card(seed: rng.rand(1_000))
       # the rule (same declension, case, gender) in ANOTHER sentence each time: the learner's own sentence is recognised, not practised
       # (owner, 2026-12-06: "you show me this 3 times … this is supposed to match the correct case/gender, not the exact same sentence")
+      elsif kind == "adj" && lemma.to_s == "habit:en"
+        # the "-en" default: a look-alike pair where one side is not -en
+        card = ContrastCards.card_for(ContrastCards::EN_PAIRS.sample(random: rng), rng: rng)
+        card&.merge("lemma" => "habit:en")
       elsif kind == "adj" && lemma.to_s.start_with?("pair:")
         shown = (@shown ||= Set.new)
         card = ContrastCards.card_for(lemma, rng: rng, exclude: shown.to_a)
@@ -366,11 +370,19 @@ module Learning
         if card["format"] == "adj" && !correct && !card["late"]
           noun = AdjCards.gender_slip(card, answer)
           slip = AdjCards.case_slip(card, answer)
-          if noun && slip && (gc = GenderWords.find(noun)&.to_card)
+          # the "-en" default (a pattern of its own, for every learner): practised with look-alike pairs
+          WordTracker.record!(drill.user, "habit:en", false, at: at, kind: "adj") if AdjCards.en_habit?(card, answer)
+          checks = diagnosis_checks(drill, card, answer)
+          if checks.size >= 2
+            # several beliefs fit this ending: one quick question per belief (gender, case, article type), asked BEFORE the correction;
+            # each records its own result, and the answers lead to this card's correction (owner, 2026-12-13: "solution for all users")
+            probe = checks.map { |c| c.merge("probe_for" => drill.position, "diag" => true) }
+            touched = { lemma_of(card) => false }
+          elsif noun && slip && (gc = GenderWords.find(noun)&.to_card)
             # asked BEFORE the correction is shown (owner, 2026-12-13: "the test needs to be before"); its answer then leads to the
             # correction of this card
-            probe = gc.merge("drill_kind" => "gender", "new" => false, "result" => nil, "answer" => nil, "case_slip" => slip,
-                             "probe_for" => drill.position)
+            probe = [ gc.merge("drill_kind" => "gender", "new" => false, "result" => nil, "answer" => nil, "case_slip" => slip,
+                               "probe_for" => drill.position) ]
             touched = {}
           elsif noun
             WordTracker.record!(drill.user, noun, false, at: at, kind: "gender")
@@ -392,6 +404,10 @@ module Learning
           end
         end
         # the answer to such a gender card: right means the gender was known, so the slip was the case
+        # a right ending that is not -en, while the "-en" default is in practice, counts for it
+        if card["format"] == "adj" && correct && card["ending"] != "en" && WordStat.exists?(user_id: drill.user_id, kind: "adj", lemma: "habit:en")
+          WordTracker.record!(drill.user, "habit:en", true, at: at, kind: "adj")
+        end
         if card["case_slip"] && correct
           WordTracker.record!(drill.user, card["case_slip"].last, false, at: at, kind: card["case_slip"].first)
         end
@@ -411,14 +427,42 @@ module Learning
           drill.size += 1
         end
         if probe
-          cards.insert(drill.position, probe)
-          drill.size += 1
+          cards.insert(drill.position, *probe)
+          drill.size += probe.size
         end
         drill.cards = cards
         finish(drill, at) if drill.position >= drill.size
         drill.save!
         Result.new(correct: correct, card: card)
       end
+    end
+
+    # One quick question per belief that could explain a wrong adjective ending (AdjCards.hypotheses), skipping what this learner has
+    # settled: the noun's gender card, a card of the preposition / verb (the case), the look-alike pair (the article type). Fewer than two
+    # means no questions: the one belief left is charged directly.
+    def diagnosis_checks(drill, card, answer)
+      hyp = AdjCards.hypotheses(card, answer)
+      user = drill.user
+      solid = ->(kind, lemma) { (st = WordTracker.stats_for(user, kind: kind)[lemma]) && (WordMemory.learned?(st) || settled?(st)) }
+      out = []
+      if hyp[:gender] && card["noun"].present? && !solid.call("gender", card["noun"]) && (gc = GenderWords.find(card["noun"])&.to_card)
+        out << gc.merge("drill_kind" => "gender", "new" => false, "result" => nil, "answer" => nil)
+      end
+      if hyp[:case] && card["trigger"].present?
+        kind, lemma = card["trigger"].split(":", 2)
+        unless solid.call(kind, lemma)
+          c = kind == "prep" ? PrepCards.card_for(lemma, rng: Random.new(drill.cards.size)) : PronounCards.card_for(lemma, rng: Random.new(drill.cards.size))
+          out << c.merge("drill_kind" => kind, "new" => false, "result" => nil, "answer" => nil) if c
+        end
+      end
+      if hyp[:decl] && (key = ContrastCards.key_for(card["decl"], card["case"], card["gn"])) &&
+         (pc = ContrastCards.card_for(key, rng: Random.new(drill.cards.size)))
+        out << pc
+      end
+      out
+    rescue StandardError => e
+      Rails.logger.warn("diagnosis checks failed: #{e.class}: #{e.message}")
+      []
     end
 
     # The card for a focus of a wrong adjective card; nil falls back to the usual retry.

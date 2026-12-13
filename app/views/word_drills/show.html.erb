@@ -29,11 +29,19 @@
   <% elsif card["format"] == "pair" %>
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
-      <% card["lines"].each_with_index do |line, i| %>
-        <p lang="de"><%= Array(card["line_results"])[i] ? "✓" : "✗" %> <b><%= line["full"] %></b></p>
-      <% end %>
-      <p><%= t("ui.drill.pair.reason.#{card["lines"].map { |l| l["decl"] }.sort.join("-")}", default: "") %></p>
     <% end %>
+    <% picks = card["answer"].to_s.split("|", -1) %>
+    <ol class="pair pair--done">
+      <% card["lines"].each_with_index do |line, i| %>
+        <% ok = Array(card["line_results"])[i] %>
+        <li class="pair__row pair__row--<%= ok ? "ok" : "bad" %>">
+          <span class="pair__mark" aria-label="<%= ok ? t("ui.drill.right") : t("ui.drill.wrong") %>"><%= ok ? "✓" : "✗" %></span>
+          <span class="pair__text" lang="de"><%= pair_sentence(line, filled: true) %></span>
+          <% unless ok %><span class="pair__yours small" lang="de"><%= t("ui.drill.pair.yours") %> <s><%= picks[i] %></s></span><% end %>
+        </li>
+      <% end %>
+    </ol>
+    <div class="rulecard rulecard--boxed pair__rule"><p><%= t("ui.drill.pair.reason.#{card["lines"].map { |l| l["decl"] }.sort.join("-")}", default: "") %></p></div>
   <% elsif card["format"] == "vfinal" %>
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
@@ -54,8 +62,16 @@
         <p class="small"><%= t("ui.drill.pair.reason.#{contrast[2]}", default: "") %></p>
       <% end %>
       <%# the gender check asked before this correction %>
-      <% if @answered && (pc = drill.cards.find { |c| c["probe_for"] == @answered && !c["result"].nil? }) %>
-        <p lang="de"><%= t("ui.drill.gender_fact", word: "#{pc["article"]} #{pc["lemma"]}") %></p>
+      <% if @answered %>
+        <% drill.cards.select { |c| c["probe_for"] == @answered && !c["result"].nil? }.each do |pc| %>
+          <% if pc["format"] == "gender" %>
+            <p lang="de"><%= pc["result"] ? "✓" : "✗" %> <%= t("ui.drill.gender_fact", word: "#{pc["article"]} #{pc["lemma"]}") %></p>
+          <% elsif pc["format"] == "pair" %>
+            <% pc["lines"].each_with_index do |l, i| %><p lang="de"><%= Array(pc["line_results"])[i] ? "✓" : "✗" %> <%= l["full"] %></p><% end %>
+          <% elsif pc["full"] %>
+            <p lang="de"><%= pc["result"] ? "✓" : "✗" %> <%= pc["full"] %></p>
+          <% end %>
+        <% end %>
       <% end %>
     <% end %>
     <%= choice_strip(card) %>
@@ -148,14 +164,14 @@
   <% end %>
 <% elsif card["format"] == "pair" %>
   <h1 class="drill__prompt"><%= t("ui.drill.pair.prompt") %></h1>
-  <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__type drill__pair" } do %>
+  <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "pair" } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <% card["lines"].each_with_index do |line, i| %>
-      <fieldset class="drill__pairline">
-        <legend class="drill__word" lang="de"><%= drill_glossed_gap(line["sentence"]) %> <span class="muted">(<%= card["word"] %>)</span></legend>
-        <div class="drill__pairopts">
+      <fieldset class="pair__row">
+        <legend class="pair__text" lang="de"><%= pair_sentence(line) %> <span class="muted small">(<%= card["word"] %>)</span></legend>
+        <div class="pair__chips" role="radiogroup">
           <% line["options"].each do |form| %>
-            <label class="btn drill__option drill__radio" lang="de"><input type="radio" name="answer[<%= i %>]" value="<%= form %>" required> <%= form %></label>
+            <label class="pair__chip" lang="de"><input type="radio" name="answer[<%= i %>]" value="<%= form %>" required><span><%= form %></span></label>
           <% end %>
         </div>
       </fieldset>

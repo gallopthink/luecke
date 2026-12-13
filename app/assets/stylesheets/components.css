@@ -636,11 +636,23 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .ana__bar > span { display: block; height: 100%; background: #257de0; border-radius: 999px; }
 .ana__num { font-variant-numeric: tabular-nums; }
 .ana__weak { color: #b42318; }
-/* Look-alike pair card (Learning::ContrastCards): two sentences, an ending to pick in each. */
-.drill__pair { gap: 1rem; }
-.drill__pairline { border: 1px solid var(--line, #E5E7EB); border-radius: 12px; padding: .75rem; margin: 0; }
-.drill__pairline legend { padding: 0 .25rem; }
-.drill__pairopts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-top: .5rem; }
-.drill__radio { display: flex; align-items: center; gap: .4rem; cursor: pointer; }
-.drill__radio:has(input:checked) { outline: 2px solid #257de0; }
+/* Look-alike pair card (Learning::ContrastCards): the same sentence twice, the deciding word underlined, a row of chips under each. */
+.pair { display: grid; gap: .75rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.pair__row { border: 1px solid var(--line, #E5E7EB); border-radius: 12px; padding: .75rem 1rem; margin: 0; background: #fff; }
+.pair__row legend { float: left; width: 100%; padding: 0; margin-bottom: .6rem; }
+.pair__text { font-size: 1.15rem; line-height: 1.5; }
+.pair__cue { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.pair__cue--none { color: var(--muted, #6B7280); text-decoration: none; font-weight: 400; }
+.pair__chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; clear: both; }
+.pair__chip { position: relative; }
+.pair__chip input { position: absolute; opacity: 0; inset: 0; }
+.pair__chip span { display: block; text-align: center; padding: .55rem .25rem; border: 1px solid var(--line, #D1D5DB); border-radius: 10px; cursor: pointer; }
+.pair__chip input:checked + span { background: #2f4fa2; border-color: #2f4fa2; color: #fff; }
+.pair__chip input:focus-visible + span { outline: 2px solid #257de0; outline-offset: 2px; }
+.pair--done .pair__row { display: grid; grid-template-columns: 1.5rem 1fr; gap: .25rem .5rem; align-items: baseline; }
+.pair__row--ok { border-color: #8fd19e; } .pair__row--bad { border-color: #e8a1a1; }
+.pair__mark { font-weight: 700; } .pair__row--ok .pair__mark { color: #008a17; } .pair__row--bad .pair__mark { color: #b42318; }
+.pair__adj { font-weight: 700; } .pair__ending { background: #fff3bf; border-radius: 3px; padding: 0 1px; }
+.pair__yours { grid-column: 2; color: #b42318; }
+.pair__rule p { margin: 0; }
 .drill__contrast { margin-top: .5rem; }

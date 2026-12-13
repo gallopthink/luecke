@@ -135,6 +135,36 @@ module Learning
       end
     end
 
+    # Which wrong beliefs could give this ending (owner, 2026-12-13: "Mit kalten Milch: I thought masculine Dativ with an adjective is
+    # -en"; one ending often fits several beliefs, so the quiz asks before it decides):
+    #   gender: the ending of another gender in this case (any article type: der kalten Kaffee)
+    #   case:   the ending of another case in this gender and article type
+    #   decl:   the ending of another article type in this case and gender (der kalten Milch: -en after the article)
+    # A picked article settles gender and case: then only decl is left. Empty for a right answer.
+    def hypotheses(card, answer)
+      return {} if answer == card["form"]
+
+      paradigms = Grammar::Registry.current.paradigms
+      decl, kase, gn = card.values_at("decl", "case", "gn")
+      det_known = card["det"].present? && answer.to_s.split.first.to_s.casecmp?(card["det"].to_s)
+      return { case: true } if (k = phrase_case(card, answer)) && k != kase
+
+      stem = adj_part(card["form"], card).delete_suffix(card["ending"].to_s)
+      e = adj_part(answer, card).delete_prefix(stem)
+      decls = %w[strong weak mixed]
+      {
+        gender: !det_known && gn != "pl" && (%w[m f n] - [ gn ]).any? { |g| decls.any? { |d| paradigms.adj_ending(d, kase, g) == e } },
+        case: !det_known && (CASES - [ kase ]).any? { |k| paradigms.adj_ending(decl, k, gn) == e },
+        decl: (decls - [ decl ]).any? { |d| paradigms.adj_ending(d, kase, gn) == e }
+      }.select { |_, v| v }
+    end
+
+    # "-en" picked where the right ending is another: the most frequent ending used as a default (all learners do it).
+    def en_habit?(card, answer)
+      stem = adj_part(card["form"], card).delete_suffix(card["ending"].to_s)
+      adj_part(answer, card).delete_prefix(stem) == "en" && card["ending"] != "en"
+    end
+
     def declension_slip_answer?(card, answer)
       stem = adj_part(card["form"], card).delete_suffix(card["ending"].to_s)
       declension_slip?(card, adj_part(answer, card).delete_prefix(stem), Grammar::Registry.current.paradigms)

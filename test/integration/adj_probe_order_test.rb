@@ -20,6 +20,10 @@ class AdjProbeOrderTest < ActionDispatch::IntegrationTest
     assert_select "button[name=answer][value=das]"
 
     post "/quiz/#{drill.public_id}/antworten", params: { card: 1, answer: "das" }
+    # the second quick question (the preposition: gegen + ?) comes before the correction too
+    assert_redirected_to "/quiz/#{drill.public_id}"
+    prep = drill.reload.cards[2]
+    post "/quiz/#{drill.public_id}/antworten", params: { card: 2, answer: prep["form"] }
     assert_redirected_to "/quiz/#{drill.public_id}?answered=0"
     follow_redirect!
     assert_select "b", text: adj["full"]

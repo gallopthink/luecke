@@ -13,6 +13,9 @@ module Learning
     CASES = %w[nom akk dat gen].freeze
     QUANT = { "nom" => "viele", "akk" => "viele", "dat" => "vielen", "gen" => "vieler" }.freeze
     INDEF_TYPES = %w[indef neg poss].freeze
+    # pairs where one side is -en and the other is not: the practice for the "-en" default (memory key "habit:en")
+    EN_PAIRS = %w[pair:strong-weak:dat:f pair:strong-weak:dat:m pair:strong-weak:nom:pl pair:strong-weak:akk:pl pair:strong-weak:gen:f
+                  pair:mixed-weak:nom:m pair:mixed-weak:akk:n].freeze
 
     module_function
 
@@ -20,8 +23,10 @@ module Learning
 
     # The other article type whose ending differs in this cell, or nil (den neuen / einen neuen: the same -en, nothing to tell apart).
     def twin_decl(decl, kase, gn)
+      # singular without article (mit kalter Milch) against the same after "der" (mit der kalten Milch): mass nouns only, the pair card
+      # takes its sentences from mass-noun frames
       twin = if gn == "pl" then { "weak" => "strong", "strong" => "weak", "mixed" => "strong" }[decl]
-             else { "weak" => "mixed", "mixed" => "weak" }[decl]
+             else { "weak" => "mixed", "mixed" => "weak", "strong" => "weak" }[decl]
              end
       return nil unless twin
 
@@ -42,7 +47,7 @@ module Learning
 
     # The determiner of the other side: der <-> ein (Akkusativ: den <-> einen); plural weak <-> viele.
     def twin_det(det_lemma, det_type, kase, gn, twin)
-      if twin == "strong" then QUANT[kase]
+      if twin == "strong" then gn == "pl" ? QUANT[kase] : ""
       elsif twin == "mixed" then paradigms.article_forms("indef", kase, gn).first
       elsif twin == "weak" then paradigms.article_forms("def", kase, gn).first
       end
@@ -58,6 +63,7 @@ module Learning
       stem = adj.delete_suffix(card["ending"].to_s)
       noun = words.size > i + 1 ? words[i + 1..].join(" ") : card["noun"].to_s
       own_det = card["det"].presence || (AdjCards.quantifier(card) && QUANT[kase]) || (decl == "weak" ? paradigms.article_forms("def", kase, gn).first : nil)
+      own_det = nil if decl == "strong" && gn != "pl" # "kalter Milch": no article
       own_det ||= paradigms.article_forms("indef", kase, gn).first if decl == "mixed"
       other_det = twin_det(card["det_lemma"], card["det_type"], kase, gn, twin)
       own = [ own_det, adj, noun ].compact.join(" ").strip
@@ -70,8 +76,9 @@ module Learning
       spec = parse(key) or return nil
       kase, gn = spec[:case], spec[:gn]
       spec[:decls].each do |base|
-        # the sentence keeps its own article: weak (der/die) or mixed (ein-word) with a det token in front of the adjective
-        next if base == "strong"
+        # the sentence keeps its own article: weak (der/die) or mixed (ein-word) with a det token in front of the adjective; in the
+        # singular a no-article sentence of a mass noun works the other way round (mit kalter Milch -> mit der kalten Milch)
+        next if base == "strong" && gn == "pl"
 
         pattern = %("decl":"#{base}","case":"#{kase}","gn":"#{gn}")
         ids = Exercise.servable.where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%").limit(300).pluck(:id, :source)
@@ -88,7 +95,9 @@ module Learning
     def from_exercise(ex, decl, twin, key)
       tokens = Array(ex.token_info)
       slot = AdjCards.adj_slot(ex) or return nil
-      return nil unless slot.positive? && tokens[slot - 1]["role"] == "det" && tokens[slot + 1]&.dig("role") == "noun"
+      return nil unless tokens[slot + 1]&.dig("role") == "noun"
+      return from_bare(ex, tokens, slot, decl, twin, key) if decl == "strong"
+      return nil unless slot.positive? && tokens[slot - 1]["role"] == "det"
 
       det = tokens[slot - 1]
       dtype = Array(det["facets"]).first&.dig("det_type")
@@ -102,13 +111,14 @@ module Learning
       adj = tokens[slot]["form"].to_s
       ending = AdjCards::ENDINGS.find { |e| adj.end_with?(e) } or return nil
       stem = adj.delete_suffix(ending)
+      return nil if twin == "strong" && gn != "pl" && !(ex.frame_id.to_s.include?(".mass.") && ex.sentence_before.present?)
       other_det = twin_det(det["lemma"], dtype, kase, gn, twin) or return nil
       other_det = other_det.capitalize if det["form"].to_s.match?(/\A[[:upper:]]/)
       other_ending = paradigms.adj_ending(twin, kase, gn) or return nil
       # one set of endings for both sentences, so the choices themselves say nothing about which is which
       shared = ([ ending, other_ending ] + AdjCards.competing_endings(decl, kase, gn, ending)).uniq.first(4).map { |e| stem + e }.sort
       line = lambda do |det_form, end_form, line_decl|
-        shown = words.each_with_index.map { |w, i| i == slot ? "___" : (i == slot - 1 ? det_form : w) }.join(" ")
+        shown = words.each_with_index.filter_map { |w, i| i == slot ? "___" : (i == slot - 1 ? det_form.presence : w) }.join(" ")
         sentence = [ ex.sentence_before, shown, ex.sentence_after ].join(" ").gsub(/\s+([.,!?;:])/, '\1').squeeze(" ").strip
         form = stem + end_form
         { "sentence" => sentence, "form" => form, "ending" => end_form, "decl" => line_decl, "det" => det_form,
@@ -116,6 +126,36 @@ module Learning
       end
       lines = [ line.call(det["form"], ending, decl), line.call(other_det, other_ending, twin) ]
       lines.reverse! if Zlib.crc32(ex.public_id) .odd? # which comes first is not a cue
+      { "format" => "pair", "drill_kind" => "adj", "lemma" => key, "word" => tokens[slot]["lemma"], "case" => kase, "gn" => gn,
+        "lines" => lines, "result" => nil, "answer" => nil, "new" => false }
+    end
+
+    # A singular no-article sentence of a mass noun ("Mit kalter Milch kochen wir") and the same with "der" (mit der kalten Milch).
+    def from_bare(ex, tokens, slot, decl, twin, key)
+      return nil unless twin == "weak" && ex.frame_id.to_s.include?(".mass.") && ex.sentence_before.present?
+      return nil if slot.positive? && tokens[slot - 1]["role"] == "det"
+
+      f = Array(tokens[slot]["facets"]).first || {}
+      kase, gn = f["case"], f["gn"]
+      return nil if gn == "pl"
+
+      words = Array(ex.answers).first.to_s.split
+      return nil unless words.size == tokens.size
+
+      adj = tokens[slot]["form"].to_s
+      ending = AdjCards::ENDINGS.find { |e| adj.end_with?(e) } or return nil
+      stem = adj.delete_suffix(ending)
+      article = paradigms.article_forms("def", kase, gn).first or return nil
+      other_ending = paradigms.adj_ending("weak", kase, gn) or return nil
+      shared = ([ ending, other_ending ] + AdjCards.competing_endings(decl, kase, gn, ending)).uniq.first(4).map { |e| stem + e }.sort
+      line = lambda do |with_article, end_form, line_decl|
+        shown = words.each_with_index.flat_map { |w, i| i == slot ? [ (article if with_article), "___" ].compact : [ w ] }.join(" ")
+        sentence = [ ex.sentence_before, shown, ex.sentence_after ].join(" ").gsub(/\s+([.,!?;:])/, '\1').squeeze(" ").strip
+        { "sentence" => sentence, "form" => stem + end_form, "ending" => end_form, "decl" => line_decl, "det" => (article if with_article),
+          "options" => shared, "full" => sentence.sub("___", stem + end_form) }
+      end
+      lines = [ line.call(false, ending, decl), line.call(true, other_ending, "weak") ]
+      lines.reverse! if Zlib.crc32(ex.public_id).odd?
       { "format" => "pair", "drill_kind" => "adj", "lemma" => key, "word" => tokens[slot]["lemma"], "case" => kase, "gn" => gn,
         "lines" => lines, "result" => nil, "answer" => nil, "new" => false }
     end

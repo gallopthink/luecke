@@ -14,17 +14,20 @@ class Learning::AdjSlipProbeTest < ActiveSupport::TestCase
                                        kind: "mixed", started_at: Time.current)
   end
 
-  test "both readings: a gender card next, nothing counted yet; right on it -> the case was the slip" do
+  test "both readings: one quick question per belief (gender card, then a card of the preposition), each counts for itself" do
     P.answer!(@drill, answer: "neuen", card_index: 0)
     @drill.reload
-    assert_equal "gender", @drill.cards[1]["format"]
+    assert_equal [ "gender", "pron" ], @drill.cards[1..2].map { |c| c["format"] }
     assert_equal "Gesetz", @drill.cards[1]["lemma"]
+    assert_equal "gegen", @drill.cards[2]["lemma"]
     assert_nil WordStat.find_by(user: @user, kind: "gender", lemma: "Gesetz")
     assert_nil WordStat.find_by(user: @user, kind: "prep", lemma: "gegen")
 
     P.answer!(@drill, answer: @drill.cards[1]["article"], card_index: 1)
-    assert_equal 1, WordStat.find_by(user: @user, kind: "prep", lemma: "gegen").wrong
     assert_equal 0, WordStat.find_by(user: @user, kind: "gender", lemma: "Gesetz").wrong
+    prep = @drill.reload.cards[2]
+    P.answer!(@drill, answer: (prep["options"] - [ prep["form"] ]).first, card_index: 2)
+    assert_equal 1, WordStat.find_by(user: @user, kind: "prep", lemma: "gegen").wrong
   end
 
   test "a case slip on a phrase card is retried with a card of the preposition, and the adjective's own memory is not charged" do

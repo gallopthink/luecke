@@ -31,7 +31,9 @@ class WordDrillsController < ApplicationController
     @drill.reload
     # a gender check inserted after a wrong adjective is asked before that card's correction (owner, 2026-12-13), and its answer leads
     # to the correction
-    if @drill.cards[@drill.position]&.dig("probe_for") == index && !@drill.completed?
+    # the quick questions after an unclear adjective ending come one after another; the last one leads to the correction
+    origin = @drill.cards[index]&.dig("probe_for") || index
+    if @drill.cards[@drill.position]&.dig("probe_for") == origin && !@drill.completed?
       return redirect_to(word_drill_path(@drill.public_id), status: :see_other)
     end
     shown = @drill.cards[index]&.dig("probe_for") || index
