@@ -62,7 +62,8 @@ module Learning
       # adjective cards take their sentence from a pool shared by every missed sentence with the same ending: without this, one sentence
       # ("Auf dem Sofa schläft ein müder Papa") came back in drill after drill and was known by heart (owner, 2026-12-09). Sentences of the
       # last RECENT_DAYS of drills, and those already taken in this one, are left out while others exist.
-      @shown = user.word_drills.where("created_at > ?", at - RECENT_DAYS * 86_400).flat_map { |d| Array(d.cards).map { |c| c["sentence"] } }.compact.to_set
+      # the phrase too ("komplettes Chaos" in five different sentences is still the same answer by heart; owner, 2026-12-13)
+      @shown = user.word_drills.where("created_at > ?", at - RECENT_DAYS * 86_400).flat_map { |d| Array(d.cards).flat_map { |c| [ c["sentence"], c["form"] ] } }.compact.to_set
       # new verbs / prepositions first: two cards each (two persons / sentences), before anything due
       intro = reason.to_s == "intro" ? WordDrillTrigger.intro_words(user, at) : []
       intro_cards = intro.flat_map do |k, l|
@@ -76,17 +77,26 @@ module Learning
         # Only what needs practice: every word of this kind the learner got wrong before that is missed or due now (needed?), most urgent
         # first, one card each. Taken straight from the word memory: no builder in between that picks its own ten and caps them, no
         # "shown in a sentence at your level" filter (a word the learner got wrong was shown). No fillers: less to review, shorter drill.
-        # look-alike pairs first among the adjectives: one pair card covers two rules, side by side (Learning::ContrastCards)
-        lemmas = stats.select { |_, st| needed?(st, at) }.sort_by { |l, st| [ l.to_s.start_with?("pair:") ? 0 : 1, -WordMemory.priority(st, at), l ] }.map(&:first)
+        # look-alike pairs no longer jump the queue: they come when due like everything else (owner, 2026-12-13: "they feel shown too often")
+        lemmas = stats.select { |_, st| needed?(st, at) }.sort_by { |l, st| [ -WordMemory.priority(st, at), l ] }.map(&:first)
         lemmas = spread_pairs(lemmas, stats) if k == "adj"
         queues[k] = lemmas.filter_map do |l|
-          card = review_card(k, l, stats[l], rng)&.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil, "_risk" => miss_risk(stats[l]))
-          timed_review(card, k, stats[l], clock)
+          built = review_card(k, l, stats[l], rng)
+          base = { "drill_kind" => k, "new" => false, "result" => nil, "answer" => nil, "_risk" => miss_risk(stats[l]) }
+          # a look-alike pair after its first right answer: its two sides as two cards one after the other (kept together below)
+          next built.map { |c| c.merge(base) } if built.is_a?(Array)
+
+          timed_review(built&.merge(base), k, stats[l], clock)
         end
       end
       cards = intro_cards.first(MIXED_SIZE)
       while cards.size < MIXED_SIZE && queues.values.any?(&:any?)
-        queues.each_value { |q| cards << q.shift if q.any? && cards.size < MIXED_SIZE }
+        queues.each_value do |q|
+          next unless q.any? && cards.size < MIXED_SIZE
+
+          item = q.shift
+          item.is_a?(Array) ? cards.concat(item) : cards << item
+        end
       end
       return nil if cards.empty?
 
@@ -128,7 +138,7 @@ module Learning
         next [] unless STRESS_SECONDS.key?(k)
 
         WordTracker.stats_for(user, kind: stats_kind_for(k)).filter_map do |lemma, st|
-          next if lemma.to_s.start_with?("q:") || exclude.include?([ k, lemma ])
+          next if lemma.to_s.start_with?("q:", "pair:", "habit:") || exclude.include?([ k, lemma ])
           next unless st.last_result == true && st.attempts.to_i >= 2
           next if st.last_seen_at && st.last_seen_at > at - STRESS_DAYS * 86_400
 
@@ -239,9 +249,22 @@ module Learning
         # alone (ContrastCards.solo_card); a miss there brings the pair back. The support fades only after the difference is held over a
         # gap, not after one right answer (owner, 2026-12-13: "too abrupt, give the user time to memorise"); scaffold fading after
         # demonstrated mastery (Renkl & Atkinson 2003), successive relearning: a criterion met again in later sessions (Rawson & Dunlosky 2011).
-        solo = stat && stat.streak.to_i >= SOLO_AFTER && ContrastCards.solo_card(lemma, rng: rng, exclude: shown.to_a)
-        card = solo || ContrastCards.card_for(lemma, rng: rng, exclude: shown.to_a)
-        shown << (solo ? card["sentence"] : card["lines"].first["full"]) if card
+        # Three steps (owner, 2026-12-13: "the side by side is to teach the difference; once that is done, regular cards one after the
+        # other, not on the same screen: here 'neues' was given away by 'das' in the next sentence"):
+        #   not right yet       side by side, one screen (the contrast is seen)
+        #   right once          its two sides as two ordinary cards in a row, different sentences (compared in memory, not on screen)
+        #   right SOLO_AFTER+   one side alone, mixed in with the rest
+        streak = stat&.streak.to_i
+        if streak >= SOLO_AFTER && (solo = ContrastCards.solo_card(lemma, rng: rng, exclude: shown.to_a))
+          shown << solo["sentence"]
+          return solo
+        end
+        if streak == 1 && (seq = ContrastCards.sequence_cards(lemma, rng: rng, exclude: shown.to_a))
+          seq.each { |c| shown << c["sentence"] }
+          return seq
+        end
+        card = ContrastCards.card_for(lemma, rng: rng, exclude: shown.to_a)
+        shown << card["lines"].first["full"] if card
         card
       elsif kind == "adj" && lemma.to_s.start_with?("q:")
         shown = (@shown ||= Set.new)
@@ -251,7 +274,7 @@ module Learning
       elsif kind == "adj"
         shown = (@shown ||= Set.new)
         card = AdjCards.sibling_for(lemma, rng: rng, exclude: shown.to_a) || AdjCards.sibling_for(lemma, rng: rng) || AdjCards.card_for(lemma)
-        shown << card["sentence"] if card
+        shown << card["sentence"] << card["form"] if card
         card
       elsif kind == "gender" then GenderWords.find(lemma)&.to_card
       else WordDrillBuilder.card_for(lemma, rng: rng) # n-Deklination nouns only; look-alikes return nil
@@ -564,7 +587,7 @@ module Learning
     end
 
     MIN_SEEN = 8
-    RECENT_DAYS = 3
+    RECENT_DAYS = 7
 
     MIN_NOUNS = 24
 

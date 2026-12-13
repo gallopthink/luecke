@@ -326,16 +326,39 @@ module Learning
               else spec[:decls].map { |d| [ d, spec[:case] ] }
               end
       cells.shuffle(random: rng).each do |decl, kase|
-        pattern = %("decl":"#{decl}","case":"#{kase}","gn":"#{spec[:gn]}")
-        ids = Exercise.servable.where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%").limit(200).pluck(:id)
-        ids.shuffle(random: rng).first(30).each do |id|
-          ex = Exercise.find(id)
-          slot = AdjCards.adj_slot(ex) or next
-          card = AdjCards.card_for(AdjCards.key(ex, slot)) or next
-          next unless card.values_at("decl", "case", "gn") == [ decl, kase, spec[:gn] ] && !exclude.include?(card["sentence"])
+        card = cell_card(decl, kase, spec[:gn], rng, exclude) or next
+        return card.merge("pair_key" => key, "solo" => true)
+      end
+      nil
+    end
 
-          return card.merge("pair_key" => key, "solo" => true)
-        end
+    # Both sides of a pair as two ordinary cards, one after the other, each from its own sentence (the step between the side-by-side card
+    # and one side alone). Each card keeps its own key and carries the pair's in "pair_key".
+    def sequence_cards(key, rng: Random.new, exclude: [])
+      spec = parse(key) or return nil
+      cells = if spec[:cases] then spec[:cases].map { |k| [ spec[:decls].first, k ] }
+              elsif spec[:decls].uniq == [ "strong" ] then [ [ "strong", "gen" ], [ "strong", "dat" ] ]
+              else spec[:decls].map { |d| [ d, spec[:case] ] }
+              end
+      taken = exclude.dup
+      cards = cells.shuffle(random: rng).map do |decl, kase|
+        c = cell_card(decl, kase, spec[:gn], rng, taken) or return nil
+        taken << c["sentence"]
+        c.merge("pair_key" => key, "solo" => true)
+      end
+      cards
+    end
+
+    def cell_card(decl, kase, gn, rng, exclude)
+      pattern = %("decl":"#{decl}","case":"#{kase}","gn":"#{gn}")
+      ids = Exercise.servable.where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%").limit(200).pluck(:id)
+      ids.shuffle(random: rng).first(30).each do |id|
+        ex = Exercise.find(id)
+        slot = AdjCards.adj_slot(ex) or next
+        card = AdjCards.card_for(AdjCards.key(ex, slot)) or next
+        next unless card.values_at("decl", "case", "gn") == [ decl, kase, gn ] && !exclude.include?(card["sentence"]) && !exclude.include?(card["form"])
+
+        return card
       end
       nil
     end

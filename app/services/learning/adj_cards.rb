@@ -35,7 +35,7 @@ module Learning
         next if other.head_lemma.present? && other.head_lemma == ex.head_lemma
 
         card = card_for(key(other, s)) or next
-        next if exclude.include?(card["sentence"])
+        next if exclude.include?(card["sentence"]) || exclude.include?(card["form"])
 
         return card.merge("lemma" => key)
       end
@@ -357,7 +357,12 @@ module Learning
       pool = pool.select(&:first).uniq { |o, _| o.downcase }.first(6)
       return nil if pool.size < 2
 
-      { from: from, to: to, right: right, options: pool.map(&:first).sort_by(&:downcase), cases: pool.to_h, det: det && right.split.first,
+      # one article per row of the grid (its two endings side by side), but the rows and the two cells in a row in a shuffled order
+      # fixed by the noun and case: always "dem / der / des" from top to bottom was a pattern too (owner, 2026-12-13)
+      order_rng = Random.new(Zlib.crc32("#{noun&.dig("lemma")}:#{kase}:#{stem}"))
+      ordered = pool.map(&:first).group_by { |o| det ? o.split.first.downcase : o.split.last.downcase }.values
+                    .map { |g| g.shuffle(random: order_rng) }.shuffle(random: order_rng).flatten
+      { from: from, to: to, right: right, options: ordered, cases: pool.to_h, det: det && right.split.first,
         genders: genders.select { |o, _| pool.any? { |x, _| x == o } } }
     end
 

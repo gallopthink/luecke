@@ -34,4 +34,15 @@ class CasePairTest < ActiveSupport::TestCase
     assert_equal({}, Learning::AdjCards.hypotheses(card, "technischer Problemen"))
     assert_not Learning::AdjCards.noun_slip?(card, "technischen Problemen"), "the adjective is off too: not only the noun"
   end
+
+  test "phrase choices: one article per row, rows not in alphabetical order for every noun" do
+    orders = %w[Tisch Stuhl Schrank Teller Löffel Kuchen].map do |n|
+      toks = [ { "role" => "det", "lemma" => "der", "form" => "dem", "facets" => [ { "det_type" => "def", "case" => "dat", "gn" => "m" } ] },
+               { "role" => "adj", "lemma" => "neu", "form" => "neuen" }, { "role" => "noun", "lemma" => n, "form" => n } ]
+      ph = Learning::AdjCards.np_phrases(toks, 1, "neu", { "decl" => "weak", "case" => "dat", "gn" => "m" })
+      ph[:options].each_slice(2).map { |row| row.map { |o| o.split.first }.uniq.size }.then { |sizes| assert sizes.all?(1), ph[:options].inspect }
+      ph[:options].each_slice(2).map { |row| row.first.split.first }
+    end
+    assert_operator orders.uniq.size, :>, 1, "the row order varies"
+  end
 end
