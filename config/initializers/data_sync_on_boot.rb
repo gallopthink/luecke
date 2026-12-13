@@ -31,8 +31,11 @@ Rails.application.config.after_initialize do
           false
         end
         ok = step.call("rule_contexts") { Content::RuleContextSync.call.to_h }
-        ok &= step.call("rechip") { Content::Rechip.call.to_h }
+        # without the frame rebalancing: on the free instance (512 MB) the full rechip was killed for memory (2026-12-13, OOM at 19:53)
+        ok &= step.call("rechip") { Content::Rechip.new(rebalance: false).call.to_h }
+        GC.start
         ok &= step.call("seeds") { Content::SeedLoader.load!.to_h }
+        GC.start
         if Exercise.where(status: "active").count < 500
           ok &= step.call("mock pool") { Content::MockFiller.new(per_rc: Integer(ENV.fetch("MOCK_POOL_PER_RC", 20)), seed: 1).call }
         end
