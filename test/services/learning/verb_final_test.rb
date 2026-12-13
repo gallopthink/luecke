@@ -10,12 +10,24 @@ class Learning::VerbFinalTest < ActiveSupport::TestCase
 
   test "grading: the verb at the end is right, the main-clause order is the verb-end slip" do
     card = V.card(V.item("w1"), {})
-    assert_equal [ true, nil ], V.grade(card, "die Nacht kurz war")
-    assert_equal [ true, nil ], V.grade(card, "weil die Nacht kurz war."), "the conjunction typed again is fine"
-    assert_equal [ false, "verb_end" ], V.grade(card, "die Nacht war kurz")
+    assert_equal [ true, nil ], V.grade(card, "die Nacht kurz war").first(2)
+    assert_equal [ true, nil ], V.grade(card, "weil die Nacht kurz war.").first(2), "the conjunction typed again is fine"
+    assert_equal [ false, "verb_end" ], V.grade(card, "die Nacht war kurz").first(2)
     two = V.card(V.item("w10"), {})
-    assert_equal [ false, "verb_order" ], V.grade(two, "ich heute früh musste aufstehen")
-    assert_equal [ false, "other" ], V.grade(two, "ich früh aufstehen musste")
+    assert_equal [ false, "verb_order" ], V.grade(two, "ich heute früh musste aufstehen").first(2)
+    assert_equal [ false, "other" ], V.grade(two, "ich früh aufstehen musste").first(2)
+  end
+
+  test "typos in the given words do not count, and are named (owner, 2026-12-13: weil er keinem Kaffee maf)" do
+    card = V.card(V.item("w5"), {})
+    ok, cause, notes = V.grade(card, "weil er keinem Kaffee maf")
+    assert ok
+    assert_nil cause
+    assert_equal [ %w[keinem keinen], %w[maf mag] ], notes.map { |n| [ n["given"], n["expected"] ] }
+    ok, cause, notes = V.grade(card, "er keinen Tee mag")
+    refute ok
+    assert_equal "other", cause
+    assert_equal [ { "missing" => "kaffee" }, { "extra" => "tee" } ], notes
   end
 
   test "no clock at first; a clock once the level comes out right; the next level once it is mastered under the clock" do

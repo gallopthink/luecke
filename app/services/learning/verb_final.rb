@@ -74,20 +74,60 @@ module Learning
 
     def words(text) = text.to_s.downcase.gsub(/[.,!?;:„“"]/, " ").split
 
-    # [correct, cause]: right when the clause is the one expected, or the same words with the verb(s) closing it (the order inside the
-    # middle field is not what is practised here). Causes: "verb_end" (same words, the verb not at the end), "verb_order" (both verbs at
-    # the end, the wrong way round: "musste aufstehen"), "other" (a word missing or different). A leading conjunction typed again is fine.
+    # [correct, cause, notes]. The words are given in the task, so this practises only where the verb goes (owner, 2026-12-13: "this
+    # should be resistant to typos and break down the actual error"): each typed word is matched to a word of the clause, a word off by a
+    # letter or two (maf -> mag, keinem -> keinen) is a typo, noted but not a miss. Then:
+    #   right        the verb(s) close the clause (the order inside the middle is not what is practised here)
+    #   verb_end     the same words, the verb not at the end
+    #   verb_order   both verbs at the end, the wrong way round (musste aufstehen)
+    #   other        a word missing or one that is not in the clause
+    # notes: [{given:, expected:}] typos, [{missing:}] / [{extra:}] words.
     def grade(card, answer)
       given = words(answer)
       given = given.drop(1) if given.first == card["conj"].to_s.downcase
       want = words(card["form"])
       verbs = Array(card["verbs"]).map(&:downcase)
-      return [ true, nil ] if given == want
-      return [ true, nil ] if given.sort == want.sort && given.last(verbs.size) == verbs
-      return [ false, "verb_order" ] if given.sort == want.sort && given.last(verbs.size).sort == verbs.sort
-      return [ false, "verb_end" ] if given.sort == want.sort
+      mapped, notes = align(given, want)
+      missing = want.dup
+      mapped.compact.each { |w| (i = missing.index(w)) && missing.delete_at(i) }
+      extras = given.each_index.select { |i| mapped[i].nil? }.map { |i| given[i] }
+      notes += missing.map { |w| { "missing" => w } } + extras.map { |w| { "extra" => w } }
+      words_ok = missing.empty? && extras.empty?
+      seq = mapped.compact
+      return [ true, nil, notes ] if words_ok && seq.last(verbs.size) == verbs
+      return [ false, "verb_order", notes ] if words_ok && seq.last(verbs.size).sort == verbs.sort
+      return [ false, "verb_end", notes ] if words_ok
 
-      [ false, "other" ]
+      [ false, "other", notes ]
+    end
+
+    # Each typed word -> the word of the clause it stands for (exact first, then the closest within 1 edit, 2 for words of 7+ letters).
+    def align(given, want)
+      left = want.dup
+      notes = []
+      mapped = given.map { |g| (i = left.index(g)) ? left.delete_at(i) : :pending }
+      mapped = mapped.each_with_index.map do |m, i|
+        next m unless m == :pending
+
+        g = given[i]
+        best = left.min_by { |w| distance(g, w) }
+        if best && distance(g, best) <= (best.length >= 7 ? 2 : 1)
+          left.delete_at(left.index(best))
+          notes << { "given" => g, "expected" => best }
+          best
+        end
+      end
+      [ mapped, notes ]
+    end
+
+    def distance(a, b)
+      prev = (0..b.length).to_a
+      a.each_char.with_index(1) do |ca, i|
+        cur = [ i ]
+        b.each_char.with_index(1) { |cb, j| cur << [ prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca == cb ? 0 : 1) ].min }
+        prev = cur
+      end
+      prev.last
     end
   end
 end

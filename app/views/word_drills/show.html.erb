@@ -48,6 +48,16 @@
       <p lang="de"><b><%= card["full"] %></b></p>
       <% if !correct && card["answer"].present? %><p lang="de" class="small"><%= t("ui.drill.vfinal.yours") %> <%= card["conj"] %> <%= card["answer"] %></p><% end %>
       <% if !correct %><p><%= t("ui.drill.vfinal.cause.#{card["late"] ? "late" : (card["cause"] || "other")}", verbs: Array(card["verbs"]).join(" ")) %></p><% end %>
+      <%# word by word: typos (not counted), missing and extra words %>
+      <% if (notes = Array(card["notes"])).any? %>
+        <ul class="small vf-notes" lang="de">
+          <% notes.each do |n| %>
+            <li><% if n["given"] %><%= t("ui.drill.vfinal.typo", given: n["given"], expected: n["expected"]) %>
+                <% elsif n["missing"] %><%= t("ui.drill.vfinal.missing", word: n["missing"]) %>
+                <% else %><%= t("ui.drill.vfinal.extra", word: n["extra"]) %><% end %></li>
+          <% end %>
+        </ul>
+      <% end %>
     <% end %>
   <% elsif card["format"] == "adj" %>
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>

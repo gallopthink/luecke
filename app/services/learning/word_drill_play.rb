@@ -550,8 +550,9 @@ module Learning
       when VerbFinal::KIND
         return nil if answer.to_s.strip.empty?
 
-        correct, cause = VerbFinal.grade(card, answer)
+        correct, cause, notes = VerbFinal.grade(card, answer)
         card["cause"] = cause
+        card["notes"] = notes.presence
         [ correct, { card["lemma"] => correct, "level:#{card["level"]}" => correct } ]
       when "pron", "adj"
         return nil unless card["options"].include?(answer)

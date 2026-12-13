@@ -234,8 +234,11 @@ de:
         cause:
           verb_end: "Das Verb gehört ans Ende: … %{verbs}."
           verb_order: "Am Ende steht zuerst das Infinitiv oder Partizip, dann das konjugierte Verb: … %{verbs}."
-          other: "Ein Wort fehlt oder ist anders."
+          other: "Ein Wort fehlt oder steht nicht im Satz."
           late: "Die Zeit war um. Unter Zeitdruck soll das Verb von selbst ans Ende kommen."
+        typo: "Tippfehler, zählt nicht: %{given} → %{expected}"
+        missing: "fehlt: %{word}"
+        extra: "nicht im Satz: %{word}"
       yn_prompt: Hat dieses Wort die n-Deklination?
     exercise:
       answer_hint: 'Schreibe alle Wörter: richtig geschrieben, in der richtigen Reihenfolge.'
