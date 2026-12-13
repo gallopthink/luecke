@@ -1,0 +1,52 @@
+# Verb-final practice (Learning::VerbFinal): two sentences joined by a conjunction; the learner types the subordinate clause with the
+# verb(s) at the end. level 1: one verb, short; level 2: one verb after a long middle (more to hold in mind); level 3: two verbs or a
+# separable verb at the end. `verbs`: the words that must close the clause, in order. Owner, 2026-12-13: "I mess this up under cognitive load".
+items:
+  - { id: w1, level: 1, main: "Ich bin müde.", conj: weil, clause: "Die Nacht war kurz.", answer: "die Nacht kurz war", verbs: [war] }
+  - { id: w2, level: 1, main: "Wir bleiben zu Hause.", conj: weil, clause: "Es regnet.", answer: "es regnet", verbs: [regnet] }
+  - { id: w3, level: 1, main: "Sie lacht.", conj: weil, clause: "Der Film ist lustig.", answer: "der Film lustig ist", verbs: [ist] }
+  - { id: w4, level: 1, main: "Ich kaufe kein Brot.", conj: weil, clause: "Wir haben noch genug.", answer: "wir noch genug haben", verbs: [haben] }
+  - { id: w5, level: 1, main: "Er trinkt Tee.", conj: weil, clause: "Er mag keinen Kaffee.", answer: "er keinen Kaffee mag", verbs: [mag] }
+  - { id: d1, level: 1, main: "Ich weiß.", conj: dass, clause: "Du hast recht.", answer: "du recht hast", verbs: [hast] }
+  - { id: d2, level: 1, main: "Er sagt.", conj: dass, clause: "Der Zug kommt später.", answer: "der Zug später kommt", verbs: [kommt] }
+  - { id: d3, level: 1, main: "Es ist schön.", conj: dass, clause: "Du bist da.", answer: "du da bist", verbs: [bist] }
+  - { id: o1, level: 1, main: "Ich frage mich.", conj: ob, clause: "Das Geschäft ist heute offen.", answer: "das Geschäft heute offen ist", verbs: [ist] }
+  - { id: o2, level: 1, main: "Weißt du?", conj: ob, clause: "Anna kommt heute.", answer: "Anna heute kommt", verbs: [kommt] }
+  - { id: n1, level: 1, main: "Ich rufe dich an.", conj: wenn, clause: "Ich bin fertig.", answer: "ich fertig bin", verbs: [bin] }
+  - { id: n2, level: 1, main: "Wir gehen raus.", conj: wenn, clause: "Die Sonne scheint.", answer: "die Sonne scheint", verbs: [scheint] }
+  - { id: b1, level: 1, main: "Er geht arbeiten.", conj: obwohl, clause: "Er ist krank.", answer: "er krank ist", verbs: [ist] }
+  - { id: b2, level: 1, main: "Wir gehen spazieren.", conj: obwohl, clause: "Es ist kalt.", answer: "es kalt ist", verbs: [ist] }
+  - { id: a1, level: 1, main: "Ich war glücklich.", conj: als, clause: "Ich war ein Kind.", answer: "ich ein Kind war", verbs: [war] }
+  - { id: m1, level: 1, main: "Ich schreibe es auf.", conj: damit, clause: "Ich vergesse es nicht.", answer: "ich es nicht vergesse", verbs: [vergesse] }
+
+  - { id: w6, level: 2, main: "Ich komme zu spät.", conj: weil, clause: "Der Bus fährt heute wegen der Baustelle eine andere Strecke.", answer: "der Bus heute wegen der Baustelle eine andere Strecke fährt", verbs: [fährt] }
+  - { id: w7, level: 2, main: "Wir essen heute draußen.", conj: weil, clause: "Das Wetter ist nach der langen Regenwoche endlich wieder schön.", answer: "das Wetter nach der langen Regenwoche endlich wieder schön ist", verbs: [ist] }
+  - { id: w8, level: 2, main: "Sie ist sehr zufrieden.", conj: weil, clause: "Ihr neues Team arbeitet seit dem Frühling viel ruhiger.", answer: "ihr neues Team seit dem Frühling viel ruhiger arbeitet", verbs: [arbeitet] }
+  - { id: w9, level: 2, main: "Ich trinke abends keinen Kaffee.", conj: weil, clause: "Ich schlafe danach immer sehr schlecht.", answer: "ich danach immer sehr schlecht schlafe", verbs: [schlafe] }
+  - { id: d4, level: 2, main: "Meine Chefin hat gesagt.", conj: dass, clause: "Das Meeting beginnt morgen erst um zehn Uhr im großen Raum.", answer: "das Meeting morgen erst um zehn Uhr im großen Raum beginnt", verbs: [beginnt] }
+  - { id: d5, level: 2, main: "Ich hoffe.", conj: dass, clause: "Ihr habt im Urlaub in Italien schönes Wetter.", answer: "ihr im Urlaub in Italien schönes Wetter habt", verbs: [habt] }
+  - { id: d6, level: 2, main: "Es überrascht mich.", conj: dass, clause: "Der kleine Laden an der Ecke verkauft so viele französische Käsesorten.", answer: "der kleine Laden an der Ecke so viele französische Käsesorten verkauft", verbs: [verkauft] }
+  - { id: o3, level: 2, main: "Ich weiß nicht.", conj: ob, clause: "Meine Schwester hat am Wochenende Zeit für einen Ausflug.", answer: "meine Schwester am Wochenende Zeit für einen Ausflug hat", verbs: [hat] }
+  - { id: o4, level: 2, main: "Kannst du mir sagen?", conj: ob, clause: "Der letzte Zug nach Bonn fährt am Sonntag um Mitternacht.", answer: "der letzte Zug nach Bonn am Sonntag um Mitternacht fährt", verbs: [fährt] }
+  - { id: n3, level: 2, main: "Ich lese meistens ein Buch.", conj: wenn, clause: "Ich sitze abends nach der Arbeit allein im Zug.", answer: "ich abends nach der Arbeit allein im Zug sitze", verbs: [sitze] }
+  - { id: b3, level: 2, main: "Er joggt jeden Morgen.", conj: obwohl, clause: "Er hat nach der Spätschicht oft nur fünf Stunden Schlaf.", answer: "er nach der Spätschicht oft nur fünf Stunden Schlaf hat", verbs: [hat] }
+  - { id: b4, level: 2, main: "Wir fahren mit dem Rad.", conj: obwohl, clause: "Es ist heute Morgen windig und ziemlich kalt.", answer: "es heute Morgen windig und ziemlich kalt ist", verbs: [ist] }
+  - { id: a2, level: 2, main: "Wir wohnten in Köln.", conj: als, clause: "Unsere Tochter ging damals in die erste Klasse.", answer: "unsere Tochter damals in die erste Klasse ging", verbs: [ging] }
+  - { id: m2, level: 2, main: "Ich erkläre es noch einmal.", conj: damit, clause: "Jeder im Team versteht den neuen Plan genau.", answer: "jeder im Team den neuen Plan genau versteht", verbs: [versteht] }
+
+  - { id: w10, level: 3, main: "Ich bin müde.", conj: weil, clause: "Ich musste heute früh aufstehen.", answer: "ich heute früh aufstehen musste", verbs: [aufstehen, musste] }
+  - { id: w11, level: 3, main: "Wir kommen später.", conj: weil, clause: "Der Zug ist ausgefallen.", answer: "der Zug ausgefallen ist", verbs: [ausgefallen, ist] }
+  - { id: w12, level: 3, main: "Er ist sauer.", conj: weil, clause: "Niemand hat ihn zur Party eingeladen.", answer: "niemand ihn zur Party eingeladen hat", verbs: [eingeladen, hat] }
+  - { id: w13, level: 3, main: "Sie bleibt heute zu Hause.", conj: weil, clause: "Sie muss sich um ihre kranke Mutter kümmern.", answer: "sie sich um ihre kranke Mutter kümmern muss", verbs: [kümmern, muss] }
+  - { id: d7, level: 3, main: "Er hat erzählt.", conj: dass, clause: "Er hat die Prüfung bestanden.", answer: "er die Prüfung bestanden hat", verbs: [bestanden, hat] }
+  - { id: d8, level: 3, main: "Ich glaube.", conj: dass, clause: "Wir sollten jetzt losfahren.", answer: "wir jetzt losfahren sollten", verbs: [losfahren, sollten] }
+  - { id: d9, level: 3, main: "Ich habe gehört.", conj: dass, clause: "Die Firma will im Herbst zwei neue Leute einstellen.", answer: "die Firma im Herbst zwei neue Leute einstellen will", verbs: [einstellen, will] }
+  - { id: o5, level: 3, main: "Ich weiß nicht.", conj: ob, clause: "Sie kommt heute Abend mit.", answer: "sie heute Abend mitkommt", verbs: [mitkommt] }
+  - { id: o6, level: 3, main: "Frag ihn doch.", conj: ob, clause: "Er kann uns am Samstag beim Umzug helfen.", answer: "er uns am Samstag beim Umzug helfen kann", verbs: [helfen, kann] }
+  - { id: n4, level: 3, main: "Ruf mich an.", conj: wenn, clause: "Du kommst in Köln an.", answer: "du in Köln ankommst", verbs: [ankommst] }
+  - { id: b5, level: 3, main: "Sie hat gewonnen.", conj: obwohl, clause: "Sie hat kaum trainiert.", answer: "sie kaum trainiert hat", verbs: [trainiert, hat] }
+  - { id: b6, level: 3, main: "Wir haben den Film genossen.", conj: obwohl, clause: "Wir haben das Ende schon gekannt.", answer: "wir das Ende schon gekannt haben", verbs: [gekannt, haben] }
+  - { id: a3, level: 3, main: "Ich habe mich gefreut.", conj: als, clause: "Du hast mich gestern angerufen.", answer: "du mich gestern angerufen hast", verbs: [angerufen, hast] }
+  - { id: m3, level: 3, main: "Ich stelle mir einen Wecker.", conj: damit, clause: "Ich kann morgen pünktlich losgehen.", answer: "ich morgen pünktlich losgehen kann", verbs: [losgehen, kann] }
+  - { id: v1, level: 3, main: "Wir sind spazieren gegangen.", conj: nachdem, clause: "Wir hatten zu Mittag gegessen.", answer: "wir zu Mittag gegessen hatten", verbs: [gegessen, hatten] }
+  - { id: v2, level: 3, main: "Ich räume die Küche auf.", conj: bevor, clause: "Die Gäste kommen um sieben an.", answer: "die Gäste um sieben ankommen", verbs: [ankommen] }

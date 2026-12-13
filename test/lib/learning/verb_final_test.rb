@@ -1,0 +1,45 @@
+require "test_helper"
+
+class Learning::VerbFinalTest < ActiveSupport::TestCase
+  V = Learning::VerbFinal
+
+  test "every sentence of the bank closes with its verbs and comes in three levels" do
+    assert_equal [ 1, 2, 3 ], V.items.map { |i| i["level"] }.uniq.sort
+    V.items.each { |i| assert_equal i["verbs"], i["answer"].split.last(i["verbs"].size), i["id"] }
+  end
+
+  test "grading: the verb at the end is right, the main-clause order is the verb-end slip" do
+    card = V.card(V.item("w1"), {})
+    assert_equal [ true, nil ], V.grade(card, "die Nacht kurz war")
+    assert_equal [ true, nil ], V.grade(card, "weil die Nacht kurz war."), "the conjunction typed again is fine"
+    assert_equal [ false, "verb_end" ], V.grade(card, "die Nacht war kurz")
+    two = V.card(V.item("w10"), {})
+    assert_equal [ false, "verb_order" ], V.grade(two, "ich heute früh musste aufstehen")
+    assert_equal [ false, "other" ], V.grade(two, "ich früh aufstehen musste")
+  end
+
+  test "no clock at first; a clock once the level comes out right; the next level once it is mastered under the clock" do
+    user = User.create!(kind: "guest", last_seen_at: Time.current)
+    assert_nil V.cards_for(user, at: Time.current).first["seconds"]
+    assert_equal 1, V.cards_for(user, at: Time.current).first["level"]
+    4.times { |d| Learning::WordTracker.record!(user, "level:1", true, at: d.days.ago, kind: V::KIND) }
+    assert V.cards_for(user, at: Time.current).first["seconds"].to_i.positive?
+    10.times { |d| Learning::WordTracker.record!(user, "level:1", true, at: (d + 5).hours.from_now, kind: V::KIND) }
+    assert_equal 2, V.cards_for(user, at: Time.current).first["level"]
+  end
+
+  test "in the quiz: a typed clause is graded, a timeout is a miss even with the right words" do
+    user = User.create!(kind: "guest", last_seen_at: Time.current)
+    card = V.card(V.item("w1"), {}).merge("seconds" => 9)
+    other = V.card(V.item("w2"), {})
+    drill = user.word_drills.create!(public_id: "wdr_#{SecureRandom.hex(8)}", status: "in_progress", cards: [ card, other ], size: 2,
+                                     kind: "mixed", started_at: Time.current)
+    Learning::WordDrillPlay.answer!(drill, answer: "die Nacht kurz war", card_index: 0, timed_out: true)
+    drill.reload
+    assert_equal false, drill.cards[0]["result"]
+    assert drill.cards[0]["late"]
+    assert_equal 1, WordStat.find_by(user: user, kind: "vfinal", lemma: "vf:w1").wrong
+    Learning::WordDrillPlay.answer!(drill, answer: "es regnet", card_index: 1)
+    assert drill.reload.cards[1]["result"]
+  end
+end

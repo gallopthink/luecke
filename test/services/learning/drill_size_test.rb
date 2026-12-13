@@ -13,8 +13,10 @@ class Learning::DrillSizeTest < ActiveSupport::TestCase
     WordStat.create!(user_id: user.id, lemma: lemmas[2], kind: "gender", attempts: 1, wrong: 0, streak: 1, last_result: true, last_seen_at: now - 5.days, due_at: now - 1.day)
     WordStat.create!(user_id: user.id, lemma: "Haus", kind: "gender", attempts: 3, wrong: 0, streak: 3, last_result: true, last_seen_at: now - 1.day, due_at: now + 3.days)
     drill = Learning::WordDrillPlay.start_mixed(user, reason: :mistakes, at: now)
-    assert_equal [ a, b ].sort, drill.cards.map { |c| c["lemma"] }.sort
-    assert_equal 2, drill.size
+    words = drill.cards.reject { |c| c["drill_kind"] == "vfinal" }
+    assert_equal [ a, b ].sort, words.map { |c| c["lemma"] }.sort
+    # the verb-final clauses ride along (Learning::VerbFinal, owner 2026-12-13)
+    assert_equal Learning::VerbFinal::PER_DRILL, drill.cards.count { |c| c["drill_kind"] == "vfinal" }
   end
 
   test "nothing to review: no drill" do

@@ -36,6 +36,13 @@ module WordDrillHelper
     safe_join([ before.to_s, gap, after.to_s ])
   end
 
+  # "Richtig!", "Nicht ganz." or, when the clock ran out, "Zu langsam."
+  def drill_result_title(card, correct)
+    return t("ui.drill.right") if correct
+
+    card["late"] ? t("ui.drill.too_slow") : t("ui.drill.wrong")
+  end
+
   # The kind of word practised; a retry says nothing about being a retry (omakase, owner 2026-12-02).
   def drill_eyebrow(drill, card)
     case card["drill_kind"] || drill.kind
@@ -44,6 +51,7 @@ module WordDrillHelper
     when "verb" then t("ui.drill.eyebrow_verb")
     when "prep" then t("ui.drill.eyebrow_prep")
     when "adj" then t("ui.drill.eyebrow_adj")
+    when "vfinal" then t("ui.drill.eyebrow_vfinal")
     else t("ui.drill.eyebrow")
     end
   end
@@ -70,6 +78,15 @@ module WordDrillHelper
 
     picked = card["result"] == false ? Learning::AdjCards.adj_part(card["answer"], card) : nil
     Content::WordExplainer.adj_grid(decl: card["decl"], kase: card["case"], gn: card["gn"], given: picked)
+  end
+
+  # The article's own grid on a phrase card ("den neuen Schrank"), above the adjective's: the right form marked, the learner's article red.
+  def drill_det_table(card)
+    return nil unless card["format"] == "adj" && card["det"].present? && card["det_type"].present?
+
+    picked = card["result"] == false ? card["answer"].to_s.split.first : nil
+    picked = nil if picked&.casecmp?(card["det"].to_s)
+    Content::WordExplainer.det_grid(det_type: card["det_type"], lemma: card["det_lemma"], kase: card["case"], gn: card["gn"], given: picked)
   end
 
   def choice_strip(card)

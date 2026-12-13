@@ -600,3 +600,12 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
    the page background like the choices above it */
 .rulecard--boxed { background: var(--c-surface); border: 1px solid var(--c-border-strong); border-radius: var(--r-md); padding: var(--s-3) var(--s-4); margin: var(--s-4) 0; }
 .rulecard--boxed .case-table { margin: 0; max-width: none; }
+
+/* Quiz card under the clock (answer_timer_controller.js): a thin bar under the progress bar that shrinks to zero. */
+.answer-clock { height: 6px; border-radius: 999px; background: var(--line, #E5E7EB); overflow: hidden; margin: .25rem 0 1rem; }
+.answer-clock__bar { display: block; height: 100%; background: linear-gradient(90deg, #F59E0B, #FBBF24); transform-origin: left center; transform: scaleX(1); }
+.answer-clock.is-hurry .answer-clock__bar { background: #DC2626; }
+/* Verb-final card: the main clause and the conjunction, then the field for the rest of the clause. */
+.drill__type { display: grid; gap: .75rem; }
+.drill__typeline { display: grid; gap: .4rem; font-size: 1.1rem; }
+.drill__typeinput { font-size: 1.1rem; }

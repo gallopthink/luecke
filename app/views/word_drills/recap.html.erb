@@ -44,6 +44,10 @@
         <% word = Learning::CaseWords.find(kind, lemma) %>
         <% next unless word %>
         <li class="drill__item"><b lang="de"><%= word.lemma %></b>: <%= case_class_label(word.klass) %></li>
+      <% elsif kind == "vfinal" %>
+        <% item = Learning::VerbFinal.item(lemma.to_s.delete_prefix("vf:")) %>
+        <% next unless item %>
+        <li class="drill__item" lang="de"><%= item["main"].sub(/[.?!]\z/, "") %>, <%= item["conj"] %> <b><%= item["answer"] %></b></li>
       <% elsif kind == "adj" && lemma.to_s.start_with?("q:") %>
         <li class="drill__item"><%= t("ui.drill.quantifier_item", case: t("ui.drill.adj.case.#{lemma.to_s.split(":").last}", default: "")) %></li>
       <% elsif kind == "adj" %>

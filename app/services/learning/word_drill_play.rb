@@ -86,12 +86,42 @@ module Learning
       end
       return nil if cards.empty?
 
+      # ride along in every regular drill (not the short one before new words): verb-final clauses and timed checks of well-known words
+      extra = reason.to_s == "intro" ? [] : VerbFinal.cards_for(user, at: at, rng: rng) + stress_cards(user, at, rng, exclude: cards.map { |c| [ c["drill_kind"], c["lemma"] ] })
+
       # the cards most likely to be missed first, so their retries and checks fit inside the drill instead of piling up at its end
       # (owner, 2026-12-05); words seen in the last minutes still go last
       intro_part, review = cards.partition { |c| c["new"] }
       review = review.sort_by.with_index { |c, i| [ -c["_risk"].to_f, i ] }
       cards = fresh_last(intro_part + review, user, at, MIXED).map { |c| c.except("_risk") }
+      # verb-final clauses and timed checks of well-known words spread through the drill, not in one block
+      extra.each_with_index { |c, i| cards.insert([ (i + 1) * (cards.size + 1) / (extra.size + 1) + i, cards.size ].min, c) }
       WordDrill.create!(user: user, kind: MIXED, cards: cards, size: cards.size, learned_before: learned, reason: reason.to_s, started_at: at)
+    end
+
+    # Words the learner once got wrong and has since learned, asked again under the clock: knowing a word slowly is not knowing it under
+    # load (owner, 2026-12-13: "add those same concepts to other parts of the system, for things that are well mastered, adding stress").
+    # A miss or a timeout brings the word back into normal practice. Not more often than every STRESS_DAYS per word.
+    STRESS_PER_DRILL = 2
+    STRESS_DAYS = 3
+    STRESS_SECONDS = { "gender" => 3, "plural" => 5, "verb" => 5, "prep" => 6, "adj" => 7 }.freeze
+
+    def stress_cards(user, at, rng, exclude: [])
+      candidates = KINDS.flat_map do |k|
+        next [] unless STRESS_SECONDS.key?(k)
+
+        WordTracker.stats_for(user, kind: stats_kind_for(k)).filter_map do |lemma, st|
+          next if lemma.to_s.start_with?("q:") || exclude.include?([ k, lemma ])
+          next unless st.wrong.to_i.positive? && (WordMemory.learned?(st) || settled?(st)) && st.last_result != false
+          next if st.last_seen_at && st.last_seen_at > at - STRESS_DAYS * 86_400
+
+          [ k, lemma, st ]
+        end
+      end
+      candidates.sort_by { |_, _, st| [ st.last_seen_at || Time.at(0), rng.rand ] }.first(STRESS_PER_DRILL * 2).filter_map do |k, lemma, st|
+        card = review_card(k, lemma, st, rng) or next
+        card.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil, "seconds" => STRESS_SECONDS.fetch(k), "stress" => true)
+      end.first(STRESS_PER_DRILL)
     end
 
     CARD_POINTS = 1 # a right card on the first try; a retry earns nothing (sentences stay the main source of points)
@@ -298,18 +328,27 @@ module Learning
       rows.flatten.compact.join(" ").scan(Content::Glossary::TOKEN).map(&:downcase).to_set
     end
 
-    def stats_kind_for(kind) = %w[gender plural verb prep adj].include?(kind) ? kind : "word"
+    def stats_kind_for(kind) = %w[gender plural verb prep adj vfinal].include?(kind) ? kind : "word"
 
     # Grades card `card_index` (must be the current one, so a double submit does nothing). Returns a Result, or nil for an answer that does not
     # belong to the card or a card that is not the current one.
-    def answer!(drill, answer:, card_index:, at: Time.current)
+    def answer!(drill, answer:, card_index:, at: Time.current, timed_out: false)
       drill.with_lock do
         return nil unless drill.in_progress? && card_index == drill.position
 
         cards = drill.cards.map(&:dup)
         card = cards[drill.position]
-        graded = grade(card, answer) or return nil
-        correct, touched = graded
+        # the clock ran out (a card with "seconds"): a miss whatever was chosen or typed, so a word known only slowly comes back
+        # (owner, 2026-12-13: "add stress to things that are well mastered")
+        if timed_out && card["seconds"]
+          correct = false
+          touched = { lemma_of(card) => false }
+          touched["level:#{card["level"]}"] = false if card["format"] == VerbFinal::KIND
+          card["late"] = true
+        else
+          graded = grade(card, answer) or return nil
+          correct, touched = graded
+        end
         card["answer"] = answer
         card["result"] = correct
         # Why was the adjective ending wrong? (owner, 2026-12-07/09)
@@ -318,7 +357,7 @@ module Learning
         #   right for both ("ein neuen Gesetz": masculine Akk or neuter Dativ) -> neither is counted yet: a gender card for the noun comes
         #     next and settles it (wrong: the gender card counts the gender miss; right: it was the case, counted then)
         probe = nil
-        if card["format"] == "adj" && !correct
+        if card["format"] == "adj" && !correct && !card["late"]
           noun = AdjCards.gender_slip(card, answer)
           slip = AdjCards.case_slip(card, answer)
           if noun && slip && (gc = GenderWords.find(noun)&.to_card)
@@ -396,6 +435,10 @@ module Learning
       lemma = lemma_of(card)
       kind = card_kind(drill, card)
       again = { "new" => false, "retry" => true, "result" => nil, "answer" => nil }
+      if card["format"] == VerbFinal::KIND
+        seen = drill.cards.map { |c| c["lemma"] }
+        return VerbFinal.retry_card(drill.user, card, exclude: seen, rng: Random.new(drill.cards.size))&.merge(again)
+      end
       # a wrong adjective card is retried on exactly what went wrong (the preposition, the gender, quantifier sentences)
       if card["focus"] && card["result"] == false
         fkind, flemma = card["focus"]
@@ -441,6 +484,12 @@ module Learning
 
         correct = answer == card["klass"]
         [ correct, { card["lemma"] => correct } ]
+      when VerbFinal::KIND
+        return nil if answer.to_s.strip.empty?
+
+        correct, cause = VerbFinal.grade(card, answer)
+        card["cause"] = cause
+        [ correct, { card["lemma"] => correct, "level:#{card["level"]}" => correct } ]
       when "pron", "adj"
         return nil unless card["options"].include?(answer)
 

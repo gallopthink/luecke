@@ -142,6 +142,7 @@ de:
           mixed_strong: "„ein“ / „mein“ hat hier keine Endung, darum zeigt das Adjektiv den Fall: -%{ending} wie „%{article}“."
           mixed_weak: "„ein“ / „mein“ hat hier eine Endung und zeigt den Fall: Das Adjektiv bekommt nur -e oder -en."
       adj_fact: "%{case} %{gn}, %{decl}: -%{ending}"
+      vfinal_item: "Satzbau: %{conj} … %{verbs}"
       quantifier_item: "Nach viele / einige / mehrere: dieselbe Endung wie das Wort davor (%{case} Plural)"
       adj_prompt: Welche Endung passt?
       case_fact:
@@ -212,6 +213,18 @@ de:
       to_recap: Zur Auswertung
       words_label: sicher gelernt
       wrong: Nicht ganz.
+      too_slow: Zu langsam.
+      eyebrow_vfinal: 'Satzbau: das Verb ans Ende'
+      vfinal:
+        prompt: Verbinde die beiden Sätze.
+        input_label: "Der Rest des Satzes nach „%{conj}“"
+        check: Prüfen
+        yours: "Dein Satz:"
+        cause:
+          verb_end: "Das Verb gehört ans Ende: … %{verbs}."
+          verb_order: "Am Ende steht zuerst das Infinitiv oder Partizip, dann das konjugierte Verb: … %{verbs}."
+          other: "Ein Wort fehlt oder ist anders."
+          late: "Die Zeit war um. Unter Zeitdruck soll das Verb von selbst ans Ende kommen."
       yn_prompt: Hat dieses Wort die n-Deklination?
     exercise:
       answer_hint: 'Schreibe alle Wörter: richtig geschrieben, in der richtigen Reihenfolge.'

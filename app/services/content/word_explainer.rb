@@ -22,6 +22,12 @@ module Content
       new(exercise: nil, errors: []).send(:adj_table, { role: "adj", given: given.to_s }, { "decl" => decl, "case" => kase, "gn" => gn })
     end
 
+    # The determiner grid of a quiz phrase card ("den neuen Schrank"): the forms of that article for every case and gender, the right one
+    # marked and the learner's article red (owner, 2026-12-13: "show the table for both the determiner and the adjective").
+    def self.det_grid(det_type:, lemma:, kase:, gn:, given: nil)
+      new(exercise: nil, errors: []).send(:det_table, { role: "det", given: given.to_s }, { "lemma" => lemma }, { "det_type" => det_type, "case" => kase, "gn" => gn })
+    end
+
     def initialize(exercise:, errors:, learner_level: "A2", registry: Grammar::Registry.current)
       @exercise = exercise
       @errors = Array(errors)

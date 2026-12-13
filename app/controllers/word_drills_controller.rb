@@ -25,7 +25,7 @@ class WordDrillsController < ApplicationController
 
   def answer
     index = params[:card].to_i
-    Learning::WordDrillPlay.answer!(@drill, answer: params[:answer].to_s, card_index: index)
+    Learning::WordDrillPlay.answer!(@drill, answer: params[:answer].to_s, card_index: index, timed_out: params[:timeout] == "1")
     @drill.reload
     # a gender check inserted after a wrong adjective is asked before that card's correction (owner, 2026-12-13), and its answer leads
     # to the correction

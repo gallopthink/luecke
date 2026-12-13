@@ -7,11 +7,18 @@
 <div data-controller="shortcut">
 <p class="small muted"><%= drill_eyebrow(drill, card) %></p>
 
+<%# a card under the clock (verb-final clauses once right without it; well-known words asked again under load): the bar shrinks, at zero
+    the card is sent as it stands and counts as too slow (owner, 2026-12-13) %>
+<% if !@answered && card && card["seconds"] %>
+  <div class="answer-clock" data-controller="answer-timer" data-answer-timer-seconds-value="<%= card["seconds"] %>" aria-hidden="true">
+    <span class="answer-clock__bar" data-answer-timer-target="bar"></span>
+  </div>
+<% end %>
 <% if @answered %>
   <% correct = card["result"] %>
   <% lemma = card["format"] == "pick4" ? card["target"] : card["lemma"] %>
   <% if card["format"] == "case" %>
-    <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
+    <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p><%= case_fact(card) %></p>
     <% end %>
@@ -19,8 +26,15 @@
     <p class="drill__cue"><%= t("ui.drill.rule.#{card["kind"]}.#{card["klass"]}") %></p>
     <% example = Learning::CaseWords.example(card["kind"], card["lemma"]) %>
     <% if example %><p class="drill__cue" lang="de"><%= example %></p><% end %>
+  <% elsif card["format"] == "vfinal" %>
+    <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
+      <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
+      <p lang="de"><b><%= card["full"] %></b></p>
+      <% if !correct && card["answer"].present? %><p lang="de" class="small"><%= t("ui.drill.vfinal.yours") %> <%= card["conj"] %> <%= card["answer"] %></p><% end %>
+      <% if !correct %><p><%= t("ui.drill.vfinal.cause.#{card["late"] ? "late" : (card["cause"] || "other")}", verbs: Array(card["verbs"]).join(" ")) %></p><% end %>
+    <% end %>
   <% elsif card["format"] == "adj" %>
-    <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
+    <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p lang="de"><b><%= card["full"] %></b></p>
       <% if card["why"].present? %><p lang="de"><%= card["why"] %></p><% end %>
@@ -35,11 +49,14 @@
     <%# DO NOT REMOVE - the owner's explicit, repeated requirement (2026-12-09: "where is my table to check all the declension??? you keep on
         taking it away"). The full declension grid (case x gender, the right cell green, every cell of the learner's pick red) belongs
         under EVERY adjective card, right or wrong. Keep it whatever else is asked or refactored; changing its look is fine, dropping it is not. %>
+    <% if (dgrid = drill_det_table(card)) %>
+      <div class="rulecard rulecard--table rulecard--open rulecard--boxed"><div class="rulecard__body"><%= case_table(dgrid) %></div></div>
+    <% end %>
     <% if (grid = drill_adj_table(card)) %>
       <div class="rulecard rulecard--table rulecard--open rulecard--boxed"><div class="rulecard__body"><%= case_table(grid) %></div></div>
     <% end %>
   <% elsif card["format"] == "pron" %>
-    <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
+    <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p lang="de"><b><%= card["full"] %></b></p>
       <p><%= case_fact(card) %></p>
@@ -47,13 +64,13 @@
     <%= choice_strip(card) %>
     <p class="drill__cue"><%= t("ui.drill.rule.#{card["drill_kind"] == "prep" ? "prep" : "verb"}.#{card["klass"]}") %></p>
   <% elsif card["format"] == "plural" %>
-    <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
+    <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p lang="de"><%= t("ui.drill.plural_fact", singular: "#{card["article"]} #{card["lemma"]}", plural: card["plural"]) %></p>
     <% end %>
     <%= choice_strip(card) %>
   <% elsif card["format"] == "gender" %>
-    <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
+    <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p><%= t("ui.drill.gender_fact", word: "#{card["article"]} #{card["lemma"]}") %></p>
     <% end %>
@@ -62,7 +79,7 @@
     <% if hint %><p class="drill__cue"><%= hint %></p><% end %>
   <% else %>
     <% target = card["format"] == "yn" ? card : card["options"].find { |o| o["lemma"] == card["target"] } %>
-    <%= banner(correct ? :ok : :bad, title: correct ? t("ui.drill.right") : t("ui.drill.wrong"), role: "status") do %>
+    <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p><%= drill_fact(target) %></p>
     <% end %>
@@ -115,6 +132,18 @@
     <% card["options"].each_with_index do |klass, i| %>
       <button class="btn btn--block btn--lg drill__option" type="submit" name="answer" value="<%= klass %>" data-shortcut-target="key" data-key="<%= i + 1 %>" aria-keyshortcuts="<%= i + 1 %>"><%= case_class_label(klass) %> <kbd class="key" aria-hidden="true"><%= i + 1 %></kbd></button>
     <% end %>
+  <% end %>
+<% elsif card["format"] == "vfinal" %>
+  <h1 class="drill__prompt"><%= t("ui.drill.vfinal.prompt") %></h1>
+  <p class="drill__word" lang="de"><%= card["main"] %> <span class="muted"><%= card["clause"] %></span></p>
+  <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__type" } do %>
+    <%= hidden_field_tag :card, drill.position, id: nil %>
+    <label class="drill__typeline" lang="de">
+      <span><%= card["main"].sub(/[.?!]\z/, "") %>, <b><%= card["conj"] %></b></span>
+      <input name="answer" type="text" class="input drill__typeinput" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" autofocus
+             aria-label="<%= t("ui.drill.vfinal.input_label", conj: card["conj"]) %>">
+    </label>
+    <button class="btn btn--primary btn--block btn--lg" type="submit"><%= t("ui.drill.vfinal.check") %> <kbd class="key" aria-hidden="true">↵</kbd></button>
   <% end %>
 <% elsif card["format"] == "adj" %>
   <h1 class="drill__prompt"><%= t("ui.drill.adj_prompt") %></h1>
