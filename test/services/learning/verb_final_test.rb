@@ -59,4 +59,16 @@ class Learning::VerbFinalTest < ActiveSupport::TestCase
     Learning::WordDrillPlay.answer!(drill, answer: "es regnet", card_index: 1)
     assert drill.reload.cards[1]["result"]
   end
+
+  test "the clock follows the learner's own pace: a quick typer gets less time than the default, never below the margin" do
+    user = User.create!(kind: "guest", last_seen_at: Time.current)
+    item = V.item("w5")
+    chars = item["clause"].length + item["answer"].length
+    cards = 3.times.map { V.card(item, {}).merge("result" => true, "answer" => item["answer"], "elapsed_ms" => (chars / 6.0 * 1000).round) }
+    user.word_drills.create!(public_id: "wdr_#{SecureRandom.hex(8)}", status: "completed", cards: cards, size: 3, kind: "mixed", started_at: Time.current)
+    assert_in_delta 6.0, V.typing_cps(user), 0.2
+    st = Struct.new(:attempts, :ewma_error).new(3, 0.1)
+    assert_operator V.seconds_for(item, st, 6.0), :<, V.seconds_for(item, st, V::DEFAULT_CPS)
+    assert_operator V.seconds_for(item, Struct.new(:attempts, :ewma_error).new(50, 0.1), 6.0), :>=, (chars / 6.0 * V::TIGHTEST).ceil
+  end
 end

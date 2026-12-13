@@ -34,20 +34,42 @@ module Learning
     # The level the learner works on: the first one not yet mastered (the last when all are).
     def current_level(stats) = LEVELS.find { |l| !mastered?(stats["level:#{l}"]) } || LEVELS.last
 
-    # Seconds for a clause under the clock: generous at first (3 s + 1.3 s per word), down to 60 % as the level keeps coming out right.
-    def seconds_for(item, stat)
-      return nil unless timed?(stat)
+    # The learner's own typing pace, in characters per second: the median of the right untimed clauses they typed (the page measures
+    # from showing the card to sending it, reading included). DEFAULT_CPS until there are 3. Owner, 2026-12-13: "the time is too tight,
+    # I'm a quick typer; the timing should fit the typing speed of the user".
+    DEFAULT_CPS = 2.5
+    MARGIN = 1.6     # the clock starts at 1.6 x the learner's usual time for that clause...
+    TIGHTEST = 1.15  # ...and never gets below 1.15 x, however long the level keeps coming out right
 
-      factor = [ 1.0 - 0.05 * (stat.attempts.to_i - TIMER_AFTER), 0.6 ].max
-      ((3 + item["answer"].split.size * 1.3) * factor).round
+    def typing_cps(user)
+      rates = user.word_drills.order(created_at: :desc).limit(30).flat_map do |d|
+        Array(d.cards).filter_map do |c|
+          next unless c["format"] == KIND && c["result"] == true && c["seconds"].nil? && c["elapsed_ms"].to_i.positive?
+
+          (c["clause"].to_s.length + c["answer"].to_s.length).fdiv(c["elapsed_ms"] / 1000.0)
+        end
+      end
+      return DEFAULT_CPS if rates.size < 3
+
+      rates.sort[rates.size / 2].clamp(0.8, 12.0)
     end
 
-    def card(item, stats)
+    # Seconds for a clause under the clock: what this learner usually needs to read the two sentences and type the clause, with a
+    # margin that narrows from 1.6 to 1.15 as the level keeps coming out right.
+    def seconds_for(item, stat, cps = DEFAULT_CPS)
+      return nil unless timed?(stat)
+
+      usual = (item["clause"].length + item["answer"].length) / cps.to_f
+      margin = [ MARGIN - 0.05 * (stat.attempts.to_i - TIMER_AFTER), TIGHTEST ].max
+      (usual * margin + 1).ceil
+    end
+
+    def card(item, stats, cps = DEFAULT_CPS)
       level_stat = stats["level:#{item["level"]}"]
       { "format" => KIND, "drill_kind" => KIND, "lemma" => "vf:#{item["id"]}", "level" => item["level"], "main" => item["main"],
         "conj" => item["conj"], "clause" => item["clause"], "form" => item["answer"], "verbs" => item["verbs"],
         "full" => "#{item["main"].sub(/[.?!]\z/, "")}, #{item["conj"]} #{item["answer"]}#{item["main"].end_with?("?") ? "?" : "."}",
-        "seconds" => seconds_for(item, level_stat), "result" => nil, "answer" => nil, "new" => false }
+        "seconds" => seconds_for(item, level_stat, cps), "result" => nil, "answer" => nil, "new" => false }
     end
 
     # Cards for one drill: missed sentences of the current level first, then ones not seen yet, then the longest unseen. Nothing once
@@ -62,14 +84,15 @@ module Learning
         st = stats["vf:#{i["id"]}"]
         [ st&.last_result == false ? 0 : (st ? 2 : 1), st&.last_seen_at || Time.at(0) ]
       end
-      ranked.first(count).map { |i| card(i, stats) }
+      cps = typing_cps(user)
+      ranked.first(count).map { |i| card(i, stats, cps) }
     end
 
     # Another sentence of the same level, for a retry.
     def retry_card(user, card, exclude:, rng: Random.new)
       stats = level_stats(user)
       pool = items.select { |i| i["level"] == card["level"] && !exclude.include?("vf:#{i["id"]}") }
-      (i = pool.sample(random: rng)) && card(i, stats)
+      (i = pool.sample(random: rng)) && card(i, stats, typing_cps(user))
     end
 
     def words(text) = text.to_s.downcase.gsub(/[.,!?;:„“"]/, " ").split

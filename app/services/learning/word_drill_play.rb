@@ -342,7 +342,7 @@ module Learning
 
     # Grades card `card_index` (must be the current one, so a double submit does nothing). Returns a Result, or nil for an answer that does not
     # belong to the card or a card that is not the current one.
-    def answer!(drill, answer:, card_index:, at: Time.current, timed_out: false)
+    def answer!(drill, answer:, card_index:, at: Time.current, timed_out: false, elapsed_ms: nil)
       drill.with_lock do
         return nil unless drill.in_progress? && card_index == drill.position
 
@@ -361,6 +361,7 @@ module Learning
         end
         card["answer"] = answer
         card["result"] = correct
+        card["elapsed_ms"] = elapsed_ms if elapsed_ms&.between?(300, 600_000)
         # Why was the adjective ending wrong? (owner, 2026-12-07/09)
         #   right for another gender ("gutes Musik")            -> a gender miss of the noun, not an ending miss
         #   right for another case ("starker Kaffee", trinken)   -> ALSO a case miss of the verb / preposition; the card keeps its ending miss

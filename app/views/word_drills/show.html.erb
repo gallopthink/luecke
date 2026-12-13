@@ -193,8 +193,10 @@
 <% elsif card["format"] == "vfinal" %>
   <h1 class="drill__prompt"><%= t("ui.drill.vfinal.prompt") %></h1>
   <p class="drill__word" lang="de"><%= glossed(card["main"]) %> <span class="muted"><%= glossed(card["clause"]) %></span></p>
-  <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__type" } do %>
+  <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__type" }, data: { controller: "elapsed", action: "submit->elapsed#stamp" } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
+    <%# how long reading and typing took: the clock of later clauses fits the learner's own typing pace (Learning::VerbFinal.typing_cps) %>
+    <%= hidden_field_tag :elapsed_ms, "", id: nil, data: { elapsed_target: "field" } %>
     <%# the same field as the sentence rounds (.field input), not a bare input (owner, 2026-12-13: "the style is different, the input has no height") %>
     <div class="field">
       <label for="vfinal-answer" class="drill__typeline" lang="de"><%= card["main"].sub(/[.?!]\z/, "") %>, <b><%= card["conj"] %></b> …</label>
