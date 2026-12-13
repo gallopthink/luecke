@@ -58,6 +58,7 @@ module Learning
       queues = {}
       learned = 0
       rng = Random.new(seed)
+      clock = StressClock.seconds(user) # the learner's own timer per card kind (Learning::StressClock)
       # adjective cards take their sentence from a pool shared by every missed sentence with the same ending: without this, one sentence
       # ("Auf dem Sofa schläft ein müder Papa") came back in drill after drill and was known by heart (owner, 2026-12-09). Sentences of the
       # last RECENT_DAYS of drills, and those already taken in this one, are left out while others exist.
@@ -80,7 +81,7 @@ module Learning
         lemmas = spread_pairs(lemmas, stats) if k == "adj"
         queues[k] = lemmas.filter_map do |l|
           card = review_card(k, l, stats[l], rng)&.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil, "_risk" => miss_risk(stats[l]))
-          timed_review(card, k, stats[l])
+          timed_review(card, k, stats[l], clock)
         end
       end
       cards = intro_cards.first(MIXED_SIZE)
@@ -90,7 +91,7 @@ module Learning
       return nil if cards.empty?
 
       # ride along in every regular drill (not the short one before new words): verb-final clauses and timed checks of well-known words
-      extra = reason.to_s == "intro" ? [] : VerbFinal.cards_for(user, at: at, rng: rng) + stress_cards(user, at, rng, exclude: cards.map { |c| [ c["drill_kind"], c["lemma"] ] })
+      extra = reason.to_s == "intro" ? [] : VerbFinal.cards_for(user, at: at, rng: rng) + stress_cards(user, at, rng, exclude: cards.map { |c| [ c["drill_kind"], c["lemma"] ] }, clock: clock)
 
       # the cards most likely to be missed first, so their retries and checks fit inside the drill instead of piling up at its end
       # (owner, 2026-12-05); words seen in the last minutes still go last
@@ -115,14 +116,14 @@ module Learning
     STRESS_SECONDS = { "gender" => 4, "plural" => 6, "verb" => 6, "prep" => 7, "adj" => 9 }.freeze
     TIMED_REVIEW_STREAK = 2
 
-    def timed_review(card, kind, stat)
+    def timed_review(card, kind, stat, clock = nil)
       return card unless card && stat && STRESS_SECONDS.key?(kind) && !%w[pair vfinal].include?(card["format"])
       return card unless stat.streak.to_i >= TIMED_REVIEW_STREAK && stat.last_result != false
 
-      card.merge("seconds" => STRESS_SECONDS.fetch(kind), "stress" => true)
+      card.merge("seconds" => (clock || STRESS_SECONDS).fetch(kind), "stress" => true)
     end
 
-    def stress_cards(user, at, rng, exclude: [])
+    def stress_cards(user, at, rng, exclude: [], clock: nil)
       candidates = KINDS.flat_map do |k|
         next [] unless STRESS_SECONDS.key?(k)
 
@@ -136,7 +137,7 @@ module Learning
       end
       candidates.sort_by { |_, _, st| [ st.wrong.to_i.positive? ? 0 : 1, st.last_seen_at || Time.at(0), rng.rand ] }.first(STRESS_PER_DRILL * 2).filter_map do |k, lemma, st|
         card = review_card(k, lemma, st, rng) or next
-        card.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil, "seconds" => STRESS_SECONDS.fetch(k), "stress" => true)
+        card.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil, "seconds" => (clock || StressClock.seconds(user)).fetch(k), "stress" => true)
       end.first(STRESS_PER_DRILL)
     end
 
