@@ -93,6 +93,7 @@ module Learning
       sentence = [ ex.sentence_before, shown, ex.sentence_after ].join(" ").gsub(/\s+([.,!?;:])/, '\1').squeeze(" ").strip
       { "why" => why(ex, f["case"]), "format" => "adj", "lemma" => key, "word" => t["lemma"], "sentence" => sentence, "form" => form, "ending" => ending,
         "det" => phrase && phrase[:det], "adj_index" => phrase ? slot - open_from : 0, "phrase_cases" => phrase && phrase[:cases],
+        "phrase_genders" => phrase && phrase[:genders].presence,
         # the base form of every word in the gap ("schön, Wetter"), as the hint: the noun is in the gap too (owner, 2026-12-13)
         "hint" => (open_from..open_to).map { |i| tokens[i]["lemma"].presence || words[i] }.join(", "),
         "det_lemma" => (phrase && phrase[:det] ? tokens[slot - 1]["lemma"] : nil),
@@ -128,7 +129,7 @@ module Learning
     def focus(card, answer)
       if (slip = case_slip(card, answer)) then slip
       elsif (noun = gender_slip(card, answer)) then [ "gender", noun ]
-      elsif declension_slip_answer?(card, answer) && (pair = ContrastCards.key_for(card["decl"], card["case"], card["gn"]))
+      elsif !card.dig("phrase_genders", answer) && declension_slip_answer?(card, answer) && (pair = ContrastCards.key_for(card["decl"], card["case"], card["gn"]))
         [ "adj", pair ] # "ein müde Mann": the look-alike pair side by side (Learning::ContrastCards)
       elsif quantifier(card) && declension_slip_answer?(card, answer) then [ "adj", "q:#{card["case"]}" ]
       else [ "adj", card["lemma"] ]
@@ -148,6 +149,7 @@ module Learning
       decl, kase, gn = card.values_at("decl", "case", "gn")
       det_known = card["det"].present? && answer.to_s.split.first.to_s.casecmp?(card["det"].to_s)
       return { case: true } if (k = phrase_case(card, answer)) && k != kase
+      return { gender: true } if card.dig("phrase_genders", answer)
 
       stem = adj_part(card["form"], card).delete_suffix(card["ending"].to_s)
       e = adj_part(answer, card).delete_prefix(stem)
@@ -166,6 +168,9 @@ module Learning
     end
 
     def declension_slip_answer?(card, answer)
+      return false if (k = phrase_case(card, answer)) && k != card["case"]
+      return false if card.dig("phrase_genders", answer)
+
       stem = adj_part(card["form"], card).delete_suffix(card["ending"].to_s)
       declension_slip?(card, adj_part(answer, card).delete_prefix(stem), Grammar::Registry.current.paradigms)
     end
@@ -246,14 +251,15 @@ module Learning
 
       inflector = Grammar::Registry.current.inflector
       df = det && (Array(det["facets"]).first || {})
-      build = lambda do |k, ending_override = nil|
+      build = lambda do |k, ending_override = nil, g = gn|
         parts = []
         if det
-          d = det_forms(det["lemma"], df["det_type"], k, gn, paradigms).first or return nil
-          d = det["form"] if k == kase # the sentence's own spelling (Der / der)
+          d = det_forms(det["lemma"], df["det_type"], k, g, paradigms).first or return nil
+          d = det["form"] if k == kase && g == gn # the sentence's own spelling (Der / der)
+          d = d.capitalize if det["form"].to_s.match?(/\A[[:upper:]]/)
           parts << d
         end
-        e = ending_override || paradigms.adj_ending(decl, k, gn) or return nil
+        e = ending_override || paradigms.adj_ending(decl, k, g) or return nil
         (slot..(lexeme ? to - 1 : to)).each do |i|
           t = tokens[i]
           s = i == slot ? stem : t["form"].to_s.delete_suffix(ENDINGS.find { |x| t["form"].to_s.end_with?(x) }.to_s)
@@ -278,8 +284,22 @@ module Learning
         x = build.call(k)
         x && x.split.first(det ? 1 : 0) != right.split.first(det ? 1 : 0) || (x && !det && x.split.last != right.split.last)
       end
+      # Every other card asks the gender instead of the case: the article of another gender in the same case ("diesen vollen Bahn"
+      # next to "diese volle Bahn"), so the choices do not tell the noun's gender (owner, 2026-12-13: "I thought Bahn was masculine,
+      # but from the choices I could tell it's feminine"). Which of the two a card asks is fixed by the noun and the case.
+      rival_gender = if det && gn != "pl" && Zlib.crc32("#{noun&.dig("lemma")}:#{kase}").even?
+                       (%w[m n f] - [ gn ]).find { |g| (x = build.call(kase, nil, g)) && x.split.first.casecmp?(right.split.first) == false }
+                     end
+      genders = {}
       pool =
-        if rival_case && rival_ending
+        if rival_gender && rival_ending
+          other_own = paradigms.adj_ending(decl, kase, rival_gender)
+          second = other_own && other_own != own ? other_own : rival_ending
+          g_right = build.call(kase, own, rival_gender)
+          g_second = build.call(kase, second, rival_gender)
+          genders = { g_right => rival_gender, g_second => rival_gender }
+          [ [ right, kase ], [ build.call(kase, second), kase ], [ g_right, kase ], [ g_second, kase ] ]
+        elsif rival_case && rival_ending
           # the two endings of the square: the rival case's own ending when it differs (hohen/hohem Stress-es), else the hardest rival
           second = (o = paradigms.adj_ending(decl, rival_case, gn)) && o != own ? o : rival_ending
           [ [ right, kase ], [ build.call(kase, second), kase ], [ build.call(rival_case, own), rival_case ], [ build.call(rival_case, second), rival_case ] ]
@@ -289,7 +309,8 @@ module Learning
       pool = pool.select(&:first).uniq { |o, _| o.downcase }.first(4)
       return nil if pool.size < 2
 
-      { from: from, to: to, right: right, options: pool.map(&:first).sort_by(&:downcase), cases: pool.to_h, det: det && right.split.first }
+      { from: from, to: to, right: right, options: pool.map(&:first).sort_by(&:downcase), cases: pool.to_h, det: det && right.split.first,
+        genders: genders.select { |o, _| pool.any? { |x, _| x == o } } }
     end
 
     def noun_lexeme(lemma)
@@ -315,6 +336,7 @@ module Learning
       if (k = phrase_case(card, answer)) && k != card["case"]
         return [ kind, lemma ]
       end
+      return nil if card.dig("phrase_genders", answer) # another gender's article: a gender slip, not a case one
 
       stem = adj_part(card["form"], card).delete_suffix(card["ending"].to_s)
       ending = adj_part(answer, card).delete_prefix(stem)
@@ -329,6 +351,9 @@ module Learning
     # "die alten Freunde" (viele read like an article). That is a declension slip, not a case one (-en is also Dativ plural) nor a
     # gender one (owner, 2026-12-13: "how did you classify this error?").
     def declension_slip?(card, ending, paradigms)
+      # the right ending is no slip at all ("den neuen Freunden": the case was wrong, the ending was the right one for -en)
+      return false if ending == card["ending"].to_s
+
       (%w[strong weak mixed] - [ card["decl"].to_s ]).any? { |d| paradigms.adj_ending(d, card["case"], card["gn"]) == ending }
     end
 
@@ -340,6 +365,8 @@ module Learning
       # article picked ("meinen gute Freund"), the article already says masculine: the wrong ending is the adjective's, not the gender
       # (owner, 2026-12-13: "you should be able to tell I made a mistake specifically on the adjective, but that I knew the case")
       return nil if (k = phrase_case(card, answer)) && k != card["case"]
+      # the article of another gender ("diesen vollen Bahn"): the gender was the slip
+      return card["noun"] if card.dig("phrase_genders", answer)
       return nil if card["det"].present? && answer.to_s.split.first.to_s.casecmp?(card["det"].to_s)
 
       stem = adj_part(card["form"], card).delete_suffix(card["ending"].to_s)

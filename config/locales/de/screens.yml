@@ -218,6 +218,7 @@ de:
       too_slow: Zu langsam.
       eyebrow_vfinal: 'Satzbau: das Verb ans Ende'
       eyebrow_vocab: 'Wortschatz: nachgeschlagene Wörter'
+      your_choice: deine Wahl
       vocab_prompt: Was heißt das?
       decl_table:
         caption: "Mit oder ohne Artikel? (%{gn})"

@@ -74,7 +74,7 @@
       <% if card["case"] %><p><%= adj_fact(card) %></p><% end %>
       <% if (rule = adj_rule(card)) %><p class="small"><%= rule %></p><% end %>
       <%# the look-alike next to it (ein müder Mann <-> der müde Mann), so a wrong ending is seen as a comparison (owner, 2026-12-13) %>
-      <% if !correct && (contrast = Learning::ContrastCards.contrast_for(card)) %>
+      <% if !correct && Learning::AdjCards.declension_slip_answer?(card, card["answer"]) && (contrast = Learning::ContrastCards.contrast_for(card)) %>
         <p lang="de" class="drill__contrast"><%= t("ui.drill.pair.compare") %> <b><%= contrast[0] %></b> ↔ <b><%= contrast[1] %></b></p>
         <p class="small"><%= t("ui.drill.pair.reason.#{contrast[2]}", default: "") %></p>
       <% end %>
@@ -227,7 +227,8 @@
   <% end %>
 <% elsif card["format"] == "adj" %>
   <h1 class="drill__prompt"><%= card["form"].to_s.include?(" ") ? t("ui.drill.adj_phrase_prompt") : t("ui.drill.adj_prompt") %></h1>
-  <p class="drill__word" lang="de"><%= drill_sentence(card) %> <span class="muted">(<%= glossed((card["hint"].presence || card["word"]).to_s) %>)</span></p>
+  <%# no "(neu)" hint: the choices already show the words (owner, 2026-12-13) %>
+  <p class="drill__word" lang="de"><%= drill_sentence(card) %></p>
   <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices drill__choices--grid" } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <% card["options"].each_with_index do |form, i| %>

@@ -118,6 +118,9 @@ module WordDrillHelper
   def drill_decl_contrast_table(card)
     return nil unless card["format"] == "adj" && card["result"] == false && card["answer"].present?
     return nil unless Learning::AdjCards.declension_slip_answer?(card, card["answer"]) && !Learning::AdjCards.case_slip(card, card["answer"])
+    # only when the learner's history shows this confusion (the look-alike pair or the "-en" default missed twice or more), not for
+    # every adjective mistake (owner, 2026-12-13)
+    return nil unless decl_confusion_known?(card)
 
     paradigms = Grammar::Registry.current.paradigms
     gn = card["gn"]
@@ -139,6 +142,14 @@ module WordDrillHelper
     { caption: t("ui.drill.decl_table.caption", gn: t("ui.drill.adj.gn.#{gn}")), headers: headers, rows: rows }
   end
 
+  def decl_confusion_known?(card)
+    user = respond_to?(:current_user) ? current_user : nil
+    return false unless user
+
+    keys = [ Learning::ContrastCards.key_for(card["decl"], card["case"], card["gn"]), "habit:en" ].compact
+    WordStat.where(user_id: user.id, kind: "adj", lemma: keys).where("wrong >= 2").exists?
+  end
+
   # The article's own grid on a phrase card ("den neuen Schrank"), above the adjective's: the right form marked, the learner's article red.
   def drill_det_table(card)
     return nil unless card["format"] == "adj" && card["det"].present? && card["det_type"].present?
@@ -152,7 +163,7 @@ module WordDrillHelper
     if card["format"] == "gender"
       choices = %w[der die das].map { |a| [ a, "#{a} #{card["lemma"]}" ] }
       right = card["article"]
-    elsif card["format"] == "adj"
+    elsif %w[adj vocab].include?(card["format"])
       choices = Array(card["options"]).map { |o| [ o, o ] }
       right = card["form"]
     elsif card["format"] == "pron"
@@ -165,12 +176,14 @@ module WordDrillHelper
       choices = Array(card["options"]).map { |o| [ o, "die #{o}" ] }
       right = card["plural"]
     end
-    picked = card["result"] == false ? card["answer"].to_s : nil
+    picked = card["answer"].to_s
     cells = choices.map do |value, text|
       state = value == right ? "ok" : (value == picked ? "bad" : nil)
       sr = { "ok" => t("ui.feedback.right_sr"), "bad" => t("ui.feedback.table_given_sr") }[state]
-      content_tag(:li, safe_join([ text, (content_tag(:span, " #{sr}", class: "vh") if sr) ].compact),
-                  class: [ "casebar__c", ("casebar__c--#{state}" if state) ].compact.join(" "), lang: "de")
+      # the learner's own choice is labelled, right or wrong (owner, 2026-12-13: "make clear which answer was selected")
+      mine = value == picked ? content_tag(:span, t("ui.drill.your_choice"), class: "casebar__mine") : nil
+      content_tag(:li, safe_join([ text, mine, (content_tag(:span, " #{sr}", class: "vh") if sr) ].compact),
+                  class: [ "casebar__c", ("casebar__c--#{state}" if state), ("casebar__c--mine" if mine) ].compact.join(" "), lang: "de")
     end
     content_tag(:ul, safe_join(cells), class: "casebar casebar--words")
   end

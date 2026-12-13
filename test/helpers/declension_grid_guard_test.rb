@@ -23,6 +23,10 @@ class DeclensionGridGuardTest < ActionView::TestCase
   test "the one exception: an ending of another article type gets the article types side by side instead (owner, 2026-12-13)" do
     card = { "format" => "adj", "decl" => "strong", "case" => "nom", "gn" => "pl", "result" => false, "answer" => "kurzen",
              "form" => "kurze", "ending" => "e" }
+    user = User.create!(kind: "guest", last_seen_at: Time.current)
+    define_singleton_method(:current_user) { user }
+    assert_nil drill_decl_contrast_table(card), "no history of this confusion yet: the full grid"
+    2.times { Learning::WordTracker.record!(user, "pair:strong-weak:nom:pl", false, kind: "adj") }
     table = drill_decl_contrast_table(card)
     nom = table[:rows].find { |r| r[:label] == "Nominativ" }[:cells]
     assert_equal [ "kurze", "kurzen" ], nom.map { |c| c[:text] }
