@@ -26,7 +26,14 @@ class WordDrillsController < ApplicationController
   def answer
     index = params[:card].to_i
     Learning::WordDrillPlay.answer!(@drill, answer: params[:answer].to_s, card_index: index)
-    redirect_to word_drill_path(@drill.public_id, answered: index), status: :see_other
+    @drill.reload
+    # a gender check inserted after a wrong adjective is asked before that card's correction (owner, 2026-12-13), and its answer leads
+    # to the correction
+    if @drill.cards[@drill.position]&.dig("probe_for") == index && !@drill.completed?
+      return redirect_to(word_drill_path(@drill.public_id), status: :see_other)
+    end
+    shown = @drill.cards[index]&.dig("probe_for") || index
+    redirect_to word_drill_path(@drill.public_id, answered: shown), status: :see_other
   end
 
   def recap

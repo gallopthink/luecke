@@ -68,7 +68,7 @@ module WordDrillHelper
   def drill_adj_table(card)
     return nil unless card["format"] == "adj" && card["decl"] && card["case"] && card["gn"]
 
-    picked = card["result"] == false ? card["answer"] : nil
+    picked = card["result"] == false ? Learning::AdjCards.adj_part(card["answer"], card) : nil
     Content::WordExplainer.adj_grid(decl: card["decl"], kase: card["case"], gn: card["gn"], given: picked)
   end
 

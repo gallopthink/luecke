@@ -14,6 +14,12 @@ html_routes:
   recaps#show: getRecap
   reports#new: { exempt: "form sheet for reportItem/reportName, no data of its own" }
   reports#create: [reportItem, reportName]
+  word_drills#create: { exempt: "the quiz (multiple-choice drill) is HTML-only so far, no API operation yet" }
+  word_drills#show: { exempt: "the quiz (multiple-choice drill) is HTML-only so far, no API operation yet" }
+  word_drills#answer: { exempt: "the quiz (multiple-choice drill) is HTML-only so far, no API operation yet" }
+  word_drills#recap: { exempt: "the quiz (multiple-choice drill) is HTML-only so far, no API operation yet" }
+  accounts#language: { exempt: "translation-language prompt screen; the setting itself is HTML-only so far" }
+  accounts#update_translation_language: { exempt: "translation-language setting, HTML-only so far" }
   level_ups#show: { exempt: "celebration screen; the level itself is in getProgress" }
   strengths#show: [getMastery, getProgress]
   rule_cards#index: listRuleCards

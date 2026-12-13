@@ -72,17 +72,110 @@ module Learning
       form = (t["form"].presence || words[slot]).to_s
       ending = ENDINGS.find { |e| form.end_with?(e) } or return nil
       stem = form.delete_suffix(ending)
+      f = Array(t["facets"]).first || {}
 
-      shown = words.each_with_index.map { |w, i| i == slot ? "___" : w }.join(" ")
-      sentence = [ ex.sentence_before, shown, ex.sentence_after ].join(" ").gsub(/\s+([.,!?;:])/, '\1').squeeze(" ").strip
       endings = SHOWN.dup
       endings[2] = "em" if ending == "em" # -em (mit kaltem Wasser) takes the place of -er
-      f = Array(t["facets"]).first || {}
+      options = endings.map { |e| stem + e }
+      # Everything in the phrase that gives the case away goes into the gap: the article in front ("an den ___ Schrank" can only be
+      # Akkusativ), further adjectives and the noun with its own ending (hohen Stress-es is Genitiv). The choices are whole phrases: the
+      # phrase of the other cases (der neue Schrank / dem neuen Schrank) and the right article with a wrong ending (den neue Schrank).
+      # Owner, 2026-12-13: "add all the parts that could make you guess in the card, and yes this sometimes means more than one word";
+      # "same here, I could tell from the s at the end of Stress this was Genitiv".
+      phrase = np_phrases(tokens, slot, stem, f)
+      if phrase
+        open_from, open_to, form, options = phrase[:from], phrase[:to], phrase[:right], phrase[:options]
+      else
+        open_from = open_to = slot
+      end
+
+      shown = words.each_with_index.filter_map { |w, i| i == open_from ? "___" : (i.between?(open_from, open_to) ? nil : w) }.join(" ")
+      sentence = [ ex.sentence_before, shown, ex.sentence_after ].join(" ").gsub(/\s+([.,!?;:])/, '\1').squeeze(" ").strip
       { "why" => why(ex, f["case"]), "format" => "adj", "lemma" => key, "word" => t["lemma"], "sentence" => sentence, "form" => form, "ending" => ending,
-        "options" => endings.map { |e| stem + e }, "full" => sentence.sub("___", form),
+        "det" => phrase && phrase[:det], "adj_index" => phrase ? slot - open_from : 0, "phrase_cases" => phrase && phrase[:cases],
+        "options" => options, "full" => sentence.sub("___", form),
         "case" => f["case"], "gn" => f["gn"], "decl" => f["decl"], "noun" => ex.head_lemma, "trigger" => (ex.trigger_key if why(ex, f["case"])),
         "result" => nil, "answer" => nil }
     end
+
+    CASES = %w[nom akk dat gen].freeze
+
+    # Forms of the determiner (der / ein / kein / mein / dieser ...) for a case and gender, [] when unknown.
+    def det_forms(lemma, det_type, kase, gn, paradigms = Grammar::Registry.current.paradigms)
+      if det_type.present? && paradigms.article_lemma(det_type) == lemma then paradigms.article_forms(det_type, kase, gn)
+      elsif lemma == "kein" then paradigms.article_forms("neg", kase, gn)
+      elsif lemma == "ein" then paradigms.article_forms("indef", kase, gn)
+      elsif lemma == "der" then paradigms.article_forms("def", kase, gn)
+      elsif paradigms.possessive_lemmas.include?(lemma) then paradigms.possessive_forms(lemma, kase, gn)
+      elsif paradigms.demonstrative_lemmas.include?(lemma) then paradigms.demonstrative_forms(lemma, kase, gn)
+      else []
+      end
+    end
+
+    # The whole noun phrase around the adjective, for each case: {from:, to:, right:, options:, det:} or nil when nothing next to the
+    # adjective shows the case (no article, no noun that changes). Choices: the right phrase, the right article with a wrong ending, and
+    # the phrases of other cases; four at most, no two alike.
+    def np_phrases(tokens, slot, stem, facet)
+      paradigms = Grammar::Registry.current.paradigms
+      gn, decl, kase = facet["gn"], facet["decl"], facet["case"]
+      return nil if gn.blank? || decl.blank? || kase.blank?
+
+      from = slot
+      det = nil
+      if slot.positive? && tokens[slot - 1]["role"] == "det"
+        det = tokens[slot - 1]
+        from = slot - 1
+      end
+      to = slot
+      to += 1 while tokens[to + 1] && tokens[to + 1]["role"] == "adj"
+      noun = tokens[to + 1] && tokens[to + 1]["role"] == "noun" ? tokens[to + 1] : nil
+      lexeme = noun && noun_lexeme(noun["lemma"])
+      to += 1 if lexeme
+      return nil if det.nil? && lexeme.nil?
+
+      inflector = Grammar::Registry.current.inflector
+      df = det && (Array(det["facets"]).first || {})
+      build = lambda do |k, ending_override = nil|
+        parts = []
+        if det
+          d = det_forms(det["lemma"], df["det_type"], k, gn, paradigms).first or return nil
+          d = det["form"] if k == kase # the sentence's own spelling (Der / der)
+          parts << d
+        end
+        e = ending_override || paradigms.adj_ending(decl, k, gn) or return nil
+        (slot..(lexeme ? to - 1 : to)).each do |i|
+          t = tokens[i]
+          s = i == slot ? stem : t["form"].to_s.delete_suffix(ENDINGS.find { |x| t["form"].to_s.end_with?(x) }.to_s)
+          parts << s + e
+        end
+        if lexeme
+          nf = k == kase ? noun["form"] : (inflector.noun_forms(lexeme, k, gn == "pl" ? "pl" : "sg").first.first rescue nil)
+          return nil if nf.nil?
+          parts << nf
+        end
+        parts.join(" ")
+      end
+
+      right = build.call(kase) or return nil
+      own = paradigms.adj_ending(decl, kase, gn)
+      wrong_endings = (SHOWN + [ "em" ] - [ own ]).filter_map { |e| (x = build.call(kase, e)) && [ x, kase ] }
+      others = (CASES - [ kase ]).filter_map { |k| (x = build.call(k)) && [ x, k ] }
+      pool = ([ [ right, kase ] ] + wrong_endings.first(1) + others + wrong_endings.drop(1)).uniq { |o, _| o.downcase }.first(4)
+      return nil if pool.size < 2
+
+      { from: from, to: to, right: right, options: pool.map(&:first).sort_by(&:downcase), cases: pool.to_h, det: det && right.split.first }
+    end
+
+    def noun_lexeme(lemma)
+      @noun_by_lemma ||= Grammar::Registry.current.inflector.lexicon.nouns.group_by(&:lemma).transform_values(&:first)
+      @noun_by_lemma[lemma]
+    end
+
+    # The case the picked phrase belongs to ("dem neuen Schrank" is Dativ), nil for a one-word card.
+    def phrase_case(card, answer) = card["phrase_cases"]&.dig(answer)
+
+    # The adjective part of an answer ("dem neuen" -> "neuen"), so endings are compared the same way for one-word and phrase cards.
+    def adj_part(answer, card = nil) = answer.to_s.split[card ? card["adj_index"].to_i : -1].to_s
 
     # The noun whose GENDER the learner got wrong, when the picked ending is right for the case and declension but another gender
     # ("gutes Musik": -es is neuter Akkusativ, Musik is feminine; owner, 2026-12-07); nil when the ending is wrong for another reason.
@@ -92,21 +185,39 @@ module Learning
       kind, lemma = card["trigger"].to_s.split(":", 2)
       return nil unless %w[verb prep].include?(kind) && answer != card["form"]
 
-      stem = card["form"].to_s.delete_suffix(card["ending"].to_s)
-      ending = answer.to_s.delete_prefix(stem)
+      # the phrase of another case was picked ("dem neuen Schrank" after "an" + Wohin?)
+      if (k = phrase_case(card, answer)) && k != card["case"]
+        return [ kind, lemma ]
+      end
+
+      stem = adj_part(card["form"], card).delete_suffix(card["ending"].to_s)
+      ending = adj_part(answer, card).delete_prefix(stem)
       paradigms = Grammar::Registry.current.paradigms
+      return nil if declension_slip?(card, ending, paradigms)
+
       other = %w[nom akk dat gen].reject { |k| k == card["case"] }
       other.any? { |k| paradigms.adj_ending(card["decl"], k, card["gn"]) == ending } ? [ kind, lemma ] : nil
+    end
+
+    # The picked ending is right for the SAME case and gender with another kind of word in front: "viele alten Freunde" is the -en of
+    # "die alten Freunde" (viele read like an article). That is a declension slip, not a case one (-en is also Dativ plural) nor a
+    # gender one (owner, 2026-12-13: "how did you classify this error?").
+    def declension_slip?(card, ending, paradigms)
+      (%w[strong weak mixed] - [ card["decl"].to_s ]).any? { |d| paradigms.adj_ending(d, card["case"], card["gn"]) == ending }
     end
 
     def gender_slip(card, answer)
       return nil if card["noun"].blank? || answer == card["form"]
       # a plural noun has no gender in the phrase: "zwei neuen Mitarbeiter" is a case or declension slip, never a gender one (owner, 2026-12-09)
       return nil if card["gn"] == "pl"
+      # phrase cards offer the cases of ONE gender: the phrase of another case is a case slip, never a gender one
+      return nil if (k = phrase_case(card, answer)) && k != card["case"]
 
-      stem = card["form"].to_s.delete_suffix(card["ending"].to_s)
-      ending = answer.to_s.delete_prefix(stem)
+      stem = adj_part(card["form"], card).delete_suffix(card["ending"].to_s)
+      ending = adj_part(answer, card).delete_prefix(stem)
       paradigms = Grammar::Registry.current.paradigms
+      return nil if declension_slip?(card, ending, paradigms)
+
       others = %w[m f n].reject { |gn| gn == card["gn"] }
       others.any? { |gn| paradigms.adj_ending(card["decl"], card["case"], gn) == ending } ? card["noun"] : nil
     end

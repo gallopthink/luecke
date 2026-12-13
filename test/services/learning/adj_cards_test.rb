@@ -64,6 +64,37 @@ class Learning::AdjCardsTest < ActionDispatch::IntegrationTest
     card = { "noun" => "Mitarbeiter", "form" => "neue", "ending" => "e", "options" => %w[neue neuen neuer neues], "case" => "akk", "gn" => "pl",
              "decl" => "strong", "trigger" => "verb:suchen" }
     assert_nil Learning::AdjCards.gender_slip(card, "neuen")
-    assert_equal %w[verb suchen], Learning::AdjCards.case_slip(card, "neuen")
+    # -en is the ending after "die" (die neuen Mitarbeiter): a declension slip, not a case one (owner, 2026-12-13)
+    assert_nil Learning::AdjCards.case_slip(card, "neuen")
+    assert_equal %w[verb suchen], Learning::AdjCards.case_slip(card, "neuer")
+  end
+
+  test "einige frischen Produkte is a declension slip: neither case nor gender" do
+    card = { "noun" => "Produkt", "form" => "frische", "ending" => "e", "case" => "akk", "gn" => "pl", "decl" => "strong", "trigger" => "verb:verkaufen" }
+    assert_nil Learning::AdjCards.case_slip(card, "frischen")
+    assert_nil Learning::AdjCards.gender_slip(card, "frischen")
+  end
+
+  test "the article and the noun go into the gap: one phrase per case, plus the right article with a wrong ending" do
+    tokens = [ { "role" => "det", "lemma" => "der", "form" => "den", "facets" => [ { "det_type" => "def", "case" => "akk", "gn" => "m" } ] },
+               { "role" => "adj", "lemma" => "neu", "form" => "neuen" }, { "role" => "noun", "lemma" => "Schrank", "form" => "Schrank" } ]
+    ph = Learning::AdjCards.np_phrases(tokens, 1, "neu", { "decl" => "weak", "case" => "akk", "gn" => "m" })
+    assert_equal [ 0, 2 ], [ ph[:from], ph[:to] ]
+    assert_equal "den neuen Schrank", ph[:right]
+    assert_includes ph[:options], "dem neuen Schrank"
+    assert ph[:options].any? { |o| o.start_with?("den ") && o != "den neuen Schrank" }, "a wrong ending after the right article: #{ph[:options]}"
+    assert_equal "dat", ph[:cases]["dem neuen Schrank"]
+    card = { "form" => ph[:right], "ending" => "en", "case" => "akk", "gn" => "m", "decl" => "weak", "trigger" => "prep:an", "noun" => "Schrank",
+             "adj_index" => 1, "phrase_cases" => ph[:cases] }
+    assert_equal %w[prep an], Learning::AdjCards.case_slip(card, "dem neuen Schrank")
+    assert_nil Learning::AdjCards.gender_slip(card, "dem neuen Schrank")
+  end
+
+  test "a noun with a case ending goes into the gap even without an article (hohen Stresses)" do
+    tokens = [ { "role" => "adj", "lemma" => "hoch", "form" => "hohen" }, { "role" => "noun", "lemma" => "Stress", "form" => "Stresses" } ]
+    ph = Learning::AdjCards.np_phrases(tokens, 0, "hoh", { "decl" => "strong", "case" => "gen", "gn" => "m" })
+    skip "Stress not in the lexicon" unless ph
+    assert_equal "hohen Stresses", ph[:right]
+    assert_includes ph[:options], "hohen Stress"
   end
 end

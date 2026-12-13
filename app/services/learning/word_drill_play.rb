@@ -317,7 +317,10 @@ module Learning
           noun = AdjCards.gender_slip(card, answer)
           slip = AdjCards.case_slip(card, answer)
           if noun && slip && (gc = GenderWords.find(noun)&.to_card)
-            probe = gc.merge("drill_kind" => "gender", "new" => false, "result" => nil, "answer" => nil, "case_slip" => slip)
+            # asked BEFORE the correction is shown (owner, 2026-12-13: "the test needs to be before"); its answer then leads to the
+            # correction of this card
+            probe = gc.merge("drill_kind" => "gender", "new" => false, "result" => nil, "answer" => nil, "case_slip" => slip,
+                             "probe_for" => drill.position)
             touched = {}
           elsif noun
             WordTracker.record!(drill.user, noun, false, at: at, kind: "gender")

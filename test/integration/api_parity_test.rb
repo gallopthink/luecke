@@ -17,8 +17,9 @@ class ApiParityTest < ActiveSupport::TestCase
   end
 
   def html_route_keys
-    # turbo/native/* are Turbo's own framework routes (Hotwire Native), not app capabilities.
-    routes.reject { |r| r.path.spec.to_s.start_with?("/api") || r.defaults[:controller].to_s.start_with?("turbo/") }.map { |r| "#{r.defaults[:controller]}##{r.defaults[:action]}" }.uniq
+    # turbo/native/* are Turbo's own framework routes (Hotwire Native), not app capabilities; redirects (old /woerter links) have no
+    # controller and no capability either.
+    routes.reject { |r| r.path.spec.to_s.start_with?("/api") || r.defaults[:controller].to_s.start_with?("turbo/") || r.defaults[:controller].blank? }.map { |r| "#{r.defaults[:controller]}##{r.defaults[:action]}" }.uniq
   end
 
   test "docs/openapi.yaml is a valid OpenAPI 3.1 document" do

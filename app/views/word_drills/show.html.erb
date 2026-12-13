@@ -26,6 +26,10 @@
       <% if card["why"].present? %><p lang="de"><%= card["why"] %></p><% end %>
       <% if card["case"] %><p><%= adj_fact(card) %></p><% end %>
       <% if (rule = adj_rule(card)) %><p class="small"><%= rule %></p><% end %>
+      <%# the gender check asked before this correction %>
+      <% if @answered && (pc = drill.cards.find { |c| c["probe_for"] == @answered && !c["result"].nil? }) %>
+        <p lang="de"><%= t("ui.drill.gender_fact", word: "#{pc["article"]} #{pc["lemma"]}") %></p>
+      <% end %>
     <% end %>
     <%= choice_strip(card) %>
     <%# DO NOT REMOVE - the owner's explicit, repeated requirement (2026-12-09: "where is my table to check all the declension??? you keep on
