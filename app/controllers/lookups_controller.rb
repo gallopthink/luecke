@@ -9,6 +9,8 @@ class LookupsController < ApplicationController
     lang = user.translation_language
     lemma = params[:lemma].to_s.strip.first(80)
     return head(:no_content) if lemma.empty? || !Content::Glossary.entries(lang).key?(lemma)
+    # articles, pronouns, possessives: translated on click, but grammar, not vocabulary (the grammar drills cover them)
+    return head(:no_content) if Content::Glossary.function_word?(lemma)
 
     stat = WordStat.find_by(user_id: user.id, kind: "vocab", lemma: lemma)
     Learning::WordTracker.record!(user, lemma, false, kind: "vocab") unless stat&.last_seen_at&.after?(REPEAT_AFTER.ago)

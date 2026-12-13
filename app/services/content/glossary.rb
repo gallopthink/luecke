@@ -7,7 +7,20 @@ module Content
     ENDINGS = %w[n en e er es s st t te ten et].freeze
     TOKEN = /[[:alpha:]ÄÖÜäöüß-]+/
 
+    # Grammar words: their translation shows on click, but a look-up does not turn them into vocabulary cards.
+    FUNCTION_WORDS = %w[
+      der die das den dem des ein eine einen einem einer eines kein keine keinen keinem keiner keines keins
+      dieser diese dieses diesen diesem jeder jede jedes jeden jedem
+      mein meine meinen meinem meiner meines dein deine deinen deinem deiner deines sein seine seinen seinem seiner seines
+      ihr ihre ihren ihrem ihrer ihres unser unsere unseren unserem unserer unseres euer eure euren eurem eurer eures
+      ich du er sie es wir mich dich ihn uns euch mir dir ihm ihnen sich man
+      und oder aber denn dass daß ob wenn weil als wie so zu zum zur im am ins ans aufs ums vom beim
+      ist bin bist sind seid war waren hat hatte hatten habe
+    ].to_set.freeze
+
     module_function
+
+    def function_word?(lemma) = FUNCTION_WORDS.include?(lemma.to_s.downcase)
 
     def entries(lang)
       return {} unless LANGUAGES.key?(lang)

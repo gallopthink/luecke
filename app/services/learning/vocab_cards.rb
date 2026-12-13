@@ -9,7 +9,8 @@ module Learning
       dict = Content::Glossary.entries(lang)
       gloss = dict[lemma] or return nil
       kind = word_kind(lemma, gloss, lang)
-      pool = dict.reject { |k, g| k == lemma || g == gloss || word_kind(k, g, lang) != kind }.values.uniq
+      # distractors: other content words of the same kind (never "the; who, which"), and no inflected forms like "meiner"
+      pool = dict.reject { |k, g| k == lemma || g == gloss || Content::Glossary.function_word?(k) || word_kind(k, g, lang) != kind }.values.uniq
       return nil if pool.size < 3
 
       article = lemma.match?(/\A[[:upper:]]/) ? GenderWords.find(lemma)&.article : nil
