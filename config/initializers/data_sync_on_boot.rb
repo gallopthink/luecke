@@ -7,6 +7,7 @@ Rails.application.config.after_initialize do
   next unless ENV["RUN_PREPARE_ON_BOOT"] == "1" && !Rails.env.test?
   next if File.basename($PROGRAM_NAME).start_with?("rake") || ARGV.any? { |a| a.start_with?("db:", "assets:", "grammar:", "exercises:", "pool:") }
   next if defined?(Rails::Console)
+  next unless defined?(Rails::Server) # only in the web server (bin/rails db:prepare loads the app too)
 
   Thread.new do
     sleep 5 # let Puma bind the port first
