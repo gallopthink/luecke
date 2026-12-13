@@ -14,14 +14,14 @@ class DebugViewTest < ActionDispatch::IntegrationTest
     drill = user.word_drills.create!(public_id: "wdr_#{SecureRandom.hex(8)}", status: "in_progress", cards: [ card, card.dup ], size: 2,
                                      kind: "mixed", started_at: Time.current)
     get "/quiz/#{drill.public_id}"
-    assert_select "details.debug"
+    assert_select "section.debug"
     post "/quiz/#{drill.public_id}/antworten", params: { card: 0, answer: "dem neuen Schrank" }
     follow_redirect!
-    assert_match "case_slip", response.body
+    assert_match "Fall-Fehler", response.body
     assert_match "prep", response.body
 
     user.update_columns(role: "user")
     get "/quiz/#{drill.public_id}"
-    assert_select "details.debug", 0
+    assert_select "section.debug", 0
   end
 end

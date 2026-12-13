@@ -1,0 +1,31 @@
+<%# The owner's debug view of a sentence answer (admins only): how it was read, the rules and their weight, what was recorded. %>
+<section class="debug" aria-label="Debug">
+  <h3>Satz</h3>
+  <table><tbody>
+    <tr><th>Übung</th><td><%= debug["exercise"] %> · <%= debug["source"] %><%= " · #{debug["frame"]}" if debug["frame"].present? %></td></tr>
+    <tr><th>Bewertung</th><td><%= debug["verdict"] %></td></tr>
+  </tbody></table>
+  <% if Array(debug["causes"]).any? %>
+    <h3>Gelesene Fehler (Fehler-Matrix)</h3>
+    <table>
+      <thead><tr><th>Wort</th><th>dein Wort</th><th>richtig</th><th>Ursache</th></tr></thead>
+      <tbody><% debug["causes"].each do |c| %><tr><td><%= c["slot"].to_i + 1 %></td><td lang="de"><%= c["given"] %></td><td lang="de"><%= c["expected"] %></td><td><%= OwnerDebugHelper::CAUSE_NAMES.fetch(c["cause"].to_s, c["cause"]) %></td></tr><% end %></tbody>
+    </table>
+  <% end %>
+  <h3>Regeln in diesem Satz</h3>
+  <table>
+    <thead><tr><th>Regel</th><th>Ergebnis</th><th>Gewicht</th></tr></thead>
+    <tbody><% Array(debug["outcomes"]).each do |o| %><tr><td><%= o["rc"] %></td><td><%= dbg_result(o["correct"]) %></td><td><%= o["weight"] %></td></tr><% end %></tbody>
+  </table>
+  <h3>Gespeichert im Wortgedächtnis</h3>
+  <table>
+    <thead><tr><th>Lernwort</th><th>Ergebnis</th><th>danach: Versuche / falsch</th><th>Nächste Wiederholung</th></tr></thead>
+    <tbody>
+      <% Array(debug["recorded"]).each do |r| %>
+        <tr><td><%= dbg_kind(r["kind"]) %>: <b lang="de"><%= r["lemma"] %></b></td><td><%= dbg_result(r["ok"]) %></td>
+            <td><%= r.dig("after", "attempts") %> / <%= r.dig("after", "wrong") %></td><td><%= dbg_time(r.dig("after", "due")) %></td></tr>
+      <% end %>
+      <% if Array(debug["recorded"]).empty? %><tr><td colspan="4">nichts</td></tr><% end %>
+    </tbody>
+  </table>
+</section>

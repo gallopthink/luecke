@@ -89,11 +89,10 @@
               class: "btn btn--primary btn--block btn--lg", data: { autofocus: true, loading_target: "submit" },
               form: { class: "weiter", data: { controller: [ "focus enter-guard loading", ("hold" unless correct) ].compact.join(" "), hold_ms_value: 3000,
                                                action: "turbo:submit-start->loading#start turbo:submit-end->loading#finish" } } %>
-<% if correct && cards.any? %>
-  <p class="center"><%= link_to t("ui.feedback.rule_view_plain"), rule_card_path(cards.first[:slug]), class: "link-btn" %></p>
-<% end %>
-<p class="report-link"><%= link_to t("ui.exercise.report"), new_report_path(satz: screen.item_id), id: "report-link", class: "link-btn", data: { turbo_frame: "modal" } %></p>
+<%# one line under the button: the rule on the left, "report a mistake" as a small icon on the right, out of the way (owner, 2026-12-13) %>
+<div class="after-links">
+  <% if correct && cards.any? %><%= link_to t("ui.feedback.rule_view_plain"), rule_card_path(cards.first[:slug]), class: "link-btn" %><% else %><span></span><% end %>
+  <%= link_to new_report_path(satz: screen.item_id), id: "report-link", class: "report-icon", title: t("ui.exercise.report"), "aria-label": t("ui.exercise.report"), data: { turbo_frame: "modal" } do %>⚑<% end %>
+</div>
 <%# the owner's debug view of a sentence answer (admins only, Learning::RecordAttempt#debug_info) %>
-<% if current_user&.admin? && fb[:debug].present? %>
-  <details class="debug"><summary>Debug</summary><pre><%= JSON.pretty_generate(fb[:debug].to_h) %></pre></details>
-<% end %>
+<% if current_user&.admin? && fb[:debug].present? %><%= render "shared/debug_sentence", debug: fb[:debug].to_h.deep_stringify_keys %><% end %>
