@@ -48,7 +48,7 @@
         </li>
       <% end %>
     </ol>
-    <div class="rulecard rulecard--boxed pair__rule"><p><%= t("ui.drill.pair.reason.#{card["kind"] == "gen-dat" ? "strong-gen" : card["lines"].map { |l| l["decl"] }.sort.join("-")}", default: "") %></p></div>
+    <div class="rulecard rulecard--boxed pair__rule"><p><%= t("ui.drill.pair.reason.#{pair_reason_key(card)}", default: "") %></p></div>
   <% elsif card["format"] == "vfinal" %>
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
@@ -195,15 +195,17 @@
   <% end %>
 <% elsif card["format"] == "pair" %>
   <%# the instruction stays small: the two sentences are what to look at (owner, 2026-12-13) %>
-  <h1 class="pair__prompt"><%= card["kind"] == "gen-dat" ? t("ui.drill.pair.prompt_gen") : t("ui.drill.pair.prompt") %></h1>
+  <h1 class="pair__prompt"><%= t({ "gen-dat" => "ui.drill.pair.prompt_gen", "case" => "ui.drill.pair.prompt_case" }.fetch(card["kind"].to_s, "ui.drill.pair.prompt")) %></h1>
   <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "pair" } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <% card["lines"].each_with_index do |line, i| %>
       <fieldset class="pair__row">
         <legend class="pair__text" lang="de"><%= pair_sentence(line) %> <span class="muted small">(<%= line["word"] || card["word"] %>)</span></legend>
         <div class="pair__chips" role="radiogroup">
-          <% line["options"].each do |form| %>
-            <label class="pair__chip" lang="de"><input type="radio" name="answer[<%= i %>]" value="<%= form %>" required><span><%= form %></span></label>
+          <%# keys 1-4 pick in the first sentence, 5-8 in the second (owner, 2026-12-13) %>
+          <% line["options"].each_with_index do |form, j| %>
+            <% n = i * line["options"].size + j + 1 %>
+            <label class="pair__chip" lang="de"><input type="radio" name="answer[<%= i %>]" value="<%= form %>" required data-shortcut-target="key" data-key="<%= n %>"><span><%= form %> <kbd class="key" aria-hidden="true"><%= n %></kbd></span></label>
           <% end %>
         </div>
       </fieldset>

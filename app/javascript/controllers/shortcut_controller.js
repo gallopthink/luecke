@@ -17,7 +17,7 @@ export default class extends Controller {
 
   onKeydown(event) {
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
-    if (event.target.closest("input, textarea, select, [contenteditable]")) return
+    if (event.target.closest("textarea, select, [contenteditable], input:not([type=radio])")) return
 
     if ((event.key === "Enter" || event.key === " ") && this.hasNextTarget) {
       event.preventDefault() // Space must not scroll the page
@@ -30,6 +30,11 @@ export default class extends Controller {
     if (target && !target.disabled) {
       event.preventDefault()
       target.click()
+      // a pair card (keys 1-4 and 5-8): sent once both sentences have a pick
+      if (target.type === "radio" && target.form) {
+        const groups = new Set([ ...target.form.querySelectorAll("input[type=radio]") ].map((r) => r.name))
+        if ([ ...groups ].every((name) => target.form.querySelector(`input[type=radio][name="${CSS.escape(name)}"]:checked`))) target.form.requestSubmit()
+      }
     }
   }
 }

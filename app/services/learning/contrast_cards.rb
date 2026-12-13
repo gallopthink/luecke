@@ -11,7 +11,8 @@ module Learning
   # quiz brings a pair card: both sentences at once, an ending to pick for each.
   module ContrastCards
     CASES = %w[nom akk dat gen].freeze
-    QUANT = { "nom" => "viele", "akk" => "viele", "dat" => "vielen", "gen" => "vieler" }.freeze
+    # the plural without article in the Genitiv: "wegen hoher Preise", not "wegen vieler hoher Preise" (owner, 2026-12-13)
+    QUANT = { "nom" => "viele", "akk" => "viele", "dat" => "vielen", "gen" => "" }.freeze
     INDEF_TYPES = %w[indef neg poss].freeze
     # pairs where one side is -en and the other is not: the practice for the "-en" default (memory key "habit:en")
     EN_PAIRS = %w[pair:strong-weak:dat:f pair:strong-weak:dat:m pair:strong-weak:nom:pl pair:strong-weak:akk:pl pair:strong-weak:gen:f
@@ -41,6 +42,27 @@ module Learning
     # for the weak/strong thing in the genitive"). Key "pair:strong-strong:gen:<m|n>".
     GEN_GENDERS = %w[m n].freeze
 
+    # Case look-alikes: the same article type, two cases whose endings get swapped (screened from the owner's record, 2026-12-13):
+    #   weak / mixed feminine   die neue Kollegin  <-> der neuen Kollegin     (Nominativ / Akkusativ -e, Dativ / Genitiv -en)
+    #   strong masculine        kalter Kaffee      <-> kalten Kaffee          (Nominativ -er, Akkusativ -en)
+    #   strong plural           mit alten Freunden <-> trotz alter Freunde    (Dativ -en, Genitiv -er)
+    # Key "pair:<decl>-<decl>:<case>+<case>:<gn>".
+    CASE_PAIRS = [ %w[weak nom dat f], %w[mixed nom dat f], %w[strong nom akk m], %w[strong dat gen pl] ].freeze
+
+    # The case pair a wrong ending belongs to: the right cell and the picked ending's cell are the two sides of one, or nil.
+    def case_pair_key(decl, kase, gn, picked)
+      CASE_PAIRS.each do |d, a, b, g|
+        next unless d == decl && g == gn
+
+        cases = d == "strong" ? [ a, b ] : (%w[nom akk].include?(kase) ? [ kase, "dat" ] : [ "nom", kase ])
+        next unless cases.include?(kase)
+
+        other = (cases - [ kase ]).first
+        return "pair:#{d}-#{d}:#{cases.join("+")}:#{g}" if picked == paradigms.adj_ending(d, other, g)
+      end
+      nil
+    end
+
     def gen_exception?(decl, kase, gn) = decl == "strong" && kase == "gen" && GEN_GENDERS.include?(gn)
 
     def key_for(decl, kase, gn)
@@ -51,6 +73,9 @@ module Learning
     end
 
     def parse(key)
+      if (c = key.to_s.match(/\Apair:(\w+)-\1:(\w+)\+(\w+):(\w+)\z/))
+        return { decls: [ c[1], c[1] ], case: c[2], cases: [ c[2], c[3] ], gn: c[4] }
+      end
       m = key.to_s.match(/\Apair:(\w+)-(\w+):(\w+):(\w+)\z/) or return nil
       { decls: [ m[1], m[2] ], case: m[3], gn: m[4] }
     end
@@ -95,6 +120,7 @@ module Learning
     # A pair card for a key: one sentence of the bank, shown twice, once with each article type. nil when the bank has none.
     def card_for(key, rng: Random.new, exclude: [])
       spec = parse(key) or return nil
+      return case_pair_card(spec[:decls].first, spec[:cases], spec[:gn], key, rng: rng, exclude: exclude) if spec[:cases]
       return gen_dat_card(spec[:gn], rng: rng, exclude: exclude) if spec[:decls].uniq == [ "strong" ] && spec[:case] == "gen"
 
       kase, gn = spec[:case], spec[:gn]
@@ -194,6 +220,52 @@ module Learning
         "kind" => "gen-dat", "lines" => lines, "result" => nil, "answer" => nil, "new" => false }
     end
 
+    # Two bank sentences of one article type in the two cases of a case pair, each with its own adjective and the same four endings.
+    def case_pair_card(decl, cases, gn, key, rng: Random.new, exclude: [])
+      first = cell_line(decl, cases[0], gn, rng, exclude) or return nil
+      second = cell_line(decl, cases[1], gn, rng, exclude + [ first["full"] ]) or return nil
+      lines = [ first, second ]
+      lines.reverse! if rng.rand(2).zero?
+      { "format" => "pair", "drill_kind" => "adj", "lemma" => key, "word" => first["word"], "case" => cases[0], "gn" => gn,
+        "kind" => "case", "lines" => lines, "result" => nil, "answer" => nil, "new" => false }
+    end
+
+    def cell_line(decl, kase, gn, rng, exclude)
+      pattern = %("decl":"#{decl}","case":"#{kase}","gn":"#{gn}")
+      ids = Exercise.servable.where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%").limit(300).pluck(:id, :source)
+      ids.sort_by { |_, src| [ src == "seed" ? 0 : 1, rng.rand ] }.first(40).each do |id, _|
+        ex = Exercise.find(id)
+        tokens = Array(ex.token_info)
+        slot = AdjCards.adj_slot(ex) or next
+        next unless tokens[slot + 1]&.dig("role") == "noun"
+
+        has_det = slot.positive? && tokens[slot - 1]["role"] == "det"
+        next if decl != "strong" && !has_det
+        next if decl == "strong" && has_det
+
+        words = Array(ex.answers).first.to_s.split
+        next unless words.size == tokens.size
+
+        adj = tokens[slot]["form"].to_s
+        ending = AdjCards::ENDINGS.find { |e| adj.end_with?(e) } or next
+        next unless ending == paradigms.adj_ending(decl, kase, gn)
+
+        stem = adj.delete_suffix(ending)
+        shown = words.each_with_index.map { |w, i| i == slot ? "___" : w }.join(" ")
+        sentence = [ ex.sentence_before, shown, ex.sentence_after ].join(" ").gsub(/\s+([.,!?;:])/, '\1').squeeze(" ").strip
+        full = sentence.sub("___", adj)
+        next if exclude.include?(full)
+
+        others = %w[e en er es em].map { |e| stem + e } - [ adj ]
+        rival = stem + paradigms.adj_ending(decl, (%w[nom akk dat gen] - [ kase ]).find { |k| paradigms.adj_ending(decl, k, gn) != ending }.to_s, gn).to_s
+        options = ([ adj, rival ] + others).uniq.first(4).sort
+        return { "sentence" => sentence, "form" => adj, "ending" => ending, "decl" => decl, "case" => kase,
+                 "det" => (words[slot - 1] if has_det), "noun_cue" => (tokens[slot + 1]["form"].to_s unless has_det),
+                 "options" => options, "full" => full, "word" => tokens[slot]["lemma"] }
+      end
+      nil
+    end
+
     def bare_line(gn, kase, rng, exclude)
       pattern = %("decl":"strong","case":"#{kase}","gn":"#{gn}")
       ids = Exercise.servable.where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%").limit(300).pluck(:id, :source)
@@ -220,6 +292,31 @@ module Learning
         return { "sentence" => sentence, "form" => adj, "ending" => ending, "decl" => "strong", "case" => kase, "det" => nil,
                  "noun_cue" => tokens[slot + 1]["form"].to_s, "options" => %w[en em es er].map { |e| stem + e }, "full" => full,
                  "word" => tokens[slot]["lemma"] }
+      end
+      nil
+    end
+
+    # One side of a pair, alone: an ordinary adjective card of either cell, nothing on screen saying "look-alike" (owner, 2026-12-13: "the
+    # side by side helps at first, but then it's a Pavlovian reflex: I know there is a comparison so I know it's the weak/strong thing;
+    # drill them apart so the answer comes in isolation"). The quiz serves this once the pair itself came out right; a miss brings the
+    # pair back. The card keeps its own memory key and carries the pair's in "pair_key".
+    def solo_card(key, rng: Random.new, exclude: [])
+      spec = parse(key) or return nil
+      cells = if spec[:cases] then spec[:cases].map { |k| [ spec[:decls].first, k ] }
+              elsif spec[:decls].uniq == [ "strong" ] then [ [ "strong", "gen" ], [ "strong", "dat" ] ]
+              else spec[:decls].map { |d| [ d, spec[:case] ] }
+              end
+      cells.shuffle(random: rng).each do |decl, kase|
+        pattern = %("decl":"#{decl}","case":"#{kase}","gn":"#{spec[:gn]}")
+        ids = Exercise.servable.where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%").limit(200).pluck(:id)
+        ids.shuffle(random: rng).first(30).each do |id|
+          ex = Exercise.find(id)
+          slot = AdjCards.adj_slot(ex) or next
+          card = AdjCards.card_for(AdjCards.key(ex, slot)) or next
+          next unless card.values_at("decl", "case", "gn") == [ decl, kase, spec[:gn] ] && !exclude.include?(card["sentence"])
+
+          return card.merge("pair_key" => key, "solo" => true)
+        end
       end
       nil
     end

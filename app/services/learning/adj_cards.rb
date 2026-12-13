@@ -133,8 +133,16 @@ module Learning
         return [ "adj", ContrastCards.key_for(card["decl"], card["case"], card["gn"]) ]
       end
 
+      # "des neues Hauses" (the article's -es copied in the genitive m/n, with or without article): the genitive pair
+      if card["case"] == "gen" && ContrastCards::GEN_GENDERS.include?(card["gn"]) && answer_ending(card, answer) == "es"
+        return [ "adj", "pair:strong-strong:gen:#{card["gn"]}" ]
+      end
+
       if (slip = case_slip(card, answer)) then slip
       elsif (noun = gender_slip(card, answer)) then [ "gender", noun ]
+      # the right article, the ending of another case of it ("der neue Kollegin" for the Dativ, "kalter Kaffee" for the Akkusativ)
+      elsif (cp = ContrastCards.case_pair_key(card["decl"], card["case"], card["gn"], answer_ending(card, answer)))
+        [ "adj", cp ]
       elsif !card.dig("phrase_genders", answer) && declension_slip_answer?(card, answer) && (pair = ContrastCards.key_for(card["decl"], card["case"], card["gn"]))
         [ "adj", pair ] # "ein müde Mann": the look-alike pair side by side (Learning::ContrastCards)
       elsif quantifier(card) && declension_slip_answer?(card, answer) then [ "adj", "q:#{card["case"]}" ]

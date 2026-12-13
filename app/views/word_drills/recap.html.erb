@@ -25,6 +25,10 @@
       <span class="stat__num rbar__big">+<span data-tally-target="number" data-stage="1" data-big="true" data-from="0" data-to="<%= r[:points] %>"><%= r[:points] %></span></span>
       <span class="stat__label"><%= t("ui.recap.points_label") %></span>
     </div>
+    <% pmax = [ r[:points_max].to_i, r[:points].to_i, 1 ].max %>
+    <div class="fillbar fillbar--points" role="progressbar" aria-label="<%= t("ui.recap.points_label") %>" aria-valuemin="0" aria-valuemax="<%= pmax %>" aria-valuenow="<%= r[:points] %>">
+      <span class="fillbar__fill w-<%= [ (r[:points].to_f / pmax * 100).round, 100 ].min %>" data-tally-target="fill" data-stage="1" data-from="0" data-to="<%= r[:points] %>" data-max="<%= pmax %>"></span>
+    </div>
   </section>
 </div>
 

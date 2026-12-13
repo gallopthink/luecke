@@ -74,6 +74,15 @@ module WordDrillHelper
     safe_join([ cue, middle, glossed(after.to_s) ])
   end
 
+  # which explanation a pair card ends with
+  def pair_reason_key(card)
+    case card["kind"]
+    when "gen-dat" then "strong-gen"
+    when "case" then "case-#{card["lines"].first["decl"]}-#{card["gn"]}"
+    else card["lines"].map { |l| l["decl"] }.sort.join("-")
+    end
+  end
+
   # "Richtig!", "Nicht ganz." or, when the clock ran out, "Zu langsam."
   def drill_result_title(card, correct)
     return t("ui.drill.right") if correct

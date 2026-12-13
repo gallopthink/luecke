@@ -218,8 +218,10 @@ module Learning
         card&.merge("lemma" => "habit:en")
       elsif kind == "adj" && lemma.to_s.start_with?("pair:")
         shown = (@shown ||= Set.new)
-        card = ContrastCards.card_for(lemma, rng: rng, exclude: shown.to_a)
-        shown << card["lines"].first["full"] if card
+        # side by side until the pair comes out right, then one side alone (ContrastCards.solo_card); a miss there brings the pair back
+        solo = stat && stat.streak.to_i >= 1 && ContrastCards.solo_card(lemma, rng: rng, exclude: shown.to_a)
+        card = solo || ContrastCards.card_for(lemma, rng: rng, exclude: shown.to_a)
+        shown << (solo ? card["sentence"] : card["lines"].first["full"]) if card
         card
       elsif kind == "adj" && lemma.to_s.start_with?("q:")
         shown = (@shown ||= Set.new)
@@ -624,7 +626,7 @@ module Learning
         return nil unless card["options"].include?(answer)
 
         correct = answer == card["form"]
-        [ correct, { card["lemma"] => correct } ]
+        [ correct, { card["lemma"] => correct, card["pair_key"] => correct }.compact.except(nil) ]
       when "plural"
         return nil unless card["options"].include?(answer)
 
@@ -670,6 +672,7 @@ module Learning
       { segments: firsts.map { |c| c["result"] ? "ok" : "bad" }, correct: drill.correct_count, of: firsts.size, missed: missed, missed_items: missed_items,
         newly_learned: newly, learned_before: before, learned_after: after,
         points: PointsEvent.where(word_drill_id: drill.id).sum(:points),
+        points_max: firsts.sum { |c| card_points(c) }, # every first-try card right: the full bar, like the sentence rounds
         retries: drill.cards.count { |c| c["retry"] } }
     end
   end

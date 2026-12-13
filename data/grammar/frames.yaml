@@ -182,7 +182,7 @@ frames:
     direction: null
   - id: nom.beginnen.mass.01
     text: Am Nachmittag beginnt ___.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Schnee, Unterricht, Frühstück, Sport, Yoga], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Schnee, Unterricht, Sport, Yoga], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: beginnt, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -232,7 +232,7 @@ frames:
     direction: null
   - id: nom.bereit.mass.01
     text: Im Pausenraum steht ___ bereit.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Kaffee, Reis, Milch, Gemüse, Obst, Wasser, Eis, Frühstück, Software], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Kaffee, Milch, Gemüse, Obst, Wasser, Frühstück], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: steht, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: A2
@@ -342,7 +342,7 @@ frames:
     direction: null
   - id: nom.entstehen.mass.01
     text: Beim Bau entsteht ___.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Lärm, Müll, Stress, Verkehr, Plastik, Hitze], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Lärm, Müll, Stress, Verkehr, Plastik], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: entsteht, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -532,7 +532,7 @@ frames:
     direction: null
   - id: nom.gefallen.winter.mass.01
     text: Im Winter gefällt mir ___ besonders.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Schnee, Wetter, Eis, Frühstück, Obst, Kaffee, Yoga, Musik, Sport], adj_sem_ok: true, adj_tone: positive}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Schnee, Wetter, Kaffee, Musik, Sport], adj_sem_ok: true, adj_tone: positive}
     number_cue: {kind: verb_agreement, text: gefällt, forces: sg}
     trigger: {kind: verb, id: gefallen, text_de: "Bei „gefallen“ steht das Subjekt im Nominativ."}
     cefr: A2
@@ -572,7 +572,7 @@ frames:
     direction: null
   - id: nom.helfen.arbeit.mass.01
     text: Bei der Arbeit hilft ___ immer.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Feedback, Lob, Wissen, Engagement, Personal, Sport, Datenschutz, Schlaf, Kaffee, Unterstützung], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Feedback, Lob, Wissen, Engagement, Kaffee, Unterstützung], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: hilft, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -582,7 +582,7 @@ frames:
     direction: null
   - id: nom.helfen.mass.02
     text: Im Winter hilft ___ besonders gut.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Sonne, Sport, Yoga, Schlaf, Erholung, Obst, Wasser, Musik, Milch], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Sonne, Sport, Yoga, Schlaf, Obst], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: hilft, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -592,7 +592,7 @@ frames:
     direction: null
   - id: nom.helfen.pause.mass.01
     text: In der Pause hilft ___ am besten.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Kaffee, Sport, Schlaf, Yoga, Wasser, Obst, Eis, Frühstück, Gemüse, Musik], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Kaffee, Wasser, Obst, Musik, Yoga], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: hilft, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: A2
@@ -622,7 +622,7 @@ frames:
     direction: null
   - id: nom.herrscht.mass.01
     text: Im Büro herrscht oft ___.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Lärm, Hitze, Kälte, Arbeitsbelastung, Verkehr], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Lärm, Hitze, Kälte, Arbeitsbelastung], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: herrscht, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -772,7 +772,7 @@ frames:
     direction: null
   - id: nom.kommt.mass.01
     text: Am Montag kommt ___ aus dem Süden.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Schnee, Hitze, Kälte, Sonne, Wetter], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Hitze, Sonne, Wetter], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: kommt, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: A2
@@ -782,7 +782,7 @@ frames:
     direction: null
   - id: nom.kosten.mass.01
     text: Im Alltag kostet ___ viel Geld.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Strom, Wasser, Plastik, Verkehr, Kaffee, Obst, Käse, Internet, Software, Technik], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Strom, Wasser, Kaffee, Obst, Käse, Internet, Software], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: kostet, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -932,7 +932,7 @@ frames:
     direction: null
   - id: nom.liegen.mass.01
     text: Im Kühlschrank liegt ___.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Kaffee, Reis, Milch, Gemüse, Obst, Wasser, Eis, Frühstück], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Gemüse, Obst], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: liegt, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: A1
@@ -982,7 +982,7 @@ frames:
     direction: null
   - id: nom.lohnen.mass.01
     text: Auf lange Sicht lohnt sich ___.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Bildung, Technik, Forschung, Klimaschutz, Naturschutz, Nachhaltigkeit, Wissen, Pflege, Erholung], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Bildung, Technik, Forschung, Klimaschutz, Naturschutz, Nachhaltigkeit, Wissen, Erholung], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: lohnt, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -1082,7 +1082,7 @@ frames:
     direction: null
   - id: nom.noetig.mass.01
     text: Für den Erfolg ist ___ nötig.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Feedback, Lob, Unterstützung, Hilfe, Anerkennung, Verantwortung, Engagement, Zusammenarbeit, Kommunikation, Personal, Wissen, Erholung, Pflege, Bildung, Technik, Datenschutz, Nachhaltigkeit, Klimaschutz], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Feedback, Unterstützung, Hilfe, Verantwortung, Engagement, Zusammenarbeit, Kommunikation, Personal, Wissen, Technik], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: ist, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -1172,7 +1172,7 @@ frames:
     direction: null
   - id: nom.schmecken.mass.01
     text: In der Kantine schmeckt ___ heute besonders gut.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Kaffee, Reis, Milch, Gemüse, Obst, Wasser, Eis, Frühstück], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Kaffee, Reis, Gemüse, Obst, Eis, Frühstück], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: schmeckt, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: A2
@@ -1202,7 +1202,7 @@ frames:
     direction: null
   - id: nom.sinken.mass.01
     text: Im Sommer sinkt ___ deutlich.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Nachfrage, Verkehr, Lärm, Stress, Armut, Müll, Hitze, Kälte, Arbeitsbelastung], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Nachfrage, Verkehr, Lärm, Stress, Arbeitsbelastung], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: sinkt, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -1402,7 +1402,7 @@ frames:
     direction: null
   - id: nom.steigen.mass.01
     text: Seit Jahren steigt ___.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Nachfrage, Verkehr, Lärm, Armut, Stress, Müll, Plastik, Hitze, Arbeitsbelastung], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Nachfrage, Verkehr, Lärm, Armut, Stress, Müll, Arbeitsbelastung], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: steigt, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -1412,7 +1412,7 @@ frames:
     direction: null
   - id: nom.stoeren.buero.mass.01
     text: Im Büro stört ___ viele Kollegen.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Lärm, Stress, Hitze, Kälte, Verkehr, Plastik, Müll, Wetter], adj_sem_ok: true, adj_tone: negative}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Lärm, Stress, Hitze, Kälte], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: verb_agreement, text: stört, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -1522,7 +1522,7 @@ frames:
     direction: null
   - id: nom.vorhanden.mass.01
     text: Im Lager ist noch ___ vorhanden.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Wasser, Obst, Gemüse, Käse, Milch, Reis, Eis, Personal], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Wasser, Obst, Gemüse, Käse, Milch, Reis], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: ist, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -1532,7 +1532,7 @@ frames:
     direction: null
   - id: nom.wachsen.mass.01
     text: In der Region wächst ___.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Obst, Gemüse, Reis, Käse, Verkehr, Armut, Nachfrage, Bildung, Wissen], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Obst, Gemüse, Reis, Verkehr, Armut, Nachfrage], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: wächst, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -1632,7 +1632,7 @@ frames:
     direction: null
   - id: nom.wichtig.gesund.mass.01
     text: Für die Gesundheit ist ___ wichtig.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Sport, Schlaf, Yoga, Obst, Gemüse, Wasser, Erholung, Ernährung, Gesundheit, Milch], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Sport, Schlaf, Yoga, Obst, Gemüse, Wasser, Erholung, Ernährung], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: ist, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: A2
@@ -1672,7 +1672,7 @@ frames:
     direction: null
   - id: nom.wird.mass.01
     text: Seit dem Umzug wird ___ immer wichtiger.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Datenschutz, Nachhaltigkeit, Klimaschutz, Technik, Bildung, Kommunikation, Zusammenarbeit, Pflege, Erholung, Gesundheit], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Kommunikation, Zusammenarbeit, Technik], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: wird, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -1722,7 +1722,7 @@ frames:
     direction: null
   - id: nom.zunehmen.mass.01
     text: Im Herbst nimmt ___ wieder zu.
-    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Lärm, Stress, Nachfrage, Arbeitsbelastung, Regen, Kälte, Grippe, Fieber], adj_sem_ok: true}
+    gap: {type: np, case: nom, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Lärm, Stress, Nachfrage, Arbeitsbelastung, Regen, Kälte, Grippe], adj_sem_ok: true}
     number_cue: {kind: verb_agreement, text: nimmt, forces: sg}
     trigger: {kind: construction, id: subjekt, text_de: Das Subjekt steht im Nominativ.}
     cefr: B1
@@ -1752,7 +1752,7 @@ frames:
     direction: null
   - id: akk.anbauen.mass.02
     text: Auf dem Land bauen die Leute ___ an.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Reis, Kaffee, Käse, Milch, Obst, Gemüse, Wasser], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Reis, Kaffee, Obst, Gemüse], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: anbauen, text_de: "„anbauen“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: B1
@@ -1762,7 +1762,7 @@ frames:
     direction: null
   - id: akk.anbieten.kantine.mass.01
     text: Die Kantine bietet ___ an.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Sport, Kaffee, Käse, Reis, Yoga, Obst, Gemüse, Frühstück, Eis, Wasser], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Kaffee, Käse, Reis, Obst, Gemüse, Frühstück, Eis, Wasser], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: verb, id: anbieten, text_de: "„anbieten“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: A2
@@ -2162,7 +2162,7 @@ frames:
     direction: null
   - id: akk.brauchen.unfall.mass.01
     text: Nach dem Unfall braucht er ___.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Schlaf, Hilfe, Unterstützung, Erholung, Anerkennung, Pflege, Wissen, Geld], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Schlaf, Hilfe, Unterstützung, Erholung, Pflege, Geld], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: verb, id: brauchen, text_de: "„brauchen“ verlangt immer den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: B1
@@ -2212,7 +2212,7 @@ frames:
     direction: null
   - id: akk.einkaufen.mass.01
     text: Am Samstag kaufen wir ___ ein.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Kaffee, Reis, Milch, Gemüse, Obst, Wasser, Eis, Frühstück], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Kaffee, Reis, Milch, Gemüse, Obst, Wasser, Eis], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: einkaufen, text_de: "„einkaufen“ braucht den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: A1
@@ -2282,7 +2282,7 @@ frames:
     direction: null
   - id: akk.einsparen.mass.02
     text: Mit neuen Fenstern sparen wir ___ ein.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Technik, Hilfe, Milch, Hitze, Kälte, Software], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Strom, Geld], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: einsparen, text_de: "„einsparen“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: B1
@@ -2412,7 +2412,7 @@ frames:
     direction: null
   - id: akk.ertragen.mass.02
     text: Im Büro ertrage ich ___ nicht.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Verkehr, Lärm, Regen, Schnee, Müll, Hitze, Kälte], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Lärm, Hitze, Kälte], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: ertragen, text_de: "„ertragen“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: B2
@@ -2442,7 +2442,7 @@ frames:
     direction: null
   - id: akk.erwarten.kunden.mass.01
     text: Die Kunden erwarten ___.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Vertraulichkeit, Nachhaltigkeit, Kommunikation, Unterstützung, Hilfe, Feedback, Lob, Wissen, Personal], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Vertraulichkeit, Nachhaltigkeit, Kommunikation, Unterstützung, Hilfe, Feedback], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: erwarten, text_de: "„erwarten“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: B1
@@ -2832,7 +2832,7 @@ frames:
     direction: null
   - id: akk.kritisieren.mass.02
     text: Im Gespräch kritisiert der Chef ___.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Kommunikation, Technik, Zusammenarbeit, Arbeitsbelastung, Hitze, Kälte, Software], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Kommunikation, Technik, Zusammenarbeit, Arbeitsbelastung, Software], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: kritisieren, text_de: "„kritisieren“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: B1
@@ -2892,7 +2892,7 @@ frames:
     direction: null
   - id: akk.liefern.mass.01
     text: Spanien liefert ___ für ganz Deutschland.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Reis, Kaffee, Strom, Milch, Obst, Gemüse, Wasser], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Reis, Kaffee, Obst, Gemüse], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: liefern, text_de: "„liefern“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: B1
@@ -3042,7 +3042,7 @@ frames:
     direction: null
   - id: akk.moegen.mass.01
     text: Am Morgen mag ich ___.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Kaffee, Reis, Milch, Gemüse, Obst, Wasser, Eis, Frühstück], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Kaffee, Milch, Obst, Wasser, Frühstück], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: verb, id: mögen, text_de: "„mögen“ braucht immer den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: A1
@@ -3052,7 +3052,7 @@ frames:
     direction: null
   - id: akk.moegen.winter.mass.01
     text: Im Winter mögen die Kinder ___.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Reis, Schnee, Eis, Obst, Gemüse], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Schnee, Eis], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: verb, id: mögen, text_de: "„mögen“ braucht immer den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: A1
@@ -3350,16 +3350,6 @@ frames:
     register: neutral
     case_locked: true
     direction: null
-  - id: akk.schuetzen.mass.01
-    text: Wir schützen ___ gemeinsam.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Gesundheit, Umwelt, Artenvielfalt, Wasser, Klima], adj_sem_ok: true}
-    number_cue: {kind: label, forces: sg}
-    trigger: {kind: verb, id: schützen, text_de: "„schützen“ verlangt immer den Akkusativ: Das Objekt steht im Akkusativ."}
-    cefr: B1
-    domains: [stadt, umwelt, natur]
-    register: neutral
-    case_locked: true
-    direction: null
   - id: akk.sehen.foto.pl.01
     text: Auf dem Foto sehe ich ___.
     gap: {type: np, case: akk, number: pl, det: [def, neg, poss, dem, none], adj_count: [0, 1, 2], nouns: [Strand, Berg, See, Wald, Fluss, Baum, Blume, Mann, Frau, Kind, Freund, Freundin, Kollege, Kollegin, Mitglied, Haus, Garten, Park, Hotel, "Café", Restaurant, Brücke, Auto, Zug, Bus, Fahrrad], adj_sem_ok: true}
@@ -3432,7 +3422,7 @@ frames:
     direction: null
   - id: akk.sparen.mass.02
     text: Im Büro sparen wir künftig ___.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Strom, Müll, Wasser, Geld, Plastik], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Strom, Müll, Geld, Plastik], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: sparen, text_de: "„sparen“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: B1
@@ -3462,7 +3452,7 @@ frames:
     direction: null
   - id: akk.spueren.mass.01
     text: Im Winter spüren wir ___ besonders stark.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Lärm, Schnee, Regen, Kälte, Hitze], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Kälte], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: spüren, text_de: "„spüren“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: B1
@@ -3642,7 +3632,7 @@ frames:
     direction: null
   - id: akk.trinken.mass.02
     text: Nach dem Sport trinke ich gern ___.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Kaffee, Milch, Wasser, Eis, Obst], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Kaffee, Milch, Wasser], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: verb, id: trinken, text_de: "„trinken“ verlangt immer den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: B1
@@ -4092,7 +4082,7 @@ frames:
     direction: null
   - id: akk.vertragen.mass.01
     text: Im Sommer vertrage ich ___ nicht gut.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Käse, Kaffee, Lärm, Milch, Hitze, Kälte, Obst], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Kaffee, Milch, Hitze, Obst], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: vertragen, text_de: "„vertragen“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: B1
@@ -4102,7 +4092,7 @@ frames:
     direction: null
   - id: akk.verursachen.mass.01
     text: Der Bau verursacht ___ in der ganzen Straße.
-    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Stress, Lärm, Müll, Armut], adj_sem_ok: true}
+    gap: {type: np, case: akk, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Lärm, Müll], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: verursachen, text_de: "„verursachen“ verlangt den Akkusativ: Das Objekt steht im Akkusativ."}
     cefr: B2
@@ -4582,7 +4572,7 @@ frames:
     direction: null
   - id: dat.aus.mass.01
     text: Wir gewinnen Wärme aus ___.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Strom, Müll, Sonne, Solarenergie, Wasser], adj_sem_ok: true}
+    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Strom, Müll, Sonne, Solarenergie], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: aus, text_de: "„aus“ verlangt immer den Dativ."}
     cefr: B2
@@ -4670,16 +4660,6 @@ frames:
     register: neutral
     case_locked: true
     direction: null
-  - id: dat.bei.helfen.mass.01
-    text: Bei ___ hilft uns die Software.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Datenschutz, Kommunikation, Zusammenarbeit, Forschung, Pflege], adj_sem_ok: true}
-    number_cue: {kind: label, forces: sg}
-    trigger: {kind: prep, id: bei, text_de: "„bei“ verlangt immer den Dativ."}
-    cefr: B1
-    domains: [arbeit_it, arbeit_projekt, arbeit_recht]
-    register: neutral
-    case_locked: true
-    direction: null
   - id: dat.bei.it.pl.01
     text: Bei ___ hilft uns die IT.
     gap: {type: np, case: dat, number: pl, det: [def, neg, poss, dem, none], adj_count: [0, 1, 2], nouns: [Problem, Fehler, Sicherheitslücke, Frage, Passwort, Absturz, Fehlermeldung, Anfrage, Datensicherung, Internetverbindung, Update], adj_sem_ok: true}
@@ -4720,19 +4700,9 @@ frames:
     register: neutral
     case_locked: true
     direction: null
-  - id: dat.bei.unterstuetzen.mass.01
-    text: Die IT unterstützt uns bei ___.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Datenschutz, Kommunikation, Zusammenarbeit, Technik, Forschung, Mülltrennung, Pflege, Software], adj_sem_ok: true}
-    number_cue: {kind: label, forces: sg}
-    trigger: {kind: prep, id: bei, text_de: "„bei“ verlangt immer den Dativ."}
-    cefr: B1
-    domains: [arbeit_it, arbeit_projekt, tech]
-    register: neutral
-    case_locked: true
-    direction: null
   - id: dat.bei.wetter.strong.mass.01
     text: Bei ___ bleibe ich zu Hause.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Regen, Schnee, Lärm, Grippe, Hitze, Kälte, Fieber, Wetter], adj_sem_ok: true, adj_tone: negative}
+    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Schnee, Lärm, Grippe, Hitze, Kälte, Fieber, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: bei, text_de: "„bei“ verlangt immer den Dativ."}
     cefr: B1
@@ -4982,7 +4952,7 @@ frames:
     direction: null
   - id: dat.fuehren.mass.01
     text: Zu ___ führt oft falsche Planung.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Verkehr, Lärm, Müll, Armut, Arbeitsbelastung, Burnout, Fieber], adj_sem_ok: true}
+    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Arbeitsbelastung, Burnout], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: zu, text_de: "„zu“ verlangt immer den Dativ."}
     cefr: B1
@@ -5332,7 +5302,7 @@ frames:
     direction: null
   - id: dat.mit.entspannen.mass.01
     text: Mit ___ entspanne ich mich am Abend.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Sport, Schlaf, Musik, Erholung, Sonne, Yoga], adj_sem_ok: true}
+    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Sport, Musik, Yoga], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: mit, text_de: "„mit“ verlangt immer den Dativ."}
     cefr: B1
@@ -5372,7 +5342,7 @@ frames:
     direction: null
   - id: dat.mit.kochen.mass.01
     text: Mit ___ kochen wir am liebsten.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Reis, Kaffee, Milch, Gemüse, Obst, Wasser], adj_sem_ok: true}
+    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Reis, Milch, Gemüse], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: mit, text_de: "„mit“ verlangt immer den Dativ."}
     cefr: B1
@@ -5412,7 +5382,7 @@ frames:
     direction: null
   - id: dat.mit.zutat.strong.mass.01
     text: Mit ___ schmeckt das Frühstück besser.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Kaffee, Reis, Milch, Obst, Gemüse, Eis, Wasser], adj_sem_ok: true}
+    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Kaffee, Milch, Obst], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: mit, text_de: "„mit“ verlangt immer den Dativ."}
     cefr: B1
@@ -5462,7 +5432,7 @@ frames:
     direction: null
   - id: dat.nach.fragen.mass.01
     text: Viele Kunden fragen nach ___.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Datenschutz, Unterstützung, Hilfe, Nachhaltigkeit, Pflege, Feedback, Personal], adj_sem_ok: true}
+    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Datenschutz, Unterstützung, Hilfe, Nachhaltigkeit, Feedback], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: nach, text_de: "„nach“ verlangt immer den Dativ."}
     cefr: B1
@@ -5587,16 +5557,6 @@ frames:
     trigger: {kind: verb, id: schicken, text_de: "„schicken“ hat zwei Objekte: die Person im Dativ, das Objekt im Akkusativ."}
     cefr: A2
     domains: [arbeit_kunden, handel]
-    register: neutral
-    case_locked: true
-    direction: null
-  - id: dat.seit.mass.01
-    text: Seit ___ arbeite ich zufriedener.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Unterstützung, Hilfe, Erholung, Anerkennung, Pflege, Gleitzeit, Teilzeit, Yoga], adj_sem_ok: true}
-    number_cue: {kind: label, forces: sg}
-    trigger: {kind: prep, id: seit, text_de: "„seit“ verlangt immer den Dativ."}
-    cefr: B1
-    domains: [arbeit_homeoffice, arbeit_team, arbeit_gesundheit]
     register: neutral
     case_locked: true
     direction: null
@@ -5752,7 +5712,7 @@ frames:
     direction: null
   - id: dat.von.beschwerde.mass.01
     text: Von ___ bekomme ich Kopfschmerzen.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Verkehr, Sport, Kaffee, Lärm, Hitze, Kälte], adj_sem_ok: true}
+    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Verkehr, Kaffee, Lärm, Hitze, Kälte], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: von, text_de: "„von“ verlangt immer den Dativ."}
     cefr: A2
@@ -6082,7 +6042,7 @@ frames:
     direction: null
   - id: dat.zu.mass.01
     text: Zu ___ trinke ich gern etwas.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Reis, Frühstück, Gemüse, Obst, Eis], adj_sem_ok: true}
+    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Käse, Frühstück], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: zu, text_de: "„zu“ verlangt immer den Dativ."}
     cefr: A2
@@ -6300,16 +6260,6 @@ frames:
     register: informal
     case_locked: true
     direction: null
-  - id: seit.stimmung.mass.01
-    text: Seit ___ ist die Laune schlecht.
-    gap: {type: np, case: dat, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Streit, Zoff, Krach, Ärger, Frust, Unordnung, Chaos], adj_sem_ok: true}
-    number_cue: {kind: label, forces: sg}
-    trigger: {kind: prep, id: seit, text_de: "„seit“ verlangt immer den Dativ."}
-    cefr: B1
-    domains: [familie_streit]
-    register: neutral
-    case_locked: true
-    direction: null
   - id: von.gehoert.dat.pl.01
     text: Von ___ habe ich lange nichts gehört.
     gap: {type: np, case: dat, number: pl, det: [def, neg, poss, dem, none], adj_count: [0, 1, 2], nouns: [Freund, Freundin, Schulfreund, Schulfreundin, Mitbewohner, Mitbewohnerin, Nachbar, Nachbarin, Cousin, Cousine, Kollege, Kollegin, Onkel, Tante, Neffe, Nichte, Sohn, Tochter, Enkel, Mitglied, Kind], adj_sem_ok: true}
@@ -6370,29 +6320,9 @@ frames:
     register: neutral
     case_locked: true
     direction: null
-  - id: gen.abseits.mass.02
-    text: Abseits ___ bleibt viel zu tun.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Internet, Wissen, Obst, Wasser, Eis, Gemüse, Wetter, Personal], adj_sem_ok: true}
-    number_cue: {kind: label, forces: sg}
-    trigger: {kind: construction, id: abseits, text_de: "„abseits“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [arbeit_projekt, gesellschaft]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: gen.angesichts.c1.mass.02
-    text: Angesichts ___ bleibt die Lage ruhig.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Wissen, Internet, Wasser, Eis, Obst, Gemüse, Wetter, Personal], adj_sem_ok: true}
-    number_cue: {kind: label, forces: sg}
-    trigger: {kind: construction, id: angesichts, text_de: "„angesichts“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [gesellschaft, natur]
-    register: formal
-    case_locked: true
-    direction: null
   - id: gen.angesichts.c1b.mass.02
     text: Angesichts ___ ändert die Stadt ihre Pläne.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Stress, Reis, Lärm, Regen, Schnee, Müll], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Lärm, Regen, Schnee, Müll], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: angesichts, text_de: "„angesichts“ verlangt den Genitiv."}
     cefr: C1
@@ -6432,31 +6362,11 @@ frames:
     direction: null
   - id: gen.angesichts.mass.02
     text: Angesichts ___ steigen die Preise weiter.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Klimawandel, Nachfrage, Armut, Arbeitsbelastung, Hitze], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Nachfrage, Klimawandel, Hitze], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: angesichts, text_de: "„angesichts“ verlangt den Genitiv."}
     cefr: C1
     domains: [arbeit_finanzen, gesellschaft, geld]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: gen.anlaesslich.mass.02
-    text: Anlässlich ___ lädt die Firma zu einem Fest ein.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Klimaschutz, Naturschutz, Nachhaltigkeit, Gleichberechtigung, Bildung, Integration, Forschung], adj_sem_ok: true}
-    number_cue: {kind: label, forces: sg}
-    trigger: {kind: prep, id: anlässlich, text_de: "„anlässlich“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [arbeit_nachhaltigkeit, gesellschaft]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: gen.anstelle.mass.02
-    text: Anstelle ___ wählen wir eine einfache Lösung.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Wissen, Internet, Wasser, Eis, Obst, Gemüse, Wetter, Personal], adj_sem_ok: true}
-    number_cue: {kind: label, forces: sg}
-    trigger: {kind: construction, id: anstelle, text_de: "„anstelle“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [arbeit_projekt, arbeit_finanzen]
     register: formal
     case_locked: true
     direction: null
@@ -8222,7 +8132,7 @@ frames:
     direction: null
   - id: gen.aufgrund.c1.mass.02
     text: Aufgrund ___ muss die Firma Personal abbauen.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Verkehr, Klimawandel, Nachfrage, Armut, Arbeitsbelastung, Hitze], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Nachfrage], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: aufgrund, text_de: "„aufgrund“ verlangt den Genitiv."}
     cefr: C1
@@ -8232,7 +8142,7 @@ frames:
     direction: null
   - id: gen.aufgrund.mass.02
     text: Aufgrund ___ bleibt die Brücke gesperrt.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Schnee, Regen, Lärm, Hitze, Wetter], adj_sem_ok: true, adj_tone: negative}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Schnee, Regen, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: aufgrund, text_de: "„aufgrund“ verlangt den Genitiv."}
     cefr: B2
@@ -8302,7 +8212,7 @@ frames:
     direction: null
   - id: gen.aufgrund.strong.mass.01
     text: Aufgrund ___ bleibt die Brücke gesperrt.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Schnee, Regen, Lärm, Hitze, Wetter], adj_sem_ok: true, adj_tone: negative}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Schnee, Regen, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: aufgrund, text_de: "„aufgrund“ verlangt den Genitiv."}
     cefr: C1
@@ -8322,7 +8232,7 @@ frames:
     direction: null
   - id: gen.aufgrund.zug.mass.02
     text: Aufgrund ___ ist der Zug verspätet.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Schnee, Regen, Lärm, Hitze, Kälte, Wetter], adj_sem_ok: true, adj_tone: negative}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Schnee, Regen, Hitze, Kälte, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: aufgrund, text_de: "„aufgrund“ verlangt den Genitiv."}
     cefr: B2
@@ -8362,7 +8272,7 @@ frames:
     direction: null
   - id: gen.bezueglich.mass.02
     text: Bezüglich ___ melden wir uns bald bei Ihnen.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Datenschutz, Haftung, Vertraulichkeit, Geheimhaltung, Pflege, Gleitzeit, Teilzeit], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Datenschutz, Haftung, Vertraulichkeit, Geheimhaltung, Gleitzeit, Teilzeit], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: bezüglich, text_de: "„bezüglich“ verlangt den Genitiv."}
     cefr: C1
@@ -8432,7 +8342,7 @@ frames:
     direction: null
   - id: gen.infolge.c1b.mass.02
     text: Infolge ___ blieb der Verkehr stehen.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Verkehr, Regen, Schnee, Lärm, Müll], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Schnee], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: infolge, text_de: "„infolge“ verlangt den Genitiv."}
     cefr: C1
@@ -8442,7 +8352,7 @@ frames:
     direction: null
   - id: gen.infolge.mass.02
     text: Infolge ___ fällt der Strom aus.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Schnee, Lärm, Hitze, Kälte, Wetter], adj_sem_ok: true, adj_tone: negative}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Schnee, Hitze, Kälte, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: infolge, text_de: "„infolge“ verlangt den Genitiv."}
     cefr: C1
@@ -8480,29 +8390,9 @@ frames:
     register: formal
     case_locked: true
     direction: null
-  - id: gen.innerhalb.mass.02
-    text: Innerhalb ___ bleibt das Büro leer.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Unterricht, Arbeitsalltag, Gleitzeit, Teilzeit, Zukunft], adj_sem_ok: true}
-    number_cue: {kind: label, forces: sg}
-    trigger: {kind: prep, id: innerhalb, text_de: "„innerhalb“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [arbeit_buero, arbeit_team]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: gen.mangels.c1.mass.02
-    text: Mangels ___ musste die Sitzung ausfallen.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Verkehr, Stress, Kaffee, Reis, Käse, Lärm, Regen, Schnee, Müll], adj_sem_ok: true}
-    number_cue: {kind: label, forces: sg}
-    trigger: {kind: construction, id: mangels, text_de: "„mangels“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [arbeit_meeting, arbeit_team]
-    register: formal
-    case_locked: true
-    direction: null
   - id: gen.mangels.mass.02
     text: Mangels ___ bleibt die Stelle offen.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Nachfrage, Unterstützung, Anerkennung, Wissen, Engagement, Feedback, Geld, Personal], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Geld], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: mangels, text_de: "„mangels“ verlangt den Genitiv."}
     cefr: C1
@@ -8512,21 +8402,11 @@ frames:
     direction: null
   - id: gen.mithilfe.mass.02
     text: Mithilfe ___ lässt sich der Verbrauch senken.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Technik, Solarenergie, Forschung, Software, Internet, Wissen], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Technik, Solarenergie, Forschung, Software, Wissen], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: mithilfe, text_de: "„mithilfe“ verlangt den Genitiv."}
     cefr: C1
     domains: [arbeit_nachhaltigkeit, arbeit_it, tech]
-    register: formal
-    case_locked: true
-    direction: null
-  - id: gen.seitens.mass.02
-    text: Seitens ___ gibt es keine Einwände.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Datenschutz, Politik, Technik, Bildung, Forschung, Personal], adj_sem_ok: true}
-    number_cue: {kind: label, forces: sg}
-    trigger: {kind: construction, id: seitens, text_de: "„seitens“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [arbeit_recht, arbeit_projekt, behoerde]
     register: formal
     case_locked: true
     direction: null
@@ -8602,7 +8482,7 @@ frames:
     direction: null
   - id: gen.trotz.c1.mass.02
     text: Trotz ___ blieb das Ergebnis gut.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Wissen, Internet, Wasser, Eis, Obst, Wetter, Personal], adj_sem_ok: true, adj_tone: negative}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Wissen, Internet, Wetter, Personal], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: trotz, text_de: "„trotz“ verlangt den Genitiv."}
     cefr: C1
@@ -8710,16 +8590,6 @@ frames:
     register: formal
     case_locked: true
     direction: null
-  - id: gen.ungeachtet.c1.mass.02
-    text: Ungeachtet ___ sinkt die Zahl der Anfragen.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Wissen, Internet, Obst, Wasser, Eis, Wetter, Personal], adj_sem_ok: true, adj_tone: negative}
-    number_cue: {kind: label, forces: sg}
-    trigger: {kind: construction, id: ungeachtet, text_de: "„ungeachtet“ verlangt den Genitiv."}
-    cefr: C1
-    domains: [arbeit_kunden, gesellschaft]
-    register: formal
-    case_locked: true
-    direction: null
   - id: gen.ungeachtet.mass.02
     text: Ungeachtet ___ arbeiten wir weiter.
     gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Regen, Schnee, Lärm, Arbeitsbelastung, Kälte, Hitze, Wetter], adj_sem_ok: true, adj_tone: negative}
@@ -8732,7 +8602,7 @@ frames:
     direction: null
   - id: gen.vorbehaltlich.mass.02
     text: Vorbehaltlich ___ beginnt das Projekt im Mai.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Wissen, Internet, Wasser, Eis, Geld, Wetter, Personal], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Geld, Wetter], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: vorbehaltlich, text_de: "„vorbehaltlich“ verlangt den Genitiv."}
     cefr: C1
@@ -8742,7 +8612,7 @@ frames:
     direction: null
   - id: gen.waehrend.c1.mass.02
     text: Während ___ bleibt das Büro geöffnet.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Unterricht, Internet, Wissen, Eis, Wetter, Personal], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Unterricht], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: während, text_de: "„während“ verlangt den Genitiv."}
     cefr: C1
@@ -8861,8 +8731,8 @@ frames:
     case_locked: true
     direction: null
   - id: gen.wegen.c1.mass.02
-    text: Wegen ___ musste die Firma Kosten senken.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Wissen, Internet, Wasser, Eis, Obst, Wetter, Personal], adj_sem_ok: true, adj_tone: negative}
+    text: Wegen ___ müssen alle länger arbeiten.
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Personal], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: wegen, text_de: "„wegen“ verlangt den Genitiv."}
     cefr: C1
@@ -8872,7 +8742,7 @@ frames:
     direction: null
   - id: gen.wegen.fest.mass.02
     text: Wegen ___ musste das Fest ausfallen.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Schnee, Grippe, Hitze, Kälte, Fieber, Wetter], adj_sem_ok: true, adj_tone: negative}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Regen, Schnee, Grippe, Hitze, Kälte, Wetter], adj_sem_ok: true, adj_tone: negative}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: wegen, text_de: "„wegen“ verlangt den Genitiv."}
     cefr: B1
@@ -8922,7 +8792,7 @@ frames:
     direction: null
   - id: gen.wegen.mass.03
     text: Wegen ___ fehlt heute viel Personal.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Verkehr, Schnee, Regen, Grippe, Fieber, Burnout], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Stress, Schnee, Regen, Grippe, Burnout], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: wegen, text_de: "„wegen“ verlangt den Genitiv."}
     cefr: B1
@@ -9012,7 +8882,7 @@ frames:
     direction: null
   - id: gen.zugunsten.mass.02
     text: Zugunsten ___ verzichtet die Firma auf Gewinn.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Klimaschutz, Naturschutz, Nachhaltigkeit, Gesundheit, Bildung, Gleichberechtigung, Erholung, Umwelt], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Klimaschutz, Naturschutz, Nachhaltigkeit, Gesundheit, Bildung, Gleichberechtigung, Umwelt], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: prep, id: zugunsten, text_de: "„zugunsten“ verlangt den Genitiv."}
     cefr: C1
@@ -9022,7 +8892,7 @@ frames:
     direction: null
   - id: gen.zwecks.mass.02
     text: Zwecks ___ trifft sich das Team am Montag.
-    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Datenschutz, Kommunikation, Zusammenarbeit, Bildung, Integration, Forschung], adj_sem_ok: true}
+    gap: {type: np, case: gen, number: sg, det: [none], adj_count: [1, 2], nouns: [Kommunikation, Zusammenarbeit], adj_sem_ok: true}
     number_cue: {kind: label, forces: sg}
     trigger: {kind: construction, id: zwecks, text_de: "„zwecks“ verlangt den Genitiv."}
     cefr: C1
