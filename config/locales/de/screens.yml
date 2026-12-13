@@ -217,6 +217,8 @@ de:
       wrong: Nicht ganz.
       too_slow: Zu langsam.
       eyebrow_vfinal: 'Satzbau: das Verb ans Ende'
+      eyebrow_vocab: 'Wortschatz: nachgeschlagene Wörter'
+      vocab_prompt: Was heißt das?
       decl_table:
         caption: "Mit oder ohne Artikel? (%{gn})"
         pl:
@@ -396,6 +398,8 @@ de:
       valid_until: Gültig bis %{date}
       you_lead: Du bist Leitung
       your_code: Dein Code
+    gloss:
+      show: Übersetzung zeigen
     save_progress:
       title: Dein Fortschritt ist noch nicht gesichert
       stakes: "%{points}, %{words} und %{rules}: das hat die App über dich gelernt – welche Fehler du machst und wann du sie wiederholen musst."

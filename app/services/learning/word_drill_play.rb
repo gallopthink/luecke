@@ -30,7 +30,7 @@ module Learning
       kind && start(user, kind: kind, reason: reason, at: at)
     end
 
-    KINDS = %w[ndecl gender plural verb prep adj].freeze
+    KINDS = %w[ndecl gender plural verb prep adj vocab].freeze
     MIXED = "mixed"
     MIXED_SIZE = 12 # at most; fewer when fewer words need practice
 
@@ -194,6 +194,8 @@ module Learning
         # the same for prepositions with the article ("Wir laufen durch ___ Park. (der)": den/dem)
         (kind == "prep" ? PrepCards.card_for(lemma, rng: rng) : PronounCards.card_for(lemma, rng: rng)) || CaseWords.card_for(word, rng: rng)
       elsif kind == "plural" then CorpusPlural.find(lemma)&.to_card(seed: rng.rand(1_000))
+      # a word the learner looked up: its translation among four (Learning::VocabCards)
+      elsif kind == "vocab" then (lang = stat&.user&.translation_language) && VocabCards.card_for(lemma, lang, rng: rng)
       # the rule (same declension, case, gender) in ANOTHER sentence each time: the learner's own sentence is recognised, not practised
       # (owner, 2026-12-06: "you show me this 3 times … this is supposed to match the correct case/gender, not the exact same sentence")
       elsif kind == "adj" && lemma.to_s == "habit:en"
@@ -339,7 +341,7 @@ module Learning
       rows.flatten.compact.join(" ").scan(Content::Glossary::TOKEN).map(&:downcase).to_set
     end
 
-    def stats_kind_for(kind) = %w[gender plural verb prep adj vfinal].include?(kind) ? kind : "word"
+    def stats_kind_for(kind) = %w[gender plural verb prep adj vfinal vocab].include?(kind) ? kind : "word"
 
     # Grades card `card_index` (must be the current one, so a double submit does nothing). Returns a Result, or nil for an answer that does not
     # belong to the card or a card that is not the current one.
@@ -587,6 +589,11 @@ module Learning
         return nil unless card["options"].include?(answer)
 
         correct = answer == card["klass"]
+        [ correct, { card["lemma"] => correct } ]
+      when "vocab"
+        return nil unless card["options"].include?(answer)
+
+        correct = answer == card["form"]
         [ correct, { card["lemma"] => correct } ]
       when "pair"
         graded = ContrastCards.grade(card, answer) or return nil

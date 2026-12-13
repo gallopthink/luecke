@@ -44,6 +44,8 @@
         <% word = Learning::CaseWords.find(kind, lemma) %>
         <% next unless word %>
         <li class="drill__item"><b lang="de"><%= word.lemma %></b>: <%= case_class_label(word.klass) %></li>
+      <% elsif kind == "vocab" %>
+        <li class="drill__item" lang="de"><b><%= lemma %></b> = <%= Content::Glossary.entries(current_user.translation_language)[lemma] %></li>
       <% elsif kind == "vfinal" %>
         <% item = Learning::VerbFinal.item(lemma.to_s.delete_prefix("vf:")) %>
         <% next unless item %>

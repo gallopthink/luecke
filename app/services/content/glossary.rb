@@ -21,34 +21,62 @@ module Content
     # Translation of one word, or nil. Word class follows the spelling: a capitalised word is looked up as a noun first ("Bergen" -> Berg,
     # mountains, not "bergen", to rescue), a lower-case word never takes a noun entry ("morgen" is tomorrow, not "Morgen"; "junge" is young,
     # not "Junge"). Owner check 2026-11-30.
-    def lookup(word, lang)
+    def lookup(word, lang) = resolve(word, lang)&.last
+
+    # [dictionary key, translation] of a word, or nil: the key is the word as it is learned (Lernwort) when a learner looks it up.
+    def resolve(word, lang)
       dict = entries(lang)
       return nil if dict.empty?
 
       w = word.to_s
-      return dict[w] if dict.key?(w)
+      if dict.key?(w)
+        # the form's own translation is shown ("notiert": notes down); the word learned is its infinitive when there is one (notieren)
+        base = w.match?(/\A[[:lower:]]/) ? verb_guesses(w).find { |l| l != w && dict[l].to_s.then { |g| g.start_with?("to ") || verb_gloss_fr?(g, lang) } } : nil
+        return [ base || w, dict[w] ]
+      end
 
       analyses = analyses(w)
       if w.match?(/\A[[:upper:]]/)
         # the word's own entry first ("museen"), unless it is the verb spelled the same ("bergen", to rescue, for "Bergen")
         own = dict[w.downcase]
-        return own if own && !own.to_s.start_with?("to ") && !verb_gloss_fr?(own, lang)
+        return [ w.downcase, own ] if own && !own.to_s.start_with?("to ") && !verb_gloss_fr?(own, lang)
 
         nouns = analyses.select { |a| a.role == :noun }.map(&:lemma)
         key = nouns.find { |l| dict.key?(l) } || nouns.map(&:downcase).find { |l| dict.key?(l) }
-        return dict[key] if key
-        return own if own
+        return [ key, dict[key] ] if key
+        return [ w.downcase, own ] if own
 
         key = analyses.map(&:lemma).find { |l| dict.key?(l) }
-        return dict[key] if key
+        return [ key, dict[key] ] if key
 
         # a plain ending strip only for nouns: it would turn "wegen" into "Weg"
         stem = ENDINGS.sort_by { |e| -e.size }.filter_map { |e| w.delete_suffix(e) if w.end_with?(e) && w.size - e.size >= 3 }.find { |s| dict.key?(s) }
-        stem && dict[stem]
+        stem && [ stem, dict[stem] ]
       else
         key = analyses.reject { |a| a.role == :noun }.map(&:lemma).find { |l| dict.key?(l) && l.match?(/\A[[:lower:]]/) }
-        key && dict[key]
+        key ||= verb_guesses(w.downcase).find { |l| dict.key?(l) && dict[l].to_s.then { |g| g.start_with?("to ") || verb_gloss_fr?(g, lang) || lang != "en" } }
+        key && [ key, dict[key] ]
       end
+    end
+
+    SEPARABLE = %w[zurück zusammen weiter fest los ab an auf aus bei ein mit nach vor weg zu her hin um].freeze
+
+    # Infinitives a conjugated verb or a participle could come from (notiert -> notieren, gearbeitet -> arbeiten, aufgeräumt ->
+    # aufräumen, arbeitest -> arbeiten). Regular verbs only; the dictionary decides which guess is a word (owner, 2026-12-13: "notiert is
+    # not translated").
+    def verb_guesses(w)
+      out = []
+      stems = [ w ]
+      %w[test tet ten est st te et t en e n].each { |e| stems << w.delete_suffix(e) if w.end_with?(e) && w.size - e.size >= 3 }
+      stems.each { |st| out << "#{st}en" << "#{st}n" }
+      # participles: ge-...-t / ge-...-en, also after a separable prefix (auf-ge-räumt)
+      SEPARABLE.map { |pre| [ pre, "#{pre}ge" ] }.push([ "", "ge" ]).each do |pre, with_ge|
+        next unless w.start_with?(with_ge) && w.size > with_ge.size + 2
+
+        core = w.delete_prefix(with_ge)
+        %w[et t en].each { |e| out << "#{pre}#{core.delete_suffix(e)}en" if core.end_with?(e) && core.size - e.size >= 2 }
+      end
+      out.uniq
     end
 
     # French verb glosses are infinitives (-er, -ir, -re, -oir): the same check as "to " in English, through the English entry of the word.

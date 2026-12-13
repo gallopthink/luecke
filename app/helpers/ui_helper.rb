@@ -124,8 +124,11 @@ module UiHelper
 
     pieces = text.to_s.scan(/#{Content::Glossary::TOKEN.source}|[^[:alpha:]ÄÖÜäöüß-]+/)
     html = pieces.map do |piece|
-      gloss = piece.match?(Content::Glossary::TOKEN) ? Content::Glossary.lookup(piece, lang) : nil
-      gloss ? content_tag(:span, piece, class: "gl", tabindex: 0, data: { gloss: gloss }, lang: "de") : ERB::Util.html_escape(piece)
+      key, gloss = piece.match?(Content::Glossary::TOKEN) ? Content::Glossary.resolve(piece, lang) : nil
+      # a button-like word: the translation opens on click / Enter, and the look-up is recorded as a word to learn (gloss_controller.js,
+      # LookupsController; owner, 2026-12-13: "force the user to click to show the translation, record the look-up as vocabulary")
+      gloss ? content_tag(:span, piece, class: "gl", tabindex: 0, role: "button", data: { gloss: gloss, lemma: key }, lang: "de",
+                                        "aria-label": "#{piece}: #{t("ui.gloss.show")}") : ERB::Util.html_escape(piece)
     end
     safe_join(html)
   rescue StandardError

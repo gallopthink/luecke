@@ -24,3 +24,30 @@ document.addEventListener("turbo:frame-missing", (event) => {
   event.preventDefault()
   visit(response.url)
 })
+
+// Word translations (.gl, UiHelper#glossed): open on click or Enter, close on a second click / Escape / a click elsewhere. The first
+// opening of a word on a page is sent to /nachschlagen, which makes it a word to learn (owner, 2026-12-13).
+const looked = new Set()
+const closeGlosses = (except) => document.querySelectorAll(".gl.is-open").forEach((el) => { if (el !== except) el.classList.remove("is-open") })
+const openGloss = (el) => {
+  const open = !el.classList.contains("is-open")
+  closeGlosses(el)
+  el.classList.toggle("is-open", open)
+  const lemma = el.dataset.lemma
+  if (!open || !lemma || looked.has(lemma)) return
+  looked.add(lemma)
+  const token = document.querySelector('meta[name="csrf-token"]')?.content
+  fetch("/nachschlagen", { // api-parity: reviewed (HTML-side look-up record, LookupsController)
+                           method: "POST", headers: { "Content-Type": "application/json", "X-CSRF-Token": token || "" },
+                           body: JSON.stringify({ lemma, word: el.textContent }) }).catch(() => {})
+}
+document.addEventListener("click", (event) => {
+  const el = event.target.closest(".gl")
+  if (el) { event.preventDefault(); openGloss(el) } else closeGlosses(null)
+})
+document.addEventListener("keydown", (event) => {
+  const el = event.target.closest?.(".gl")
+  if (el && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); openGloss(el) }
+  if (event.key === "Escape") closeGlosses(null)
+})
+document.addEventListener("turbo:load", () => looked.clear())
