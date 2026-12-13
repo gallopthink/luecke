@@ -9,7 +9,15 @@ module Content
       return unless Content::Corpus::Importer::DIR.join("known.tsv").exist?
 
       started = Time.current
-      result = Content::Corpus::Importer.new.import!(limit: limit, seed: seed)
+      importer = Content::Corpus::Importer.new
+      # sort the corpus again first: the nouns added to the lexicon move sentences from pending.tsv to known.tsv
+      if (bz = Content::Corpus::Importer::DIR.join("deu_sentences.tsv.bz2")).exist?
+        tsv = Rails.root.join("tmp/deu_sentences.tsv")
+        system("bzip2", "-dc", bz.to_s, out: tsv.to_s, exception: false)
+        Rails.logger.info("[corpus import] prepared: #{importer.prepare(tsv).to_h}") if tsv.exist? && tsv.size.positive?
+        FileUtils.rm_f(tsv)
+      end
+      result = importer.import!(limit: limit, seed: seed)
       Rails.logger.info("[corpus import] #{result.to_h} in #{(Time.current - started).round}s")
     end
   end
