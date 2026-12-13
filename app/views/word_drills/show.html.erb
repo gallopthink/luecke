@@ -10,7 +10,8 @@
 <%# a card under the clock (verb-final clauses once right without it; well-known words asked again under load): the bar shrinks, at zero
     the card is sent as it stands and counts as too slow (owner, 2026-12-13) %>
 <% if !@answered && card && card["seconds"] %>
-  <div class="answer-clock" data-controller="answer-timer" data-answer-timer-seconds-value="<%= card["seconds"] %>" aria-hidden="true">
+  <div class="answer-clock" data-controller="answer-timer" data-answer-timer-seconds-value="<%= card["seconds"] %>"
+       data-answer-timer-cards-value="<%= card["format"] == "vfinal" ? card["form"].to_s.split.size : 0 %>" aria-hidden="true">
     <span class="answer-clock__bar" data-answer-timer-target="bar"></span>
   </div>
 <% end %>
@@ -212,16 +213,29 @@
 <% elsif card["format"] == "vfinal" %>
   <h1 class="drill__prompt"><%= t("ui.drill.vfinal.prompt") %></h1>
   <p class="drill__word" lang="de"><%= glossed(card["main"]) %> <span class="muted"><%= glossed(card["clause"]) %></span></p>
-  <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__type" }, data: { controller: "elapsed", action: "submit->elapsed#stamp" } do %>
+  <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__type" },
+                data: { controller: "elapsed word-tiles", action: "submit->elapsed#stamp" } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
-    <%# how long reading and typing took: the clock of later clauses fits the learner's own typing pace (Learning::VerbFinal.typing_cps) %>
-    <%= hidden_field_tag :elapsed_ms, "", id: nil, data: { elapsed_target: "field" } %>
+    <%# how long reading and typing took: the clock of later clauses fits the learner's own typing pace (Learning::VerbFinal.typing_cps).
+        Left empty when the clause was put together from the word cards: that is not typing speed. %>
+    <%= hidden_field_tag :elapsed_ms, "", id: nil, data: { elapsed_target: "field", word_tiles_target: "elapsed" } %>
     <%# the same field as the sentence rounds (.field input), not a bare input (owner, 2026-12-13: "the style is different, the input has no height") %>
     <div class="field">
       <label for="vfinal-answer" class="drill__typeline" lang="de"><%= card["main"].sub(/[.?!]\z/, "") %>, <b><%= card["conj"] %></b> …</label>
+      <%# on a phone the box starts inactive (no keyboard over the cards); a tap on it switches to typing (owner, 2026-12-13) %>
       <input id="vfinal-answer" name="answer" type="text" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
              enterkeyhint="go" autofocus data-autofocus data-controller="focus" placeholder="<%= t("ui.drill.vfinal.placeholder") %>"
-             aria-label="<%= t("ui.drill.vfinal.input_label", conj: card["conj"]) %>">
+             aria-label="<%= t("ui.drill.vfinal.input_label", conj: card["conj"]) %>"
+             data-word-tiles-target="input" data-action="input->word-tiles#sync keydown->word-tiles#typed pointerdown->word-tiles#activate">
+    </div>
+    <%# the same words as cards, in a shuffled order: click them in the order they belong, or type (owner, 2026-12-13: "typing so much is not
+        for every user") %>
+    <% tiles = card["form"].to_s.split.map { |w| w.sub(/[.,?!]\z/, "") }.shuffle(random: Random.new(Zlib.crc32(card["lemma"].to_s))) %>
+    <div class="vtiles" role="group" aria-label="<%= t("ui.drill.vfinal.tiles_label") %>">
+      <% tiles.each do |w| %>
+        <button type="button" class="vtile" lang="de" data-word-tiles-target="tile" data-word="<%= w %>" data-action="word-tiles#pick"><%= w %></button>
+      <% end %>
+      <button type="button" class="vtile vtile--back" data-word-tiles-target="back" data-action="word-tiles#back" aria-label="<%= t("ui.drill.vfinal.back") %>" hidden>⌫</button>
     </div>
     <button class="btn btn--primary btn--block btn--lg" type="submit"><%= t("ui.drill.vfinal.check") %> <kbd class="key" aria-hidden="true">↵</kbd></button>
   <% end %>

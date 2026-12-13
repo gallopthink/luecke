@@ -45,15 +45,25 @@ class Learning::DrillRelearningTest < ActiveSupport::TestCase
     assert_equal 1 + P::MAX_REASKS, helfen_positions.size
   end
 
-  test "a right card on the first try earns a point, a retry earns nothing" do
+  test "a right card on the first try earns its points by difficulty, a retry earns nothing" do
+    worth = ->(i) { P.card_points(@drill.cards[i]) }
+    first = worth.call(0)
     answer(true)
-    assert_equal 1, @user.reload.points_total
-    assert_equal 1, PointsEvent.where(word_drill: @drill).sum(:points)
-    assert_equal 1, @drill.cards[0]["points"]
+    assert_equal first, @user.reload.points_total
+    assert_equal first, PointsEvent.where(word_drill: @drill).sum(:points)
+    assert_equal first, @drill.cards[0]["points"]
     answer(false) # card 1 wrong -> retry later
+    earned = first + (2..4).sum { |i| worth.call(i) }
     3.times { answer(true) }
     answer(true)  # the retry of card 1, right: no point
     assert_nil @drill.cards[@drill.position - 1]["points"]
-    assert_equal 4, @user.reload.points_total
+    assert_equal earned, @user.reload.points_total
+  end
+
+  test "points by difficulty: 1 for a plain pick, more for two things at once, the clock, a level-3 clause" do
+    assert_equal 1, P.card_points({ "format" => "gender" })
+    assert_equal 2, P.card_points({ "format" => "adj" })
+    assert_equal 2, P.card_points({ "format" => "gender", "stress" => true })
+    assert_equal 4, P.card_points({ "format" => "vfinal", "seconds" => 12, "level" => 3 })
   end
 end

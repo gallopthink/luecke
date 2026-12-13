@@ -237,8 +237,9 @@ fieldset.choices legend { font-weight: var(--fw-bold); padding: 0; margin-bottom
 /* ---------- Added in design-gate revision ---------- */
 .btn--danger { border-color: var(--c-error-border); color: var(--c-error-text); background: var(--c-surface); }
 .btn--danger:hover { background: var(--c-error-bg); }
-.footer-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-1) var(--s-4); padding: var(--s-3) var(--gutter); font-size: var(--fs-sm); border-top: 1px solid var(--c-border); }
-.footer-legal a { min-height: var(--tap); display: inline-flex; align-items: center; color: var(--c-text-muted); }
+.footer-legal { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--s-4); padding: var(--s-1) var(--gutter) var(--s-2); font-size: .75rem; }
+.footer-legal a { min-height: 32px; display: inline-flex; align-items: center; color: var(--c-text-muted); text-decoration: none; opacity: .75; }
+.footer-legal a:hover, .footer-legal a:focus-visible { text-decoration: underline; opacity: 1; }
 table.board td a { color: inherit; }
 .tag { display: inline-flex; align-items: center; gap: var(--s-1); font-size: var(--fs-sm); font-weight: var(--fw-bold); padding: 0 var(--s-2); border-radius: var(--r-pill); border: 2px solid var(--c-border-strong); background: var(--c-surface); color: var(--c-text); }
 .tag--warn { background: var(--c-warn-bg); color: var(--c-warn-text); border-color: var(--c-warn-border); }
@@ -678,3 +679,10 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 /* the learner's own choice in the answer strip, right or wrong */
 .casebar__c--mine { box-shadow: inset 0 0 0 2px currentColor; }
 .casebar__mine { display: block; font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; opacity: .8; margin-top: 2px; }
+
+/* verb-final: the clause's words as cards to tap in order (or type) */
+.vtiles { display: flex; flex-wrap: wrap; gap: .45rem; margin: .2rem 0 1rem; }
+.vtile { min-height: var(--tap); padding: 0 .9rem; border: 2px solid var(--c-border-strong); border-radius: var(--r-md); background: var(--c-surface); color: var(--c-text); font: inherit; font-size: 1.05rem; cursor: pointer; }
+.vtile:hover { border-color: var(--c-primary); }
+.vtile.is-used { visibility: hidden; }
+.vtile--back { color: var(--c-text-muted); }

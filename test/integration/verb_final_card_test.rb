@@ -11,7 +11,9 @@ class VerbFinalCardTest < ActionDispatch::IntegrationTest
     get "/quiz/#{drill.public_id}"
     assert_response :success
     assert_select "input[name=answer][type=text]"
-    assert_select "[data-controller=answer-timer][data-answer-timer-seconds-value='9']"
+    assert_select "[data-controller=answer-timer][data-answer-timer-seconds-value='9'][data-answer-timer-cards-value='4']"
+    # the words as cards, besides the typing box (owner, 2026-12-13)
+    assert_equal %w[die kurz Nacht war], css_select(".vtile[data-word]").map { |b| b["data-word"] }.sort_by(&:downcase)
 
     post "/quiz/#{drill.public_id}/antworten", params: { card: 0, answer: "die Nacht war kurz" }
     follow_redirect!
@@ -23,5 +25,11 @@ class VerbFinalCardTest < ActionDispatch::IntegrationTest
     post "/quiz/#{drill.public_id}/antworten", params: { card: 1, answer: "", timeout: "1" }
     follow_redirect!
     assert_match "Zu langsam", response.body
+
+    # the recap shows the points won (a wrong card and a late one: none)
+    drill.reload.update!(status: "completed", completed_at: Time.current)
+    get "/quiz/#{drill.public_id}/auswertung"
+    assert_response :success
+    assert_select ".rbar[aria-label=Punkte] [data-to='0']"
   end
 end

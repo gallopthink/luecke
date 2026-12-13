@@ -243,6 +243,8 @@ de:
         input_label: "Der Rest des Satzes nach „%{conj}“"
         check: Prüfen
         placeholder: der Rest des Satzes
+        tiles_label: Die Wörter als Karten, in der richtigen Reihenfolge antippen
+        back: Letztes Wort zurück
         yours: "Dein Satz:"
         cause:
           verb_end: "Das Verb gehört ans Ende: … %{verbs}."

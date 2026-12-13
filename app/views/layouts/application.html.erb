@@ -44,15 +44,16 @@
         <%= yield %>
       </main>
 
+      <% if settings[:tabs] && !native && settings[:topbar] != :session %>
+        <%= render "shared/tabbar", current: settings[:tab] %>
+      <% end %>
+
+      <%# below the menu bar, small and quiet: still one click from every page (§ 5 DDG "leicht erkennbar, unmittelbar erreichbar") %>
       <% if settings[:footer] && !native %>
         <footer class="footer-legal">
           <%= link_to t("ui.layout.imprint"), imprint_path %>
           <%= link_to t("ui.layout.privacy"), privacy_path %>
         </footer>
-      <% end %>
-
-      <% if settings[:tabs] && !native && settings[:topbar] != :session %>
-        <%= render "shared/tabbar", current: settings[:tab] %>
       <% end %>
     </div>
   </body>

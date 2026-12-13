@@ -15,7 +15,7 @@ body { min-height: 100vh; min-height: 100dvh; }
 .tabbar { position: sticky; bottom: 0; z-index: 3; width: 100%; max-width: var(--content-max); margin-inline: auto;
   padding-bottom: env(safe-area-inset-bottom); border-inline: 1px solid var(--c-border); }
 @media (max-width: 40rem) { .tabbar { border-inline: 0; } }
-.app > .footer-legal { margin-top: auto; }
+.app > .main { flex: 1 0 auto; } /* the legal links sit below the menu bar, at the very end */
 .topbar__spacer { flex: 1; }
 .topbar__title { overflow-wrap: anywhere; }
 body.is-native .topbar, body.is-native .tabbar, body.is-native .footer-legal { display: none; }

@@ -20,6 +20,12 @@
     </ol>
   </section>
 
+  <section class="rbar" data-tally-target="card" data-stage="1" aria-label="<%= t("ui.recap.points_label") %>">
+    <div class="rbar__row">
+      <span class="stat__num rbar__big">+<span data-tally-target="number" data-stage="1" data-big="true" data-from="0" data-to="<%= r[:points] %>"><%= r[:points] %></span></span>
+      <span class="stat__label"><%= t("ui.recap.points_label") %></span>
+    </div>
+  </section>
 </div>
 
 <div class="mt-3 mb-4" data-controller="shortcut">

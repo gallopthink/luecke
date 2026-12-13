@@ -128,12 +128,26 @@ module Learning
 
     CARD_POINTS = 1 # a right card on the first try; a retry earns nothing (sentences stay the main source of points)
 
+    # Points by difficulty, like the sentences (owner, 2026-12-13: "classify the number of points based on difficulty the same way we do
+    # for Lücke"): 1 for a plain pick (der/die/das, a plural, a word); +1 for a card that asks two things at once (an article AND an ending,
+    # a look-alike pair, a case with its noun, a typed clause); +1 under the clock (a stress check, a timed clause); +1 for a level-3 clause.
+    HARD_FORMATS = %w[adj pair pron vfinal].freeze
+
+    def card_points(card)
+      pts = CARD_POINTS
+      pts += 1 if HARD_FORMATS.include?(card["format"]) || card["phrase_cases"].present?
+      pts += 1 if card["stress"] || (card["format"] == "vfinal" && card["seconds"].to_i.positive?)
+      pts += 1 if card["format"] == "vfinal" && card["level"].to_i >= 3
+      pts
+    end
+
     def award_points!(drill, index, at)
-      PointsEvent.create!(user: drill.user, word_drill: drill, card_index: index, points: CARD_POINTS, base_points: CARD_POINTS, band: 1,
+      pts = card_points(drill.cards[index] || {})
+      PointsEvent.create!(user: drill.user, word_drill: drill, card_index: index, points: pts, base_points: CARD_POINTS, band: pts,
                           week_key: Leaderboards::Period.week_key(at), occurred_at: at)
-      User.update_counters(drill.user_id, points_total: CARD_POINTS)
+      User.update_counters(drill.user_id, points_total: pts)
       Leaderboards::Query.invalidate!
-      CARD_POINTS
+      pts
     rescue ActiveRecord::RecordNotUnique
       0
     end
@@ -655,6 +669,7 @@ module Learning
       before = [ drill.learned_before, after ].min # a word can be forgotten again: the counter then simply shows where the learner stands
       { segments: firsts.map { |c| c["result"] ? "ok" : "bad" }, correct: drill.correct_count, of: firsts.size, missed: missed, missed_items: missed_items,
         newly_learned: newly, learned_before: before, learned_after: after,
+        points: PointsEvent.where(word_drill_id: drill.id).sum(:points),
         retries: drill.cards.count { |c| c["retry"] } }
     end
   end
