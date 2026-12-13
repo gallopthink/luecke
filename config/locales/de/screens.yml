@@ -227,6 +227,7 @@ de:
         prompt: Verbinde die beiden Sätze.
         input_label: "Der Rest des Satzes nach „%{conj}“"
         check: Prüfen
+        placeholder: der Rest des Satzes
         yours: "Dein Satz:"
         cause:
           verb_end: "Das Verb gehört ans Ende: … %{verbs}."

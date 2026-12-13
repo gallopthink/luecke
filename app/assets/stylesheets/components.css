@@ -607,8 +607,7 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .answer-clock.is-hurry .answer-clock__bar { background: #DC2626; }
 /* Verb-final card: the main clause and the conjunction, then the field for the rest of the clause. */
 .drill__type { display: grid; gap: .75rem; }
-.drill__typeline { display: grid; gap: .4rem; font-size: 1.1rem; }
-.drill__typeinput { font-size: 1.1rem; }
+.drill__typeline { display: block; font-size: 1.1rem; margin-bottom: .4rem; }
 
 /* Analyse (Learning::Dashboard): plain tables, one-hue heat for the causes, 2px sparklines. */
 .ana { margin: 1.5rem 0; }
