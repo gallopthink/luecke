@@ -77,6 +77,7 @@ module Learning
         # "shown in a sentence at your level" filter (a word the learner got wrong was shown). No fillers: less to review, shorter drill.
         # look-alike pairs first among the adjectives: one pair card covers two rules, side by side (Learning::ContrastCards)
         lemmas = stats.select { |_, st| needed?(st, at) }.sort_by { |l, st| [ l.to_s.start_with?("pair:") ? 0 : 1, -WordMemory.priority(st, at), l ] }.map(&:first)
+        lemmas = spread_pairs(lemmas, stats) if k == "adj"
         queues[k] = lemmas.filter_map do |l|
           review_card(k, l, stats[l], rng)&.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil, "_risk" => miss_risk(stats[l]))
         end
@@ -436,6 +437,19 @@ module Learning
         drill.save!
         Result.new(correct: correct, card: card)
       end
+    end
+
+    # The look-alike pairs in turn by gender (masculine, neuter, feminine, plural), the most missed of each first, so one gender does not
+    # take every pair card of a drill (owner, 2026-12-13: "a lot of plural, but I'm equally bad at masculine and neuter"). Within a
+    # gender, the pairs missed most often (share of misses) come first.
+    def spread_pairs(lemmas, stats)
+      pairs, rest = lemmas.partition { |l| l.to_s.start_with?("pair:") }
+      by_gn = pairs.group_by { |l| l.to_s.split(":").last }
+                   .transform_values { |ls| ls.sort_by { |l| -(stats[l].wrong.to_f / [ stats[l].attempts.to_i, 1 ].max) } }
+      order = by_gn.keys.sort_by { |g| -by_gn[g].sum { |l| stats[l].wrong.to_i } }
+      spread = []
+      spread.concat(order.filter_map { |g| by_gn[g].shift }) while by_gn.values.any?(&:any?)
+      spread + rest
     end
 
     # One quick question per belief that could explain a wrong adjective ending (AdjCards.hypotheses), skipping what this learner has
