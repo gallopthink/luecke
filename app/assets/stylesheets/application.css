@@ -100,7 +100,7 @@ turbo-frame#board { display: block; }
 details.topic > summary { flex-wrap: wrap; }
 .mrow { grid-template-columns: 1fr; }
 @media (min-width: 24rem) { .mrow { grid-template-columns: 1fr auto; } }
-.mrow__state { white-space: nowrap; }
+.mrow__state { white-space: normal; }
 .legend .meter { flex: none; }
 
 /* ---------- Tables of forms ---------- */

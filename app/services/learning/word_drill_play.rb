@@ -13,6 +13,7 @@ module Learning
     # Relearning to criterion (Rawson & Dunlosky: an item missed is retrieved correctly more than once before it is dropped): a missed card
     # comes back until it is answered right, then once more CHECK_GAP cards later; at most MAX_REASKS extra cards per word in one drill.
     CHECK_GAP = 3 # owner, 2026-12-05: 5 was too far
+    MAX_CARDS = 28
     MAX_REASKS = 3
     ARTICLES = %w[der die das].freeze
     Result = Struct.new(:correct, :card, keyword_init: true)
@@ -542,7 +543,11 @@ module Learning
                    elsif !correct then RETRY_GAP
                    elsif card["retry"] && !card["check"] then CHECK_GAP # right after a miss: one more check later in the drill
                    end
-        if again_at && reasks < MAX_REASKS && (retry_card = retry_card_for(drill, card))
+        # a quiz has an end: repeats and quick checks stop once it holds MAX_CARDS (the usability test answering everything wrong
+        # reached 55 cards); what is still missed comes back in the next quiz
+        room = drill.size < MAX_CARDS
+        probe = nil unless room
+        if room && again_at && reasks < MAX_REASKS && (retry_card = retry_card_for(drill, card))
           retry_card["check"] = true if correct
           cards.insert([ drill.position + again_at, cards.size ].min, retry_card)
           drill.size += 1

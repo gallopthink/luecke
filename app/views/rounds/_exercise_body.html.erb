@@ -22,7 +22,7 @@
     <% error = s.error %>
     <div class="field<%= " field--invalid" if error %>" data-answer-form-target="field">
       <label for="answer" class="vh"><%= t("ui.exercise.answer_label") %></label>
-      <input id="answer" name="answer" type="text" value="<%= s.answer %>" placeholder="<%= t("ui.exercise.instruction") %>" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off"
+      <input id="answer" name="answer" type="text" value="<%= s.answer %>" placeholder="<%= t("ui.exercise.answer_placeholder") %>" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off"
              spellcheck="false" enterkeyhint="go" autofocus data-autofocus data-controller="focus" data-focus-select-value="true"
              data-answer-form-target="input" data-action="input->answer-form#clearError"
              <% if error %>aria-invalid="true"<% end %>

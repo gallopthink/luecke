@@ -1,7 +1,7 @@
 <%# One line of the rule tree: name, a bar of the right share, answers, weekly trend, how many below are weak. %>
 <span class="ana__line ana__line--<%= level %>">
   <span class="ana__name"><%= node[:title] %></span>
-  <span class="ana__bar" title="<%= pct(node[:share]) %> richtig"><span style="width: <%= ((node[:share] || 0) * 100).round %>%"></span></span>
+  <span class="ana__bar" title="<%= pct(node[:share]) %> richtig"><span class="w-<%= ((node[:share] || 0) * 100).round.clamp(0, 100) %>"></span></span>
   <span class="ana__num"><%= pct(node[:share]) %></span>
   <span class="ana__num muted small"><%= node[:attempts] %> Antw.</span>
   <%= sparkline(node[:weekly], width: 72, height: 20) %>

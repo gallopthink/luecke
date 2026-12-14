@@ -53,7 +53,9 @@
       <% if %w[verb prep].include?(kind) %>
         <% word = Learning::CaseWords.find(kind, lemma) %>
         <% next unless word %>
-        <li class="drill__item"><b lang="de"><%= word.lemma %></b>: <%= case_class_label(word.klass) %></li>
+        <%# a sentence that uses it, not the case name (owner, 2026-12-13: usage, not theory) %>
+        <% example = Learning::CaseWords.example(word.kind, word.lemma) rescue nil %>
+        <li class="drill__item" lang="de"><b><%= word.lemma %></b><% if example %>: <%= example %><% end %></li>
       <% elsif kind == "vocab" %>
         <li class="drill__item" lang="de"><b><%= lemma %></b> = <%= Content::Glossary.entries(current_user.translation_language)[lemma] %></li>
       <% elsif kind == "vfinal" %>

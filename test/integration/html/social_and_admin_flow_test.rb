@@ -105,7 +105,7 @@ class SocialAndAdminFlowTest < ActionDispatch::IntegrationTest
   end
 
   test "report a sentence through the sheet: form, Turbo post, hidden afterwards" do
-    post "/runden"
+    post "/runden", params: { translation_language: "no" }
     follow_redirect!
     round_id = round_id_from(request.path)
     item_id, = form_fields
@@ -177,7 +177,7 @@ class SocialAndAdminFlowTest < ActionDispatch::IntegrationTest
   end
 
   test "mastery and rule card pages for a player" do
-    post "/runden"
+    post "/runden", params: { translation_language: "no" }
     follow_redirect!
     round_id = round_id_from(request.path)
     3.times do
@@ -200,7 +200,7 @@ class SocialAndAdminFlowTest < ActionDispatch::IntegrationTest
   end
 
   test "signup keeps the progress of a guest who has played; login into an account merges after confirmation" do
-    post "/runden"
+    post "/runden", params: { translation_language: "no" }
     follow_redirect!
     round_id = round_id_from(request.path)
     2.times do
@@ -219,7 +219,7 @@ class SocialAndAdminFlowTest < ActionDispatch::IntegrationTest
 
     # a second guest with progress logs into mara (who has progress): confirmation, then the points move once
     reset!
-    post "/runden"
+    post "/runden", params: { translation_language: "no" }
     follow_redirect!
     round_id = round_id_from(request.path)
     item_id, = form_fields

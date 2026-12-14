@@ -260,7 +260,7 @@ class RoundFlowTest < ActionDispatch::IntegrationTest
     assert_select "a[href='/runden/#{round_id}/uebung']", text: /Weiter/
     assert_select "form[action='/runden'] input[name=abandon_current][value='1']", minimum: 0
 
-    post "/runden"
+    post "/runden", params: { translation_language: "no" }
     assert_redirected_to "/runden/#{round_id}/uebung", "a second POST resumes the open round"
     post "/runden", params: { abandon_current: "1" }
     assert_response :see_other
@@ -289,7 +289,7 @@ class RoundFlowTest < ActionDispatch::IntegrationTest
   test "rounds of other users are 404 pages, never revealed" do
     round_id = start_round_html
     reset!
-    post "/runden"
+    post "/runden", params: { translation_language: "no" }
     get "/runden/#{round_id}/uebung"
     assert_response :not_found
     get "/runden/#{round_id}/auswertung"
@@ -303,7 +303,7 @@ class RoundFlowTest < ActionDispatch::IntegrationTest
     get "/runden/#{perfect}/auswertung"
     assert_select "h2", text: "Fehler", count: 0
     assert_select ".mistake", 0
-    post "/runden"
+    post "/runden", params: { translation_language: "no" }
     mixed = play_round_html(plan: ->(i) { i < 3 ? :wrong : :right })
     get "/runden/#{mixed}/auswertung"
     assert_select ".stat__num", text: "7 von 10"

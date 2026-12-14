@@ -8,7 +8,7 @@ class AccountsFlowTest < ActionDispatch::IntegrationTest
   end
 
   def guest_with_cookie
-    post "/runden"
+    post "/runden", params: { translation_language: "no" }
     User.order(:id).last
   end
 

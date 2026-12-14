@@ -689,3 +689,14 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .vtile:hover { border-color: var(--c-primary); }
 .vtile.is-used { visibility: hidden; }
 .vtile--back { color: var(--c-text-muted); }
+
+/* the owner's debug tables scroll inside their box on a phone instead of widening the page (usability test, 2026-12-14) */
+.debug { overflow-x: auto; max-width: 100%; }
+.debug td, .debug th { overflow-wrap: anywhere; }
+
+/* phones (usability test, 2026-12-14): the strengths row wraps its state instead of pushing past the edge; the analysis tables scroll
+   inside the page */
+.mrow > * { min-width: 0; }
+.mrow__state { flex-wrap: wrap; white-space: normal; }
+.ana { overflow-x: auto; }
+@media (max-width: 30rem) { .ana__table { display: block; overflow-x: auto; } }

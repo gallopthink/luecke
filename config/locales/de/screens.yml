@@ -288,6 +288,7 @@ de:
       expired_title: Das ist zu lange her.
       gap: Lücke
       instruction: Schreibe die Wörter richtig in die Lücke.
+      answer_placeholder: Deine Antwort
       next: Weiter
       next_loading: Nächster Satz wird geladen …
       no_connection_body: Deine Antwort ist noch da. Versuche es gleich noch einmal.
@@ -295,6 +296,7 @@ de:
       no_sentence_body: Das dauert einen Moment.
       no_sentence_title: Wir suchen einen neuen Satz.
       position: Satz %{position} von %{of}
+      card_position: Karte %{position} von %{of}
       report: Fehler melden
       more: Mehr
       title: Satz %{position} von %{of}

@@ -5,7 +5,7 @@
     <%= link_to raw("&times;"), root_path, class: "btn btn--ghost topbar__close", "aria-label": t("ui.layout.end_session"), title: t("ui.layout.end_session") %>
     <% if progress %>
       <div class="progress">
-        <span class="progress__text"><%= t("ui.exercise.position", position: progress[:position], of: progress[:of]) %></span>
+        <span class="progress__text"><%= t(progress[:cards] ? "ui.exercise.card_position" : "ui.exercise.position", position: progress[:position], of: progress[:of]) %></span>
         <div class="progress__bar" role="progressbar" aria-label="<%= t("ui.layout.progress") %>" aria-valuemin="1" aria-valuemax="<%= progress[:of] %>"
              aria-valuenow="<%= progress[:position] %>" aria-valuetext="<%= t("ui.exercise.position", position: progress[:position], of: progress[:of]) %>">
           <span class="<%= pct_class(progress[:position], progress[:of]) %>"></span>
