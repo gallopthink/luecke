@@ -144,6 +144,7 @@ module Learning
       when /\Aex:/ then (c = AdjCards.card_for(lemma)) ? c["full"] : lemma
       when /\Aq:(\w+)/ then "viele / einige + Adjektiv (#{I18n.t("ui.drill.adj.case.#{$1}", default: $1)} Plural)"
       when /\Avf:(\w+)/ then (i = VerbFinal.item($1)) ? "#{i["conj"] || i["lead"]} … #{i["answer"]}" : lemma
+      when /\Apc:(.+)/ then (i = PrepChoice.item($1)) ? i["sentence"].sub("___", i["answers"].first) : lemma
       when /\Alevel:(\d)/ then "Satzbau Stufe #{$1}"
       else lemma
       end

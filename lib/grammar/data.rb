@@ -11,7 +11,12 @@ module Grammar
     DET_TYPES = %w[def indef neg poss dem none].freeze
     DECLS = %w[weak strong mixed].freeze
     # Word order (Satzbau): verb last after a conjunction / a question word / in a verb group, verb second after a fronted element, verb bracket.
-    ORDER_KINDS = %w[ns_konj ns_w ns_gruppe v2 klammer].freeze
+    ORDER_KINDS = %w[ns_konj ns_w ns_gruppe v2 klammer frage nicht mittelfeld relativ zu_inf ersatzinf].freeze
+    # Choosing the preposition (Präpositionen): place (wo / wohin / woher), time (point / span), verb + fixed preposition, da-/wo-words.
+    PREP_KINDS = %w[ort_wo ort_wohin ort_woher zeit_punkt zeit_dauer verb_akk verb_dat da].freeze
+    # preposition + definite article in one word: the article's case is fixed by the contraction
+    CONTRACTIONS = { "am" => %w[an dat], "im" => %w[in dat], "zum" => %w[zu dat], "zur" => %w[zu dat], "beim" => %w[bei dat], "vom" => %w[von dat],
+                     "ins" => %w[in akk], "ans" => %w[an akk], "aufs" => %w[auf akk] }.freeze
     PRON_TYPES = %w[personal reflexive relative possessive demonstrative interrogative indefinite].freeze
     # indefinite pronouns and the rule-context group (taxonomy attr "phenomenon") each belongs to
     INDEF_GROUPS = { "man" => "indef_man", "jemand" => "indef_jemand", "niemand" => "indef_jemand", "einer" => "indef_einer", "keiner" => "indef_einer" }.freeze

@@ -119,6 +119,7 @@ module Grammar
 
     def build(spec)
       return order_inflected(spec) if spec.order?
+      return prep_inflected(spec) if spec.prep?
 
       tokens = if spec.verb? then verb_tokens(spec)
       elsif spec.np? then np_tokens(spec)
@@ -140,6 +141,42 @@ module Grammar
       variants = ([ spec.words.join(" ") ] + spec.alts.map { |a| a.join(" ") }).uniq
       Inflected.new(gap: spec, tokens: tokens, variants: variants, chips: spec.words.dup, facets: tokens.flat_map(&:facets),
                     trap: false, head_lemma: "Satzbau")
+    end
+
+    # Choosing the preposition: the preposition token (no chip: choosing it is the task) carries the prep rule-context; the phrase after it is
+    # inflected as usual (its article and ending keep their own rule-contexts), or fixed words (nach Hause, um acht Uhr). A contraction
+    # (am, im, zum, ins ...) swallows the definite article: its token carries the article facet too, and the article gets no chip.
+    def prep_inflected(spec)
+      contraction = Data::CONTRACTIONS[spec.prep]
+      facet = { "word_class" => "prep", "phenomenon" => "prep_#{spec.prep_kind}" }
+      facet["case"] = spec.kase unless spec.kase.empty?
+      rest = if spec.np
+        np_spec = GapSpec.parse(spec.np.merge("type" => "np", "case" => spec.kase))
+        list = np_tokens(np_spec)
+        list = list.drop(1) if contraction && list.first&.role == :det
+        list
+      else
+        spec.rest.map { |w| Token.new(role: :word, lemma: w, chip: w, forms: [ w ], stem_len_fold: Content::TextNormalizer.fold(w).length, facets: []) }
+      end
+      facets = [ facet ]
+      if contraction && spec.np
+        noun = @lexicon.noun(spec.np["noun"]) or raise InflectionError, "unknown noun #{spec.np['noun'].inspect}"
+        gn = spec.np["number"].to_s == "pl" ? "pl" : noun.gender
+        raise InflectionError, "#{spec.prep} needs a masculine or neuter noun" if %w[am im zum beim vom].include?(spec.prep) && !%w[m n].include?(gn)
+        raise InflectionError, "zur needs a feminine noun" if spec.prep == "zur" && gn != "f"
+        raise InflectionError, "#{spec.prep} needs a neuter noun" if %w[ins ans aufs].include?(spec.prep) && gn != "n"
+        facets << { "word_class" => "art", "det_type" => "def", "case" => spec.kase, "gn" => gn }
+      end
+      lemma = contraction ? contraction[0] : spec.prep
+      prep_token = Token.new(role: :prep, lemma: lemma, chip: nil, forms: [ spec.prep ], stem_len_fold: Content::TextNormalizer.fold(spec.prep).length, facets: facets)
+      tokens = [ prep_token ] + rest
+      variants = tokens.map(&:forms).reduce([ "" ]) { |acc, forms| acc.product(forms).map { |a, f| a.empty? ? f : "#{a} #{f}" } }
+      variants = (variants + spec.alts).uniq
+      head = spec.np ? spec.np["noun"].to_s : (spec.rest.last || spec.prep)
+      chips = rest.map(&:chip_text)
+      chips = [ spec.prep.start_with?("wo") ? "wo-" : "da-" ] if chips.empty? # da-/wo-words: one hint chip, the preposition is the task
+      Inflected.new(gap: spec, tokens: tokens, variants: variants, chips: chips, facets: tokens.flat_map(&:facets),
+                    trap: false, head_lemma: head)
     end
 
     # werden: one token; the chip is the infinitive (it gives no form away), the facets carry the verb form for the rule-context.
@@ -263,7 +300,7 @@ module Grammar
 
     # docs/02-architecture.md 6.4: n-declension noun in an oblique case, umlaut plural class, or the same answer for >= 2 cases.
     def compute_trap(spec, inflected)
-      return false if spec.verb? || spec.order?
+      return false if spec.verb? || spec.order? || spec.prep?
 
       return true if spec.np? && inflected.tokens.last.facets.any? { |f| f["phenomenon"] == "n_declension" }
       return true if spec.plural? && %w[umlaut_e umlaut_er umlaut].include?(inflected.tokens.last.facets.first&.fetch("plural_class", nil))

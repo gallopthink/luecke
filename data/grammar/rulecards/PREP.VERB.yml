@@ -1,0 +1,53 @@
+version: 1
+id: PREP.VERB
+covers:
+- PREP.VERB.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Verb + feste Präposition
+variants:
+- cefr_min: A1
+  rule_de: Viele Verben haben immer die gleiche Präposition. Lerne das Verb und die Präposition zusammen.
+  examples:
+  - de: Ich warte **auf** den Bus.
+  - de: Wir freuen uns **auf** den Urlaub.
+  mistake_de: 'Fehler: Ich warte für den Bus. Richtig: Ich warte auf den Bus.'
+  hook_de: 'Verb und Präposition zusammen lernen: „warten auf“, „denken an“.'
+- cefr_min: A2
+  rule_de: 'Man lernt die Präposition zusammen mit dem Verb: warten auf + Akkusativ, denken an + Akkusativ, sich freuen auf (Zukunft) / über (jetzt, Vergangenheit), sich interessieren für, sich kümmern um, träumen von, teilnehmen an + Dativ, Angst haben vor, fragen nach.'
+  table:
+    headers:
+    - mit Akkusativ
+    - mit Dativ
+    rows:
+    - - warten auf
+      - träumen von
+    - - denken an
+      - teilnehmen an
+    - - sich freuen auf / über
+      - Angst haben vor
+    - - sich interessieren für
+      - fragen nach
+    - - sich kümmern um
+      - sprechen mit
+    - - sich ärgern über
+      - abhängen von
+  examples:
+  - de: Ich warte **auf** den Bus.
+  - de: Sie träumt **von** einem Haus am Meer.
+  - de: Wir freuen uns **auf** den Urlaub.
+  mistake_de: 'Fehler: Ich warte für den Bus. Richtig: Ich warte auf den Bus.'
+  hook_de: 'Verb und Präposition zusammen lernen: warten auf, denken an, träumen von.'
+error_patterns:
+- id: prep_wrong
+  when:
+    expected:
+      word_class: prep
+    given:
+      word_class: prep
+  note_de: Hier passt „{expected}“, nicht „{given}“.
+  cause_de: Falsche Präposition
+see_also:
+- GOV.PREP.AKK
+- GOV.PREP.DAT

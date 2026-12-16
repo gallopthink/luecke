@@ -52,6 +52,12 @@
       <% end %>
     </ol>
     <div class="rulecard rulecard--boxed pair__rule"><p><%= t("ui.drill.pair.reason.#{pair_reason_key(card)}", default: "") %></p></div>
+  <% elsif card["format"] == "prepchoice" %>
+    <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
+      <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
+      <p lang="de"><b><%= glossed(card["full"].to_s) %></b></p>
+      <% if card["why"].present? %><p><%= card["why"] %></p><% end %>
+    <% end %>
   <% elsif card["format"] == "vfinal" %>
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
@@ -218,6 +224,15 @@
       </fieldset>
     <% end %>
     <button class="btn btn--primary btn--block btn--lg" type="submit"><%= t("ui.drill.vfinal.check") %> <kbd class="key" aria-hidden="true">↵</kbd></button>
+  <% end %>
+<% elsif card["format"] == "prepchoice" %>
+  <h1 class="drill__prompt"><%= t("ui.drill.prepchoice_prompt") %></h1>
+  <p class="drill__word" lang="de"><%= drill_glossed_gap(card["sentence"]) %></p>
+  <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices drill__choices--grid" } do %>
+    <%= hidden_field_tag :card, drill.position, id: nil %>
+    <% card["options"].each_with_index do |form, i| %>
+      <button class="btn btn--block btn--lg drill__option" type="submit" name="answer" value="<%= form %>" lang="de" data-shortcut-target="key" data-key="<%= i + 1 %>" aria-keyshortcuts="<%= i + 1 %>"><%= form %> <kbd class="key" aria-hidden="true"><%= i + 1 %></kbd></button>
+    <% end %>
   <% end %>
 <% elsif card["format"] == "vfinal" %>
   <h1 class="drill__prompt"><%= t("ui.drill.vfinal.prompt") %></h1>

@@ -19,6 +19,11 @@ module ContentSupport
     unless File.exist?(path)
       raw = YAML.safe_load_file(File.join(Grammar::Data.dir, "seed_sentences.yaml"), aliases: true)
       raw["sentences"] = raw["sentences"].select.with_index { |h, i| i < take || extra.include?(h["id"]) }
+      # extra ids may also come from the word-order and preposition seeds (their own files)
+      %w[order_seeds prep_seeds].each do |f|
+        file = File.join(Grammar::Data.dir, "#{f}.yaml")
+        raw["sentences"] += YAML.safe_load_file(file, aliases: true)["sentences"].select { |h| extra.include?(h["id"]) } if File.exist?(file)
+      end
       File.write(path, raw.to_yaml)
     end
     Content::SeedLoader.load!(path)

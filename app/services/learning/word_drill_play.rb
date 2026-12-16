@@ -102,7 +102,7 @@ module Learning
       return nil if cards.empty?
 
       # ride along in every regular drill (not the short one before new words): verb-final clauses and timed checks of well-known words
-      extra = reason.to_s == "intro" ? [] : VerbFinal.cards_for(user, at: at, rng: rng) + stress_cards(user, at, rng, exclude: cards.map { |c| [ c["drill_kind"], c["lemma"] ] }, clock: clock)
+      extra = reason.to_s == "intro" ? [] : VerbFinal.cards_for(user, at: at, rng: rng) + PrepChoice.cards_for(user, at: at, rng: rng) + stress_cards(user, at, rng, exclude: cards.map { |c| [ c["drill_kind"], c["lemma"] ] }, clock: clock)
 
       # the cards most likely to be missed first, so their retries and checks fit inside the drill instead of piling up at its end
       # (owner, 2026-12-05); words seen in the last minutes still go last
@@ -412,7 +412,7 @@ module Learning
       rows.flatten.compact.join(" ").scan(Content::Glossary::TOKEN).map(&:downcase).to_set
     end
 
-    def stats_kind_for(kind) = %w[gender plural verb prep adj vfinal vocab].include?(kind) ? kind : "word"
+    def stats_kind_for(kind) = %w[gender plural verb prep adj vfinal vocab prepchoice].include?(kind) ? kind : "word"
 
     # Grades card `card_index` (must be the current one, so a double submit does nothing). Returns a Result, or nil for an answer that does not
     # belong to the card or a card that is not the current one.
@@ -634,6 +634,10 @@ module Learning
         seen = drill.cards.map { |c| c["lemma"] }
         return VerbFinal.retry_card(drill.user, card, exclude: seen, rng: Random.new(drill.cards.size))&.merge(again)
       end
+      if card["format"] == PrepChoice::KIND
+        seen = drill.cards.map { |c| c["lemma"] }
+        return PrepChoice.retry_card(drill.user, card, exclude: seen, rng: Random.new(drill.cards.size))&.merge(again)
+      end
       # a wrong adjective card is retried on exactly what went wrong (the preposition, the gender, quantifier sentences)
       if card["focus"] && card["result"] == false
         fkind, flemma = card["focus"]
@@ -706,6 +710,8 @@ module Learning
         graded = ContrastCards.grade(card, answer) or return nil
         card["line_results"] = graded.last
         [ graded.first, { card["lemma"] => graded.first } ]
+      when PrepChoice::KIND
+        PrepChoice.grade(card, answer)
       when VerbFinal::KIND
         return nil if answer.to_s.strip.empty?
 

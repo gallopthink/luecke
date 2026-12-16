@@ -35,8 +35,12 @@ topics:
     position: 80
     board: true
   - id: satzbau
-    title_de: "Satzbau: Wo steht das Verb?"
+    title_de: "Satzbau: Wortstellung"
     position: 90
+    board: true
+  - id: praepositionen
+    title_de: "Präpositionen: Welche passt?"
+    position: 100
     board: true
 
 rules:
@@ -190,6 +194,48 @@ rules:
     cefr: A2
     position: 920
     rulecard: WO.HAUPTSATZ
+  - id: WO.FRAGE
+    topic: satzbau
+    title_de: "Fragen: Wo steht das Verb?"
+    cefr: A1
+    position: 905
+    rulecard: WO.FRAGE
+  - id: WO.MITTELFELD
+    topic: satzbau
+    title_de: "Die Mitte des Satzes: nicht, Pronomen, Zeit vor Ort"
+    cefr: A2
+    position: 930
+    rulecard: WO.MITTELFELD
+  - id: WO.INFINITIV
+    topic: satzbau
+    title_de: "Infinitiv: zu + Infinitiv, zwei Infinitive am Ende"
+    cefr: B1
+    position: 940
+    rulecard: WO.INFINITIV
+  - id: PREP.ORT
+    topic: praepositionen
+    title_de: "Wo? Wohin? Woher? (zu Hause, nach Hause, von zu Hause)"
+    cefr: A1
+    position: 1010
+    rulecard: PREP.ORT
+  - id: PREP.ZEIT
+    topic: praepositionen
+    title_de: "Zeit: am, im, um, seit, vor, in …"
+    cefr: A1
+    position: 1020
+    rulecard: PREP.ZEIT
+  - id: PREP.VERB
+    topic: praepositionen
+    title_de: "Verb + feste Präposition (warten auf, denken an, träumen von)"
+    cefr: A2
+    position: 1030
+    rulecard: PREP.VERB
+  - id: PREP.PRONADV
+    topic: praepositionen
+    title_de: "da- und wo-Wörter (darauf, worüber, dafür)"
+    cefr: B1
+    position: 1040
+    rulecard: PREP.PRONADV
 
 rule_contexts:
   - code: ART.NOM.M.DEF
@@ -1932,3 +1978,143 @@ rule_contexts:
     attrs: {word_class: syntax, phenomenon: wo_klammer}
     triggers: ["construction:wortstellung_klammer"]
     confusions: [WO.NS.VERBGRUPPE]
+  - code: WO.FRAGE.VERB
+    rule: WO.FRAGE
+    cefr: A1
+    title_de: "Fragen: Verb auf Platz 1 (Kommst du?) oder nach dem Fragewort (Wann kommst du?)"
+    difficulty_weight: 1.0
+    parent: WO.FRAGE
+    prerequisites: []
+    attrs: {word_class: syntax, phenomenon: wo_frage}
+    triggers: ["construction:wortstellung_frage"]
+    confusions: [WO.V2.VORFELD]
+  - code: WO.NICHT
+    rule: WO.MITTELFELD
+    cefr: A2
+    title_de: "Wo steht „nicht“? (Ich kann heute nicht kommen. Ich mag ihn nicht.)"
+    difficulty_weight: 1.4
+    parent: WO.MITTELFELD
+    prerequisites: []
+    attrs: {word_class: syntax, phenomenon: wo_nicht}
+    triggers: ["construction:wortstellung_nicht"]
+    confusions: [WO.MF.ORDER]
+  - code: WO.MF.ORDER
+    rule: WO.MITTELFELD
+    cefr: B1
+    title_de: "Reihenfolge in der Mitte: Pronomen vor Nomen, Zeit vor Ort (Ich gebe es dir morgen.)"
+    difficulty_weight: 1.9
+    parent: WO.MITTELFELD
+    prerequisites: []
+    attrs: {word_class: syntax, phenomenon: wo_mittelfeld}
+    triggers: ["construction:wortstellung_mittelfeld"]
+    confusions: [WO.NICHT]
+  - code: WO.NS.RELATIV
+    rule: WO.NEBENSATZ
+    cefr: B1
+    title_de: "Relativsatz: Verb am Ende (der Kollege, der morgen kommt)"
+    difficulty_weight: 1.85
+    parent: WO.NEBENSATZ
+    prerequisites: []
+    attrs: {word_class: syntax, phenomenon: wo_relativ}
+    triggers: ["construction:wortstellung_relativ"]
+    confusions: [WO.NS.KONJ]
+  - code: WO.INF.ZU
+    rule: WO.INFINITIV
+    cefr: B1
+    title_de: "zu + Infinitiv am Ende (Ich habe keine Lust, heute zu kochen. Um … zu …)"
+    difficulty_weight: 1.85
+    parent: WO.INFINITIV
+    prerequisites: []
+    attrs: {word_class: syntax, phenomenon: wo_zu_inf}
+    triggers: ["construction:wortstellung_zu_inf"]
+    confusions: [WO.KLAMMER]
+  - code: WO.INF.ERSATZ
+    rule: WO.INFINITIV
+    cefr: B2
+    title_de: "Zwei Infinitive am Ende (Ich habe nicht kommen können. …, dass er hat warten müssen)"
+    difficulty_weight: 2.4
+    parent: WO.INFINITIV
+    prerequisites: [WO.NS.VERBGRUPPE]
+    attrs: {word_class: syntax, phenomenon: wo_ersatzinf}
+    triggers: ["construction:wortstellung_ersatzinf"]
+    confusions: [WO.NS.VERBGRUPPE]
+  - code: PREP.ORT.WO
+    rule: PREP.ORT
+    cefr: A1
+    title_de: "Wo? zu Hause, beim Arzt, in der Stadt, auf der Arbeit"
+    difficulty_weight: 1.0
+    parent: PREP.ORT
+    prerequisites: []
+    attrs: {word_class: prep, phenomenon: prep_ort_wo}
+    triggers: ["construction:praep_ort_wo"]
+    confusions: [PREP.ORT.WOHIN, PREP.ORT.WOHER]
+  - code: PREP.ORT.WOHIN
+    rule: PREP.ORT
+    cefr: A1
+    title_de: "Wohin? nach Hause, zum Arzt, in die Stadt, nach Spanien"
+    difficulty_weight: 1.05
+    parent: PREP.ORT
+    prerequisites: []
+    attrs: {word_class: prep, phenomenon: prep_ort_wohin}
+    triggers: ["construction:praep_ort_wohin"]
+    confusions: [PREP.ORT.WO, PREP.ORT.WOHER]
+  - code: PREP.ORT.WOHER
+    rule: PREP.ORT
+    cefr: A2
+    title_de: "Woher? aus Spanien, vom Arzt, von der Arbeit"
+    difficulty_weight: 1.4
+    parent: PREP.ORT
+    prerequisites: []
+    attrs: {word_class: prep, phenomenon: prep_ort_woher}
+    triggers: ["construction:praep_ort_woher"]
+    confusions: [PREP.ORT.WOHIN, PREP.ORT.WO]
+  - code: PREP.ZEIT.PUNKT
+    rule: PREP.ZEIT
+    cefr: A1
+    title_de: "Zeitpunkt: am Montag, im Juli, um acht Uhr, zu Weihnachten"
+    difficulty_weight: 1.0
+    parent: PREP.ZEIT
+    prerequisites: []
+    attrs: {word_class: prep, phenomenon: prep_zeit_punkt}
+    triggers: ["construction:praep_zeit_punkt"]
+    confusions: [PREP.ZEIT.DAUER]
+  - code: PREP.ZEIT.DAUER
+    rule: PREP.ZEIT
+    cefr: A2
+    title_de: "Zeitraum: seit, vor, in, ab, bis, nach, für"
+    difficulty_weight: 1.45
+    parent: PREP.ZEIT
+    prerequisites: []
+    attrs: {word_class: prep, phenomenon: prep_zeit_dauer}
+    triggers: ["construction:praep_zeit_dauer"]
+    confusions: [PREP.ZEIT.PUNKT]
+  - code: PREP.VERB.AKK
+    rule: PREP.VERB
+    cefr: A2
+    title_de: "Verb + Präposition mit Akkusativ (warten auf, denken an, sich freuen über)"
+    difficulty_weight: 1.55
+    parent: PREP.VERB
+    prerequisites: []
+    attrs: {word_class: prep, phenomenon: prep_verb_akk, case: akk}
+    triggers: ["construction:praep_verb_akk"]
+    confusions: [PREP.VERB.DAT]
+  - code: PREP.VERB.DAT
+    rule: PREP.VERB
+    cefr: A2
+    title_de: "Verb + Präposition mit Dativ (träumen von, teilnehmen an, Angst haben vor)"
+    difficulty_weight: 1.55
+    parent: PREP.VERB
+    prerequisites: []
+    attrs: {word_class: prep, phenomenon: prep_verb_dat, case: dat}
+    triggers: ["construction:praep_verb_dat"]
+    confusions: [PREP.VERB.AKK]
+  - code: PREP.DA
+    rule: PREP.PRONADV
+    cefr: B1
+    title_de: "da- und wo-Wörter: darauf, daran, worüber, wofür"
+    difficulty_weight: 1.9
+    parent: PREP.PRONADV
+    prerequisites: [PREP.VERB.AKK]
+    attrs: {word_class: prep, phenomenon: prep_da}
+    triggers: ["construction:praep_da"]
+    confusions: [PREP.VERB.AKK, PREP.VERB.DAT]

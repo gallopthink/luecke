@@ -1,0 +1,83 @@
+version: 1
+id: PREP.ORT
+covers:
+- PREP.ORT.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: Wo? Wohin? Woher?
+variants:
+- cefr_min: A1
+  rule_de: 'Wo bist du? Wohin gehst du? Woher kommst du? Jede Frage hat andere Wörter: „zu Hause“, „nach Hause“, „von zu Hause“.'
+  table:
+    headers:
+    - ''
+    - Wo?
+    - Wohin?
+    - Woher?
+    rows:
+    - - Haus
+      - zu Hause
+      - nach Hause
+      - von zu Hause
+    - - Arzt
+      - beim Arzt
+      - zum Arzt
+      - vom Arzt
+    - - Stadt / Land
+      - in Köln
+      - nach Köln
+      - aus Köln
+    - - Kino
+      - im Kino
+      - ins Kino
+      - aus dem Kino
+    - - Party
+      - auf der Party
+      - auf die Party
+      - von der Party
+  examples:
+  - de: Ich bin **zu** Hause.
+  - de: Ich gehe **zum** Arzt.
+  - de: Sie kommt **aus** Spanien.
+  mistake_de: 'Fehler: Ich gehe zu Hause. Richtig: Ich gehe nach Hause.'
+  hook_de: „zu Hause“ (wo), „nach Hause“ (wohin), „von zu Hause“ (woher).
+- cefr_min: A2
+  rule_de: 'Wo? (Ort): in, an, auf, bei + Dativ; zu Hause. Wohin? (Ziel): nach bei Städten, Ländern ohne Artikel und „nach Hause“; zu bei Personen und Orten wie Arzt, Bank, Bahnhof; in, an, auf + Akkusativ. Woher? aus (Stadt, Land, Gebäude), von (Person, Ort, Arbeit, zu Hause).'
+  table:
+    headers:
+    - ''
+    - Wo?
+    - Wohin?
+    - Woher?
+    rows:
+    - - Land mit Artikel
+      - in der Schweiz
+      - in die Schweiz
+      - aus der Schweiz
+    - - Geschäft
+      - beim Bäcker
+      - zum Bäcker
+      - vom Bäcker
+    - - Strand / Meer
+      - am Strand
+      - ans Meer
+      - vom Strand
+  examples:
+  - de: Wir fahren **in die** Schweiz.
+  - de: Er kommt gerade **vom** Bäcker.
+  - de: Ich arbeite heute **von zu** Hause.
+  mistake_de: 'Fehler: Ich fahre in Spanien. Richtig: Ich fahre nach Spanien.'
+  hook_de: nach Köln, zum Arzt, in die Schweiz; aus Köln, vom Arzt.
+error_patterns:
+- id: prep_wrong
+  when:
+    expected:
+      word_class: prep
+    given:
+      word_class: prep
+  note_de: Hier passt „{expected}“, nicht „{given}“.
+  cause_de: Falsche Präposition
+see_also:
+- GOV.PREP.WECHSEL
+- GOV.PREP.DAT

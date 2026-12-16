@@ -24,6 +24,15 @@ by_case:                      # fallback for constructions without an override
   dat: verb_dat
   gen: erkennen
 overrides:
+  # choosing the preposition (Präpositionen): the card that explains the case after the chosen preposition
+  "construction:praep_ort_wo": prep_wechsel
+  "construction:praep_ort_wohin": prep_wechsel
+  "construction:praep_ort_woher": prep_dat
+  "construction:praep_zeit_punkt": prep_dat
+  "construction:praep_zeit_dauer": prep_dat
+  "construction:praep_verb_akk": prep_akk
+  "construction:praep_verb_dat": prep_dat
+  "construction:praep_da": prep_akk
   # roles of a pronoun or noun in the sentence (subject, attribute, relative clause ...)
   "construction:subjekt": erkennen
   "construction:sein_praedikat": erkennen

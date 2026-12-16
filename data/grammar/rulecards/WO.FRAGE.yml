@@ -1,0 +1,51 @@
+version: 1
+id: WO.FRAGE
+covers:
+- WO.FRAGE.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: 'Fragen: Wo steht das Verb?'
+variants:
+- cefr_min: A1
+  rule_de: 'Frage ohne „wann“, „wo“, „was“: Das Verb steht auf Platz 1. Frage mit „wann“, „wo“, „was“: Das Verb steht auf Platz 2. Der zweite Teil vom Verb steht am Ende.'
+  table:
+    headers:
+    - Platz 1
+    - Verb
+    - Mitte
+    - Ende
+    rows:
+    - - ''
+      - Kommst
+      - du morgen
+      - ''
+    - - Wann
+      - kommst
+      - du
+      - ''
+    - - Wann
+      - fängt
+      - der Kurs
+      - an
+    - - ''
+      - Hast
+      - du das Ticket
+      - gebucht
+  examples:
+  - de: '**Kommst** du morgen?'
+  - de: Wann **kommst** du?
+  - de: Was **machst** du am Wochenende?
+  mistake_de: 'Fehler: Wann du kommst? Richtig: Wann kommst du?'
+  hook_de: 'Frage: Verb auf Platz 1, nach „wann“ auf Platz 2.'
+error_patterns:
+- id: order_wrong
+  when:
+    expected:
+      word_class: syntax
+    given:
+      word_class: syntax
+  note_de: 'Die Wörter stehen nicht richtig. Richtig: „{expected}“.'
+  cause_de: Falsche Wortstellung
+see_also:
+- GOV.ERKENNEN

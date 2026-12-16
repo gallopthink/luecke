@@ -1,0 +1,37 @@
+version: 1
+id: PREP.ZEIT
+covers:
+- PREP.ZEIT.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: 'Zeit: am, im, um, seit, vor, in …'
+variants:
+- cefr_min: A1
+  rule_de: Für Tage sagt man „am“, für Monate „im“, für die Uhrzeit „um“.
+  examples:
+  - de: '**Am** Montag beginnt der Kurs.'
+  - de: '**Im** Juli fahren wir weg.'
+  - de: Der Zug fährt **um** acht Uhr.
+  mistake_de: 'Fehler: im Montag. Richtig: am Montag.'
+  hook_de: „am“ Tag, „im“ Monat, „um“ die Uhrzeit.
+- cefr_min: A2
+  rule_de: 'seit: begann in der Vergangenheit, dauert noch an (seit einem Jahr). vor: Zeitpunkt in der Vergangenheit (vor zwei Wochen). in: Zeitpunkt in der Zukunft (in einer Stunde). ab: von jetzt an (ab Montag). bis: Ende (bis Freitag). nach: danach (nach dem Essen). für: geplante Dauer (für zwei Wochen). Feste: zu Weihnachten. Aber: in der Nacht.'
+  examples:
+  - de: Ich wohne **seit** drei Jahren in Köln.
+  - de: Er ist **vor** einer Woche angekommen.
+  - de: Wir sind **in** zehn Minuten da.
+  mistake_de: 'Fehler: Ich wohne hier für drei Jahre. Richtig: Ich wohne hier seit drei Jahren.'
+  hook_de: seit = es dauert noch; vor = schon vorbei; in = kommt noch.
+error_patterns:
+- id: prep_wrong
+  when:
+    expected:
+      word_class: prep
+    given:
+      word_class: prep
+  note_de: Hier passt „{expected}“, nicht „{given}“.
+  cause_de: Falsche Präposition
+see_also:
+- GOV.PREP.DAT
+- GOV.PREP.AKK

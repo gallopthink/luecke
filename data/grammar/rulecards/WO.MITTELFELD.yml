@@ -1,0 +1,72 @@
+version: 1
+id: WO.MITTELFELD
+covers:
+- WO.NICHT
+- WO.MF.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: 'Die Mitte des Satzes: nicht, Pronomen, Zeit vor Ort'
+variants:
+- cefr_min: A1
+  rule_de: „nicht“ steht spät im Satz. Es steht nach „ihn“, „es“ und nach „heute“. Es steht vor dem zweiten Verb und vor „in Köln“.
+  examples:
+  - de: Ich mag ihn **nicht**.
+  - de: Ich kann heute **nicht** kommen.
+  - de: Wir fahren **nicht** nach Berlin.
+  mistake_de: 'Fehler: Ich kann nicht heute kommen. Richtig: Ich kann heute nicht kommen.'
+  hook_de: 'nicht: nach „ihn“ und „heute“, vor dem Ende.'
+- cefr_min: A2
+  rule_de: '„nicht“ verneint den ganzen Satz und steht möglichst weit hinten: nach dem Objekt (Ich kenne ihn nicht) und nach der Zeitangabe, aber vor dem zweiten Verbteil (Ich kann heute nicht kommen) und vor Präposition + Nomen, Adjektiv oder Ort (Ich wohne nicht in Köln. Das ist nicht schlimm).'
+  examples:
+  - de: Ich kenne ihn **nicht**.
+  - de: Ich wohne **nicht** in Köln.
+  - de: Das ist **nicht** schlimm.
+  mistake_de: 'Fehler: Ich kann nicht heute kommen. Richtig: Ich kann heute nicht kommen.'
+  hook_de: 'nicht: nach Objekt und Zeit, vor dem Ende des Satzes.'
+- cefr_min: B1
+  rule_de: 'In der Mitte des Satzes gilt: Pronomen kommen zuerst (Ich gebe es dir), Akkusativ-Pronomen vor Dativ-Pronomen. Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kunden die Rechnung). Angaben: Zeit, dann Grund oder Art, dann Ort (Ich fahre morgen mit dem Zug nach Berlin).'
+  table:
+    headers:
+    - Verb
+    - Pronomen
+    - Zeit
+    - Art
+    - Ort
+    - Ende
+    rows:
+    - - fahre
+      - ''
+      - morgen
+      - mit dem Zug
+      - nach Berlin
+      - ''
+    - - gebe
+      - es dir
+      - morgen
+      - ''
+      - ''
+      - ''
+    - - habe
+      - ihn
+      - gestern
+      - zufällig
+      - im Büro
+      - gesehen
+  examples:
+  - de: Ich gebe **es dir** morgen.
+  - de: Wir fahren **morgen mit dem Zug nach Berlin**.
+  - de: Ich habe **ihn gestern im Büro** gesehen.
+  mistake_de: 'Fehler: Ich gebe dir es morgen. Richtig: Ich gebe es dir morgen.'
+  hook_de: Pronomen zuerst; Zeit – Art – Ort.
+error_patterns:
+- id: order_wrong
+  when:
+    expected:
+      word_class: syntax
+    given:
+      word_class: syntax
+  note_de: 'Die Wörter stehen nicht richtig. Richtig: „{expected}“.'
+  cause_de: Falsche Wortstellung
+see_also:
+- GOV.ERKENNEN

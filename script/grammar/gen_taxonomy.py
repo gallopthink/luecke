@@ -16,7 +16,7 @@ TRIG={"nom":["construction:subjekt","verb:sein","verb:werden","verb:bleiben"],
 CASE_CONF={"nom":["akk","dat"],"akk":["dat","nom"],"dat":["akk","gen"],"gen":["dat","akk"]}
 GN_PARTNER={"m":"n","n":"m","f":"pl","pl":"f"}
 topics=[("nominativ","Nominativ",10),("akkusativ","Akkusativ",20),("dativ","Dativ",30),("genitiv","Genitiv",40),
-        ("adjektivendungen","Adjektivendungen",50),("pronomen","Pronomen",60),("nomen","Nomen: Endungen und Plural",70),("verben","Verben: werden",80),("satzbau","Satzbau: Wo steht das Verb?",90)]
+        ("adjektivendungen","Adjektivendungen",50),("pronomen","Pronomen",60),("nomen","Nomen: Endungen und Plural",70),("verben","Verben: werden",80),("satzbau","Satzbau: Wortstellung",90),("praepositionen","Präpositionen: Welche passt?",100)]
 rules=[]; rcs=[]
 def rule(id_,topic,title,pos): rules.append(dict(id=id_,topic=topic,title_de=title,cefr=None,position=pos,rulecard=id_))
 def rc(code,rule_id,cefr,title,attrs,prereq=None,conf=None,trig=None,wadj=0.0):
@@ -177,8 +177,34 @@ WO=[("WO.NS.KONJ","WO.NEBENSATZ","ns_konj","A2","Verb am Ende nach dass, weil, w
     ("WO.NS.VERBGRUPPE","WO.NEBENSATZ","ns_gruppe","B1","Verbgruppe im Nebensatz: … ändern müssen, … vergessen hat, … gelöscht wurde",["WO.NS.KONJ"],["WO.KLAMMER"],0.25),
     ("WO.V2.VORFELD","WO.HAUPTSATZ","v2","A2","Verb an zweiter Stelle nach Zeit, Ort oder Nebensatz am Anfang (Morgen fange ich an.)",[],["WO.NS.KONJ"],0.1),
     ("WO.KLAMMER","WO.HAUPTSATZ","klammer","A2","Satzklammer: Vorsilbe, Infinitiv oder Partizip am Ende (Ich rufe dich an.)",[],["WO.NS.VERBGRUPPE"],0.05)]
+rule("WO.FRAGE","satzbau","Fragen: Wo steht das Verb?",905)
+rule("WO.MITTELFELD","satzbau","Die Mitte des Satzes: nicht, Pronomen, Zeit vor Ort",930)
+rule("WO.INFINITIV","satzbau","Infinitiv: zu + Infinitiv, zwei Infinitive am Ende",940)
+WO+=[("WO.FRAGE.VERB","WO.FRAGE","frage","A1","Fragen: Verb auf Platz 1 (Kommst du?) oder nach dem Fragewort (Wann kommst du?)",[],["WO.V2.VORFELD"],0.0),
+     ("WO.NICHT","WO.MITTELFELD","nicht","A2","Wo steht „nicht“? (Ich kann heute nicht kommen. Ich mag ihn nicht.)",[],["WO.MF.ORDER"],0.1),
+     ("WO.MF.ORDER","WO.MITTELFELD","mittelfeld","B1","Reihenfolge in der Mitte: Pronomen vor Nomen, Zeit vor Ort (Ich gebe es dir morgen.)",[],["WO.NICHT"],0.2),
+     ("WO.NS.RELATIV","WO.NEBENSATZ","relativ","B1","Relativsatz: Verb am Ende (der Kollege, der morgen kommt)",[],["WO.NS.KONJ"],0.15),
+     ("WO.INF.ZU","WO.INFINITIV","zu_inf","B1","zu + Infinitiv am Ende (Ich habe keine Lust, heute zu kochen. Um … zu …)",[],["WO.KLAMMER"],0.15),
+     ("WO.INF.ERSATZ","WO.INFINITIV","ersatzinf","B2","Zwei Infinitive am Ende (Ich habe nicht kommen können. …, dass er hat warten müssen)",["WO.NS.VERBGRUPPE"],["WO.NS.VERBGRUPPE"],0.3)]
 for code,rule_id,kind,lv,title,pre,conf,w in WO:
     rc(code,rule_id,lv,title,dict(word_class="syntax",phenomenon=f"wo_{kind}"),pre,conf,[f"construction:wortstellung_{kind}"],w)
+# ---------- PREPOSITIONS (Präpositionen): the gap is preposition + phrase, the learner chooses the preposition (seed-only, script/grammar/prep_seeds.py)
+rule("PREP.ORT","praepositionen","Wo? Wohin? Woher? (zu Hause, nach Hause, von zu Hause)",1010)
+rule("PREP.ZEIT","praepositionen","Zeit: am, im, um, seit, vor, in …",1020)
+rule("PREP.VERB","praepositionen","Verb + feste Präposition (warten auf, denken an, träumen von)",1030)
+rule("PREP.PRONADV","praepositionen","da- und wo-Wörter (darauf, worüber, dafür)",1040)
+PREP=[("PREP.ORT.WO","PREP.ORT","ort_wo","A1","Wo? zu Hause, beim Arzt, in der Stadt, auf der Arbeit",[],["PREP.ORT.WOHIN","PREP.ORT.WOHER"],None,0.0),
+      ("PREP.ORT.WOHIN","PREP.ORT","ort_wohin","A1","Wohin? nach Hause, zum Arzt, in die Stadt, nach Spanien",[],["PREP.ORT.WO","PREP.ORT.WOHER"],None,0.05),
+      ("PREP.ORT.WOHER","PREP.ORT","ort_woher","A2","Woher? aus Spanien, vom Arzt, von der Arbeit",[],["PREP.ORT.WOHIN","PREP.ORT.WO"],None,0.1),
+      ("PREP.ZEIT.PUNKT","PREP.ZEIT","zeit_punkt","A1","Zeitpunkt: am Montag, im Juli, um acht Uhr, zu Weihnachten",[],["PREP.ZEIT.DAUER"],None,0.0),
+      ("PREP.ZEIT.DAUER","PREP.ZEIT","zeit_dauer","A2","Zeitraum: seit, vor, in, ab, bis, nach, für",[],["PREP.ZEIT.PUNKT"],None,0.15),
+      ("PREP.VERB.AKK","PREP.VERB","verb_akk","A2","Verb + Präposition mit Akkusativ (warten auf, denken an, sich freuen über)",[],["PREP.VERB.DAT"],"akk",0.25),
+      ("PREP.VERB.DAT","PREP.VERB","verb_dat","A2","Verb + Präposition mit Dativ (träumen von, teilnehmen an, Angst haben vor)",[],["PREP.VERB.AKK"],"dat",0.25),
+      ("PREP.DA","PREP.PRONADV","da","B1","da- und wo-Wörter: darauf, daran, worüber, wofür",["PREP.VERB.AKK"],["PREP.VERB.AKK","PREP.VERB.DAT"],None,0.2)]
+for code,rule_id,kind,lv,title,pre,conf,case,w in PREP:
+    attrs=dict(word_class="prep",phenomenon=f"prep_{kind}")
+    if case: attrs["case"]=case
+    rc(code,rule_id,lv,title,attrs,pre,conf,[f"construction:praep_{kind}"],w)
 # ---------- finalize: cefr propagation, weights
 byc={r["code"]:r for r in rcs}
 changed=True

@@ -1,0 +1,4661 @@
+---
+version: 1
+sentences:
+- id: praep.001
+  sentence: Ich bleibe heute ___. Ich bin krank.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: zu
+    case: ''
+    rest:
+    - Hause
+  answers:
+  - zu Hause
+  chips:
+  - Hause
+  rc:
+  - PREP.ORT.WO
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: Wo? zu Hause. (Wohin? nach Hause.)
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: gesundheit
+  register: neutral
+  frame: praep.001
+  lemmas: []
+- id: praep.002
+  sentence: Sie ist gerade ___ und wartet auf das Rezept.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: beim
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Arzt
+  answers:
+  - beim Arzt
+  chips:
+  - Arzt
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? bei + Person: „beim Arzt (bei dem Arzt)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: gesundheit
+  register: neutral
+  frame: praep.002
+  lemmas: []
+- id: praep.003
+  sentence: Wir sitzen ___ und trinken einen Kaffee.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: im
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Café
+  answers:
+  - im Café
+  chips:
+  - Café
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.N.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? in + Dativ: „im Café (in dem Café)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: essen
+  register: neutral
+  frame: praep.003
+  lemmas: []
+- id: praep.004
+  sentence: Mein Bruder wohnt seit zwei Jahren ___.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: in
+    case: ''
+    rest:
+    - Hamburg
+  answers:
+  - in Hamburg
+  chips:
+  - Hamburg
+  rc:
+  - PREP.ORT.WO
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? in + Stadt: „in Hamburg. (Wohin? nach Hamburg.)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: familie
+  register: neutral
+  frame: praep.004
+  lemmas: []
+- id: praep.005
+  sentence: Ich bin noch ___ und komme erst um sechs nach Hause.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Arbeit
+    alts:
+    - bei der Arbeit
+  answers:
+  - auf der Arbeit
+  - bei der Arbeit
+  chips:
+  - die
+  - Arbeit
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.F.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? auf der Arbeit (auch: „bei der Arbeit)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: arbeit_team
+  register: neutral
+  frame: praep.005
+  lemmas: []
+- id: praep.006
+  sentence: Wir haben uns ___ kennengelernt. Die Musik war super.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Party
+  answers:
+  - auf der Party
+  chips:
+  - die
+  - Party
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.F.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? auf + Party: „auf der Party“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: party
+  register: neutral
+  frame: praep.006
+  lemmas: []
+- id: praep.007
+  sentence: Die Kinder spielen draußen ___.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: im
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Garten
+  answers:
+  - im Garten
+  chips:
+  - Garten
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? in + Dativ: „im Garten“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: familie
+  register: neutral
+  frame: praep.007
+  lemmas: []
+- id: praep.008
+  sentence: Ich übernachte heute ___. Er hat ein Gästezimmer.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: bei
+    case: dat
+    np:
+      number: sg
+      det:
+        type: poss
+        lemma: mein
+      adj: []
+      noun: Bruder
+  answers:
+  - bei meinem Bruder
+  chips:
+  - mein
+  - Bruder
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.M.EIN
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? bei + Person: bei meinem Bruder.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: familie
+  register: neutral
+  frame: praep.008
+  lemmas: []
+- id: praep.009
+  sentence: Der Schlüssel liegt ___.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Tisch
+  answers:
+  - auf dem Tisch
+  chips:
+  - der
+  - Tisch
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? auf + Dativ: „auf dem Tisch. (Wohin? auf den Tisch.)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: wohnen
+  register: neutral
+  frame: praep.009
+  lemmas: []
+- id: praep.010
+  sentence: Treffen wir uns ___? Ich warte vor dem Eingang.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: am
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Bahnhof
+  answers:
+  - am Bahnhof
+  chips:
+  - Bahnhof
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? an + Dativ: „am Bahnhof“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: mobilitaet
+  register: neutral
+  frame: praep.010
+  lemmas: []
+- id: praep.011
+  sentence: Ich arbeite heute ___, nicht im Büro.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: im
+    case: ''
+    rest:
+    - Homeoffice
+  answers:
+  - im Homeoffice
+  chips:
+  - Homeoffice
+  rc:
+  - PREP.ORT.WO
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: Wo? „im Homeoffice“.
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: arbeit_homeoffice
+  register: neutral
+  frame: praep.011
+  lemmas: []
+- id: praep.012
+  sentence: Er steht ___ und wartet auf den Bus.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: an
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Haltestelle
+  answers:
+  - an der Haltestelle
+  chips:
+  - die
+  - Haltestelle
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.F.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? an + Dativ: „an der Haltestelle“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: mobilitaet
+  register: neutral
+  frame: praep.012
+  lemmas: []
+- id: praep.013
+  sentence: Das Bild hängt ___ über dem Sofa.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: an
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Wand
+  answers:
+  - an der Wand
+  chips:
+  - die
+  - Wand
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.F.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? an + Dativ: „an der Wand. (Wohin? an die Wand.)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: wohnen
+  register: neutral
+  frame: praep.013
+  lemmas: []
+- id: praep.014
+  sentence: Sie studiert ___ in Köln.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: an
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Universität
+  answers:
+  - an der Universität
+  chips:
+  - die
+  - Universität
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.F.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: Wo? „an der Universität“.
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: bildung
+  register: neutral
+  frame: praep.014
+  lemmas: []
+- id: praep.015
+  sentence: Wir waren gestern ___ und haben einen Film gesehen.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: im
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Kino
+  answers:
+  - im Kino
+  chips:
+  - Kino
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.N.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? in + Dativ: „im Kino. (Wohin? ins Kino.)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: freizeit
+  register: neutral
+  frame: praep.015
+  lemmas: []
+- id: praep.016
+  sentence: Die Milch steht ___.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: im
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Kühlschrank
+  answers:
+  - im Kühlschrank
+  chips:
+  - Kühlschrank
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? in + Dativ: „im Kühlschrank“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: essen
+  register: neutral
+  frame: praep.016
+  lemmas: []
+- id: praep.017
+  sentence: Ich war heute Morgen ___ und habe Brötchen gekauft.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: beim
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Bäcker
+  answers:
+  - beim Bäcker
+  chips:
+  - Bäcker
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? bei + Geschäft/Person: „beim Bäcker“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: einkauf
+  register: neutral
+  frame: praep.017
+  lemmas: []
+- id: praep.018
+  sentence: Am Wochenende liegen wir ___ und schwimmen im Meer.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: am
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Strand
+  answers:
+  - am Strand
+  chips:
+  - Strand
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? an + Dativ: „am Strand“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: urlaub
+  register: neutral
+  frame: praep.018
+  lemmas: []
+- id: praep.019
+  sentence: Im Winter fahren wir Ski. Wir machen jedes Jahr Urlaub ___.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: in
+    case: ''
+    rest:
+    - der
+    - Schweiz
+  answers:
+  - in der Schweiz
+  chips:
+  - der
+  - Schweiz
+  rc:
+  - PREP.ORT.WO
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? in + Land mit Artikel: „in der Schweiz“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: urlaub
+  register: neutral
+  frame: praep.019
+  lemmas: []
+- id: praep.020
+  sentence: Ich habe die Jacke ___ bestellt.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: im
+    case: ''
+    rest:
+    - Internet
+  answers:
+  - im Internet
+  chips:
+  - Internet
+  rc:
+  - PREP.ORT.WO
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: Wo? im Internet.
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: einkauf
+  register: neutral
+  frame: praep.020
+  lemmas: []
+- id: praep.021
+  sentence: Es ist spät, ich gehe jetzt ___.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: nach
+    case: ''
+    rest:
+    - Hause
+  answers:
+  - nach Hause
+  chips:
+  - Hause
+  rc:
+  - PREP.ORT.WOHIN
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: Wohin? nach Hause. (Wo? zu Hause.)
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: alltag
+  register: neutral
+  frame: praep.021
+  lemmas: []
+- id: praep.022
+  sentence: Mir geht es schlecht, ich muss ___.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: zum
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Arzt
+  answers:
+  - zum Arzt
+  chips:
+  - Arzt
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? zu + Person: „zum Arzt (zu dem Arzt)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: gesundheit
+  register: neutral
+  frame: praep.022
+  lemmas: []
+- id: praep.023
+  sentence: Heute Abend gehen wir ___. Der neue Film läuft.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: ins
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Kino
+  answers:
+  - ins Kino
+  chips:
+  - Kino
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.N.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? in + Akkusativ: „ins Kino (in das Kino)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: freizeit
+  register: neutral
+  frame: praep.023
+  lemmas: []
+- id: praep.024
+  sentence: Im Sommer fliegen wir ___.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: nach
+    case: ''
+    rest:
+    - Spanien
+  answers:
+  - nach Spanien
+  chips:
+  - Spanien
+  rc:
+  - PREP.ORT.WOHIN
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? nach + Land ohne Artikel: „nach Spanien“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: urlaub
+  register: neutral
+  frame: praep.024
+  lemmas: []
+- id: praep.025
+  sentence: Kommst du am Samstag mit ___? Lena feiert Geburtstag.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Party
+    alts:
+    - zur Party
+  answers:
+  - auf die Party
+  - zur Party
+  chips:
+  - die
+  - Party
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.F.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? auf die Party (auch: „zur Party)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: party
+  register: neutral
+  frame: praep.025
+  lemmas: []
+- id: praep.026
+  sentence: Ich fahre jeden Tag mit dem Rad ___.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: zur
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Arbeit
+  answers:
+  - zur Arbeit
+  chips:
+  - Arbeit
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.DAT.F.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: Wohin? zur Arbeit (zu der Arbeit).
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: mobilitaet
+  register: neutral
+  frame: praep.026
+  lemmas: []
+- id: praep.027
+  sentence: Am Wochenende fahren wir ___, wir wollen schwimmen.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: ans
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Meer
+  answers:
+  - ans Meer
+  chips:
+  - Meer
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.N.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? an + Akkusativ: „ans Meer (an das Meer)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: urlaub
+  register: neutral
+  frame: praep.027
+  lemmas: []
+- id: praep.028
+  sentence: Leg den Schlüssel bitte ___.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Tisch
+  answers:
+  - auf den Tisch
+  chips:
+  - der
+  - Tisch
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.M.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? auf + Akkusativ: „auf den Tisch. (Wo? auf dem Tisch.)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: wohnen
+  register: neutral
+  frame: praep.028
+  lemmas: []
+- id: praep.029
+  sentence: Nach der Arbeit gehe ich noch ___ und kaufe Brot.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: zum
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Bäcker
+  answers:
+  - zum Bäcker
+  chips:
+  - Bäcker
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? zu + Geschäft/Person: „zum Bäcker“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: einkauf
+  register: neutral
+  frame: praep.029
+  lemmas: []
+- id: praep.030
+  sentence: Wir ziehen nächstes Jahr ___.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: nach
+    case: ''
+    rest:
+    - Berlin
+  answers:
+  - nach Berlin
+  chips:
+  - Berlin
+  rc:
+  - PREP.ORT.WOHIN
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? nach + Stadt: „nach Berlin“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: wohnen
+  register: neutral
+  frame: praep.030
+  lemmas: []
+- id: praep.031
+  sentence: Häng das Bild bitte ___.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: an
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Wand
+  answers:
+  - an die Wand
+  chips:
+  - die
+  - Wand
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.F.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? an + Akkusativ: „an die Wand. (Wo? an der Wand.)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: wohnen
+  register: neutral
+  frame: praep.031
+  lemmas: []
+- id: praep.032
+  sentence: Ich muss noch ___, ich brauche Bargeld.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: zur
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Bank
+  answers:
+  - zur Bank
+  chips:
+  - Bank
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.DAT.F.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: Wohin? zur Bank (zu der Bank).
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: arbeit_finanzen
+  register: neutral
+  frame: praep.032
+  lemmas: []
+- id: praep.033
+  sentence: Sie fährt im Winter zum Skifahren ___.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: in
+    case: ''
+    rest:
+    - die
+    - Schweiz
+  answers:
+  - in die Schweiz
+  chips:
+  - die
+  - Schweiz
+  rc:
+  - PREP.ORT.WOHIN
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? in + Land mit Artikel: „in die Schweiz“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: urlaub
+  register: neutral
+  frame: praep.033
+  lemmas: []
+- id: praep.034
+  sentence: Stell die Milch bitte ___.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: in
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Kühlschrank
+  answers:
+  - in den Kühlschrank
+  chips:
+  - der
+  - Kühlschrank
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.M.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? in + Akkusativ: „in den Kühlschrank“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: essen
+  register: neutral
+  frame: praep.034
+  lemmas: []
+- id: praep.035
+  sentence: Es ist so schönes Wetter, wir gehen jetzt ___.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: in
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Park
+  answers:
+  - in den Park
+  chips:
+  - der
+  - Park
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.M.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? in + Akkusativ: „in den Park“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: freizeit
+  register: neutral
+  frame: praep.035
+  lemmas: []
+- id: praep.036
+  sentence: Er bringt die Kleine jeden Morgen ___.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: in
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Kita
+    alts:
+    - zur Kita
+  answers:
+  - in die Kita
+  - zur Kita
+  chips:
+  - die
+  - Kita
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.F.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: Wohin? „in die Kita“ (oder „zur Kita“).
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: familie
+  register: neutral
+  frame: praep.036
+  lemmas: []
+- id: praep.037
+  sentence: Fährst du heute noch ___? Ich brauche etwas aus der Apotheke.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: in
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Stadt
+  answers:
+  - in die Stadt
+  chips:
+  - die
+  - Stadt
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.F.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? in + Akkusativ: „in die Stadt“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: einkauf
+  register: neutral
+  frame: praep.037
+  lemmas: []
+- id: praep.038
+  sentence: Heute Abend gehe ich ___. Sie kocht für uns.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: zu
+    case: dat
+    np:
+      number: sg
+      det:
+        type: poss
+        lemma: mein
+      adj: []
+      noun: Freundin
+  answers:
+  - zu meiner Freundin
+  chips:
+  - meine
+  - Freundin
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.DAT.F.EIN
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? zu + Person: zu meiner Freundin.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: freunde
+  register: neutral
+  frame: praep.038
+  lemmas: []
+- id: praep.039
+  sentence: Mein Flug geht um sechs, ich fahre jetzt ___.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: zum
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Flughafen
+  answers:
+  - zum Flughafen
+  chips:
+  - Flughafen
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: Wohin? „zum Flughafen“ („zu dem Flughafen“).
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: reisen
+  register: neutral
+  frame: praep.039
+  lemmas: []
+- id: praep.040
+  sentence: Am Sonntag fahren wir ___ zu meinen Eltern.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: aufs
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Land
+  answers:
+  - aufs Land
+  chips:
+  - Land
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.N.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: Wohin? „aufs Land“ („auf das Land“).
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: familie
+  register: neutral
+  frame: praep.040
+  lemmas: []
+- id: praep.041
+  sentence: Meine Kollegin kommt ___.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: aus
+    case: ''
+    rest:
+    - Spanien
+  answers:
+  - aus Spanien
+  chips:
+  - Spanien
+  rc:
+  - PREP.ORT.WOHER
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: 'Woher? aus + Land/Stadt: aus Spanien.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_team
+  register: neutral
+  frame: praep.041
+  lemmas: []
+- id: praep.042
+  sentence: Ich komme gerade ___ und bin total müde.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: von
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Arbeit
+  answers:
+  - von der Arbeit
+  chips:
+  - die
+  - Arbeit
+  rc:
+  - PREP.ORT.WOHER
+  - ART.DAT.F.DEF
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: Woher? von der Arbeit.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_team
+  register: neutral
+  frame: praep.042
+  lemmas: []
+- id: praep.043
+  sentence: Er kommt gerade ___ und hat ein Rezept dabei.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: vom
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Arzt
+  answers:
+  - vom Arzt
+  chips:
+  - Arzt
+  rc:
+  - PREP.ORT.WOHER
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: 'Woher? von + Person oder Praxis: vom Arzt (von dem Arzt).'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: gesundheit
+  register: neutral
+  frame: praep.043
+  lemmas: []
+- id: praep.044
+  sentence: Wann kommst du ___ zurück?
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: aus
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Urlaub
+  answers:
+  - aus dem Urlaub
+  chips:
+  - der
+  - Urlaub
+  rc:
+  - PREP.ORT.WOHER
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: Woher? aus dem Urlaub.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: urlaub
+  register: neutral
+  frame: praep.044
+  lemmas: []
+- id: praep.045
+  sentence: Sie holt die Kinder um vier ___ ab.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: von
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Schule
+  answers:
+  - von der Schule
+  chips:
+  - die
+  - Schule
+  rc:
+  - PREP.ORT.WOHER
+  - ART.DAT.F.DEF
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: Woher? von der Schule.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: familie
+  register: neutral
+  frame: praep.045
+  lemmas: []
+- id: praep.046
+  sentence: Wir kommen gerade ___, der Film war toll.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: aus
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Kino
+  answers:
+  - aus dem Kino
+  chips:
+  - das
+  - Kino
+  rc:
+  - PREP.ORT.WOHER
+  - ART.DAT.N.DEF
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: 'Woher? aus + Gebäude: aus dem Kino.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: freizeit
+  register: neutral
+  frame: praep.046
+  lemmas: []
+- id: praep.047
+  sentence: Ich habe gerade eine Nachricht ___ bekommen.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: von
+    case: dat
+    np:
+      number: sg
+      det:
+        type: poss
+        lemma: mein
+      adj: []
+      noun: Chef
+  answers:
+  - von meinem Chef
+  chips:
+  - mein
+  - Chef
+  rc:
+  - PREP.ORT.WOHER
+  - ART.DAT.M.EIN
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: 'Woher? von + Person: von meinem Chef.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_team
+  register: neutral
+  frame: praep.047
+  lemmas: []
+- id: praep.048
+  sentence: Er arbeitet heute ___. Ins Büro fährt er nicht.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: von
+    case: ''
+    rest:
+    - zu
+    - Hause
+  answers:
+  - von zu Hause
+  chips:
+  - zu
+  - Hause
+  rc:
+  - PREP.ORT.WOHER
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: Woher? von zu Hause.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_homeoffice
+  register: neutral
+  frame: praep.048
+  lemmas: []
+- id: praep.049
+  sentence: Nimm bitte die Milch ___.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: aus
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Kühlschrank
+  answers:
+  - aus dem Kühlschrank
+  chips:
+  - der
+  - Kühlschrank
+  rc:
+  - PREP.ORT.WOHER
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: 'Woher? aus + Dativ: aus dem Kühlschrank.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: essen
+  register: neutral
+  frame: praep.049
+  lemmas: []
+- id: praep.050
+  sentence: Das Paket kommt direkt ___.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: aus
+    case: ''
+    rest:
+    - China
+  answers:
+  - aus China
+  chips:
+  - China
+  rc:
+  - PREP.ORT.WOHER
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: 'Woher? aus + Land: aus China.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: einkauf
+  register: neutral
+  frame: praep.050
+  lemmas: []
+- id: praep.051
+  sentence: Wir kommen gerade ___. Sie war super.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: von
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Party
+  answers:
+  - von der Party
+  chips:
+  - die
+  - Party
+  rc:
+  - PREP.ORT.WOHER
+  - ART.DAT.F.DEF
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: 'Woher? von + Veranstaltung: von der Party.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: party
+  register: neutral
+  frame: praep.051
+  lemmas: []
+- id: praep.052
+  sentence: Der Zug ___ hat zehn Minuten Verspätung.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: aus
+    case: ''
+    rest:
+    - München
+  answers:
+  - aus München
+  chips:
+  - München
+  rc:
+  - PREP.ORT.WOHER
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: 'Woher? aus + Stadt: aus München.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: reisen
+  register: neutral
+  frame: praep.052
+  lemmas: []
+- id: praep.053
+  sentence: Sie kommt gerade ___ und hat frische Brötchen.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: vom
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Bäcker
+  answers:
+  - vom Bäcker
+  chips:
+  - Bäcker
+  rc:
+  - PREP.ORT.WOHER
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: Woher? vom Bäcker (von dem Bäcker).
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: einkauf
+  register: neutral
+  frame: praep.053
+  lemmas: []
+- id: praep.054
+  sentence: Ich hole dich ___ ab. Wann landest du?
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: vom
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Flughafen
+  answers:
+  - vom Flughafen
+  chips:
+  - Flughafen
+  rc:
+  - PREP.ORT.WOHER
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: Woher? vom Flughafen.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: reisen
+  register: neutral
+  frame: praep.054
+  lemmas: []
+- id: praep.055
+  sentence: Er hat die Bücher ___ mitgebracht.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: aus
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Bibliothek
+  answers:
+  - aus der Bibliothek
+  chips:
+  - die
+  - Bibliothek
+  rc:
+  - PREP.ORT.WOHER
+  - ART.DAT.F.DEF
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: 'Woher? aus + Gebäude: aus der Bibliothek.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: bildung
+  register: neutral
+  frame: praep.055
+  lemmas: []
+- id: praep.056
+  sentence: Wir kommen gerade ___, es war total voll.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: vom
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Strand
+  answers:
+  - vom Strand
+  chips:
+  - Strand
+  rc:
+  - PREP.ORT.WOHER
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: Woher? vom Strand (von dem Strand).
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: urlaub
+  register: neutral
+  frame: praep.056
+  lemmas: []
+- id: praep.057
+  sentence: Nimm deine Sachen bitte ___, wir essen gleich.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: vom
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Tisch
+  answers:
+  - vom Tisch
+  chips:
+  - Tisch
+  rc:
+  - PREP.ORT.WOHER
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: 'Woher? von + Dativ: vom Tisch.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: wohnen
+  register: neutral
+  frame: praep.057
+  lemmas: []
+- id: praep.058
+  sentence: Wann kommt ihr ___ zurück? Die Kinder vermissen euch.
+  gap:
+    type: prep
+    kind: ort_woher
+    prep: aus
+    case: ''
+    rest:
+    - der
+    - Schweiz
+  answers:
+  - aus der Schweiz
+  chips:
+  - der
+  - Schweiz
+  rc:
+  - PREP.ORT.WOHER
+  primary: PREP.ORT.WOHER
+  trigger:
+    kind: construction
+    id: praep_ort_woher
+    text_de: 'Woher? aus + Land mit Artikel: aus der Schweiz.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: familie
+  register: neutral
+  frame: praep.058
+  lemmas: []
+- id: praep.059
+  sentence: Der Kurs beginnt ___.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: am
+    case: ''
+    rest:
+    - Montag
+  answers:
+  - am Montag
+  chips:
+  - Montag
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Tage: „am Montag“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: bildung
+  register: neutral
+  frame: praep.059
+  lemmas: []
+- id: praep.060
+  sentence: Wir fahren ___ nach Italien.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: im
+    case: ''
+    rest:
+    - Juli
+  answers:
+  - im Juli
+  chips:
+  - Juli
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Monate: „im Juli“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: urlaub
+  register: neutral
+  frame: praep.060
+  lemmas: []
+- id: praep.061
+  sentence: Der Zug fährt ___ ab.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: um
+    case: ''
+    rest:
+    - acht
+    - Uhr
+  answers:
+  - um acht Uhr
+  chips:
+  - acht
+  - Uhr
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Uhrzeit: „um acht Uhr“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: reisen
+  register: neutral
+  frame: praep.061
+  lemmas: []
+- id: praep.062
+  sentence: Was machst du ___? Hast du schon Pläne?
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: am
+    case: ''
+    rest:
+    - Wochenende
+  answers:
+  - am Wochenende
+  chips:
+  - Wochenende
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: am Wochenende.
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: freizeit
+  register: neutral
+  frame: praep.062
+  lemmas: []
+- id: praep.063
+  sentence: In Köln ist es ___ oft grau.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: im
+    case: ''
+    rest:
+    - Winter
+  answers:
+  - im Winter
+  chips:
+  - Winter
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Jahreszeiten: „im Winter“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: koeln
+  register: neutral
+  frame: praep.063
+  lemmas: []
+- id: praep.064
+  sentence: Wir sehen uns ___ bei meinen Eltern.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: zu
+    case: ''
+    rest:
+    - Weihnachten
+    alts:
+    - an Weihnachten
+  answers:
+  - zu Weihnachten
+  - an Weihnachten
+  chips:
+  - Weihnachten
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Weihnachten: „zu Weihnachten (oder an Weihnachten)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: familie
+  register: neutral
+  frame: praep.064
+  lemmas: []
+- id: praep.065
+  sentence: Ich jogge immer ___, bevor ich arbeite.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: am
+    case: ''
+    rest:
+    - Morgen
+  answers:
+  - am Morgen
+  chips:
+  - Morgen
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Morgen und Abend: „am Morgen, am Abend (aber in der Nacht)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: freizeit
+  register: neutral
+  frame: praep.065
+  lemmas: []
+- id: praep.066
+  sentence: Das Meeting ist ___ um zehn.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: am
+    case: ''
+    rest:
+    - Dienstag
+  answers:
+  - am Dienstag
+  chips:
+  - Dienstag
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Tage: „am Dienstag“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: arbeit_meeting
+  register: neutral
+  frame: praep.066
+  lemmas: []
+- id: praep.067
+  sentence: Er hat ___ Geburtstag.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: im
+    case: ''
+    rest:
+    - Mai
+  answers:
+  - im Mai
+  chips:
+  - Mai
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Monate: „im Mai“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: familie
+  register: neutral
+  frame: praep.067
+  lemmas: []
+- id: praep.068
+  sentence: Ich kann ___ nicht schlafen, die Nachbarn sind so laut.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: in
+    case: ''
+    rest:
+    - der
+    - Nacht
+  answers:
+  - in der Nacht
+  chips:
+  - der
+  - Nacht
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Am Morgen, am Abend, aber: „in der Nacht“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: wohnen
+  register: neutral
+  frame: praep.068
+  lemmas: []
+- id: praep.069
+  sentence: Die Party fängt ___ an.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: um
+    case: ''
+    rest:
+    - neun
+    - Uhr
+  answers:
+  - um neun Uhr
+  chips:
+  - neun
+  - Uhr
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Uhrzeit: „um neun Uhr“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: party
+  register: neutral
+  frame: praep.069
+  lemmas: []
+- id: praep.070
+  sentence: Wir grillen ___ jeden Samstag.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: im
+    case: ''
+    rest:
+    - Sommer
+  answers:
+  - im Sommer
+  chips:
+  - Sommer
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Jahreszeiten: „im Sommer“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: freizeit
+  register: neutral
+  frame: praep.070
+  lemmas: []
+- id: praep.071
+  sentence: Wir essen ___ zusammen, mittags hat keiner Zeit.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: am
+    case: ''
+    rest:
+    - Abend
+  answers:
+  - am Abend
+  chips:
+  - Abend
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Abend: „am Abend“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: familie
+  register: neutral
+  frame: praep.071
+  lemmas: []
+- id: praep.072
+  sentence: Die Bäckerei hat ___ geschlossen.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: am
+    case: ''
+    rest:
+    - Sonntag
+  answers:
+  - am Sonntag
+  chips:
+  - Sonntag
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Tage: „am Sonntag“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: einkauf
+  register: neutral
+  frame: praep.072
+  lemmas: []
+- id: praep.073
+  sentence: Wir treffen uns ___ vor dem Kino.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: um
+    case: ''
+    rest:
+    - halb
+    - acht
+  answers:
+  - um halb acht
+  chips:
+  - halb
+  - acht
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Uhrzeit: „um halb acht“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: freizeit
+  register: neutral
+  frame: praep.073
+  lemmas: []
+- id: praep.074
+  sentence: Ich habe ___ drei Wochen Urlaub.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: im
+    case: ''
+    rest:
+    - August
+  answers:
+  - im August
+  chips:
+  - August
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Monate: „im August“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: arbeit_team
+  register: neutral
+  frame: praep.074
+  lemmas: []
+- id: praep.075
+  sentence: Wir fahren ___ zu meiner Oma.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: zu
+    case: ''
+    rest:
+    - Ostern
+    alts:
+    - an Ostern
+    - über Ostern
+  answers:
+  - zu Ostern
+  - an Ostern
+  - über Ostern
+  chips:
+  - Ostern
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Ostern: „zu Ostern (oder an Ostern, über Ostern)“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: familie
+  register: neutral
+  frame: praep.075
+  lemmas: []
+- id: praep.076
+  sentence: Die Kita schließt ___ schon um drei.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: am
+    case: ''
+    rest:
+    - Freitag
+  answers:
+  - am Freitag
+  chips:
+  - Freitag
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Tage: „am Freitag“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: familie
+  register: neutral
+  frame: praep.076
+  lemmas: []
+- id: praep.077
+  sentence: Der Laden öffnet erst ___.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: um
+    case: ''
+    rest:
+    - zehn
+  answers:
+  - um zehn
+  chips:
+  - zehn
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Uhrzeit: „um zehn“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: einkauf
+  register: neutral
+  frame: praep.077
+  lemmas: []
+- id: praep.078
+  sentence: Wir fliegen ___ nach Portugal.
+  gap:
+    type: prep
+    kind: zeit_punkt
+    prep: im
+    case: ''
+    rest:
+    - Herbst
+  answers:
+  - im Herbst
+  chips:
+  - Herbst
+  rc:
+  - PREP.ZEIT.PUNKT
+  primary: PREP.ZEIT.PUNKT
+  trigger:
+    kind: construction
+    id: praep_zeit_punkt
+    text_de: 'Jahreszeiten: „im Herbst“.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: urlaub
+  register: neutral
+  frame: praep.078
+  lemmas: []
+- id: praep.079
+  sentence: Ich wohne ___ in Köln.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: seit
+    case: ''
+    rest:
+    - drei
+    - Jahren
+  answers:
+  - seit drei Jahren
+  chips:
+  - drei
+  - Jahren
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'seit: begann früher und dauert noch an.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: koeln
+  register: neutral
+  frame: praep.079
+  lemmas: []
+- id: praep.080
+  sentence: Er ist ___ angekommen.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: vor
+    case: ''
+    rest:
+    - zwei
+    - Wochen
+  answers:
+  - vor zwei Wochen
+  chips:
+  - zwei
+  - Wochen
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'vor: ein Zeitpunkt in der Vergangenheit.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: reisen
+  register: neutral
+  frame: praep.080
+  lemmas: []
+- id: praep.081
+  sentence: Wartet bitte auf uns, wir sind ___ da.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: in
+    case: ''
+    rest:
+    - zehn
+    - Minuten
+  answers:
+  - in zehn Minuten
+  chips:
+  - zehn
+  - Minuten
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'in: ein Zeitpunkt in der Zukunft.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: freunde
+  register: informal
+  frame: praep.081
+  lemmas: []
+- id: praep.082
+  sentence: Die neue Regel gilt ___.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: ab
+    case: ''
+    rest:
+    - Montag
+  answers:
+  - ab Montag
+  chips:
+  - Montag
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'ab: von diesem Zeitpunkt an.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_team
+  register: neutral
+  frame: praep.082
+  lemmas: []
+- id: praep.083
+  sentence: Ich bin noch ___ im Urlaub.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: bis
+    case: ''
+    rest:
+    - Freitag
+  answers:
+  - bis Freitag
+  chips:
+  - Freitag
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'bis: das Ende eines Zeitraums.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: urlaub
+  register: neutral
+  frame: praep.083
+  lemmas: []
+- id: praep.084
+  sentence: Wir gehen ___ noch spazieren.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: nach
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Essen
+  answers:
+  - nach dem Essen
+  chips:
+  - das
+  - Essen
+  rc:
+  - PREP.ZEIT.DAUER
+  - ART.DAT.N.DEF
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'nach + Dativ: danach.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: freizeit
+  register: neutral
+  frame: praep.084
+  lemmas: []
+- id: praep.085
+  sentence: Wir fahren ___ nach Portugal, dann geht die Arbeit wieder los.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: für
+    case: ''
+    rest:
+    - zwei
+    - Wochen
+  answers:
+  - für zwei Wochen
+  chips:
+  - zwei
+  - Wochen
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'für: eine geplante Dauer.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: urlaub
+  register: neutral
+  frame: praep.085
+  lemmas: []
+- id: praep.086
+  sentence: Ich lerne ___ Deutsch und kann schon viel sagen.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: seit
+    case: ''
+    rest:
+    - einem
+    - Jahr
+  answers:
+  - seit einem Jahr
+  chips:
+  - einem
+  - Jahr
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'seit + Dativ: es dauert noch an.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: bildung
+  register: neutral
+  frame: praep.086
+  lemmas: []
+- id: praep.087
+  sentence: Sie hat die Firma ___ verlassen.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: vor
+    case: ''
+    rest:
+    - einem
+    - Monat
+  answers:
+  - vor einem Monat
+  chips:
+  - einem
+  - Monat
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'vor + Dativ: schon vorbei.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_bewerbung
+  register: neutral
+  frame: praep.087
+  lemmas: []
+- id: praep.088
+  sentence: Beeil dich, der Film fängt ___ an!
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: in
+    case: ''
+    rest:
+    - fünf
+    - Minuten
+  answers:
+  - in fünf Minuten
+  chips:
+  - fünf
+  - Minuten
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'in: gleich, in der Zukunft.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: freizeit
+  register: informal
+  frame: praep.088
+  lemmas: []
+- id: praep.089
+  sentence: Ich habe ihn ___ nicht mehr gesehen. Wie geht es ihm?
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: seit
+    case: ''
+    rest:
+    - Monaten
+  answers:
+  - seit Monaten
+  chips:
+  - Monaten
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'seit: bis heute.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: freunde
+  register: neutral
+  frame: praep.089
+  lemmas: []
+- id: praep.090
+  sentence: Kannst du das ___ erledigen? Dann ist das Meeting.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: bis
+    case: ''
+    rest:
+    - morgen
+  answers:
+  - bis morgen
+  chips:
+  - morgen
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'bis: spätestens dann.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_projekt
+  register: neutral
+  frame: praep.090
+  lemmas: []
+- id: praep.091
+  sentence: Ich arbeite ___ im Homeoffice, vorher noch im Büro.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: ab
+    case: ''
+    rest:
+    - nächster
+    - Woche
+  answers:
+  - ab nächster Woche
+  chips:
+  - nächster
+  - Woche
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'ab: von dann an.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_homeoffice
+  register: neutral
+  frame: praep.091
+  lemmas: []
+- id: praep.092
+  sentence: Er hat ___ gekündigt und sucht jetzt einen neuen Job.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: vor
+    case: ''
+    rest:
+    - drei
+    - Monaten
+  answers:
+  - vor drei Monaten
+  chips:
+  - drei
+  - Monaten
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'vor: schon vorbei.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_bewerbung
+  register: neutral
+  frame: praep.092
+  lemmas: []
+- id: praep.093
+  sentence: Wir sind ___ verheiratet.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: seit
+    case: ''
+    rest:
+    - zehn
+    - Jahren
+  answers:
+  - seit zehn Jahren
+  chips:
+  - zehn
+  - Jahren
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'seit: begann früher und dauert noch an.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: familie
+  register: neutral
+  frame: praep.093
+  lemmas: []
+- id: praep.094
+  sentence: Ich gehe ___ sofort ins Bett, ich muss früh raus.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: nach
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Film
+  answers:
+  - nach dem Film
+  chips:
+  - der
+  - Film
+  rc:
+  - PREP.ZEIT.DAUER
+  - ART.DAT.M.DEF
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'nach + Dativ: danach.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: freizeit
+  register: neutral
+  frame: praep.094
+  lemmas: []
+- id: praep.095
+  sentence: Hab noch etwas Geduld, die Pizza ist ___ fertig.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: in
+    case: ''
+    rest:
+    - zwanzig
+    - Minuten
+  answers:
+  - in zwanzig Minuten
+  chips:
+  - zwanzig
+  - Minuten
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'in: in der Zukunft.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: essen
+  register: informal
+  frame: praep.095
+  lemmas: []
+- id: praep.096
+  sentence: Das Büro ist ___ geschlossen. Am Dienstag sind wir wieder da.
+  gap:
+    type: prep
+    kind: zeit_dauer
+    prep: bis
+    case: ''
+    rest:
+    - Montag
+  answers:
+  - bis Montag
+  chips:
+  - Montag
+  rc:
+  - PREP.ZEIT.DAUER
+  primary: PREP.ZEIT.DAUER
+  trigger:
+    kind: construction
+    id: praep_zeit_dauer
+    text_de: 'bis: das Ende.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_buero
+  register: neutral
+  frame: praep.096
+  lemmas: []
+- id: praep.097
+  sentence: Ich warte schon zwanzig Minuten ___.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Bus
+  answers:
+  - auf den Bus
+  chips:
+  - der
+  - Bus
+  rc:
+  - PREP.VERB.AKK
+  - ART.AKK.M.DEF
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: warten auf + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: mobilitaet
+  register: neutral
+  frame: praep.097
+  lemmas: []
+- id: praep.098
+  sentence: Wir freuen uns schon ___. Zwei Wochen Sonne!
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Urlaub
+  answers:
+  - auf den Urlaub
+  chips:
+  - der
+  - Urlaub
+  rc:
+  - PREP.VERB.AKK
+  - ART.AKK.M.DEF
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: 'sich freuen auf + Akkusativ: etwas kommt noch.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: urlaub
+  register: neutral
+  frame: praep.098
+  lemmas: []
+- id: praep.099
+  sentence: Denk bitte ___! Er ist morgen um neun.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: an
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Termin
+  answers:
+  - an den Termin
+  chips:
+  - der
+  - Termin
+  rc:
+  - PREP.VERB.AKK
+  - ART.AKK.M.DEF
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: denken an + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_meeting
+  register: informal
+  frame: praep.099
+  lemmas: []
+- id: praep.100
+  sentence: Er interessiert sich sehr ___ und liest jeden Tag die Zeitung.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: für
+    case: akk
+    rest:
+    - Politik
+  answers:
+  - für Politik
+  chips:
+  - Politik
+  rc:
+  - PREP.VERB.AKK
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: sich interessieren für + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: bildung
+  register: neutral
+  frame: praep.100
+  lemmas: []
+- id: praep.101
+  sentence: Kannst du dich heute ___ kümmern? Ich muss länger arbeiten.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: um
+    case: akk
+    rest:
+    - die
+    - Kinder
+  answers:
+  - um die Kinder
+  chips:
+  - die
+  - Kinder
+  rc:
+  - PREP.VERB.AKK
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: sich kümmern um + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: familie
+  register: informal
+  frame: praep.101
+  lemmas: []
+- id: praep.102
+  sentence: Sie ärgert sich ___. Er ist schon wieder zu spät.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: über
+    case: akk
+    np:
+      number: sg
+      det:
+        type: poss
+        lemma: ihr
+      adj: []
+      noun: Kollege
+  answers:
+  - über ihren Kollegen
+  chips:
+  - ihr
+  - Kollege
+  rc:
+  - PREP.VERB.AKK
+  - ART.AKK.M.EIN
+  - NOUN.NDECL.AKK
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: sich ärgern über + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: arbeit_team
+  register: neutral
+  frame: praep.102
+  lemmas: []
+- id: praep.103
+  sentence: Ich bedanke mich ___. Es ist wunderschön.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: für
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Geschenk
+  answers:
+  - für das Geschenk
+  chips:
+  - das
+  - Geschenk
+  rc:
+  - PREP.VERB.AKK
+  - ART.AKK.N.DEF
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: sich bedanken für + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: party
+  register: neutral
+  frame: praep.103
+  lemmas: []
+- id: praep.104
+  sentence: Wir haben lange ___ gesprochen und eine Lösung gefunden.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: über
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Problem
+  answers:
+  - über das Problem
+  chips:
+  - das
+  - Problem
+  rc:
+  - PREP.VERB.AKK
+  - ART.AKK.N.DEF
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: sprechen über + Akkusativ (das Thema).
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_projekt
+  register: neutral
+  frame: praep.104
+  lemmas: []
+- id: praep.105
+  sentence: Sie bewirbt sich ___ bei einer Bank in Köln.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: um
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Stelle
+    alts:
+    - auf die Stelle
+  answers:
+  - um die Stelle
+  - auf die Stelle
+  chips:
+  - die
+  - Stelle
+  rc:
+  - PREP.VERB.AKK
+  - ART.AKK.F.DEF
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: 'sich bewerben um + Akkusativ (auch: auf die Stelle).'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_bewerbung
+  register: neutral
+  frame: praep.105
+  lemmas: []
+- id: praep.106
+  sentence: Pass bitte ___ auf, er ist noch sehr klein.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Hund
+  answers:
+  - auf den Hund
+  chips:
+  - der
+  - Hund
+  rc:
+  - PREP.VERB.AKK
+  - ART.AKK.M.DEF
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: aufpassen auf + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: familie
+  register: informal
+  frame: praep.106
+  lemmas: []
+- id: praep.107
+  sentence: Wir müssen noch ___ nachdenken, bevor wir entscheiden.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: über
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Angebot
+  answers:
+  - über das Angebot
+  chips:
+  - das
+  - Angebot
+  rc:
+  - PREP.VERB.AKK
+  - ART.AKK.N.DEF
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: nachdenken über + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_kunden
+  register: neutral
+  frame: praep.107
+  lemmas: []
+- id: praep.108
+  sentence: Sie bittet den Kunden ___, weil das Projekt größer ist.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: um
+    case: akk
+    rest:
+    - mehr
+    - Zeit
+  answers:
+  - um mehr Zeit
+  chips:
+  - mehr
+  - Zeit
+  rc:
+  - PREP.VERB.AKK
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: bitten um + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_kunden
+  register: neutral
+  frame: praep.108
+  lemmas: []
+- id: praep.109
+  sentence: Ich erinnere mich gern ___ in Italien.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: an
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Urlaub
+  answers:
+  - an den Urlaub
+  chips:
+  - der
+  - Urlaub
+  rc:
+  - PREP.VERB.AKK
+  - ART.AKK.M.DEF
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: sich erinnern an + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: urlaub
+  register: neutral
+  frame: praep.109
+  lemmas: []
+- id: praep.110
+  sentence: Die Kinder freuen sich riesig ___ unter dem Baum.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: über
+    case: akk
+    rest:
+    - die
+    - Geschenke
+  answers:
+  - über die Geschenke
+  chips:
+  - die
+  - Geschenke
+  rc:
+  - PREP.VERB.AKK
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: 'sich freuen über + Akkusativ: etwas ist schon da.'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: familie
+  register: neutral
+  frame: praep.110
+  lemmas: []
+- id: praep.111
+  sentence: Warum antwortet er nicht ___? Ich habe sie gestern geschickt.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: poss
+        lemma: mein
+      adj: []
+      noun: Nachricht
+  answers:
+  - auf meine Nachricht
+  chips:
+  - meine
+  - Nachricht
+  rc:
+  - PREP.VERB.AKK
+  - ART.AKK.F.EIN
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: antworten auf + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: freunde
+  register: informal
+  frame: praep.111
+  lemmas: []
+- id: praep.112
+  sentence: Sie macht sich Sorgen ___, er ist seit Tagen krank.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: um
+    case: akk
+    np:
+      number: sg
+      det:
+        type: poss
+        lemma: ihr
+      adj: []
+      noun: Vater
+  answers:
+  - um ihren Vater
+  chips:
+  - ihr
+  - Vater
+  rc:
+  - PREP.VERB.AKK
+  - ART.AKK.M.EIN
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: sich Sorgen machen um + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: familie
+  register: neutral
+  frame: praep.112
+  lemmas: []
+- id: praep.113
+  sentence: Wir streiten uns ständig ___.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: über
+    case: akk
+    rest:
+    - Geld
+  answers:
+  - über Geld
+  chips:
+  - Geld
+  rc:
+  - PREP.VERB.AKK
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: sich streiten über + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: familie_streit
+  register: neutral
+  frame: praep.113
+  lemmas: []
+- id: praep.114
+  sentence: Er hat sich ___ beschwert, es war kalt.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: über
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Essen
+  answers:
+  - über das Essen
+  chips:
+  - das
+  - Essen
+  rc:
+  - PREP.VERB.AKK
+  - ART.AKK.N.DEF
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: sich beschweren über + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: essen
+  register: neutral
+  frame: praep.114
+  lemmas: []
+- id: praep.115
+  sentence: Vielen Dank ___ zur Party!
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: für
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Einladung
+  answers:
+  - für die Einladung
+  chips:
+  - die
+  - Einladung
+  rc:
+  - PREP.VERB.AKK
+  - ART.AKK.F.DEF
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: Dank für + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: party
+  register: neutral
+  frame: praep.115
+  lemmas: []
+- id: praep.116
+  sentence: Ich habe mich schnell ___ gewöhnt. Jetzt finde ich Köln toll.
+  gap:
+    type: prep
+    kind: verb_akk
+    prep: an
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Stadt
+  answers:
+  - an die Stadt
+  chips:
+  - die
+  - Stadt
+  rc:
+  - PREP.VERB.AKK
+  - ART.AKK.F.DEF
+  primary: PREP.VERB.AKK
+  trigger:
+    kind: construction
+    id: praep_verb_akk
+    text_de: sich gewöhnen an + Akkusativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: koeln
+  register: neutral
+  frame: praep.116
+  lemmas: []
+- id: praep.117
+  sentence: Sie träumt ___ am Meer.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: von
+    case: dat
+    np:
+      number: sg
+      det:
+        type: indef
+      adj: []
+      noun: Haus
+  answers:
+  - von einem Haus
+  chips:
+  - ein
+  - Haus
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.N.EIN
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: träumen von + Dativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: wohnen
+  register: neutral
+  frame: praep.117
+  lemmas: []
+- id: praep.118
+  sentence: Nimmst du morgen ___ teil?
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: am
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Meeting
+    alts:
+    - an dem Meeting
+  answers:
+  - am Meeting
+  - an dem Meeting
+  chips:
+  - Meeting
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.N.DEF
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: 'teilnehmen an + Dativ: am Meeting (an dem Meeting).'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_meeting
+  register: neutral
+  frame: praep.118
+  lemmas: []
+- id: praep.119
+  sentence: Mein Sohn hat Angst ___. Er schläft nur mit Licht.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: vor
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Dunkelheit
+  answers:
+  - vor der Dunkelheit
+  chips:
+  - die
+  - Dunkelheit
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.F.DEF
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: Angst haben vor + Dativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: familie
+  register: neutral
+  frame: praep.119
+  lemmas: []
+- id: praep.120
+  sentence: Der Kunde hat ___ gefragt.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: nach
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Preis
+  answers:
+  - nach dem Preis
+  chips:
+  - der
+  - Preis
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.M.DEF
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: fragen nach + Dativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_kunden
+  register: neutral
+  frame: praep.120
+  lemmas: []
+- id: praep.121
+  sentence: Ob wir draußen essen, hängt ___ ab.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: vom
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Wetter
+    alts:
+    - von dem Wetter
+  answers:
+  - vom Wetter
+  - von dem Wetter
+  chips:
+  - Wetter
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.N.DEF
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: 'abhängen von + Dativ: vom Wetter (von dem Wetter).'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: essen
+  register: neutral
+  frame: praep.121
+  lemmas: []
+- id: praep.122
+  sentence: Ich muss dringend ___ sprechen, es geht um mein Gehalt.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: mit
+    case: dat
+    np:
+      number: sg
+      det:
+        type: poss
+        lemma: mein
+      adj: []
+      noun: Chef
+  answers:
+  - mit meinem Chef
+  chips:
+  - mein
+  - Chef
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.M.EIN
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: sprechen mit + Dativ (die Person).
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_team
+  register: neutral
+  frame: praep.122
+  lemmas: []
+- id: praep.123
+  sentence: Er hat sich nicht ___ verabschiedet. Das war unhöflich.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: von
+    case: dat
+    rest:
+    - den
+    - Kollegen
+  answers:
+  - von den Kollegen
+  chips:
+  - den
+  - Kollegen
+  rc:
+  - PREP.VERB.DAT
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: sich verabschieden von + Dativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_team
+  register: neutral
+  frame: praep.123
+  lemmas: []
+- id: praep.124
+  sentence: Wir sind sehr zufrieden ___. Alles hat gut funktioniert.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: mit
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Ergebnis
+  answers:
+  - mit dem Ergebnis
+  chips:
+  - das
+  - Ergebnis
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.N.DEF
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: zufrieden sein mit + Dativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_projekt
+  register: neutral
+  frame: praep.124
+  lemmas: []
+- id: praep.125
+  sentence: Sie leidet ___ und bleibt heute im Bett.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: an
+    case: dat
+    np:
+      number: sg
+      det:
+        type: indef
+      adj: []
+      noun: Erkältung
+  answers:
+  - an einer Erkältung
+  chips:
+  - eine
+  - Erkältung
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.F.EIN
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: leiden an + Dativ (Krankheit).
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: gesundheit
+  register: neutral
+  frame: praep.125
+  lemmas: []
+- id: praep.126
+  sentence: Unser Team besteht ___.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: aus
+    case: dat
+    rest:
+    - fünf
+    - Leuten
+  answers:
+  - aus fünf Leuten
+  chips:
+  - fünf
+  - Leuten
+  rc:
+  - PREP.VERB.DAT
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: bestehen aus + Dativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_team
+  register: neutral
+  frame: praep.126
+  lemmas: []
+- id: praep.127
+  sentence: Er erzählt ___ nach Japan.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: von
+    case: dat
+    np:
+      number: sg
+      det:
+        type: poss
+        lemma: sein
+      adj: []
+      noun: Reise
+  answers:
+  - von seiner Reise
+  chips:
+  - seine
+  - Reise
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.F.EIN
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: erzählen von + Dativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: reisen
+  register: neutral
+  frame: praep.127
+  lemmas: []
+- id: praep.128
+  sentence: Ich habe gestern ___ telefoniert, sie kommt morgen.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: mit
+    case: dat
+    np:
+      number: sg
+      det:
+        type: poss
+        lemma: mein
+      adj: []
+      noun: Schwester
+  answers:
+  - mit meiner Schwester
+  chips:
+  - meine
+  - Schwester
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.F.EIN
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: telefonieren mit + Dativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: familie
+  register: neutral
+  frame: praep.128
+  lemmas: []
+- id: praep.129
+  sentence: Er gehört ___ und kommt jeden Freitag zum Training.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: zum
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Team
+    alts:
+    - zu dem Team
+  answers:
+  - zum Team
+  - zu dem Team
+  chips:
+  - Team
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.N.DEF
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: 'gehören zu + Dativ: zum Team (zu dem Team).'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: freizeit
+  register: neutral
+  frame: praep.129
+  lemmas: []
+- id: praep.130
+  sentence: Ich lade dich ___ ein, ich habe Geburtstag.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: zu
+    case: dat
+    np:
+      number: sg
+      det:
+        type: poss
+        lemma: mein
+      adj: []
+      noun: Party
+  answers:
+  - zu meiner Party
+  chips:
+  - meine
+  - Party
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.F.EIN
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: einladen zu + Dativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: party
+  register: neutral
+  frame: praep.130
+  lemmas: []
+- id: praep.131
+  sentence: Kannst du mir ___ helfen? Die Kisten sind schwer.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: beim
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Umzug
+    alts:
+    - bei dem Umzug
+  answers:
+  - beim Umzug
+  - bei dem Umzug
+  chips:
+  - Umzug
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.M.DEF
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: 'helfen bei + Dativ: beim Umzug (bei dem Umzug).'
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: wohnen
+  register: informal
+  frame: praep.131
+  lemmas: []
+- id: praep.132
+  sentence: Sie arbeitet seit Jahren ___.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: bei
+    case: dat
+    np:
+      number: sg
+      det:
+        type: indef
+      adj: []
+      noun: Bank
+  answers:
+  - bei einer Bank
+  chips:
+  - eine
+  - Bank
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.F.EIN
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: arbeiten bei + Firma (Dativ).
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_finanzen
+  register: neutral
+  frame: praep.132
+  lemmas: []
+- id: praep.133
+  sentence: Wir fangen gleich ___ an.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: mit
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Meeting
+  answers:
+  - mit dem Meeting
+  chips:
+  - das
+  - Meeting
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.N.DEF
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: anfangen mit + Dativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_meeting
+  register: neutral
+  frame: praep.133
+  lemmas: []
+- id: praep.134
+  sentence: Ehrlich gesagt halte ich nicht viel ___.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: von
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Idee
+  answers:
+  - von der Idee
+  chips:
+  - die
+  - Idee
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.F.DEF
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: halten von + Dativ (Meinung).
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_projekt
+  register: neutral
+  frame: praep.134
+  lemmas: []
+- id: praep.135
+  sentence: Hör endlich ___ auf, du machst mich nervös!
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: mit
+    case: dat
+    rest:
+    - dem
+    - Klopfen
+  answers:
+  - mit dem Klopfen
+  chips:
+  - dem
+  - Klopfen
+  rc:
+  - PREP.VERB.DAT
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: aufhören mit + Dativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: familie_streit
+  register: informal
+  frame: praep.135
+  lemmas: []
+- id: praep.136
+  sentence: Der Arzt rät ___.
+  gap:
+    type: prep
+    kind: verb_dat
+    prep: zu
+    case: dat
+    np:
+      number: sg
+      det:
+        type: indef
+      adj: []
+      noun: Pause
+  answers:
+  - zu einer Pause
+  chips:
+  - eine
+  - Pause
+  rc:
+  - PREP.VERB.DAT
+  - ART.DAT.F.EIN
+  primary: PREP.VERB.DAT
+  trigger:
+    kind: construction
+    id: praep_verb_dat
+    text_de: raten zu + Dativ.
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: gesundheit
+  register: neutral
+  frame: praep.136
+  lemmas: []
+- id: praep.137
+  sentence: Der Urlaub kommt bald. Ich freue mich schon ___.
+  gap:
+    type: prep
+    kind: da
+    prep: darauf
+    case: ''
+  answers:
+  - darauf
+  chips:
+  - da-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: sich freuen auf etwas → darauf.
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: urlaub
+  register: neutral
+  frame: praep.137
+  lemmas: []
+- id: praep.138
+  sentence: Morgen ist der Termin. Denk bitte ___!
+  gap:
+    type: prep
+    kind: da
+    prep: daran
+    case: ''
+  answers:
+  - daran
+  chips:
+  - da-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: denken an etwas → daran.
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: arbeit_meeting
+  register: informal
+  frame: praep.138
+  lemmas: []
+- id: praep.139
+  sentence: Sag mal, ___ wartest du noch?
+  gap:
+    type: prep
+    kind: da
+    prep: worauf
+    case: ''
+  answers:
+  - worauf
+  chips:
+  - wo-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: warten auf etwas? → worauf?
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: gefuehle
+  register: informal
+  frame: praep.139
+  lemmas: []
+- id: praep.140
+  sentence: Das Projekt ist schwierig. Wir sprechen morgen ___.
+  gap:
+    type: prep
+    kind: da
+    prep: darüber
+    case: ''
+  answers:
+  - darüber
+  chips:
+  - da-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: sprechen über etwas → darüber.
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: arbeit_projekt
+  register: neutral
+  frame: praep.140
+  lemmas: []
+- id: praep.141
+  sentence: Danke für die Hilfe! Ich bedanke mich herzlich ___.
+  gap:
+    type: prep
+    kind: da
+    prep: dafür
+    case: ''
+  answers:
+  - dafür
+  chips:
+  - da-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: sich bedanken für etwas → dafür.
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: freunde
+  register: neutral
+  frame: praep.141
+  lemmas: []
+- id: praep.142
+  sentence: Die App funktioniert nicht. Kümmerst du dich ___?
+  gap:
+    type: prep
+    kind: da
+    prep: darum
+    case: ''
+  answers:
+  - darum
+  chips:
+  - da-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: sich kümmern um etwas → darum.
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: arbeit_it
+  register: informal
+  frame: praep.142
+  lemmas: []
+- id: praep.143
+  sentence: Hast du die Mail gelesen? Was hältst du ___?
+  gap:
+    type: prep
+    kind: da
+    prep: davon
+    case: ''
+  answers:
+  - davon
+  chips:
+  - da-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: halten von etwas → davon.
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: arbeit_buero
+  register: informal
+  frame: praep.143
+  lemmas: []
+- id: praep.144
+  sentence: Und, ___ habt ihr so lange gesprochen?
+  gap:
+    type: prep
+    kind: da
+    prep: worüber
+    case: ''
+  answers:
+  - worüber
+  chips:
+  - wo-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: sprechen über etwas? → worüber?
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: freunde
+  register: informal
+  frame: praep.144
+  lemmas: []
+- id: praep.145
+  sentence: Sie hat ein neues Fahrrad und fährt jeden Tag ___ zur Arbeit.
+  gap:
+    type: prep
+    kind: da
+    prep: damit
+    case: ''
+  answers:
+  - damit
+  chips:
+  - da-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: fahren mit etwas → damit.
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: mobilitaet
+  register: neutral
+  frame: praep.145
+  lemmas: []
+- id: praep.146
+  sentence: Ich habe keine Lust ___, heute zu kochen.
+  gap:
+    type: prep
+    kind: da
+    prep: dazu
+    case: ''
+  answers:
+  - dazu
+  chips:
+  - da-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: Lust haben zu etwas → dazu.
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: essen
+  register: neutral
+  frame: praep.146
+  lemmas: []
+- id: praep.147
+  sentence: Sag mal, ___ hat sich der Chef so geärgert?
+  gap:
+    type: prep
+    kind: da
+    prep: worüber
+    case: ''
+  answers:
+  - worüber
+  chips:
+  - wo-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: sich ärgern über etwas? → worüber?
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: arbeit_team
+  register: informal
+  frame: praep.147
+  lemmas: []
+- id: praep.148
+  sentence: Ob wir grillen? Das hängt ___ ab, wie das Wetter wird.
+  gap:
+    type: prep
+    kind: da
+    prep: davon
+    case: ''
+  answers:
+  - davon
+  chips:
+  - da-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: abhängen von etwas → davon.
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: freizeit
+  register: neutral
+  frame: praep.148
+  lemmas: []
+- id: praep.149
+  sentence: Mein Handy ist kaputt, dabei habe ich mich so ___ gewöhnt.
+  gap:
+    type: prep
+    kind: da
+    prep: daran
+    case: ''
+  answers:
+  - daran
+  chips:
+  - da-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: sich gewöhnen an etwas → daran.
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: alltag
+  register: neutral
+  frame: praep.149
+  lemmas: []
+- id: praep.150
+  sentence: Weißt du, ___ sie träumt? Von einem Haus am Meer.
+  gap:
+    type: prep
+    kind: da
+    prep: wovon
+    case: ''
+  answers:
+  - wovon
+  chips:
+  - wo-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: träumen von etwas? → wovon?
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: gefuehle
+  register: neutral
+  frame: praep.150
+  lemmas: []
+- id: praep.151
+  sentence: Das ist eine gute Idee. Ich bin ___.
+  gap:
+    type: prep
+    kind: da
+    prep: dafür
+    case: ''
+  answers:
+  - dafür
+  chips:
+  - da-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: für etwas sein → dafür.
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: arbeit_projekt
+  register: neutral
+  frame: praep.151
+  lemmas: []
+- id: praep.152
+  sentence: Wir haben einen Fehler gemacht. Wir müssen ___ reden.
+  gap:
+    type: prep
+    kind: da
+    prep: darüber
+    case: ''
+  answers:
+  - darüber
+  chips:
+  - da-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: reden über etwas → darüber.
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: arbeit_team
+  register: neutral
+  frame: praep.152
+  lemmas: []
+- id: praep.153
+  sentence: Sag mal, ___ interessierst du dich eigentlich?
+  gap:
+    type: prep
+    kind: da
+    prep: wofür
+    case: ''
+  answers:
+  - wofür
+  chips:
+  - wo-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: sich interessieren für etwas? → wofür?
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: freunde
+  register: informal
+  frame: praep.153
+  lemmas: []
+- id: praep.154
+  sentence: Der Kurs war super. Ich erinnere mich gern ___.
+  gap:
+    type: prep
+    kind: da
+    prep: daran
+    case: ''
+  answers:
+  - daran
+  chips:
+  - da-
+  rc:
+  - PREP.DA
+  primary: PREP.DA
+  trigger:
+    kind: construction
+    id: praep_da
+    text_de: sich erinnern an etwas → daran.
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: bildung
+  register: neutral
+  frame: praep.154
+  lemmas: []

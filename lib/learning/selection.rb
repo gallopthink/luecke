@@ -31,9 +31,9 @@ module Learning
     def focus_rcs(state, params)
       est = state.estimator(params)
       weak = state.states.keys.select do |c|
-        state.catalog.key?(c) && TargetPicker.in_reach?(state.catalog[c], est, params) && est.effective(c, state.now) < params.thresholds.mid
+        state.catalog.key?(c) && TargetPicker.in_reach?(state.catalog[c], est, params) && est.effective(c, state.now) < Impact.mid_for(params.thresholds, state.catalog, c)
       end
-      weak.sort_by { |c| [ est.effective(c, state.now), c ] }.first(params.selector.focus_size)
+      weak.sort_by { |c| [ -(1.0 - est.effective(c, state.now)) * Impact.for_code(state.catalog, c), c ] }.first(params.selector.focus_size)
     end
 
     # Returns a Pick or nil (pool exhausted for every candidate RC).

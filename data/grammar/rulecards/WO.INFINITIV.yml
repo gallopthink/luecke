@@ -1,0 +1,43 @@
+version: 1
+id: WO.INFINITIV
+covers:
+- WO.INF.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf von grammar-linguist; Review durch Muttersprachler nach dem Start)
+reviewed_at: '2026-10-16'
+title_de: 'Infinitiv: zu + Infinitiv, zwei Infinitive am Ende'
+variants:
+- cefr_min: A1
+  rule_de: Mit „zu“ steht das Verb ganz am Ende. Ich habe keine Lust, heute zu kochen.
+  examples:
+  - de: Ich habe keine Lust, heute **zu kochen**.
+  - de: Es ist schön, hier **zu sein**.
+  mistake_de: 'Fehler: Ich habe keine Lust, zu kochen heute. Richtig: Ich habe keine Lust, heute zu kochen.'
+  hook_de: 'zu + Verb: ganz am Ende.'
+- cefr_min: B1
+  rule_de: 'Nach Ausdrücken wie „Ich habe keine Lust“, „Es ist wichtig“, „Ich versuche“ steht zu + Infinitiv ganz am Ende: Es ist wichtig, pünktlich zu sein. Bei trennbaren Verben steht „zu“ in der Mitte: anzurufen. „um … zu“ sagt das Ziel: Ich lerne Deutsch, um in Köln zu arbeiten.'
+  examples:
+  - de: Ich habe keine Lust, heute **zu kochen**.
+  - de: Vergiss nicht, mich **anzurufen**.
+  - de: Ich spare, **um** ein Auto **zu kaufen**.
+  mistake_de: 'Fehler: Ich habe keine Lust, zu kochen heute. Richtig: Ich habe keine Lust, heute zu kochen.'
+  hook_de: zu + Infinitiv ganz ans Ende.
+- cefr_min: B2
+  rule_de: 'Perfekt mit Modalverb: Statt des Partizips steht der Infinitiv des Modalverbs, zwei Infinitive am Ende (Ich habe nicht kommen können). Im Nebensatz steht „haben“ dann vor den beiden Infinitiven: …, dass er hat warten müssen.'
+  examples:
+  - de: Ich habe nicht **kommen können**.
+  - de: Wir haben lange **warten müssen**.
+  - de: Es tut mir leid, dass ich **habe absagen müssen**.
+  mistake_de: 'Fehler: Ich habe nicht kommen gekonnt. Richtig: Ich habe nicht kommen können.'
+  hook_de: haben … Infinitiv + Modalverb-Infinitiv.
+error_patterns:
+- id: order_wrong
+  when:
+    expected:
+      word_class: syntax
+    given:
+      word_class: syntax
+  note_de: 'Die Wörter stehen nicht richtig. Richtig: „{expected}“.'
+  cause_de: Falsche Wortstellung
+see_also:
+- GOV.ERKENNEN

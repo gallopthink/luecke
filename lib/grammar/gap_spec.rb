@@ -3,7 +3,7 @@ module Grammar
   class GapSpec
     class Invalid < StandardError; end
 
-    attr_reader :type, :verb_form, :kase, :number, :det_type, :det_lemma, :adj, :noun, :pron_type, :person, :gn, :lemma, :order_kind, :words, :alts
+    attr_reader :prep_kind, :prep, :np, :rest, :type, :verb_form, :kase, :number, :det_type, :det_lemma, :adj, :noun, :pron_type, :person, :gn, :lemma, :order_kind, :words, :alts
 
     def self.parse(input)
       return input if input.is_a?(GapSpec)
@@ -15,9 +15,11 @@ module Grammar
     def initialize(h)
       @type = h["type"].to_s
       @kase = h["case"].to_s
-      raise Invalid, "gap.type must be np, pron, verb or order (got #{h['type'].inspect})" unless %w[np pron verb order].include?(@type)
+      raise Invalid, "gap.type must be np, pron, verb, order or prep (got #{h['type'].inspect})" unless %w[np pron verb order prep].include?(@type)
 
-      if verb?
+      if prep?
+        parse_prep(h)
+      elsif verb?
         parse_verb(h)
       elsif order?
         parse_order(h)
@@ -38,6 +40,9 @@ module Grammar
     # Word order (Satzbau): the gap is a whole clause, its words are the chips, the learner puts them in order.
     def order? = type == "order"
 
+    # Choosing the preposition: the gap is preposition + phrase ("auf den Bus", "am Montag", "nach Hause"); the preposition has no chip.
+    def prep? = type == "prep"
+
     def plural? = np? && number == "pl"
 
     def with(**changes)
@@ -45,7 +50,13 @@ module Grammar
     end
 
     def to_h
-      if verb?
+      if prep?
+        h = { "type" => "prep", "kind" => prep_kind, "prep" => prep, "case" => kase }
+        h["np"] = np if np
+        h["rest"] = rest unless rest.empty?
+        h["alts"] = alts unless alts.empty?
+        h
+      elsif verb?
         h = { "type" => "verb", "lemma" => lemma, "verb_form" => verb_form }
         h["person"] = person if person
         h
@@ -91,6 +102,28 @@ module Grammar
 
       @noun = h["noun"]&.to_s
       raise Invalid, "np gap needs a noun" if @noun.nil? || @noun.empty?
+    end
+
+    def parse_prep(h)
+      @prep_kind = h["kind"].to_s
+      raise Invalid, "prep gap.kind must be one of #{Data::PREP_KINDS.join('/')}" unless Data::PREP_KINDS.include?(@prep_kind)
+
+      @prep = h["prep"].to_s
+      raise Invalid, "prep gap needs the preposition" if @prep.empty? || @prep.include?(" ")
+
+      @kase = h["case"].to_s
+      raise Invalid, "prep gap.case must be empty or one of #{Data::CASES.join('/')}" unless @kase.empty? || Data::CASES.include?(@kase)
+
+      @kase = Data::CONTRACTIONS[@prep][1] if @kase.empty? && Data::CONTRACTIONS.key?(@prep)
+      if (c = Data::CONTRACTIONS[@prep]) && c[1] != @kase
+        raise Invalid, "#{@prep} contracts a #{c[1]} article (case #{@kase.inspect})"
+      end
+      @np = h["np"]&.to_h&.transform_keys(&:to_s)&.freeze
+      @rest = Array(h["rest"]).map(&:to_s).freeze
+      raise Invalid, "prep gap: np and rest exclude each other" if @np && !@rest.empty?
+      raise Invalid, "prep gap with np needs a case" if @np && @kase.empty?
+      raise Invalid, "contraction #{@prep} needs an np with det def (or fixed words)" if Data::CONTRACTIONS.key?(@prep) && @np && (@np["det"] || {})["type"].to_s != "def"
+      @alts = Array(h["alts"]).map(&:to_s).freeze
     end
 
     def parse_order(h)

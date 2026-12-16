@@ -211,7 +211,7 @@ card("WO.NEBENSATZ", ["WO.NS.*"], "Nebensatz: Das Verb steht am Ende", [
  V("A1", "Nach „weil“, „dass“ und „wenn“ steht das Verb am Ende. Ich bin müde, weil ich krank bin.",
    "Fehler: …, weil ich bin krank. Richtig: …, weil ich krank bin.", "weil, dass, wenn: das Verb am Ende.",
    examples=["Ich glaube, dass das richtig **ist**.", "Ich trinke Kaffee, wenn ich müde **bin**."]),
- V("B1", "Ein Nebensatz beginnt mit einer Konjunktion (dass, weil, wenn, ob, obwohl, bis, damit, sobald) oder mit einem Fragewort (warum, wie, wann, wo, was, wer). Das konjugierte Verb steht ganz am Ende. Gibt es zwei Verben (Modalverb, Perfekt, Passiv), steht das konjugierte Verb nach dem Infinitiv oder Partizip: …, dass wir das ändern müssen. …, weil er gelöscht wurde.",
+ V("B1", "Ein Nebensatz beginnt mit einer Konjunktion (dass, weil, wenn, ob, obwohl, bis, damit, sobald) oder mit einem Fragewort (warum, wie, wann, wo, was, wer). Das konjugierte Verb steht ganz am Ende. Gibt es zwei Verben (Modalverb, Perfekt, Passiv), steht das konjugierte Verb nach dem Infinitiv oder Partizip: …, dass wir das ändern müssen. …, weil er gelöscht wurde. Auch der Relativsatz ist ein Nebensatz: der Kollege, der morgen kommt.",
    "Fehler: Ich weiß nicht, warum benutzen wir das. Richtig: Ich weiß nicht, warum wir das benutzen.", "Nebensatz: Subjekt gleich nach dem Einleitewort, das konjugierte Verb ganz hinten.",
    table=[["Einleitung", "Subjekt", "Mitte", "Verb(en) am Ende"], ["weil", "ich", "krank", "bin"], ["warum", "wir", "das überhaupt", "benutzen"], ["dass", "wir", "das", "ändern müssen"], ["ob", "der Student", "", "eingebucht wurde"]],
    examples=["Ich weiß nicht, warum wir das überhaupt **benutzen**.", "Er sagt, dass er den Termin vergessen **hat**.", "Wir prüfen, ob der Student eingebucht **wurde**."]),
@@ -225,6 +225,74 @@ card("WO.HAUPTSATZ", ["WO.V2.*", "WO.KLAMMER"], "Hauptsatz: Das Verb an zweiter 
    table=[["Platz 1", "Verb (Platz 2)", "Mitte", "Ende"], ["Wenn es regnet,", "bleiben", "wir zu Hause", ""], ["Wir", "fangen", "morgen", "an"], ["Wir", "müssen", "die Schicht", "verschieben"], ["Wir", "haben", "den Auftrag", "storniert"]],
    examples=["Wenn es regnet, **bleiben** wir zu Hause.", "Wir **fangen** morgen **an**.", "Wir **haben** den Auftrag **storniert**."]),
 ], WO_P)
+
+card("WO.FRAGE", ["WO.FRAGE.*"], "Fragen: Wo steht das Verb?", [
+ V("A1", "Frage ohne „wann“, „wo“, „was“: Das Verb steht auf Platz 1. Frage mit „wann“, „wo“, „was“: Das Verb steht auf Platz 2. Der zweite Teil vom Verb steht am Ende.",
+   "Fehler: Wann du kommst? Richtig: Wann kommst du?", "Frage: Verb auf Platz 1, nach „wann“ auf Platz 2.",
+   table=[["Platz 1", "Verb", "Mitte", "Ende"], ["", "Kommst", "du morgen", ""], ["Wann", "kommst", "du", ""], ["Wann", "fängt", "der Kurs", "an"], ["", "Hast", "du das Ticket", "gebucht"]],
+   examples=["**Kommst** du morgen?", "Wann **kommst** du?", "Was **machst** du am Wochenende?"]),
+], WO_P)
+card("WO.MITTELFELD", ["WO.NICHT", "WO.MF.*"], "Die Mitte des Satzes: nicht, Pronomen, Zeit vor Ort", [
+ V("A1", "„nicht“ steht spät im Satz. Es steht nach „ihn“, „es“ und nach „heute“. Es steht vor dem zweiten Verb und vor „in Köln“.",
+   "Fehler: Ich kann nicht heute kommen. Richtig: Ich kann heute nicht kommen.", "nicht: nach „ihn“ und „heute“, vor dem Ende.",
+   examples=["Ich mag ihn **nicht**.", "Ich kann heute **nicht** kommen.", "Wir fahren **nicht** nach Berlin."]),
+ V("A2", "„nicht“ verneint den ganzen Satz und steht möglichst weit hinten: nach dem Objekt (Ich kenne ihn nicht) und nach der Zeitangabe, aber vor dem zweiten Verbteil (Ich kann heute nicht kommen) und vor Präposition + Nomen, Adjektiv oder Ort (Ich wohne nicht in Köln. Das ist nicht schlimm).",
+   "Fehler: Ich kann nicht heute kommen. Richtig: Ich kann heute nicht kommen.", "nicht: nach Objekt und Zeit, vor dem Ende des Satzes.",
+   examples=["Ich kenne ihn **nicht**.", "Ich wohne **nicht** in Köln.", "Das ist **nicht** schlimm."]),
+ V("B1", "In der Mitte des Satzes gilt: Pronomen kommen zuerst (Ich gebe es dir), Akkusativ-Pronomen vor Dativ-Pronomen. Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kunden die Rechnung). Angaben: Zeit, dann Grund oder Art, dann Ort (Ich fahre morgen mit dem Zug nach Berlin).",
+   "Fehler: Ich gebe dir es morgen. Richtig: Ich gebe es dir morgen.", "Pronomen zuerst; Zeit – Art – Ort.",
+   table=[["Verb", "Pronomen", "Zeit", "Art", "Ort", "Ende"], ["fahre", "", "morgen", "mit dem Zug", "nach Berlin", ""], ["gebe", "es dir", "morgen", "", "", ""], ["habe", "ihn", "gestern", "zufällig", "im Büro", "gesehen"]],
+   examples=["Ich gebe **es dir** morgen.", "Wir fahren **morgen mit dem Zug nach Berlin**.", "Ich habe **ihn gestern im Büro** gesehen."]),
+], WO_P)
+card("WO.INFINITIV", ["WO.INF.*"], "Infinitiv: zu + Infinitiv, zwei Infinitive am Ende", [
+ V("A1", "Mit „zu“ steht das Verb ganz am Ende. Ich habe keine Lust, heute zu kochen.",
+   "Fehler: Ich habe keine Lust, zu kochen heute. Richtig: Ich habe keine Lust, heute zu kochen.", "zu + Verb: ganz am Ende.",
+   examples=["Ich habe keine Lust, heute **zu kochen**.", "Es ist schön, hier **zu sein**."]),
+ V("B1", "Nach Ausdrücken wie „Ich habe keine Lust“, „Es ist wichtig“, „Ich versuche“ steht zu + Infinitiv ganz am Ende: Es ist wichtig, pünktlich zu sein. Bei trennbaren Verben steht „zu“ in der Mitte: anzurufen. „um … zu“ sagt das Ziel: Ich lerne Deutsch, um in Köln zu arbeiten.",
+   "Fehler: Ich habe keine Lust, zu kochen heute. Richtig: Ich habe keine Lust, heute zu kochen.", "zu + Infinitiv ganz ans Ende.",
+   examples=["Ich habe keine Lust, heute **zu kochen**.", "Vergiss nicht, mich **anzurufen**.", "Ich spare, **um** ein Auto **zu kaufen**."]),
+ V("B2", "Perfekt mit Modalverb: Statt des Partizips steht der Infinitiv des Modalverbs, zwei Infinitive am Ende (Ich habe nicht kommen können). Im Nebensatz steht „haben“ dann vor den beiden Infinitiven: …, dass er hat warten müssen.",
+   "Fehler: Ich habe nicht kommen gekonnt. Richtig: Ich habe nicht kommen können.", "haben … Infinitiv + Modalverb-Infinitiv.",
+   examples=["Ich habe nicht **kommen können**.", "Wir haben lange **warten müssen**.", "Es tut mir leid, dass ich **habe absagen müssen**."]),
+], WO_P)
+
+# ------------------------------------------------------------------ PREP.* (choosing the preposition; the article after it keeps its own card)
+PREP_P = [P("prep_wrong", dict(word_class="prep"), dict(word_class="prep"), "Hier passt „{expected}“, nicht „{given}“.", "Falsche Präposition")]
+card("PREP.ORT", ["PREP.ORT.*"], "Wo? Wohin? Woher?", [
+ V("A1", "Wo bist du? Wohin gehst du? Woher kommst du? Jede Frage hat andere Wörter: „zu Hause“, „nach Hause“, „von zu Hause“.",
+   "Fehler: Ich gehe zu Hause. Richtig: Ich gehe nach Hause.", "„zu Hause“ (wo), „nach Hause“ (wohin), „von zu Hause“ (woher).",
+   table=[["", "Wo?", "Wohin?", "Woher?"], ["Haus", "zu Hause", "nach Hause", "von zu Hause"], ["Arzt", "beim Arzt", "zum Arzt", "vom Arzt"], ["Stadt / Land", "in Köln", "nach Köln", "aus Köln"], ["Kino", "im Kino", "ins Kino", "aus dem Kino"], ["Party", "auf der Party", "auf die Party", "von der Party"]],
+   examples=["Ich bin **zu** Hause.", "Ich gehe **zum** Arzt.", "Sie kommt **aus** Spanien."]),
+ V("A2", "Wo? (Ort): in, an, auf, bei + Dativ; zu Hause. Wohin? (Ziel): nach bei Städten, Ländern ohne Artikel und „nach Hause“; zu bei Personen und Orten wie Arzt, Bank, Bahnhof; in, an, auf + Akkusativ. Woher? aus (Stadt, Land, Gebäude), von (Person, Ort, Arbeit, zu Hause).",
+   "Fehler: Ich fahre in Spanien. Richtig: Ich fahre nach Spanien.", "nach Köln, zum Arzt, in die Schweiz; aus Köln, vom Arzt.",
+   table=[["", "Wo?", "Wohin?", "Woher?"], ["Land mit Artikel", "in der Schweiz", "in die Schweiz", "aus der Schweiz"], ["Geschäft", "beim Bäcker", "zum Bäcker", "vom Bäcker"], ["Strand / Meer", "am Strand", "ans Meer", "vom Strand"]],
+   examples=["Wir fahren **in die** Schweiz.", "Er kommt gerade **vom** Bäcker.", "Ich arbeite heute **von zu** Hause."]),
+], PREP_P)
+card("PREP.ZEIT", ["PREP.ZEIT.*"], "Zeit: am, im, um, seit, vor, in …", [
+ V("A1", "Für Tage sagt man „am“, für Monate „im“, für die Uhrzeit „um“.",
+   "Fehler: im Montag. Richtig: am Montag.", "„am“ Tag, „im“ Monat, „um“ die Uhrzeit.",
+   examples=["**Am** Montag beginnt der Kurs.", "**Im** Juli fahren wir weg.", "Der Zug fährt **um** acht Uhr."]),
+ V("A2", "seit: begann in der Vergangenheit, dauert noch an (seit einem Jahr). vor: Zeitpunkt in der Vergangenheit (vor zwei Wochen). in: Zeitpunkt in der Zukunft (in einer Stunde). ab: von jetzt an (ab Montag). bis: Ende (bis Freitag). nach: danach (nach dem Essen). für: geplante Dauer (für zwei Wochen). Feste: zu Weihnachten. Aber: in der Nacht.",
+   "Fehler: Ich wohne hier für drei Jahre. Richtig: Ich wohne hier seit drei Jahren.", "seit = es dauert noch; vor = schon vorbei; in = kommt noch.",
+   examples=["Ich wohne **seit** drei Jahren in Köln.", "Er ist **vor** einer Woche angekommen.", "Wir sind **in** zehn Minuten da."]),
+], PREP_P)
+card("PREP.VERB", ["PREP.VERB.*"], "Verb + feste Präposition", [
+ V("A1", "Viele Verben haben immer die gleiche Präposition. Lerne das Verb und die Präposition zusammen.",
+   "Fehler: Ich warte für den Bus. Richtig: Ich warte auf den Bus.", "Verb und Präposition zusammen lernen: „warten auf“, „denken an“.",
+   examples=["Ich warte **auf** den Bus.", "Wir freuen uns **auf** den Urlaub."]),
+ V("A2", "Man lernt die Präposition zusammen mit dem Verb: warten auf + Akkusativ, denken an + Akkusativ, sich freuen auf (Zukunft) / über (jetzt, Vergangenheit), sich interessieren für, sich kümmern um, träumen von, teilnehmen an + Dativ, Angst haben vor, fragen nach.",
+   "Fehler: Ich warte für den Bus. Richtig: Ich warte auf den Bus.", "Verb und Präposition zusammen lernen: warten auf, denken an, träumen von.",
+   table=[["mit Akkusativ", "mit Dativ"], ["warten auf", "träumen von"], ["denken an", "teilnehmen an"], ["sich freuen auf / über", "Angst haben vor"], ["sich interessieren für", "fragen nach"], ["sich kümmern um", "sprechen mit"], ["sich ärgern über", "abhängen von"]],
+   examples=["Ich warte **auf** den Bus.", "Sie träumt **von** einem Haus am Meer.", "Wir freuen uns **auf** den Urlaub."]),
+], PREP_P)
+card("PREP.PRONADV", ["PREP.DA"], "da- und wo-Wörter", [
+ V("A1", "Für eine Sache sagt man oft „darauf“, „daran“ oder „dafür“. Für eine Person sagt man „auf ihn“.",
+   "Fehler: Ich freue mich auf es. Richtig: Ich freue mich „darauf“.", "Sache: „darauf“. Person: „auf ihn“.",
+   examples=["Ich warte **auf ihn**.", "Ich warte **auf den** Bus."]),
+ V("B1", "Statt Präposition + Sache sagt man da + Präposition (darauf, daran, dafür, damit); beginnt die Präposition mit einem Vokal, steht ein r dazwischen (darauf, darüber). Fragen nach einer Sache: wo(r) + Präposition (Worauf wartest du?). Bei Personen bleiben Präposition + Pronomen: Ich warte auf ihn.",
+   "Fehler: Ich freue mich auf es. Richtig: Ich freue mich darauf.", "Sache: darauf / worauf; Person: auf ihn / auf wen.",
+   examples=["Ich freue mich **darauf**.", "**Worüber** sprecht ihr?", "Denk bitte **daran**!"]),
+], PREP_P)
 
 # ------------------------------------------------------------------ VERB.WERDEN
 FORM_DE = dict(praes="Präsens", praet="Präteritum", konj2="Konjunktiv II", part_voll="das Partizip von „werden“ als Vollverb", part_passiv="das Partizip im Passiv")

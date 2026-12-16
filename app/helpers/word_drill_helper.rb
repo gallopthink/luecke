@@ -105,6 +105,7 @@ module WordDrillHelper
     when "prep" then t("ui.drill.eyebrow_prep")
     when "adj" then t("ui.drill.eyebrow_adj")
     when "vfinal" then t("ui.drill.eyebrow_vfinal")
+    when "prepchoice" then t("ui.drill.eyebrow_prepchoice")
     when "vocab" then t("ui.drill.eyebrow_vocab")
     else t("ui.drill.eyebrow")
     end

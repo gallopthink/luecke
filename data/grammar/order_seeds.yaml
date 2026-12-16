@@ -1680,3 +1680,1683 @@ sentences:
     register: informal
     frame: wort.120
     lemmas: []
+  - id: wort.121
+    sentence: "Sag mal, ___?"
+    gap: {type: order, kind: frage, words: [kommst, du, morgen, mit]}
+    answers: [kommst du morgen mit]
+    chips: [kommst, du, morgen, mit]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: freunde
+    register: informal
+    frame: wort.121
+    lemmas: []
+  - id: wort.122
+    sentence: "Entschuldigung, ___?"
+    gap: {type: order, kind: frage, words: [wann, fährt, der, nächste, Zug]}
+    answers: [wann fährt der nächste Zug]
+    chips: [wann, fährt, der, nächste, Zug]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: reisen
+    register: neutral
+    frame: wort.122
+    lemmas: []
+  - id: wort.123
+    sentence: "Und, ___?"
+    gap: {type: order, kind: frage, words: [hast, du, das, Ticket, schon, gebucht]}
+    answers: [hast du das Ticket schon gebucht]
+    chips: [hast, du, das, Ticket, schon, gebucht]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: reisen
+    register: informal
+    frame: wort.123
+    lemmas: []
+  - id: wort.124
+    sentence: "Wir kennen uns schon so lange. Sag mal, ___?"
+    gap: {type: order, kind: frage, words: [wo, wohnst, du, eigentlich]}
+    answers: [wo wohnst du eigentlich]
+    chips: [wo, wohnst, du, eigentlich]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: freunde
+    register: informal
+    frame: wort.124
+    lemmas: []
+  - id: wort.125
+    sentence: "Entschuldigung, ich finde den Ausgang nicht: ___?"
+    gap: {type: order, kind: frage, words: [können, Sie, mir, helfen]}
+    answers: [können Sie mir helfen]
+    chips: [können, Sie, mir, helfen]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: alltag
+    register: neutral
+    frame: wort.125
+    lemmas: []
+  - id: wort.126
+    sentence: "Hey, ___?"
+    gap: {type: order, kind: frage, words: [was, machst, du, am, Wochenende]}
+    answers: [was machst du am Wochenende]
+    chips: [was, machst, du, am, Wochenende]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: freizeit
+    register: informal
+    frame: wort.126
+    lemmas: []
+  - id: wort.127
+    sentence: "Ich habe den Kalender nicht offen. Weißt du, ___?"
+    gap: {type: order, kind: frage, words: [wann, fängt, das, Meeting, an]}
+    answers: [wann fängt das Meeting an]
+    chips: [wann, fängt, das, Meeting, an]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: arbeit_meeting
+    register: informal
+    frame: wort.127
+    lemmas: []
+  - id: wort.128
+    sentence: "Kurze Frage: ___?"
+    gap: {type: order, kind: frage, words: [ist, der, Drucker, wieder, kaputt]}
+    answers: [ist der Drucker wieder kaputt]
+    chips: [ist, der, Drucker, wieder, kaputt]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: arbeit_buero
+    register: neutral
+    frame: wort.128
+    lemmas: []
+  - id: wort.129
+    sentence: "Du gähnst die ganze Zeit. Sag mal, ___?"
+    gap: {type: order, kind: frage, words: [warum, bist, du, so, müde]}
+    answers: [warum bist du so müde]
+    chips: [warum, bist, du, so, müde]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: alltag
+    register: informal
+    frame: wort.129
+    lemmas: []
+  - id: wort.130
+    sentence: "Schön, dass du wieder da bist! Und, ___?"
+    gap: {type: order, kind: frage, words: [wie, war, dein, Urlaub]}
+    answers: [wie war dein Urlaub]
+    chips: [wie, war, dein, Urlaub]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: urlaub
+    register: informal
+    frame: wort.130
+    lemmas: []
+  - id: wort.131
+    sentence: "Das Meeting fängt gleich an. Kurze Frage: ___?"
+    gap: {type: order, kind: frage, words: [wer, schreibt, heute, das, Protokoll], alts: [[wer, schreibt, das, Protokoll, heute]]}
+    answers: [wer schreibt heute das Protokoll, wer schreibt das Protokoll heute]
+    chips: [wer, schreibt, heute, das, Protokoll]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: arbeit_meeting
+    register: neutral
+    frame: wort.131
+    lemmas: []
+  - id: wort.132
+    sentence: "Entschuldigung, an der Jacke ist kein Preis: ___?"
+    gap: {type: order, kind: frage, words: [wie, viel, kostet, die, Jacke]}
+    answers: [wie viel kostet die Jacke]
+    chips: [wie, viel, kostet, die, Jacke]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: einkauf
+    register: neutral
+    frame: wort.132
+    lemmas: []
+  - id: wort.133
+    sentence: "Ich habe jetzt keine Zeit. Sag mal, ___?"
+    gap: {type: order, kind: frage, words: [rufst, du, mich, heute, Abend, an]}
+    answers: [rufst du mich heute Abend an]
+    chips: [rufst, du, mich, heute, Abend, an]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: freunde
+    register: informal
+    frame: wort.133
+    lemmas: []
+  - id: wort.134
+    sentence: "Ich gehe noch schnell einkaufen. Kurze Frage: ___?"
+    gap: {type: order, kind: frage, words: [brauchen, wir, noch, Getränke]}
+    answers: [brauchen wir noch Getränke]
+    chips: [brauchen, wir, noch, Getränke]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: party
+    register: neutral
+    frame: wort.134
+    lemmas: []
+  - id: wort.135
+    sentence: "Entschuldigung, ich war noch nie in diesem Restaurant: ___?"
+    gap: {type: order, kind: frage, words: [wo, ist, hier, die, Toilette], alts: [[wo, ist, die, Toilette, hier]]}
+    answers: [wo ist hier die Toilette, wo ist die Toilette hier]
+    chips: [wo, ist, hier, die, Toilette]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: alltag
+    register: neutral
+    frame: wort.135
+    lemmas: []
+  - id: wort.136
+    sentence: "Du sprichst ja schon Kölsch! Sag mal, ___?"
+    gap: {type: order, kind: frage, words: [seit, wann, wohnst, du, in, Köln]}
+    answers: [seit wann wohnst du in Köln]
+    chips: [seit, wann, wohnst, du, in, Köln]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: koeln
+    register: informal
+    frame: wort.136
+    lemmas: []
+  - id: wort.137
+    sentence: "Ich warte auf die Unterschrift. Kurze Frage: ___?"
+    gap: {type: order, kind: frage, words: [hat, der, Kunde, schon, geantwortet]}
+    answers: [hat der Kunde schon geantwortet]
+    chips: [hat, der, Kunde, schon, geantwortet]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: arbeit_kunden
+    register: neutral
+    frame: wort.137
+    lemmas: []
+  - id: wort.138
+    sentence: "Hallo Frau Weber, ___?"
+    gap: {type: order, kind: frage, words: [haben, Sie, kurz, Zeit]}
+    answers: [haben Sie kurz Zeit]
+    chips: [haben, Sie, kurz, Zeit]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: arbeit_team
+    register: formal
+    frame: wort.138
+    lemmas: []
+  - id: wort.139
+    sentence: "Du hast zwei Tickets gekauft? Sag mal, ___?"
+    gap: {type: order, kind: frage, words: [mit, wem, gehst, du, ins, Kino]}
+    answers: [mit wem gehst du ins Kino]
+    chips: [mit, wem, gehst, du, ins, Kino]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: freizeit
+    register: informal
+    frame: wort.139
+    lemmas: []
+  - id: wort.140
+    sentence: "Die Bestellung ist schon eine Woche alt. Kurze Frage: ___?"
+    gap: {type: order, kind: frage, words: [wann, kommt, das, Paket, an]}
+    answers: [wann kommt das Paket an]
+    chips: [wann, kommt, das, Paket, an]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: einkauf
+    register: neutral
+    frame: wort.140
+    lemmas: []
+  - id: wort.141
+    sentence: "Die Wohnung ist perfekt. Und, ___?"
+    gap: {type: order, kind: frage, words: [worauf, wartest, du, noch]}
+    answers: [worauf wartest du noch]
+    chips: [worauf, wartest, du, noch]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: gefuehle
+    register: informal
+    frame: wort.141
+    lemmas: []
+  - id: wort.142
+    sentence: "Entschuldigung, ich kenne mich hier nicht aus: ___?"
+    gap: {type: order, kind: frage, words: [fährt, dieser, Bus, zum, Bahnhof]}
+    answers: [fährt dieser Bus zum Bahnhof]
+    chips: [fährt, dieser, Bus, zum, Bahnhof]
+    rc: [WO.FRAGE.VERB]
+    primary: WO.FRAGE.VERB
+    trigger: {kind: construction, id: wortstellung_frage, text_de: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: A1
+    domain: mobilitaet
+    register: neutral
+    frame: wort.142
+    lemmas: []
+  - id: wort.143
+    sentence: "Tut mir leid, ich ___."
+    gap: {type: order, kind: nicht, words: [kann, heute, nicht, kommen]}
+    answers: [kann heute nicht kommen]
+    chips: [kann, heute, nicht, kommen]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.143
+    lemmas: []
+  - id: wort.144
+    sentence: "Den neuen Kollegen? Ich ___."
+    gap: {type: order, kind: nicht, words: [kenne, ihn, noch, nicht]}
+    answers: [kenne ihn noch nicht]
+    chips: [kenne, ihn, noch, nicht]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.144
+    lemmas: []
+  - id: wort.145
+    sentence: "Keine Sorge, das ___."
+    gap: {type: order, kind: nicht, words: [ist, nicht, schlimm]}
+    answers: [ist nicht schlimm]
+    chips: [ist, nicht, schlimm]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: gefuehle
+    register: neutral
+    frame: wort.145
+    lemmas: []
+  - id: wort.146
+    sentence: Wir ___.
+    gap: {type: order, kind: nicht, words: [fahren, dieses, Jahr, nicht, in, den, Urlaub]}
+    answers: [fahren dieses Jahr nicht in den Urlaub]
+    chips: [fahren, dieses, Jahr, nicht, in, den, Urlaub]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: urlaub
+    register: neutral
+    frame: wort.146
+    lemmas: []
+  - id: wort.147
+    sentence: Er ___.
+    gap: {type: order, kind: nicht, words: [hat, die, Mail, nicht, gelesen]}
+    answers: [hat die Mail nicht gelesen]
+    chips: [hat, die, Mail, nicht, gelesen]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_buero
+    register: neutral
+    frame: wort.147
+    lemmas: []
+  - id: wort.148
+    sentence: Sie ___.
+    gap: {type: order, kind: nicht, words: [wohnt, nicht, mehr, in, Köln]}
+    answers: [wohnt nicht mehr in Köln]
+    chips: [wohnt, nicht, mehr, in, Köln]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: koeln
+    register: neutral
+    frame: wort.148
+    lemmas: []
+  - id: wort.149
+    sentence: Ich ___.
+    gap: {type: order, kind: nicht, words: [mag, Kaffee, nicht, so, gern]}
+    answers: [mag Kaffee nicht so gern]
+    chips: [mag, Kaffee, nicht, so, gern]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: essen
+    register: neutral
+    frame: wort.149
+    lemmas: []
+  - id: wort.150
+    sentence: Das Paket ___.
+    gap: {type: order, kind: nicht, words: [ist, gestern, nicht, angekommen]}
+    answers: [ist gestern nicht angekommen]
+    chips: [ist, gestern, nicht, angekommen]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: einkauf
+    register: neutral
+    frame: wort.150
+    lemmas: []
+  - id: wort.151
+    sentence: Leider ___.
+    gap: {type: order, kind: nicht, words: [funktioniert, die, App, heute, nicht]}
+    answers: [funktioniert die App heute nicht]
+    chips: [funktioniert, die, App, heute, nicht]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_it
+    register: neutral
+    frame: wort.151
+    lemmas: []
+  - id: wort.152
+    sentence: Ich habe überall gesucht. Ich ___.
+    gap: {type: order, kind: nicht, words: [habe, den, Schlüssel, nicht, gefunden]}
+    answers: [habe den Schlüssel nicht gefunden]
+    chips: [habe, den, Schlüssel, nicht, gefunden]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: wohnen
+    register: neutral
+    frame: wort.152
+    lemmas: []
+  - id: wort.153
+    sentence: Der Antrag ist schon durch. Wir ___.
+    gap: {type: order, kind: nicht, words: [brauchen, das, Formular, nicht, mehr]}
+    answers: [brauchen das Formular nicht mehr]
+    chips: [brauchen, das, Formular, nicht, mehr]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: behoerde
+    register: neutral
+    frame: wort.153
+    lemmas: []
+  - id: wort.154
+    sentence: Mein Bruder ___.
+    gap: {type: order, kind: nicht, words: [ruft, mich, nie, an]}
+    answers: [ruft mich nie an]
+    chips: [ruft, mich, nie, an]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie_streit
+    register: neutral
+    frame: wort.154
+    lemmas: []
+  - id: wort.155
+    sentence: Der Chef ___.
+    gap: {type: order, kind: nicht, words: [war, heute, nicht, im, Büro]}
+    answers: [war heute nicht im Büro]
+    chips: [war, heute, nicht, im, Büro]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_buero
+    register: neutral
+    frame: wort.155
+    lemmas: []
+  - id: wort.156
+    sentence: "Können Sie das bitte wiederholen? Ich ___."
+    gap: {type: order, kind: nicht, words: [verstehe, die, Frage, nicht]}
+    answers: [verstehe die Frage nicht]
+    chips: [verstehe, die, Frage, nicht]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: bildung
+    register: neutral
+    frame: wort.156
+    lemmas: []
+  - id: wort.157
+    sentence: Du ___.
+    gap: {type: order, kind: nicht, words: [musst, das, nicht, sofort, machen]}
+    answers: [musst das nicht sofort machen]
+    chips: [musst, das, nicht, sofort, machen]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_projekt
+    register: informal
+    frame: wort.157
+    lemmas: []
+  - id: wort.158
+    sentence: Wir sind beide zu müde. Wir ___.
+    gap: {type: order, kind: nicht, words: [gehen, heute, Abend, nicht, aus]}
+    answers: [gehen heute Abend nicht aus]
+    chips: [gehen, heute, Abend, nicht, aus]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freizeit
+    register: neutral
+    frame: wort.158
+    lemmas: []
+  - id: wort.159
+    sentence: Das Meeting ___.
+    gap: {type: order, kind: nicht, words: [findet, morgen, nicht, statt]}
+    answers: [findet morgen nicht statt]
+    chips: [findet, morgen, nicht, statt]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_meeting
+    register: neutral
+    frame: wort.159
+    lemmas: []
+  - id: wort.160
+    sentence: Er erzählt immer Geschichten. Ich ___.
+    gap: {type: order, kind: nicht, words: [glaube, ihm, nicht]}
+    answers: [glaube ihm nicht]
+    chips: [glaube, ihm, nicht]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: gefuehle
+    register: neutral
+    frame: wort.160
+    lemmas: []
+  - id: wort.161
+    sentence: Die Chefin will alles noch einmal sehen. Sie ___.
+    gap: {type: order, kind: nicht, words: [ist, mit, dem, Ergebnis, nicht, zufrieden], alts: [[ist, nicht, mit, dem, Ergebnis, zufrieden]]}
+    answers: [ist mit dem Ergebnis nicht zufrieden, ist nicht mit dem Ergebnis zufrieden]
+    chips: [ist, mit, dem, Ergebnis, nicht, zufrieden]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.161
+    lemmas: []
+  - id: wort.162
+    sentence: "Schön, dich zu treffen! Wir ___."
+    gap: {type: order, kind: nicht, words: [haben, uns, lange, nicht, gesehen]}
+    answers: [haben uns lange nicht gesehen]
+    chips: [haben, uns, lange, nicht, gesehen]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: freunde
+    register: neutral
+    frame: wort.162
+    lemmas: []
+  - id: wort.163
+    sentence: Es gibt dort keine Parkplätze. Ich ___.
+    gap: {type: order, kind: nicht, words: [fahre, nicht, mit, dem, Auto]}
+    answers: [fahre nicht mit dem Auto]
+    chips: [fahre, nicht, mit, dem, Auto]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: mobilitaet
+    register: neutral
+    frame: wort.163
+    lemmas: []
+  - id: wort.164
+    sentence: Sie ist immer noch sauer auf ihn. Er ___.
+    gap: {type: order, kind: nicht, words: [hat, sich, nicht, entschuldigt]}
+    answers: [hat sich nicht entschuldigt]
+    chips: [hat, sich, nicht, entschuldigt]
+    rc: [WO.NICHT]
+    primary: WO.NICHT
+    trigger: {kind: construction, id: wortstellung_nicht, text_de: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: A2
+    domain: familie_streit
+    register: neutral
+    frame: wort.164
+    lemmas: []
+  - id: wort.165
+    sentence: Die Rechnung ist fertig. Ich ___.
+    gap: {type: order, kind: mittelfeld, words: [schicke, sie, Ihnen, morgen]}
+    answers: [schicke sie Ihnen morgen]
+    chips: [schicke, sie, Ihnen, morgen]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_kunden
+    register: formal
+    frame: wort.165
+    lemmas: []
+  - id: wort.166
+    sentence: Das Buch ist super. Ich ___.
+    gap: {type: order, kind: mittelfeld, words: [leihe, es, dir, gern]}
+    answers: [leihe es dir gern]
+    chips: [leihe, es, dir, gern]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: informal
+    frame: wort.166
+    lemmas: []
+  - id: wort.167
+    sentence: Wir ___.
+    gap: {type: order, kind: mittelfeld, words: [fahren, morgen, mit, dem, Zug, nach, Berlin]}
+    answers: [fahren morgen mit dem Zug nach Berlin]
+    chips: [fahren, morgen, mit, dem, Zug, nach, Berlin]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: reisen
+    register: neutral
+    frame: wort.167
+    lemmas: []
+  - id: wort.168
+    sentence: Ich ___.
+    gap: {type: order, kind: mittelfeld, words: [habe, ihn, gestern, im, Büro, gesehen]}
+    answers: [habe ihn gestern im Büro gesehen]
+    chips: [habe, ihn, gestern, im, Büro, gesehen]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_buero
+    register: neutral
+    frame: wort.168
+    lemmas: []
+  - id: wort.169
+    sentence: "Der Kunde wartet. Kannst du ___?"
+    gap: {type: order, kind: mittelfeld, words: [ihm, die, Datei, schicken]}
+    answers: [ihm die Datei schicken]
+    chips: [ihm, die, Datei, schicken]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_kunden
+    register: informal
+    frame: wort.169
+    lemmas: []
+  - id: wort.170
+    sentence: Er ___.
+    gap: {type: order, kind: mittelfeld, words: [gibt, dem, Kunden, die, Rechnung]}
+    answers: [gibt dem Kunden die Rechnung]
+    chips: [gibt, dem, Kunden, die, Rechnung]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_kunden
+    register: neutral
+    frame: wort.170
+    lemmas: []
+  - id: wort.171
+    sentence: Die Kollegin braucht den Schlüssel. Ich ___.
+    gap: {type: order, kind: mittelfeld, words: [gebe, ihn, ihr, nachher]}
+    answers: [gebe ihn ihr nachher]
+    chips: [gebe, ihn, ihr, nachher]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.171
+    lemmas: []
+  - id: wort.172
+    sentence: Sie ___.
+    gap: {type: order, kind: mittelfeld, words: [geht, jeden, Morgen, zu, Fuß, zur, Arbeit]}
+    answers: [geht jeden Morgen zu Fuß zur Arbeit]
+    chips: [geht, jeden, Morgen, zu, Fuß, zur, Arbeit]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: mobilitaet
+    register: neutral
+    frame: wort.172
+    lemmas: []
+  - id: wort.173
+    sentence: Jetzt habe ich keine Zeit. Ich ___.
+    gap: {type: order, kind: mittelfeld, words: [erkläre, es, dir, später]}
+    answers: [erkläre es dir später]
+    chips: [erkläre, es, dir, später]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: informal
+    frame: wort.173
+    lemmas: []
+  - id: wort.174
+    sentence: Lena hat Geburtstag. Wir ___.
+    gap: {type: order, kind: mittelfeld, words: [treffen, uns, heute, Abend, im, "Café"]}
+    answers: ["treffen uns heute Abend im Café"]
+    chips: [treffen, uns, heute, Abend, im, "Café"]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: neutral
+    frame: wort.174
+    lemmas: []
+  - id: wort.175
+    sentence: "Die Präsentation? Ich ___."
+    gap: {type: order, kind: mittelfeld, words: [zeige, sie, euch, gleich]}
+    answers: [zeige sie euch gleich]
+    chips: [zeige, sie, euch, gleich]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_meeting
+    register: informal
+    frame: wort.175
+    lemmas: []
+  - id: wort.176
+    sentence: Heute ist Muttertag. Er ___.
+    gap: {type: order, kind: mittelfeld, words: [hat, seiner, Mutter, Blumen, gekauft]}
+    answers: [hat seiner Mutter Blumen gekauft]
+    chips: [hat, seiner, Mutter, Blumen, gekauft]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: familie
+    register: neutral
+    frame: wort.176
+    lemmas: []
+  - id: wort.177
+    sentence: "Endlich frei! Ich ___."
+    gap: {type: order, kind: mittelfeld, words: [fahre, am, Wochenende, mit, Freunden, ans, Meer]}
+    answers: [fahre am Wochenende mit Freunden ans Meer]
+    chips: [fahre, am, Wochenende, mit, Freunden, ans, Meer]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: urlaub
+    register: neutral
+    frame: wort.177
+    lemmas: []
+  - id: wort.178
+    sentence: Die Pizza ist kalt. Ich ___.
+    gap: {type: order, kind: mittelfeld, words: [mache, sie, dir, warm]}
+    answers: [mache sie dir warm]
+    chips: [mache, sie, dir, warm]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: essen
+    register: informal
+    frame: wort.178
+    lemmas: []
+  - id: wort.179
+    sentence: Das Wetter war so schön. Wir ___.
+    gap: {type: order, kind: mittelfeld, words: [haben, gestern, lange, im, Garten, gesessen]}
+    answers: [haben gestern lange im Garten gesessen]
+    chips: [haben, gestern, lange, im, Garten, gesessen]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freizeit
+    register: neutral
+    frame: wort.179
+    lemmas: []
+  - id: wort.180
+    sentence: "Das Passwort? Ich ___."
+    gap: {type: order, kind: mittelfeld, words: [sage, es, dir, morgen]}
+    answers: [sage es dir morgen]
+    chips: [sage, es, dir, morgen]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_it
+    register: informal
+    frame: wort.180
+    lemmas: []
+  - id: wort.181
+    sentence: Das Homeoffice ist vorbei. Sie ___.
+    gap: {type: order, kind: mittelfeld, words: [arbeitet, seit, Montag, wieder, im, Büro]}
+    answers: [arbeitet seit Montag wieder im Büro]
+    chips: [arbeitet, seit, Montag, wieder, im, Büro]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_homeoffice
+    register: neutral
+    frame: wort.181
+    lemmas: []
+  - id: wort.182
+    sentence: Der Kollege hat Geburtstag. Wir ___.
+    gap: {type: order, kind: mittelfeld, words: [schenken, ihm, einen, Gutschein]}
+    answers: [schenken ihm einen Gutschein]
+    chips: [schenken, ihm, einen, Gutschein]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.182
+    lemmas: []
+  - id: wort.183
+    sentence: Sie weiß schon von deinem neuen Job. Ich ___.
+    gap: {type: order, kind: mittelfeld, words: [habe, es, ihr, gestern, erzählt]}
+    answers: [habe es ihr gestern erzählt]
+    chips: [habe, es, ihr, gestern, erzählt]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: neutral
+    frame: wort.183
+    lemmas: []
+  - id: wort.184
+    sentence: Die Bahn fährt nicht. Er ___.
+    gap: {type: order, kind: mittelfeld, words: [kommt, heute, wegen, des, Streiks, später], alts: [[kommt, wegen, des, Streiks, heute, später]]}
+    answers: [kommt heute wegen des Streiks später, kommt wegen des Streiks heute später]
+    chips: [kommt, heute, wegen, des, Streiks, später]
+    rc: [WO.MF.ORDER]
+    primary: WO.MF.ORDER
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: mobilitaet
+    register: neutral
+    frame: wort.184
+    lemmas: []
+  - id: wort.185
+    sentence: "Das ist der Kollege, ___."
+    gap: {type: order, kind: relativ, words: [der, morgen, bei, uns, anfängt], alts: [[der, bei, uns, morgen, anfängt]]}
+    answers: [der morgen bei uns anfängt, der bei uns morgen anfängt]
+    chips: [der, morgen, bei, uns, anfängt]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.185
+    lemmas: []
+  - id: wort.186
+    sentence: "Wo ist die Mail, ___?"
+    gap: {type: order, kind: relativ, words: [die, du, mir, geschickt, hast]}
+    answers: [die du mir geschickt hast]
+    chips: [die, du, mir, geschickt, hast]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_buero
+    register: informal
+    frame: wort.186
+    lemmas: []
+  - id: wort.187
+    sentence: "Ich suche eine Wohnung, ___."
+    gap: {type: order, kind: relativ, words: [die, nicht, so, teuer, ist]}
+    answers: [die nicht so teuer ist]
+    chips: [die, nicht, so, teuer, ist]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: wohnen
+    register: neutral
+    frame: wort.187
+    lemmas: []
+  - id: wort.188
+    sentence: "Das ist das Restaurant, ___."
+    gap: {type: order, kind: relativ, words: [in, dem, wir, uns, kennengelernt, haben]}
+    answers: [in dem wir uns kennengelernt haben]
+    chips: [in, dem, wir, uns, kennengelernt, haben]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: essen
+    register: neutral
+    frame: wort.188
+    lemmas: []
+  - id: wort.189
+    sentence: "Der Kunde, ___, wartet noch."
+    gap: {type: order, kind: relativ, words: [der, gestern, angerufen, hat]}
+    answers: [der gestern angerufen hat]
+    chips: [der, gestern, angerufen, hat]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_kunden
+    register: neutral
+    frame: wort.189
+    lemmas: []
+  - id: wort.190
+    sentence: "Kennst du die Frau, ___?"
+    gap: {type: order, kind: relativ, words: [die, dort, an, der, Bar, steht]}
+    answers: [die dort an der Bar steht]
+    chips: [die, dort, an, der, Bar, steht]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: party
+    register: informal
+    frame: wort.190
+    lemmas: []
+  - id: wort.191
+    sentence: "Das ist das Problem, ___."
+    gap: {type: order, kind: relativ, words: [über, das, wir, gestern, gesprochen, haben]}
+    answers: [über das wir gestern gesprochen haben]
+    chips: [über, das, wir, gestern, gesprochen, haben]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.191
+    lemmas: []
+  - id: wort.192
+    sentence: "Wir brauchen jemanden, ___."
+    gap: {type: order, kind: relativ, words: [der, gut, Deutsch, spricht]}
+    answers: [der gut Deutsch spricht]
+    chips: [der, gut, Deutsch, spricht]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_bewerbung
+    register: neutral
+    frame: wort.192
+    lemmas: []
+  - id: wort.193
+    sentence: "Das ist der Freund, ___."
+    gap: {type: order, kind: relativ, words: [mit, dem, ich, in, Urlaub, fahre]}
+    answers: [mit dem ich in Urlaub fahre]
+    chips: [mit, dem, ich, in, Urlaub, fahre]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: urlaub
+    register: neutral
+    frame: wort.193
+    lemmas: []
+  - id: wort.194
+    sentence: "Die App, ___, ist zu langsam."
+    gap: {type: order, kind: relativ, words: [die, wir, benutzen]}
+    answers: [die wir benutzen]
+    chips: [die, wir, benutzen]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_it
+    register: neutral
+    frame: wort.194
+    lemmas: []
+  - id: wort.195
+    sentence: "Ich habe einen Nachbarn, ___."
+    gap: {type: order, kind: relativ, words: [der, jeden, Abend, laut, Musik, hört]}
+    answers: [der jeden Abend laut Musik hört]
+    chips: [der, jeden, Abend, laut, Musik, hört]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: wohnen
+    register: neutral
+    frame: wort.195
+    lemmas: []
+  - id: wort.196
+    sentence: "Das ist die Kollegin, ___."
+    gap: {type: order, kind: relativ, words: [der, ich, den, Schlüssel, gegeben, habe]}
+    answers: [der ich den Schlüssel gegeben habe]
+    chips: [der, ich, den, Schlüssel, gegeben, habe]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.196
+    lemmas: []
+  - id: wort.197
+    sentence: "Wo ist das Buch, ___?"
+    gap: {type: order, kind: relativ, words: [das, ich, dir, geliehen, habe]}
+    answers: [das ich dir geliehen habe]
+    chips: [das, ich, dir, geliehen, habe]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: informal
+    frame: wort.197
+    lemmas: []
+  - id: wort.198
+    sentence: "Der Film, ___, war langweilig."
+    gap: {type: order, kind: relativ, words: [den, wir, gestern, gesehen, haben]}
+    answers: [den wir gestern gesehen haben]
+    chips: [den, wir, gestern, gesehen, haben]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freizeit
+    register: neutral
+    frame: wort.198
+    lemmas: []
+  - id: wort.199
+    sentence: "Es gibt Dinge, ___."
+    gap: {type: order, kind: relativ, words: [die, man, nicht, ändern, kann]}
+    answers: [die man nicht ändern kann]
+    chips: [die, man, nicht, ändern, kann]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: gefuehle
+    register: neutral
+    frame: wort.199
+    lemmas: []
+  - id: wort.200
+    sentence: "Das ist der Arzt, ___."
+    gap: {type: order, kind: relativ, words: [bei, dem, ich, morgen, einen, Termin, habe]}
+    answers: [bei dem ich morgen einen Termin habe]
+    chips: [bei, dem, ich, morgen, einen, Termin, habe]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: gesundheit
+    register: neutral
+    frame: wort.200
+    lemmas: []
+  - id: wort.201
+    sentence: "Die Leute, ___, sind sehr nett."
+    gap: {type: order, kind: relativ, words: [die, im, dritten, Stock, wohnen]}
+    answers: [die im dritten Stock wohnen]
+    chips: [die, im, dritten, Stock, wohnen]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: wohnen
+    register: neutral
+    frame: wort.201
+    lemmas: []
+  - id: wort.202
+    sentence: "Das ist genau das, ___."
+    gap: {type: order, kind: relativ, words: [was, ich, gesucht, habe]}
+    answers: [was ich gesucht habe]
+    chips: [was, ich, gesucht, habe]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: einkauf
+    register: neutral
+    frame: wort.202
+    lemmas: []
+  - id: wort.203
+    sentence: "Wir haben einen Chef, ___."
+    gap: {type: order, kind: relativ, words: [der, uns, viel, Freiheit, lässt]}
+    answers: [der uns viel Freiheit lässt]
+    chips: [der, uns, viel, Freiheit, lässt]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.203
+    lemmas: []
+  - id: wort.204
+    sentence: "Das war der schönste Urlaub, ___."
+    gap: {type: order, kind: relativ, words: [den, wir, je, gemacht, haben]}
+    answers: [den wir je gemacht haben]
+    chips: [den, wir, je, gemacht, haben]
+    rc: [WO.NS.RELATIV]
+    primary: WO.NS.RELATIV
+    trigger: {kind: construction, id: wortstellung_relativ, text_de: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: urlaub
+    register: neutral
+    frame: wort.204
+    lemmas: []
+  - id: wort.205
+    sentence: "Ich habe keine Lust, ___."
+    gap: {type: order, kind: zu_inf, words: [heute, zu, kochen]}
+    answers: [heute zu kochen]
+    chips: [heute, zu, kochen]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: essen
+    register: neutral
+    frame: wort.205
+    lemmas: []
+  - id: wort.206
+    sentence: "Vergiss nicht, ___."
+    gap: {type: order, kind: zu_inf, words: [mich, morgen, anzurufen]}
+    answers: [mich morgen anzurufen]
+    chips: [mich, morgen, anzurufen]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: informal
+    frame: wort.206
+    lemmas: []
+  - id: wort.207
+    sentence: "Es ist wichtig, ___."
+    gap: {type: order, kind: zu_inf, words: [pünktlich, zu, sein]}
+    answers: [pünktlich zu sein]
+    chips: [pünktlich, zu, sein]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.207
+    lemmas: []
+  - id: wort.208
+    sentence: "Ich spare Geld, ___."
+    gap: {type: order, kind: zu_inf, words: [um, ein, Auto, zu, kaufen]}
+    answers: [um ein Auto zu kaufen]
+    chips: [um, ein, Auto, zu, kaufen]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_finanzen
+    register: neutral
+    frame: wort.208
+    lemmas: []
+  - id: wort.209
+    sentence: "Wir versuchen, ___."
+    gap: {type: order, kind: zu_inf, words: [das, Problem, schnell, zu, lösen], alts: [[schnell, das, Problem, zu, lösen]]}
+    answers: [das Problem schnell zu lösen, schnell das Problem zu lösen]
+    chips: [das, Problem, schnell, zu, lösen]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_it
+    register: neutral
+    frame: wort.209
+    lemmas: []
+  - id: wort.210
+    sentence: "Sie lernt Deutsch, ___."
+    gap: {type: order, kind: zu_inf, words: [um, in, Köln, zu, arbeiten]}
+    answers: [um in Köln zu arbeiten]
+    chips: [um, in, Köln, zu, arbeiten]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: bildung
+    register: neutral
+    frame: wort.210
+    lemmas: []
+  - id: wort.211
+    sentence: "Hast du Zeit, ___?"
+    gap: {type: order, kind: zu_inf, words: [mir, kurz, zu, helfen]}
+    answers: [mir kurz zu helfen]
+    chips: [mir, kurz, zu, helfen]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: informal
+    frame: wort.211
+    lemmas: []
+  - id: wort.212
+    sentence: "Ich habe vergessen, ___."
+    gap: {type: order, kind: zu_inf, words: [die, Tür, abzuschließen]}
+    answers: [die Tür abzuschließen]
+    chips: [die, Tür, abzuschließen]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: wohnen
+    register: neutral
+    frame: wort.212
+    lemmas: []
+  - id: wort.213
+    sentence: "Es macht Spaß, ___."
+    gap: {type: order, kind: zu_inf, words: [mit, euch, zu, arbeiten]}
+    answers: [mit euch zu arbeiten]
+    chips: [mit, euch, zu, arbeiten]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.213
+    lemmas: []
+  - id: wort.214
+    sentence: "Er hat angefangen, ___."
+    gap: {type: order, kind: zu_inf, words: [jeden, Morgen, zu, joggen]}
+    answers: [jeden Morgen zu joggen]
+    chips: [jeden, Morgen, zu, joggen]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freizeit
+    register: neutral
+    frame: wort.214
+    lemmas: []
+  - id: wort.215
+    sentence: "Ich gehe in die Stadt, ___."
+    gap: {type: order, kind: zu_inf, words: [um, ein, Geschenk, zu, kaufen]}
+    answers: [um ein Geschenk zu kaufen]
+    chips: [um, ein, Geschenk, zu, kaufen]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: einkauf
+    register: neutral
+    frame: wort.215
+    lemmas: []
+  - id: wort.216
+    sentence: "Es ist schwer, ___."
+    gap: {type: order, kind: zu_inf, words: [hier, eine, Wohnung, zu, finden]}
+    answers: [hier eine Wohnung zu finden]
+    chips: [hier, eine, Wohnung, zu, finden]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: wohnen
+    register: neutral
+    frame: wort.216
+    lemmas: []
+  - id: wort.217
+    sentence: "Denk daran, ___."
+    gap: {type: order, kind: zu_inf, words: [die, Rechnung, zu, bezahlen]}
+    answers: [die Rechnung zu bezahlen]
+    chips: [die, Rechnung, zu, bezahlen]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_finanzen
+    register: informal
+    frame: wort.217
+    lemmas: []
+  - id: wort.218
+    sentence: "Ich habe keine Zeit, ___."
+    gap: {type: order, kind: zu_inf, words: [das, Formular, auszufüllen]}
+    answers: [das Formular auszufüllen]
+    chips: [das, Formular, auszufüllen]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: behoerde
+    register: neutral
+    frame: wort.218
+    lemmas: []
+  - id: wort.219
+    sentence: "Wir haben beschlossen, ___."
+    gap: {type: order, kind: zu_inf, words: [im, Sommer, nach, Portugal, zu, fahren]}
+    answers: [im Sommer nach Portugal zu fahren]
+    chips: [im, Sommer, nach, Portugal, zu, fahren]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: urlaub
+    register: neutral
+    frame: wort.219
+    lemmas: []
+  - id: wort.220
+    sentence: "Er ruft an, ___."
+    gap: {type: order, kind: zu_inf, words: [um, den, Termin, zu, verschieben]}
+    answers: [um den Termin zu verschieben]
+    chips: [um, den, Termin, zu, verschieben]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_meeting
+    register: neutral
+    frame: wort.220
+    lemmas: []
+  - id: wort.221
+    sentence: "Es ist verboten, ___."
+    gap: {type: order, kind: zu_inf, words: [hier, zu, rauchen]}
+    answers: [hier zu rauchen]
+    chips: [hier, zu, rauchen]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: alltag
+    register: neutral
+    frame: wort.221
+    lemmas: []
+  - id: wort.222
+    sentence: "Ich freue mich, ___."
+    gap: {type: order, kind: zu_inf, words: [dich, bald, wiederzusehen]}
+    answers: [dich bald wiederzusehen]
+    chips: [dich, bald, wiederzusehen]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: informal
+    frame: wort.222
+    lemmas: []
+  - id: wort.223
+    sentence: "Sie hat versprochen, ___."
+    gap: {type: order, kind: zu_inf, words: [das, Paket, heute, abzuholen]}
+    answers: [das Paket heute abzuholen]
+    chips: [das, Paket, heute, abzuholen]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: einkauf
+    register: neutral
+    frame: wort.223
+    lemmas: []
+  - id: wort.224
+    sentence: "Wir brauchen noch ein paar Tage, ___."
+    gap: {type: order, kind: zu_inf, words: [um, alles, vorzubereiten]}
+    answers: [um alles vorzubereiten]
+    chips: [um, alles, vorzubereiten]
+    rc: [WO.INF.ZU]
+    primary: WO.INF.ZU
+    trigger: {kind: construction, id: wortstellung_zu_inf, text_de: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.224
+    lemmas: []
+  - id: wort.225
+    sentence: "Tut mir leid, ich ___."
+    gap: {type: order, kind: ersatzinf, words: [habe, nicht, kommen, können]}
+    answers: [habe nicht kommen können]
+    chips: [habe, nicht, kommen, können]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: party
+    register: neutral
+    frame: wort.225
+    lemmas: []
+  - id: wort.226
+    sentence: Wir ___.
+    gap: {type: order, kind: ersatzinf, words: [haben, eine, Stunde, warten, müssen]}
+    answers: [haben eine Stunde warten müssen]
+    chips: [haben, eine, Stunde, warten, müssen]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: behoerde
+    register: neutral
+    frame: wort.226
+    lemmas: []
+  - id: wort.227
+    sentence: Er ___.
+    gap: {type: order, kind: ersatzinf, words: [hat, den, Termin, absagen, müssen]}
+    answers: [hat den Termin absagen müssen]
+    chips: [hat, den, Termin, absagen, müssen]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: arbeit_meeting
+    register: neutral
+    frame: wort.227
+    lemmas: []
+  - id: wort.228
+    sentence: Sie ___.
+    gap: {type: order, kind: ersatzinf, words: [hat, die, Prüfung, nicht, machen, dürfen]}
+    answers: [hat die Prüfung nicht machen dürfen]
+    chips: [hat, die, Prüfung, nicht, machen, dürfen]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: bildung
+    register: neutral
+    frame: wort.228
+    lemmas: []
+  - id: wort.229
+    sentence: Ich ___.
+    gap: {type: order, kind: ersatzinf, words: [habe, gestern, nicht, schlafen, können]}
+    answers: [habe gestern nicht schlafen können]
+    chips: [habe, gestern, nicht, schlafen, können]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: gesundheit
+    register: neutral
+    frame: wort.229
+    lemmas: []
+  - id: wort.230
+    sentence: "Es tut mir leid, ___."
+    gap: {type: order, kind: ersatzinf, words: [dass, ich, habe, absagen, müssen]}
+    answers: [dass ich habe absagen müssen]
+    chips: [dass, ich, habe, absagen, müssen]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: freunde
+    register: neutral
+    frame: wort.230
+    lemmas: []
+  - id: wort.231
+    sentence: "Er erzählt, ___."
+    gap: {type: order, kind: ersatzinf, words: [dass, er, lange, hat, warten, müssen], alts: [[dass, er, hat, lange, warten, müssen]]}
+    answers: [dass er lange hat warten müssen, dass er hat lange warten müssen]
+    chips: [dass, er, lange, hat, warten, müssen]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: mobilitaet
+    register: neutral
+    frame: wort.231
+    lemmas: []
+  - id: wort.232
+    sentence: Die Kinder ___.
+    gap: {type: order, kind: ersatzinf, words: [haben, nicht, draußen, spielen, dürfen]}
+    answers: [haben nicht draußen spielen dürfen]
+    chips: [haben, nicht, draußen, spielen, dürfen]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: familie
+    register: neutral
+    frame: wort.232
+    lemmas: []
+  - id: wort.233
+    sentence: Der Kunde war unzufrieden. Wir ___.
+    gap: {type: order, kind: ersatzinf, words: [haben, das, Projekt, nicht, rechtzeitig, abschließen, können]}
+    answers: [haben das Projekt nicht rechtzeitig abschließen können]
+    chips: [haben, das, Projekt, nicht, rechtzeitig, abschließen, können]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.233
+    lemmas: []
+  - id: wort.234
+    sentence: "Er hatte ein Problem mit dem Laptop, aber ich ___."
+    gap: {type: order, kind: ersatzinf, words: [habe, ihm, nicht, helfen, können]}
+    answers: [habe ihm nicht helfen können]
+    chips: [habe, ihm, nicht, helfen, können]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: freunde
+    register: neutral
+    frame: wort.234
+    lemmas: []
+  - id: wort.235
+    sentence: "Du ___!"
+    gap: {type: order, kind: ersatzinf, words: [hättest, mich, anrufen, sollen]}
+    answers: [hättest mich anrufen sollen]
+    chips: [hättest, mich, anrufen, sollen]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: familie_streit
+    register: informal
+    frame: wort.235
+    lemmas: []
+  - id: wort.236
+    sentence: "Sie ist sauer, ___."
+    gap: {type: order, kind: ersatzinf, words: [weil, sie, hat, arbeiten, müssen]}
+    answers: [weil sie hat arbeiten müssen]
+    chips: [weil, sie, hat, arbeiten, müssen]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.236
+    lemmas: []
+  - id: wort.237
+    sentence: Wegen des Streiks war alles chaotisch. Wir ___.
+    gap: {type: order, kind: ersatzinf, words: [haben, den, Flug, umbuchen, müssen]}
+    answers: [haben den Flug umbuchen müssen]
+    chips: [haben, den, Flug, umbuchen, müssen]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: reisen
+    register: neutral
+    frame: wort.237
+    lemmas: []
+  - id: wort.238
+    sentence: Er hat niemanden gefragt. Er ___.
+    gap: {type: order, kind: ersatzinf, words: [hat, das, Problem, allein, lösen, wollen]}
+    answers: [hat das Problem allein lösen wollen]
+    chips: [hat, das, Problem, allein, lösen, wollen]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: arbeit_it
+    register: neutral
+    frame: wort.238
+    lemmas: []
+  - id: wort.239
+    sentence: "Ich weiß, ___."
+    gap: {type: order, kind: ersatzinf, words: [dass, du, nicht, hast, kommen, können], alts: [[dass, du, hast, nicht, kommen, können]]}
+    answers: [dass du nicht hast kommen können, dass du hast nicht kommen können]
+    chips: [dass, du, nicht, hast, kommen, können]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: party
+    register: neutral
+    frame: wort.239
+    lemmas: []
+  - id: wort.240
+    sentence: Jetzt stehen wir im Stau. Wir ___.
+    gap: {type: order, kind: ersatzinf, words: [hätten, früher, losfahren, sollen]}
+    answers: [hätten früher losfahren sollen]
+    chips: [hätten, früher, losfahren, sollen]
+    rc: [WO.INF.ERSATZ]
+    primary: WO.INF.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: mobilitaet
+    register: neutral
+    frame: wort.240
+    lemmas: []

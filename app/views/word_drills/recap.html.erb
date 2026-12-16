@@ -62,6 +62,11 @@
         <% item = Learning::VerbFinal.item(lemma.to_s.delete_prefix("vf:")) %>
         <% next unless item %>
         <li class="drill__item" lang="de"><%= Learning::VerbFinal.lead(item) %> <b><%= item["answer"] %></b></li>
+      <% elsif kind == "prepchoice" %>
+        <% item = Learning::PrepChoice.item(lemma.to_s.delete_prefix("pc:")) %>
+        <% next unless item %>
+        <% before, after = item["sentence"].split("___", 2) %>
+        <li class="drill__item" lang="de"><%= before %><b><%= item["answers"].first %></b><%= after %></li>
       <% elsif kind == "adj" && lemma.to_s.start_with?("q:") %>
         <li class="drill__item"><%= t("ui.drill.quantifier_item", case: t("ui.drill.adj.case.#{lemma.to_s.split(":").last}", default: "")) %></li>
       <% elsif kind == "adj" %>

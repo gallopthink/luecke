@@ -90,6 +90,8 @@ class RoundFlowTest < ActionDispatch::IntegrationTest
   test "AC-34..36: ten answers, progress n/10, recap with points, then 'weiter üben' starts the next round (5 in a row)" do
     5.times do |round|
       round_id = start_round_html
+      # a new verb or preposition coming up in the sentences is met in a short quiz first (WordDrillTrigger :intro): skip it here
+      round_id = start_round_html(abandon: true) if request.path.start_with?("/quiz")
       assert_select ".progress, [role=progressbar], .session-progress", minimum: 0
       10.times do |i|
         assert_select "h1.eyebrow", minimum: 1

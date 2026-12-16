@@ -153,6 +153,9 @@ module Grammar
         end
       end
       Data::ORDER_KINDS.each { |k| facets.merge(inf.inflect({ "type" => "order", "kind" => k, "words" => %w[a b] }, trap: false).facets) }
+      Data::PREP_KINDS.each do |k|
+        ({ "da" => [ "" ], "verb_akk" => %w[akk], "verb_dat" => %w[dat] }[k] || %w[akk dat]).each { |c| facets.merge(inf.inflect({ "type" => "prep", "kind" => k, "prep" => "auf", "case" => c, "rest" => %w[x] }, trap: false).facets) }
+      end
       VerbForms::FORM_KEYS.each do |vf|
         gap = { "type" => "verb", "lemma" => VerbForms::LEMMA, "verb_form" => vf }
         gap["person"] = "1sg" if VerbForms.finite?(vf)
@@ -200,7 +203,7 @@ module Grammar
       end
       ids = @r.government.cards.values
       ids.each { |id| err("government", "card #{id} missing or not a government card") unless @r.rule_cards.find(id)&.government? }
-      triggers = @r.seeds.all.reject { |s| %w[verb order].include?(s.gap["type"]) }.map { |s| [ s.trigger, s.gap["case"], s.id ] } + @r.frames.all.map { |f| [ f.trigger, f.gap["case"], f.id ] }
+      triggers = @r.seeds.all.reject { |s| %w[verb order prep].include?(s.gap["type"]) }.map { |s| [ s.trigger, s.gap["case"], s.id ] } + @r.frames.all.map { |f| [ f.trigger, f.gap["case"], f.id ] }
       triggers.each do |t, kase, id|
         found = @r.government.card_id_for(kind: t["kind"], id: t["id"], kase: kase)
         err("trigger of #{id}", "#{t['kind']}:#{t['id']} (#{kase}) resolves to no government card") unless found && ids.include?(found)

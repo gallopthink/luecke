@@ -41,9 +41,9 @@ module Learning
         next false unless state.catalog.key?(code) && in_reach?(state.catalog[code], est, params)
 
         eff = est.effective(code, state.now)
-        next false if eff >= th.mastered
+        next false if eff >= Impact.mastered_for(th, state.catalog, code)
 
-        focus.include?(code) || eff < th.mid || est.due?(code, state.now)
+        focus.include?(code) || eff < Impact.mid_for(th, state.catalog, code) || est.due?(code, state.now)
       end
     end
 
@@ -100,8 +100,14 @@ module Learning
       th = params.thresholds
       focus = session.focus
       eligible = drill_eligible(est, state, params, focus: focus)
-      by_eff = eligible.sort_by { |c| [ est.effective(c, state.now), c ] }
-      by_priority = eligible.sort_by { |c| [ -Scheduler.priority(state.states[c], est.effective(c, state.now), state.now, params), c ] }
+      # Weakness weighted by how much the topic hurts the learner's German (Learning::Impact), topics balanced instead of counted by their
+      # number of rule-contexts: an equally weak word order or preposition comes before an adjective ending.
+      damp = Impact.topic_damping(eligible, state.catalog)
+      need = ->(c) { (1.0 - est.effective(c, state.now)) * Impact.for_code(state.catalog, c) }
+      by_eff = eligible.sort_by { |c| [ -need.call(c), c ] }
+      by_priority = eligible.sort_by do |c|
+        [ -Scheduler.priority(state.states[c], est.effective(c, state.now), state.now, params) * Impact.for_code(state.catalog, c) * damp[c], c ]
+      end
 
       # Rule-contexts of one family (the ten reflexive-pronoun cells, for example) are drilled one after the other otherwise: the family of the
       # last picks waits behind other families as long as another candidate exists.
@@ -114,7 +120,7 @@ module Learning
 
       guaranteed = guarantee_count(session.drill_total, sel)
       done = session.drill_items.size
-      weak_now = by_eff.select { |c| est.effective(c, state.now) < th.mid }
+      weak_now = by_eff.select { |c| est.effective(c, state.now) < Impact.mid_for(th, state.catalog, c) }
       # The weak rule-contexts of the other topics come first; anything else only once the guaranteed weak slots are filled.
       after = sel.contrast_after.to_i
       contrast = after.positive? ? contrast_pick(est, state, session, by_priority, after: after) : nil
@@ -206,9 +212,11 @@ module Learning
         (st.nil? || st.n < sel.frontier_max_attempts) && info.cefr_index <= cap && est.effective(info.code, state.now) < th.mastered &&
           info.prerequisites.all? { |pre| !state.catalog.key?(pre) || (state.states.key?(pre) && est.effective(pre, state.now) >= th.prereq) }
       end
+      # Above the learner's level: the further, the later. At or below it, an unseen rule-context is a gap, not old news: it competes with the
+      # learner's own level (a new word-order rule at A2 reaches a B1 learner). Among those, the topic practised least for its impact first.
       list.sort_by do |info|
         st = state.states[info.code]
-        [ (info.cefr_index - est.level_index).abs, st ? 1 : 0, topic_attempts[info.topic], info.cefr_index, info.position ]
+        [ [ info.cefr_index - est.level_index, 0 ].max, st ? 1 : 0, topic_attempts[info.topic] / Impact.of(info.topic), info.cefr_index, info.position ]
       end.map(&:code)
     end
 
@@ -230,7 +238,7 @@ module Learning
         info && in_reach?(info, est, params) && !seen.include?(code) && Challenge.consolidating?(est.effective(code, state.now), params)
       end
       due, rest = half_known.partition { |code| est.due?(code, state.now) }
-      due = due.sort_by { |code| [ -Scheduler.overdue_factor(state.states[code], state.now, params), code ] }
+      due = due.sort_by { |code| [ -Scheduler.overdue_factor(state.states[code], state.now, params) * Impact.for_code(state.catalog, code), code ] }
       rest = struggling ? rest.select { |code| est.effective(code, state.now) < mastered }.sort_by { |code| [ state.states[code].last_seen_at.to_f, code ] } : []
       ([ burst ] + due + rest).compact.uniq
     end

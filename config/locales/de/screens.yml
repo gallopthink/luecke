@@ -217,6 +217,8 @@ de:
       wrong: Nicht ganz.
       too_slow: Zu langsam.
       eyebrow_vfinal: Satzbau
+      eyebrow_prepchoice: Präposition wählen
+      prepchoice_prompt: Welche Präposition passt?
       noun_form: "Artikel und Adjektiv stimmen. Nur das Nomen: %{case} %{number} heißt es „%{expected}“, nicht „%{given}“ (-n bekommt das Nomen nur im Dativ Plural)."
       eyebrow_vocab: 'Wortschatz: nachgeschlagene Wörter'
       vocab_prompt: Was heißt das?
@@ -330,6 +332,7 @@ de:
       why_case: Warum dieser Kasus?
       why_form: Warum diese Form?
       why_order: Warum diese Reihenfolge?
+      why_prep: Warum diese Präposition?
       table_given: Dein Wort
       table_unmatched: "✗ „%{given}“ gibt es in dieser Tabelle nicht."
       table_given_sr: "(dein Wort)"

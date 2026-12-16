@@ -6,14 +6,22 @@ a fronted element, the second part of the verb at the end of a main clause. alts
 The Ruby engine recomputes and checks every seed (grammar:check)."""
 import yaml
 from yamlout import record
-RC = {"ns_konj": "WO.NS.KONJ", "ns_w": "WO.NS.WFRAGE", "ns_gruppe": "WO.NS.VERBGRUPPE", "v2": "WO.V2.VORFELD", "klammer": "WO.KLAMMER"}
-CEFR = {"ns_konj": "A2", "ns_w": "B1", "ns_gruppe": "B1", "v2": "A2", "klammer": "A2"}
+RC = {"ns_konj": "WO.NS.KONJ", "ns_w": "WO.NS.WFRAGE", "ns_gruppe": "WO.NS.VERBGRUPPE", "v2": "WO.V2.VORFELD", "klammer": "WO.KLAMMER",
+      "frage": "WO.FRAGE.VERB", "nicht": "WO.NICHT", "mittelfeld": "WO.MF.ORDER", "relativ": "WO.NS.RELATIV", "zu_inf": "WO.INF.ZU", "ersatzinf": "WO.INF.ERSATZ"}
+CEFR = {"ns_konj": "A2", "ns_w": "B1", "ns_gruppe": "B1", "v2": "A2", "klammer": "A2",
+        "frage": "A1", "nicht": "A2", "mittelfeld": "B1", "relativ": "B1", "zu_inf": "B1", "ersatzinf": "B2"}
 def why_konj(w): return f"Nach „{w}“ steht das konjugierte Verb am Ende des Nebensatzes."
 WHY = {
  "ns_w": lambda w: f"Eine indirekte Frage mit „{w}“ ist ein Nebensatz: Das konjugierte Verb steht am Ende.",
  "ns_gruppe": lambda w: f"Nebensatz mit „{w}“: Das konjugierte Verb steht ganz am Ende, nach dem Infinitiv oder Partizip.",
  "v2": lambda w: "Steht etwas anderes am Satzanfang (Zeit, Ort, ein ganzer Nebensatz), kommt das Verb sofort danach, an zweiter Stelle. Das Subjekt folgt dem Verb.",
  "klammer": lambda w: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende.",
+ "frage": lambda w: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende.",
+ "nicht": lambda w: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen.",
+ "mittelfeld": lambda w: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort.",
+ "relativ": lambda w: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende.",
+ "zu_inf": lambda w: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen).",
+ "ersatzinf": lambda w: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven.",
 }
 S = []
 def a(kind, before, words, after, dom, alts=(), reg="neutral"):
@@ -148,6 +156,139 @@ a(K, "Die Studentin", "hat sich nicht eingebucht", ".", "arbeit_team")
 a(K, "Die Präsentation ist fertig. Ich", "lade die Datei hoch", ".", "arbeit_it")
 a(K, "Der Laden", "macht um zehn auf", ".", "einkauf")
 a(K, "Achtung, Feuerwehrzufahrt! Ihr", "dürft hier nicht parken", ".", "mobilitaet", reg="informal")
+
+# ---- questions: verb first, or right after the question word (A1). The context before the gap keeps the first word in lower case.
+K = "frage"
+a(K, "Sag mal,", "kommst du morgen mit", "?", "freunde", reg="informal")
+a(K, "Entschuldigung,", "wann fährt der nächste Zug", "?", "reisen")
+a(K, "Und,", "hast du das Ticket schon gebucht", "?", "reisen", reg="informal")
+a(K, "Wir kennen uns schon so lange. Sag mal,", "wo wohnst du eigentlich", "?", "freunde", reg="informal")
+a(K, "Entschuldigung, ich finde den Ausgang nicht:", "können Sie mir helfen", "?", "alltag")
+a(K, "Hey,", "was machst du am Wochenende", "?", "freizeit", reg="informal")
+a(K, "Ich habe den Kalender nicht offen. Weißt du,", "wann fängt das Meeting an", "?", "arbeit_meeting", reg="informal")
+a(K, "Kurze Frage:", "ist der Drucker wieder kaputt", "?", "arbeit_buero")
+a(K, "Du gähnst die ganze Zeit. Sag mal,", "warum bist du so müde", "?", "alltag", reg="informal")
+a(K, "Schön, dass du wieder da bist! Und,", "wie war dein Urlaub", "?", "urlaub", reg="informal")
+a(K, "Das Meeting fängt gleich an. Kurze Frage:", "wer schreibt heute das Protokoll", "?", "arbeit_meeting", alts=["wer schreibt das Protokoll heute"])
+a(K, "Entschuldigung, an der Jacke ist kein Preis:", "wie viel kostet die Jacke", "?", "einkauf")
+a(K, "Ich habe jetzt keine Zeit. Sag mal,", "rufst du mich heute Abend an", "?", "freunde", reg="informal")
+a(K, "Ich gehe noch schnell einkaufen. Kurze Frage:", "brauchen wir noch Getränke", "?", "party")
+a(K, "Entschuldigung, ich war noch nie in diesem Restaurant:", "wo ist hier die Toilette", "?", "alltag", alts=["wo ist die Toilette hier"])
+a(K, "Du sprichst ja schon Kölsch! Sag mal,", "seit wann wohnst du in Köln", "?", "koeln", reg="informal")
+a(K, "Ich warte auf die Unterschrift. Kurze Frage:", "hat der Kunde schon geantwortet", "?", "arbeit_kunden")
+a(K, "Hallo Frau Weber,", "haben Sie kurz Zeit", "?", "arbeit_team", reg="formal")
+a(K, "Du hast zwei Tickets gekauft? Sag mal,", "mit wem gehst du ins Kino", "?", "freizeit", reg="informal")
+a(K, "Die Bestellung ist schon eine Woche alt. Kurze Frage:", "wann kommt das Paket an", "?", "einkauf")
+a(K, "Die Wohnung ist perfekt. Und,", "worauf wartest du noch", "?", "gefuehle", reg="informal")
+a(K, "Entschuldigung, ich kenne mich hier nicht aus:", "fährt dieser Bus zum Bahnhof", "?", "mobilitaet")
+# ---- where "nicht" goes (A2)
+K = "nicht"
+a(K, "Tut mir leid, ich", "kann heute nicht kommen", ".", "arbeit_team")
+a(K, "Den neuen Kollegen? Ich", "kenne ihn noch nicht", ".", "arbeit_team")
+a(K, "Keine Sorge, das", "ist nicht schlimm", ".", "gefuehle")
+a(K, "Wir", "fahren dieses Jahr nicht in den Urlaub", ".", "urlaub")
+a(K, "Er", "hat die Mail nicht gelesen", ".", "arbeit_buero")
+a(K, "Sie", "wohnt nicht mehr in Köln", ".", "koeln")
+a(K, "Ich", "mag Kaffee nicht so gern", ".", "essen")
+a(K, "Das Paket", "ist gestern nicht angekommen", ".", "einkauf")
+a(K, "Leider", "funktioniert die App heute nicht", ".", "arbeit_it")
+a(K, "Ich habe überall gesucht. Ich", "habe den Schlüssel nicht gefunden", ".", "wohnen")
+a(K, "Der Antrag ist schon durch. Wir", "brauchen das Formular nicht mehr", ".", "behoerde")
+a(K, "Mein Bruder", "ruft mich nie an", ".", "familie_streit")
+a(K, "Der Chef", "war heute nicht im Büro", ".", "arbeit_buero")
+a(K, "Können Sie das bitte wiederholen? Ich", "verstehe die Frage nicht", ".", "bildung")
+a(K, "Du", "musst das nicht sofort machen", ".", "arbeit_projekt", reg="informal")
+a(K, "Wir sind beide zu müde. Wir", "gehen heute Abend nicht aus", ".", "freizeit")
+a(K, "Das Meeting", "findet morgen nicht statt", ".", "arbeit_meeting")
+a(K, "Er erzählt immer Geschichten. Ich", "glaube ihm nicht", ".", "gefuehle")
+a(K, "Die Chefin will alles noch einmal sehen. Sie", "ist mit dem Ergebnis nicht zufrieden", ".", "arbeit_projekt", alts=["ist nicht mit dem Ergebnis zufrieden"])
+a(K, "Schön, dich zu treffen! Wir", "haben uns lange nicht gesehen", ".", "freunde")
+a(K, "Es gibt dort keine Parkplätze. Ich", "fahre nicht mit dem Auto", ".", "mobilitaet")
+a(K, "Sie ist immer noch sauer auf ihn. Er", "hat sich nicht entschuldigt", ".", "familie_streit")
+# ---- the middle field: pronouns first, then time, manner, place (B1)
+K = "mittelfeld"
+a(K, "Die Rechnung ist fertig. Ich", "schicke sie Ihnen morgen", ".", "arbeit_kunden", reg="formal")
+a(K, "Das Buch ist super. Ich", "leihe es dir gern", ".", "freunde", reg="informal")
+a(K, "Wir", "fahren morgen mit dem Zug nach Berlin", ".", "reisen")
+a(K, "Ich", "habe ihn gestern im Büro gesehen", ".", "arbeit_buero")
+a(K, "Der Kunde wartet. Kannst du", "ihm die Datei schicken", "?", "arbeit_kunden", reg="informal")
+a(K, "Er", "gibt dem Kunden die Rechnung", ".", "arbeit_kunden")
+a(K, "Die Kollegin braucht den Schlüssel. Ich", "gebe ihn ihr nachher", ".", "arbeit_team")
+a(K, "Sie", "geht jeden Morgen zu Fuß zur Arbeit", ".", "mobilitaet")
+a(K, "Jetzt habe ich keine Zeit. Ich", "erkläre es dir später", ".", "freunde", reg="informal")
+a(K, "Lena hat Geburtstag. Wir", "treffen uns heute Abend im Café", ".", "freunde")
+a(K, "Die Präsentation? Ich", "zeige sie euch gleich", ".", "arbeit_meeting", reg="informal")
+a(K, "Heute ist Muttertag. Er", "hat seiner Mutter Blumen gekauft", ".", "familie")
+a(K, "Endlich frei! Ich", "fahre am Wochenende mit Freunden ans Meer", ".", "urlaub")
+a(K, "Die Pizza ist kalt. Ich", "mache sie dir warm", ".", "essen", reg="informal")
+a(K, "Das Wetter war so schön. Wir", "haben gestern lange im Garten gesessen", ".", "freizeit")
+a(K, "Das Passwort? Ich", "sage es dir morgen", ".", "arbeit_it", reg="informal")
+a(K, "Das Homeoffice ist vorbei. Sie", "arbeitet seit Montag wieder im Büro", ".", "arbeit_homeoffice")
+a(K, "Der Kollege hat Geburtstag. Wir", "schenken ihm einen Gutschein", ".", "arbeit_team")
+a(K, "Sie weiß schon von deinem neuen Job. Ich", "habe es ihr gestern erzählt", ".", "freunde")
+a(K, "Die Bahn fährt nicht. Er", "kommt heute wegen des Streiks später", ".", "mobilitaet", alts=["kommt wegen des Streiks heute später"])
+# ---- relative clauses: verb at the end (B1)
+K = "relativ"
+a(K, "Das ist der Kollege,", "der morgen bei uns anfängt", ".", "arbeit_team", alts=["der bei uns morgen anfängt"])
+a(K, "Wo ist die Mail,", "die du mir geschickt hast", "?", "arbeit_buero", reg="informal")
+a(K, "Ich suche eine Wohnung,", "die nicht so teuer ist", ".", "wohnen")
+a(K, "Das ist das Restaurant,", "in dem wir uns kennengelernt haben", ".", "essen")
+a(K, "Der Kunde,", "der gestern angerufen hat", ", wartet noch.", "arbeit_kunden")
+a(K, "Kennst du die Frau,", "die dort an der Bar steht", "?", "party", reg="informal")
+a(K, "Das ist das Problem,", "über das wir gestern gesprochen haben", ".", "arbeit_projekt")
+a(K, "Wir brauchen jemanden,", "der gut Deutsch spricht", ".", "arbeit_bewerbung")
+a(K, "Das ist der Freund,", "mit dem ich in Urlaub fahre", ".", "urlaub")
+a(K, "Die App,", "die wir benutzen", ", ist zu langsam.", "arbeit_it")
+a(K, "Ich habe einen Nachbarn,", "der jeden Abend laut Musik hört", ".", "wohnen")
+a(K, "Das ist die Kollegin,", "der ich den Schlüssel gegeben habe", ".", "arbeit_team")
+a(K, "Wo ist das Buch,", "das ich dir geliehen habe", "?", "freunde", reg="informal")
+a(K, "Der Film,", "den wir gestern gesehen haben", ", war langweilig.", "freizeit")
+a(K, "Es gibt Dinge,", "die man nicht ändern kann", ".", "gefuehle")
+a(K, "Das ist der Arzt,", "bei dem ich morgen einen Termin habe", ".", "gesundheit")
+a(K, "Die Leute,", "die im dritten Stock wohnen", ", sind sehr nett.", "wohnen")
+a(K, "Das ist genau das,", "was ich gesucht habe", ".", "einkauf")
+a(K, "Wir haben einen Chef,", "der uns viel Freiheit lässt", ".", "arbeit_team")
+a(K, "Das war der schönste Urlaub,", "den wir je gemacht haben", ".", "urlaub")
+# ---- zu + infinitive and um ... zu (B1)
+K = "zu_inf"
+a(K, "Ich habe keine Lust,", "heute zu kochen", ".", "essen")
+a(K, "Vergiss nicht,", "mich morgen anzurufen", ".", "freunde", reg="informal")
+a(K, "Es ist wichtig,", "pünktlich zu sein", ".", "arbeit_team")
+a(K, "Ich spare Geld,", "um ein Auto zu kaufen", ".", "arbeit_finanzen")
+a(K, "Wir versuchen,", "das Problem schnell zu lösen", ".", "arbeit_it", alts=["schnell das Problem zu lösen"])
+a(K, "Sie lernt Deutsch,", "um in Köln zu arbeiten", ".", "bildung")
+a(K, "Hast du Zeit,", "mir kurz zu helfen", "?", "arbeit_team", reg="informal")
+a(K, "Ich habe vergessen,", "die Tür abzuschließen", ".", "wohnen")
+a(K, "Es macht Spaß,", "mit euch zu arbeiten", ".", "arbeit_team")
+a(K, "Er hat angefangen,", "jeden Morgen zu joggen", ".", "freizeit")
+a(K, "Ich gehe in die Stadt,", "um ein Geschenk zu kaufen", ".", "einkauf")
+a(K, "Es ist schwer,", "hier eine Wohnung zu finden", ".", "wohnen")
+a(K, "Denk daran,", "die Rechnung zu bezahlen", ".", "arbeit_finanzen", reg="informal")
+a(K, "Ich habe keine Zeit,", "das Formular auszufüllen", ".", "behoerde")
+a(K, "Wir haben beschlossen,", "im Sommer nach Portugal zu fahren", ".", "urlaub")
+a(K, "Er ruft an,", "um den Termin zu verschieben", ".", "arbeit_meeting")
+a(K, "Es ist verboten,", "hier zu rauchen", ".", "alltag")
+a(K, "Ich freue mich,", "dich bald wiederzusehen", ".", "freunde", reg="informal")
+a(K, "Sie hat versprochen,", "das Paket heute abzuholen", ".", "einkauf")
+a(K, "Wir brauchen noch ein paar Tage,", "um alles vorzubereiten", ".", "arbeit_projekt")
+# ---- two infinitives at the end: Perfekt with a modal verb (B2)
+K = "ersatzinf"
+a(K, "Tut mir leid, ich", "habe nicht kommen können", ".", "party")
+a(K, "Wir", "haben eine Stunde warten müssen", ".", "behoerde")
+a(K, "Er", "hat den Termin absagen müssen", ".", "arbeit_meeting")
+a(K, "Sie", "hat die Prüfung nicht machen dürfen", ".", "bildung")
+a(K, "Ich", "habe gestern nicht schlafen können", ".", "gesundheit")
+a(K, "Es tut mir leid,", "dass ich habe absagen müssen", ".", "freunde")
+a(K, "Er erzählt,", "dass er lange hat warten müssen", ".", "mobilitaet", alts=["dass er hat lange warten müssen"])
+a(K, "Die Kinder", "haben nicht draußen spielen dürfen", ".", "familie")
+a(K, "Der Kunde war unzufrieden. Wir", "haben das Projekt nicht rechtzeitig abschließen können", ".", "arbeit_projekt")
+a(K, "Er hatte ein Problem mit dem Laptop, aber ich", "habe ihm nicht helfen können", ".", "freunde")
+a(K, "Du", "hättest mich anrufen sollen", "!", "familie_streit", reg="informal")
+a(K, "Sie ist sauer,", "weil sie hat arbeiten müssen", ".", "arbeit_team")
+a(K, "Wegen des Streiks war alles chaotisch. Wir", "haben den Flug umbuchen müssen", ".", "reisen")
+a(K, "Er hat niemanden gefragt. Er", "hat das Problem allein lösen wollen", ".", "arbeit_it")
+a(K, "Ich weiß,", "dass du nicht hast kommen können", ".", "party", alts=["dass du hast nicht kommen können"])
+a(K, "Jetzt stehen wir im Stau. Wir", "hätten früher losfahren sollen", ".", "mobilitaet")
 lines = ["version: 1", "sentences:"]
 for i, (kind, before, words, after, dom, alts, reg) in enumerate(S, 1):
     sid = f"wort.{i:03d}"

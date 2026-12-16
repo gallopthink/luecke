@@ -15,7 +15,7 @@ variants:
   mistake_de: 'Fehler: …, weil ich bin krank. Richtig: …, weil ich krank bin.'
   hook_de: 'weil, dass, wenn: das Verb am Ende.'
 - cefr_min: B1
-  rule_de: 'Ein Nebensatz beginnt mit einer Konjunktion (dass, weil, wenn, ob, obwohl, bis, damit, sobald) oder mit einem Fragewort (warum, wie, wann, wo, was, wer). Das konjugierte Verb steht ganz am Ende. Gibt es zwei Verben (Modalverb, Perfekt, Passiv), steht das konjugierte Verb nach dem Infinitiv oder Partizip: …, dass wir das ändern müssen. …, weil er gelöscht wurde.'
+  rule_de: 'Ein Nebensatz beginnt mit einer Konjunktion (dass, weil, wenn, ob, obwohl, bis, damit, sobald) oder mit einem Fragewort (warum, wie, wann, wo, was, wer). Das konjugierte Verb steht ganz am Ende. Gibt es zwei Verben (Modalverb, Perfekt, Passiv), steht das konjugierte Verb nach dem Infinitiv oder Partizip: …, dass wir das ändern müssen. …, weil er gelöscht wurde. Auch der Relativsatz ist ein Nebensatz: der Kollege, der morgen kommt.'
   table:
     headers:
     - Einleitung

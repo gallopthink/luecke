@@ -16,7 +16,8 @@ module Grammar
       raw = Data.load("seed_sentences", dir: dir)
       verbs = Data.load("verb_seeds", dir: dir)
       order = (Data.load("order_seeds", dir: dir) rescue { "sentences" => [] }) # word order (Satzbau), script/grammar/order_seeds.py
-      new(raw.merge("sentences" => Array(raw["sentences"]) + Array(verbs["sentences"]) + Array(order["sentences"])))
+      prep = (Data.load("prep_seeds", dir: dir) rescue { "sentences" => [] }) # choosing the preposition, script/grammar/prep_seeds.rb
+      new(raw.merge("sentences" => Array(raw["sentences"]) + Array(verbs["sentences"]) + Array(order["sentences"]) + Array(prep["sentences"])))
     end
 
     def initialize(raw)
