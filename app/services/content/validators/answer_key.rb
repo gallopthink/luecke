@@ -40,7 +40,8 @@ module Content
           trap: inflected.trap ? true : false, head_lemma: inflected.head_lemma, token_info: inflected.token_info, gap: Grammar::GapSpec.parse(c.gap).to_h,
           tier: Tier.compute(chip_count: inflected.chips.size, trap: inflected.trap ? true : false, frame_cefr: frame_cefr),
           digest: Digest::SHA256.hexdigest(TextNormalizer.digest_text(c.sentence_before, variants.first, c.sentence_after)),
-          text_digest: Pool.text_digest(c.sentence_before, c.sentence_after)
+          # a word-order gap is told apart by its words too: "Ich ___." with other words is another exercise (corpus, 2026-12-17)
+          text_digest: c.gap["type"].to_s == "order" ? Pool.text_digest(c.sentence_before, "#{c.sentence_after} [#{Array(c.gap['words']).map(&:downcase).sort.join(' ')}]") : Pool.text_digest(c.sentence_before, c.sentence_after)
         )
         Validators.pass(NAME)
       end
