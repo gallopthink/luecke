@@ -1,0 +1,102 @@
+module Content
+  module Corpus
+    # Preposition exercises from real Tatoeba sentences (data/prep_corpus.tsv, built by script/grammar/prep_corpus.py with spaCy tags;
+    # owner, 2026-12-17). The gap is the preposition and the phrase after it exactly as in the sentence ("auf den Bus", "am Montag"):
+    # the phrase is given as chips, choosing the preposition is the task (rule-contexts PREP.*). Same validators as every corpus sentence
+    # (source "corpus", CC BY 2.0 FR, attribution on /quellen). Idempotent: source_ref "tatoeba:<id>:pp".
+    class PrepImporter
+      FILE = Rails.root.join("data/prep_corpus.tsv")
+      CEFR = { "ort_wo" => "A1", "ort_wohin" => "A1", "zeit_punkt" => "A1", "ort_woher" => "A2", "zeit_dauer" => "A2", "verb_akk" => "A2",
+               "verb_dat" => "A2", "da" => "B1" }.freeze
+      WHY = {
+        "ort_wo" => ->(a) { "Wo? Ein Ort: „#{a}“." },
+        "ort_wohin" => ->(a) { "Wohin? Ein Ziel: „#{a}“." },
+        "ort_woher" => ->(a) { "Woher? Die Herkunft: „#{a}“." },
+        "zeit_punkt" => ->(a) { "Zeitpunkt: „#{a}“ (am Tag, im Monat, um die Uhrzeit, zu einem Fest)." },
+        "zeit_dauer" => ->(a) { "Zeitraum: „#{a}“ (seit: dauert noch an; vor: schon vorbei; in: kommt noch; für: geplante Dauer)." },
+        "verb_akk" => ->(a) { "Das Verb (oder Adjektiv) hat eine feste Präposition mit Akkusativ: „#{a}“." },
+        "verb_dat" => ->(a) { "Das Verb (oder Adjektiv) hat eine feste Präposition mit Dativ: „#{a}“." },
+        "da" => ->(a) { "Für eine Sache steht da- oder wo- + Präposition: „#{a}“." }
+      }.freeze
+      Result = OrderImporter::Result
+
+      def initialize(registry: Grammar::Registry.current, file: FILE)
+        @reg = registry
+        @file = Pathname(file)
+      end
+
+      def rows
+        return [] unless @file.exist?
+
+        @file.each_line.filter_map do |l|
+          next if l.start_with?("#")
+
+          id, kind, before, prep, phrase, after, kase, alt = l.chomp("\n").split("\t", 8)
+          next unless WHY.key?(kind) && prep.to_s.strip.present? && before.to_s.strip.present?
+
+          { id: id, kind: kind, before: before, prep: prep.downcase, rest: phrase.to_s.split, after: after.to_s,
+            case: kase.to_s.presence_in(Grammar::Data::CASES).to_s, alt: alt.to_s.strip }
+        end
+      end
+
+      def gap(row)
+        g = { "type" => "prep", "kind" => row[:kind], "prep" => row[:prep], "case" => row[:case] }
+        g["rest"] = row[:rest] unless row[:rest].empty?
+        g["alts"] = [ row[:alt] ] if row[:alt].present?
+        g
+      end
+
+      def candidate(row)
+        g = gap(row)
+        inflected = @reg.inflector.inflect(g, trap: false)
+        codes = inflected.facets.map { |f| @reg.taxonomy.classify!(f) }.uniq
+        Candidate.new(sentence_before: row[:before], sentence_after: row[:after], gap: g, claimed_answers: inflected.variants,
+                      trigger: { "kind" => "construction", "id" => "praep_#{row[:kind]}", "text_de" => WHY.fetch(row[:kind]).call(inflected.variants.first) },
+                      lemmas: [], frame_id: "tatoeba:#{row[:id]}:pp", claimed_rc_codes: codes, number_cue: { "kind" => "fixed" },
+                      cefr: CEFR.fetch(row[:kind]), domain: "alltag", register: "neutral", claimed_primary: codes.first, source_meta: { "tatoeba" => row[:id] })
+      end
+
+      def import!(limit: nil, out: nil)
+        res = Result.new(read: 0, created: 0, existing: 0, rejected: Hash.new(0))
+        existing = ::Exercise.where(source: "corpus").where("source_ref LIKE ?", "tatoeba:%:pp").pluck(:source_ref).to_set
+        view = Content::PoolView.new
+        rows.each do |row|
+          break if limit && res.created >= limit
+
+          res.read += 1
+          ref = "tatoeba:#{row[:id]}:pp"
+          if existing.include?(ref)
+            res.existing += 1
+            next
+          end
+          begin
+            cand = candidate(row)
+          rescue Grammar::GapSpec::Invalid, Grammar::InflectionError => e
+            res.rejected["gap: #{e.message[0, 40]}"] += 1
+            next
+          end
+          ctx = Validators::Context.new(registry: @reg, source: :corpus, view: view)
+          report = Validators::Pipeline.run(cand, ctx)
+          unless report.ok?
+            res.rejected[report.reason.to_s] += 1
+            next
+          end
+          begin
+            Pool.insert!(cand, report, source: :corpus, source_ref: ref, spec: { "tatoeba" => row[:id] }, unverified: true,
+                         extra_results: { "verified" => false, "source" => "corpus", "license" => "CC BY 2.0 FR", "tatoeba_id" => row[:id] })
+            res.created += 1
+            existing << ref
+            out&.call("#{cand.sentence_before} [#{inflected_answer(cand)}]#{cand.sentence_after}")
+          rescue Pool::Duplicate
+            res.rejected["duplicate"] += 1
+          end
+        end
+        res
+      end
+
+      private
+
+      def inflected_answer(cand) = Array(cand.claimed_answers).first
+    end
+  end
+end

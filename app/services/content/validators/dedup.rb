@@ -4,6 +4,7 @@ module Content
     class Dedup
       NAME = "dedup".freeze
       SAME_PHRASE_CORPUS = 4
+      SAME_PHRASE_CORPUS_PREP = 25
 
       def call(c, ctx)
         d = ctx.derived
@@ -15,7 +16,8 @@ module Content
         th = { jaccard: ctx.settings[:jaccard], trigram_dice: ctx.settings[:trigram_dice] }
         # Real-world sentences (corpus) are different contexts for the same phrase: the same frame/noun/answer may appear up to SAME_PHRASE_CORPUS times.
         same_phrase = 0
-        limit = ctx.source == :corpus ? SAME_PHRASE_CORPUS : 1
+        # A preposition gap is about the sentence around it: "nach Hause" or "darüber" may come back in many real sentences.
+        limit = ctx.source == :corpus ? (c.gap["type"].to_s == "prep" ? SAME_PHRASE_CORPUS_PREP : SAME_PHRASE_CORPUS) : 1
         ctx.view.items_for_rc(d[:primary_rc]).each do |item|
           return Validators.fail!(NAME, "near_duplicate", of: item[:text]) if Similarity.near_duplicate?(full, item[:text], th)
           if item[:frame_id] == d[:frame_id] && item[:head_lemma] == d[:head_lemma] && item[:answer] == d[:answers].first

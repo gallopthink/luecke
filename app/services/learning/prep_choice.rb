@@ -27,7 +27,29 @@ module Learning
       end
     end
 
-    def item(id) = items.find { |i| i["id"] == id.to_s }
+    CORPUS_SAMPLE = 200
+
+    # A corpus preposition sentence (Content::Corpus::PrepImporter) as an item: id "ex:<public id>".
+    def item_from(ex)
+      { "id" => "ex:#{ex.public_id}", "sentence" => "#{ex.sentence_before} ___#{ex.sentence_after}", "answers" => ex.answers, "gap" => ex.gap,
+        "trigger" => { "text_de" => ex.trigger_text_de }, "cefr" => ex.cefr }
+    end
+
+    def corpus_scope = ::Exercise.where(source: "corpus", status: "active").where("source_ref LIKE ?", "tatoeba:%:pp")
+
+    def item(id)
+      id = id.to_s
+      return items.find { |i| i["id"] == id } unless id.start_with?("ex:")
+
+      (ex = corpus_scope.find_by(public_id: id.delete_prefix("ex:"))) && item_from(ex)
+    end
+
+    # The hand-written sentences, a random sample of the corpus sentences, and every corpus sentence the learner missed before.
+    def pool_for(user, rng)
+      missed = stats(user).select { |l, s| l.start_with?("pc:ex:") && s.last_result == false }.keys.map { |l| l.delete_prefix("pc:ex:") }
+      sample = corpus_scope.where(public_id: missed).to_a + corpus_scope.order(Arel.sql("RANDOM()")).limit(CORPUS_SAMPLE).to_a
+      items + sample.uniq(&:id).map { |ex| item_from(ex) }
+    end
 
     def stats(user) = WordTracker.stats_for(user, kind: KIND)
 
@@ -69,7 +91,7 @@ module Learning
     # Cards for one quiz: missed sentences first, then unseen, then the longest unseen; one family at most twice.
     def cards_for(user, at:, rng: Random.new, count: PER_DRILL, exclude: [])
       st = stats(user)
-      pool = items.select { |i| reachable?(i, user) && !exclude.include?("pc:#{i["id"]}") }
+      pool = pool_for(user, rng).select { |i| reachable?(i, user) && !exclude.include?("pc:#{i["id"]}") }
       ranked = pool.shuffle(random: rng).sort_by do |i|
         s = st["pc:#{i["id"]}"]
         [ s&.last_result == false ? 0 : (s ? 2 : 1), s&.last_seen_at || Time.at(0) ]
@@ -88,7 +110,7 @@ module Learning
 
     # Another sentence of the same family, for a retry (never the same sentence).
     def retry_card(user, card, exclude:, rng: Random.new)
-      pool = items.select { |i| kind_of(i) == card["family"] && !exclude.include?("pc:#{i["id"]}") && reachable?(i, user) }
+      pool = pool_for(user, rng).select { |i| kind_of(i) == card["family"] && !exclude.include?("pc:#{i["id"]}") && reachable?(i, user) }
       (i = pool.sample(random: rng)) && card(i, rng)
     end
 
