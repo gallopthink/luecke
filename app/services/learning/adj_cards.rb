@@ -199,6 +199,9 @@ module Learning
     #   "viele alten Freunde": the ending after "die", read into viele     -> quantifier sentences of that case ("q:akk")
     #   any other wrong ending                                             -> the ending itself: this card's key, same-rule sentences
     def focus(card, answer)
+      # the noun's plural -n in the wrong case: plural phrases in every case (plural_n_card)
+      return [ "adj", "habit:pl-n" ] if plural_n_slip?(card, answer)
+
       # genitive m/n without article answered with the dative's -em or the article's -es (kaltem Wasser, kaltes Wassers): the genitive
       # exception, practised against the dative in a pair (ContrastCards.gen_dat_card), the preposition aside
       if ContrastCards.gen_exception?(card["decl"], card["case"], card["gn"]) && %w[em es].include?(answer_ending(card, answer))
@@ -283,6 +286,38 @@ module Learning
     end
 
     # A card for "q:<case>": a sentence with einige / viele / mehrere ... in front of a plural adjective of that case, a different
+    # The noun's Dativ-plural -n put on another case ("voller Äpfeln", "die neuen Kollegen" right but "technischer Problemen"): practised as
+    # plural phrase cards in every case, mixed, so the learner decides each time whether the noun takes -n (memory key "habit:pl-n";
+    # owner, 2026-12-18: "this is really a failure of knowing the plural, is it going to be trained?"). The phrase choices already hold
+    # the forms with and without -n.
+    def plural_n_card(rng: Random.new, exclude: [])
+      cases = %w[nom akk gen dat dat].shuffle(random: rng) # the Dativ (the only case with -n) a little more often
+      cases.each do |kase|
+        %w[strong weak mixed].shuffle(random: rng).each do |decl|
+          DeclIndex.sample(decl, kase, "pl", rng: rng, limit: 120).each do |id, _|
+            ex = Exercise.servable.find_by(id: id) or next
+            slot = adj_slot(ex) or next
+            card = card_for(key(ex, slot)) or next
+            next if exclude.include?(card["sentence"])
+            nouns = Array(card["options"]).map { |o| o.to_s.split.last.to_s }.uniq
+            next unless nouns.any? { |w| nouns.include?("#{w}n") } # the choices show the noun with and without -n
+
+            return card.merge("lemma" => "habit:pl-n")
+          end
+        end
+      end
+      nil
+    end
+
+    # The noun alone off by the Dativ-plural -n ("Äpfeln" for "Äpfel", "Problemen" for "Probleme").
+    def plural_n_slip?(card, answer)
+      return false unless card["gn"] == "pl" && noun_slip?(card, answer)
+
+      want = card["form"].to_s.split.last.to_s
+      got = answer.to_s.split.last.to_s
+      (card["case"] != "dat" && got.casecmp?("#{want}n")) || (card["case"] == "dat" && want.casecmp?("#{got}n"))
+    end
+
     # one each time (seed sentences first). nil when the bank has none.
     def quantifier_card(key, rng: Random.new, exclude: [])
       kase = key.to_s.split(":", 2).last

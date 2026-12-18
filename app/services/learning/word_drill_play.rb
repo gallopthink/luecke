@@ -244,6 +244,8 @@ module Learning
         # the "-en" default: a look-alike pair where one side is not -en
         card = ContrastCards.card_for(ContrastCards::EN_PAIRS.sample(random: rng), rng: rng)
         card&.merge("lemma" => "habit:en")
+      elsif kind == "adj" && lemma.to_s == "habit:pl-n"
+        AdjCards.plural_n_card(rng: rng)
       elsif kind == "adj" && lemma.to_s.start_with?("pair:")
         shown = (@shown ||= Set.new)
         # side by side until the pair has come out right in two separate reviews (each one only when due, so days apart), then one side
@@ -477,6 +479,7 @@ module Learning
           slip = AdjCards.case_slip(card, answer)
           # the "-en" default (a pattern of its own, for every learner): practised with look-alike pairs
           WordTracker.record!(drill.user, "habit:en", false, at: at, kind: "adj") if AdjCards.en_habit?(card, answer)
+          WordTracker.record!(drill.user, "habit:pl-n", false, at: at, kind: "adj") if AdjCards.plural_n_slip?(card, answer)
           checks = diagnosis_checks(drill, card, answer)
           if checks.size >= 2
             # several beliefs fit this ending: one quick question per belief (gender, case, article type), asked BEFORE the correction;
@@ -512,6 +515,10 @@ module Learning
         # a right ending that is not -en, while the "-en" default is in practice, counts for it
         if card["format"] == "adj" && correct && card["ending"] != "en" && WordStat.exists?(user_id: drill.user_id, kind: "adj", lemma: "habit:en")
           WordTracker.record!(drill.user, "habit:en", true, at: at, kind: "adj")
+        end
+        if card["format"] == "adj" && correct && card["gn"] == "pl" && card["phrase_cases"].present? &&
+           WordStat.exists?(user_id: drill.user_id, kind: "adj", lemma: "habit:pl-n")
+          WordTracker.record!(drill.user, "habit:pl-n", true, at: at, kind: "adj")
         end
         if card["case_slip"] && correct
           WordTracker.record!(drill.user, card["case_slip"].last, false, at: at, kind: card["case_slip"].first)
@@ -614,6 +621,7 @@ module Learning
       when "gender" then GenderWords.find(lemma)&.to_card
       when "adj"
         if lemma.start_with?("q:") then AdjCards.quantifier_card(lemma, rng: rng, exclude: seen)
+        elsif lemma == "habit:pl-n" then AdjCards.plural_n_card(rng: rng, exclude: seen)
         elsif lemma.start_with?("pair:") then ContrastCards.card_for(lemma, rng: rng, exclude: drill.cards.filter_map { |c| c.dig("lines", 0, "full") })
         end
       end
