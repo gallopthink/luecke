@@ -27,16 +27,17 @@ module Learning
       pattern = %("decl":"#{f['decl']}","case":"#{f['case']}","gn":"#{f['gn']}")
       # hand-written sentences of the seed bank first, generated ones only where the seed bank has none; never corpus sentences, which can
       # read oddly out of context ("Zu ___ Fieber führt oft falsche Planung")
-      scope = Exercise.servable.where.not(id: ex.id).where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%")
-      seeds = scope.where(source: "seed").limit(400).pluck(:id).shuffle(random: rng)
-      mocks = scope.where(source: "mock").limit(400).pluck(:id).shuffle(random: rng)
+      all = DeclIndex.ids(f["decl"], f["case"], f["gn"]).reject { |id, _| id == ex.id }
+      seeds = all.select { |_, src| src == "seed" }.map(&:first).shuffle(random: rng).first(400)
+      mocks = all.select { |_, src| src == "mock" }.map(&:first).shuffle(random: rng).first(400)
       # real corpus sentences too, the ones that stand on their own (short, not opening with a word that points back to a sentence
       # before): far more nouns and adjectives than the frames have (owner, 2026-12-13: "komplettes Chaos too often, vocabulary too limited")
-      corpus = scope.where(source: "corpus").where(STANDALONE_SQL).limit(400).pluck(:id).shuffle(random: rng)
+      corpus_ids = all.select { |_, src| src == "corpus" }.map(&:first).shuffle(random: rng).first(2000)
+      corpus = Exercise.where(id: corpus_ids).where(STANDALONE_SQL).limit(400).pluck(:id).shuffle(random: rng)
       # seeds and generated sentences together: the seed bank alone has 2–19 per ending, which loops (owner, 2026-12-07: "the same 5 in a
       # loop"); hand-written ones still come first in each shuffle half
       (seeds.first(15) + mocks.first(15) + corpus.first(15)).shuffle(random: rng).each do |id|
-        other = Exercise.find(id)
+        other = Exercise.servable.find_by(id: id) or next
         s = adj_slot(other) or next
         next unless Array(other.token_info)[s].dig("facets", 0)&.slice("decl", "case", "gn") == f.slice("decl", "case", "gn")
         next if other.head_lemma.present? && other.head_lemma == ex.head_lemma
@@ -288,13 +289,12 @@ module Learning
       return nil unless CASES.include?(kase)
 
       forms = QUANTIFIERS.flat_map { |q| quantifier_forms(q) }
-      pattern = %("decl":"strong","case":"#{kase}","gn":"pl")
-      scope = Exercise.servable.where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%")
+      scope = Exercise.where(id: DeclIndex.ids("strong", kase, "pl").map(&:first).first(20_000))
       like = forms.map { "LOWER(sentence_before) LIKE ? OR LOWER(sentence_before) = ?" }.join(" OR ")
       ids = scope.where(like, *forms.flat_map { |f| [ "% #{f}", f ] }).limit(300).pluck(:id, :source)
       ids = ids.sort_by { |_, src| [ src == "seed" ? 0 : 1, rng.rand ] }.map(&:first)
       ids.first(40).each do |id|
-        ex = Exercise.find(id)
+        ex = Exercise.servable.find_by(id: id) or next
         slot = adj_slot(ex) or next
         next unless slot.zero? # the quantifier is the last word before the gap
         card = card_for(key(ex, slot)) or next

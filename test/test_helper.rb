@@ -31,6 +31,7 @@ module ActiveSupport
       Rack::Attack.cache.store.clear
       Current.reset
       ActionMailer::Base.deliveries.clear
+      Learning::DeclIndex.reset! # sentences differ per test
     end
   end
 end

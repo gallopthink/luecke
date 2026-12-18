@@ -129,10 +129,9 @@ module Learning
         # singular a no-article sentence of a mass noun works the other way round (mit kalter Milch -> mit der kalten Milch)
         next if base == "strong" && gn == "pl"
 
-        pattern = %("decl":"#{base}","case":"#{kase}","gn":"#{gn}")
-        ids = Exercise.servable.where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%").limit(300).pluck(:id, :source)
+        ids = DeclIndex.sample(base, kase, gn, rng: rng)
         ids.sort_by { |_, src| [ src == "seed" ? 0 : 1, rng.rand ] }.first(40).each do |id, _|
-          card = from_exercise(Exercise.find(id), base, (spec[:decls] - [ base ]).first, key, rng: rng) or next
+          card = from_exercise((Exercise.servable.find_by(id: id) or next), base, (spec[:decls] - [ base ]).first, key, rng: rng) or next
           next if exclude.include?(card["lines"].first["full"])
 
           return card
@@ -250,10 +249,9 @@ module Learning
     end
 
     def cell_line(decl, kase, gn, rng, exclude)
-      pattern = %("decl":"#{decl}","case":"#{kase}","gn":"#{gn}")
-      ids = Exercise.servable.where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%").limit(300).pluck(:id, :source)
+      ids = DeclIndex.sample(decl, kase, gn, rng: rng)
       ids.sort_by { |_, src| [ src == "seed" ? 0 : 1, rng.rand ] }.first(40).each do |id, _|
-        ex = Exercise.find(id)
+        ex = Exercise.servable.find_by(id: id) or next
         tokens = Array(ex.token_info)
         slot = AdjCards.adj_slot(ex) or next
         next unless tokens[slot + 1]&.dig("role") == "noun"
@@ -286,10 +284,9 @@ module Learning
     end
 
     def bare_line(gn, kase, rng, exclude)
-      pattern = %("decl":"strong","case":"#{kase}","gn":"#{gn}")
-      ids = Exercise.servable.where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%").limit(300).pluck(:id, :source)
+      ids = DeclIndex.sample("strong", kase, gn, rng: rng)
       ids.sort_by { |_, src| [ src == "seed" ? 0 : 1, rng.rand ] }.first(40).each do |id, _|
-        ex = Exercise.find(id)
+        ex = Exercise.servable.find_by(id: id) or next
         tokens = Array(ex.token_info)
         slot = AdjCards.adj_slot(ex) or next
         next unless tokens[slot + 1]&.dig("role") == "noun" && !(slot.positive? && tokens[slot - 1]["role"] == "det")
@@ -350,10 +347,9 @@ module Learning
     end
 
     def cell_card(decl, kase, gn, rng, exclude)
-      pattern = %("decl":"#{decl}","case":"#{kase}","gn":"#{gn}")
-      ids = Exercise.servable.where("CAST(token_info AS TEXT) LIKE ?", "%#{pattern}%").limit(200).pluck(:id)
+      ids = DeclIndex.sample(decl, kase, gn, rng: rng, limit: 200).map(&:first)
       ids.shuffle(random: rng).first(30).each do |id|
-        ex = Exercise.find(id)
+        ex = Exercise.servable.find_by(id: id) or next
         slot = AdjCards.adj_slot(ex) or next
         card = AdjCards.card_for(AdjCards.key(ex, slot)) or next
         next unless card.values_at("decl", "case", "gn") == [ decl, kase, gn ] && !exclude.include?(card["sentence"]) && !exclude.include?(card["form"])
