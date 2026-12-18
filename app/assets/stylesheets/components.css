@@ -54,6 +54,10 @@ a { color: var(--c-primary); text-underline-offset: 0.18em; }
 .gap { display: inline-block; min-width: 4.5ch; height: 1.1em; vertical-align: -0.15em; margin-inline: 0.1em;
   border-bottom: 4px solid var(--c-primary); background: var(--c-primary-soft); border-radius: var(--r-sm) var(--r-sm) 0 0; }
 .gap { position: relative; }
+/* several words to type: one box each, same width (the count shows, the length does not) */
+.gaps { display: inline-flex; flex-wrap: wrap; gap: 0.3em; vertical-align: -0.15em; }
+.gaps .gap { margin-inline: 0; vertical-align: 0; }
+.gap--prep { border-bottom-style: dashed; background: transparent; outline: 2px dashed var(--c-primary); outline-offset: -2px; }
 .gap--pl { background: var(--c-plural-bg); border-bottom-color: var(--c-plural-border); border-bottom-style: dashed; } /* the unusual cases (plural, formell) get a dashed line */
 /* Singular/Plural label right under the gap: out of the flow, so it never changes the line height */
 .gap__tags { position: absolute; left: 0; top: calc(100% + 4px + 4px); display: flex; gap: 0.3em; white-space: nowrap; pointer-events: none; }
@@ -87,6 +91,8 @@ a { color: var(--c-primary); text-underline-offset: 0.18em; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-2); padding: 0; margin: 0 0 var(--s-5); }
 .chip { padding: var(--s-2) var(--s-4); border-radius: var(--r-pill); background: var(--c-surface-2); border: 1px solid var(--c-border-strong);
   font-size: var(--fs-md); font-weight: var(--fw-medium); }
+/* the missing preposition: an empty slot, so it is clear that a word without a chip belongs in front */
+.chip--slot { background: transparent; border: 2px dashed var(--c-primary); color: var(--c-primary); font-weight: var(--fw-bold); }
 .chip--note { background: var(--c-primary-soft); border-color: var(--c-primary); color: var(--c-text); }
 .field { margin-bottom: var(--s-4); }
 .field label, .field .label { display: block; font-weight: var(--fw-medium); margin-bottom: var(--s-2); }

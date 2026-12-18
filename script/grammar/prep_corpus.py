@@ -124,7 +124,7 @@ def classify(doc):
         # da- and wo-words
         if t.tag_ in {"PROAV", "PWAV"} and re.fullmatch(r"(da|wo)r?(auf|an|über|für|um|von|mit|nach|vor|zu|bei|aus|in)", low):
             base = re.sub(r"\A(da|wo)r?", "", low)
-            if base in governed:
+            if base in governed and not any(x.tag_ == "NE" for x in toks):
                 hits.append(("da", i, i + 1, low, [], "", ""))
             continue
         if t.tag_ not in {"APPR", "APPRART"} or preps[low] > 1:

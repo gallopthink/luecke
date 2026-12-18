@@ -14,6 +14,19 @@ module Learning
 
     module_function
 
+    # Never less than the time to read the card: about 0.3 s per word of the sentence (adult silent reading, ~200-250 words a minute,
+    # Brysbaert 2019) and 0.4 s per choice, plus 1.5 s to decide (owner, 2026-12-18: a 3-second card "way too fast, didn't have time to
+    # read anything").
+    def reading_floor(card)
+      text = [ card["sentence"], card["lemma"] && !card["sentence"] ? card["lemma"] : nil ].compact.join(" ")
+      words = text.scan(/[[:alpha:]]+/).size
+      options = Array(card["options"]).size
+      (1.5 + 0.3 * words + 0.4 * options).round(1)
+    end
+
+    # The card's clock: the learner's staircase for its kind, never below the card's reading time.
+    def for_card(card, clock_seconds) = [ clock_seconds.to_f, reading_floor(card) ].max.round(1)
+
     # {kind => seconds} for the next drill.
     def seconds(user)
       return BASE.transform_values(&:ceil) unless user

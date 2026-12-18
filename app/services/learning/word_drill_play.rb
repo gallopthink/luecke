@@ -131,7 +131,7 @@ module Learning
       return card unless card && stat && STRESS_SECONDS.key?(kind) && !%w[pair vfinal].include?(card["format"])
       return card unless stat.streak.to_i >= TIMED_REVIEW_STREAK && stat.last_result != false
 
-      card.merge("seconds" => (clock || STRESS_SECONDS).fetch(kind), "stress" => true)
+      card.merge("seconds" => StressClock.for_card(card, (clock || STRESS_SECONDS).fetch(kind)), "stress" => true)
     end
 
     def stress_cards(user, at, rng, exclude: [], clock: nil)
@@ -148,7 +148,7 @@ module Learning
       end
       candidates.sort_by { |_, _, st| [ st.wrong.to_i.positive? ? 0 : 1, st.last_seen_at || Time.at(0), rng.rand ] }.first(STRESS_PER_DRILL * 2).filter_map do |k, lemma, st|
         card = review_card(k, lemma, st, rng) or next
-        card.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil, "seconds" => (clock || StressClock.seconds(user)).fetch(k), "stress" => true)
+        card.merge("drill_kind" => k, "new" => false, "result" => nil, "answer" => nil, "seconds" => StressClock.for_card(card, (clock || StressClock.seconds(user)).fetch(k)), "stress" => true)
       end.first(STRESS_PER_DRILL)
     end
 

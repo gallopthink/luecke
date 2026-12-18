@@ -101,7 +101,18 @@ module UiHelper
         pills = [ ([ t("ui.exercise.number_label.#{number}"), "gap__tag--#{number}" ] if number.present?),
                   ([ t("ui.exercise.register_label.#{register}"), "gap__tag--#{register}" ] if register.present?) ].compact
         tag = pills.any? ? content_tag(:span, safe_join(pills.map { |text, cls| content_tag(:span, text, class: "gap__tag #{cls}") }), class: "gap__tags", "aria-hidden": "true") : "".html_safe
-        content_tag(:span, tag, class: [ "gap", ("gap--pl" if number == "pl"), ("gap--formal" if register == "formal") ].compact.join(" "), role: "img", "aria-label": t("ui.exercise.gap"))
+        classes = [ "gap", ("gap--pl" if number == "pl"), ("gap--formal" if register == "formal") ].compact.join(" ")
+        n = exercise[:gap_words].to_i
+        if n > 1
+          # One box per word to type, every box the same width, so the count shows but not the length (owner, 2026-12-18). With a
+          # preposition to choose, the first box is the preposition's and is marked like its "Präposition ?" chip.
+          boxes = Array.new(n) do |i|
+            content_tag(:span, (i.zero? ? tag : "".html_safe), class: [ classes, ("gap--prep" if i.zero? && exercise[:needs_prep]) ].compact.join(" "))
+          end
+          content_tag(:span, safe_join(boxes), class: "gaps", role: "img", "aria-label": t("ui.exercise.gap_words", count: n))
+        else
+          content_tag(:span, tag, class: [ classes, ("gap--prep" if exercise[:needs_prep]) ].compact.join(" "), role: "img", "aria-label": t("ui.exercise.gap"))
+        end
       elsif fill_state.to_s == "bad" && Array(diff).any? { |token| token[:given].present? }
         gap_words(Array(diff))
       else

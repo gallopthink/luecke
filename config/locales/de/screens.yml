@@ -289,8 +289,12 @@ de:
       expired_recap: Auswertung ansehen
       expired_title: Das ist zu lange her.
       gap: Lücke
+      gap_words:
+        one: "Lücke: ein Wort"
+        other: "Lücke: %{count} Wörter"
       instruction: Schreibe die Wörter richtig in die Lücke.
       answer_placeholder: Deine Antwort
+      prep_slot: Präposition ?
       next: Weiter
       next_loading: Nächster Satz wird geladen …
       no_connection_body: Deine Antwort ist noch da. Versuche es gleich noch einmal.

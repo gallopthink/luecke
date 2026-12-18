@@ -122,10 +122,11 @@
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p lang="de"><b><%= glossed(card["full"].to_s) %></b></p>
-      <% if correct %><p><%= case_fact(card) %></p><% end %>
+      <%# the reason, right or wrong (owner, 2026-12-18: "no explanation at all?"); a miss is then practised in the next card %>
+      <p><%= case_fact(card) %></p>
     <% end %>
     <%= choice_strip(card) %>
-    <% if correct %><p class="drill__cue"><%= t("ui.drill.rule.#{card["drill_kind"] == "prep" ? "prep" : "verb"}.#{card["klass"]}") %></p><% end %>
+    <p class="drill__cue"><%= t("ui.drill.rule.#{card["drill_kind"] == "prep" ? "prep" : "verb"}.#{card["klass"]}") %></p>
   <% elsif card["format"] == "plural" %>
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>

@@ -25,7 +25,15 @@ class RoundsController < ApplicationController
   # Read-only (no side effects on GET): the unanswered item, or the last answered one with its stored feedback and "Weiter".
   def exercise
     session = Learning::Play.session!(current_user, params[:id])
-    return redirect_to(round_recap_path(session.public_id), status: :see_other) if session.completed?
+    if session.completed?
+      # back from the quick gender/case question after the round's LAST answer: its correction first, then "Weiter" leads to the
+      # recap (owner, 2026-12-18: "the correction of the original exercise never came through")
+      if params[:korrektur].present? && (item = Learning::Play.visible_item(session))
+        @screen = exercise_screen(session, item)
+        return render :exercise
+      end
+      return redirect_to(round_recap_path(session.public_id), status: :see_other)
+    end
 
     if session.abandoned? || Learning::Session.expired?(session, Time.current, Learning::Config.params)
       @screen = Ui::ExerciseScreen.new(round_id: session.public_id, state: :expired, item: nil, recap_path: round_recap_path(session.public_id))

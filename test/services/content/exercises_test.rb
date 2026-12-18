@@ -10,7 +10,7 @@ class Content::ExercisesTest < ActiveSupport::TestCase
 
   test "serve returns the api item payload with scrambled chips that never equal the answer order" do
     payload = Content::Exercises.serve(@ex)
-    assert_equal %i[id sentence_before sentence_after gap_marker chips cefr tier has_umlaut domain register number_label].sort, payload.keys.sort
+    assert_equal %i[id sentence_before sentence_after gap_marker chips cefr tier has_umlaut domain register number_label gap_words].sort, payload.keys.sort
     assert_equal @ex.public_id, payload[:id]
     assert_equal "___", payload[:gap_marker]
     assert_equal @ex.chips.sort, payload[:chips].sort

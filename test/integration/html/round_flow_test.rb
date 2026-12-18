@@ -42,7 +42,10 @@ class RoundFlowTest < ActionDispatch::IntegrationTest
   test "AC-1/8/58: the exercise page keeps the DOM contract" do
     round_id = start_round_html
     assert_select "html[lang=de]"
-    assert_select "span.gap[role=img][aria-label='Lücke']", 1
+    # one gap, read out once; several words to type show one same-width box each (owner, 2026-12-18)
+    assert_select "#sentence [role=img][aria-label^='Lücke']", 1
+    words = Exercise.find_by!(public_id: current_exercise_id(form_fields.first)).answers.first.split.size
+    assert_select "#sentence span.gap", words
     assert_select "ul.chips li", minimum: 1
     assert_select "input[name=answer][type=text][lang=de][autocomplete=off][autocapitalize=off][autocorrect=off][spellcheck=false][enterkeyhint=go][autofocus]", 1
     assert_select "label[for=answer]", 1

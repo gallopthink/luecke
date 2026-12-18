@@ -16,9 +16,20 @@ module Content
         "zeit_dauer" => ->(a) { "Zeitraum: „#{a}“ (seit: dauert noch an; vor: schon vorbei; in: kommt noch; für: geplante Dauer)." },
         "verb_akk" => ->(a) { "Das Verb (oder Adjektiv) hat eine feste Präposition mit Akkusativ: „#{a}“." },
         "verb_dat" => ->(a) { "Das Verb (oder Adjektiv) hat eine feste Präposition mit Dativ: „#{a}“." },
-        "da" => ->(a) { "Für eine Sache steht da- oder wo- + Präposition: „#{a}“." }
+        "da" => ->(a) { PrepImporter.pronominal_why(a) }
       }.freeze
       Result = OrderImporter::Result
+
+      # darüber = über + das (a thing): "über es" does not exist; worüber = the question about it (owner, 2026-12-18: the old text was
+      # not understandable)
+      def self.pronominal_why(word)
+        prep = word.sub(/\A(da|wo)r?/, "")
+        if word.start_with?("wo")
+          "„#{word}“ fragt nach einer Sache: „#{prep}“ + was? (nicht „#{prep} was“). Die Präposition „#{prep}“ gehört hier zum Verb oder Adjektiv."
+        else
+          "„#{word}“ = „#{prep}“ + eine Sache, die schon genannt ist (nicht „#{prep} es“ oder „#{prep} das“). Die Präposition „#{prep}“ gehört hier zum Verb oder Adjektiv."
+        end
+      end
 
       def initialize(registry: Grammar::Registry.current, file: FILE)
         @reg = registry

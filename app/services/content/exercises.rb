@@ -29,6 +29,8 @@ module Content
         chips: chips, cefr: exercise.cefr, tier: exercise.tier, has_umlaut: umlaut?(exercise), domain: exercise.domain, register: exercise.register
       }.tap { |h| (label = number_label(exercise)) && h[:number_label] = label }
         .tap { |h| (label = register_label(exercise)) && h[:register_label] = label }
+        .tap { |h| h[:needs_prep] = true if exercise.gap["type"] == "prep" } # the preposition has no chip: the view shows an empty slot for it
+        .tap { |h| h[:gap_words] = Array(exercise.answers).first.to_s.split.size.clamp(1, 12) } # one box per word, all the same width
     end
 
     REGISTER_LABELS = { "formal" => "formal", "2sg" => "informal", "2pl" => "informal", "3sg_f" => "third", "3pl" => "third" }.freeze
