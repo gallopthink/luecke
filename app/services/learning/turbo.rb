@@ -64,6 +64,41 @@ module Learning
       (position % CONTRAST_EVERY).zero? ? contrast_code : code
     end
 
+    # A turbo round on the words the learner gets wrong in that rule (owner, 2026-12-19: "this was based on a generic rule, Dativ vs
+    # Akkusativ verbs, but it should focus on the specific verbs I get wrong … didn't feel productive": the round on "dir/dich" served
+    # sich gönnen, sich leisten … while the misses were sich ansehen 0 of 4, sich überlegen 0 of 3, sich kaufen 1 of 4).
+    # The words (trigger verbs, prepositions, constructions) of this rule-context with more misses than right answers, most misses
+    # first; each at most WORD_REPEAT times a round, a sentence not answered before preferred (the rule, not the memory of one sentence).
+    # nil when no such word has a sentence left: the usual selection fills the slot.
+    WORD_REPEAT = 2
+
+    def missed_words(user, code)
+      rows = ::Attempt.joins(:exercise, attempt_rule_contexts: :rule_context)
+                      .where(user_id: user.id, rule_contexts: { code: code }).where.not(exercises: { trigger_key: [ nil, "" ] })
+                      .group("exercises.trigger_key", "attempt_rule_contexts.correct").count
+      net = Hash.new(0)
+      rows.each { |(key, ok), n| net[key] += ok ? -n : n }
+      net.select { |_, v| v.positive? }.sort_by { |k, v| [ -v, k ] }.map(&:first)
+    end
+
+    def missed_word_exercise(user, session, code)
+      rc = ::RuleContext.find_by(code: code) or return nil
+      words = missed_words(user, code)
+      return nil if words.empty?
+
+      served = session.session_items.includes(:exercise).map(&:exercise)
+      used = served.map(&:trigger_key).tally
+      answered = ::Attempt.where(user_id: user.id).select(:exercise_id)
+      words.each do |word|
+        next if used[word].to_i >= WORD_REPEAT
+
+        scope = ::Exercise.where(status: "active", primary_rule_context_id: rc.id, trigger_key: word).where.not(id: served.map(&:id))
+        ex = scope.where.not(id: answered).order(Arel.sql("RANDOM()")).first || scope.order(Arel.sql("RANDOM()")).first
+        return ex if ex
+      end
+      nil
+    end
+
     def supply(code)
       rc = ::RuleContext.find_by(code: code) or return 0
       ::Exercise.where(status: "active", primary_rule_context_id: rc.id).count

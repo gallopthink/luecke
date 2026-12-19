@@ -142,7 +142,13 @@ module Learning
       position = session.session_items.where.not(status: "replaced").count + 1
       plan = plan_of(session)
       kind = plan[:slots][position - 1] or raise AppError.new("session_completed")
-      bind(session, position, kind, Turbo.target_for(plan[:turbo], plan[:turbo_contrast], position), at: now, params: params, pool: pool, state: state)
+      target = Turbo.target_for(plan[:turbo], plan[:turbo_contrast], position)
+      # a turbo round works on the very words the learner misses in that rule, not on any sentence of it (Turbo.missed_word_exercise)
+      if plan[:turbo] && (ex = Turbo.missed_word_exercise(session.user, session, target))
+        return bind_exercise(session, position, ex, ex.primary_rule_context, kind, at: now)
+      end
+
+      bind(session, position, kind, target, at: now, params: params, pool: pool, state: state)
     end
 
     # Selects and inserts the session item for `position`. `target_rc` pins the rule-context (replacement of a reported item).

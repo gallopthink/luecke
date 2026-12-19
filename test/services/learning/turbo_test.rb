@@ -12,4 +12,11 @@ class Learning::TurboTest < ActiveSupport::TestCase
                                    completed_at: Time.current)
     assert_nil Learning::Turbo.pick(user, state, params)
   end
+
+  test "a learner without misses in the rule: no word to pin, the usual selection fills the slot" do
+    user = User.create!(kind: "guest", last_seen_at: Time.current)
+    session = user.learning_sessions.create!(status: "in_progress", size: 10, plan: { "slots" => [], "turbo" => "PRON.REFL.DAT.2SG" }, started_at: Time.current)
+    assert_empty Learning::Turbo.missed_words(user, "PRON.REFL.DAT.2SG")
+    assert_nil Learning::Turbo.missed_word_exercise(user, session, "PRON.REFL.DAT.2SG")
+  end
 end
