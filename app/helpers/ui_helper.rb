@@ -65,6 +65,13 @@ module UiHelper
 
   # The note repeats the exercise's trigger sentence ("Bei „helfen“ steht die Person im Dativ."); the panel shows it on its own first,
   # so it is cut out of the note text instead of being read twice.
+  # The hint above a preposition gap in the learner's language ("Where from? · shop"), nil without one (Content::PrepHint).
+  def prep_hint_line(exercise)
+    lang = respond_to?(:current_user) ? current_user&.translation_language : nil
+    text = Content::PrepHint.text(exercise[:prep_hint], lang) or return nil
+    content_tag(:p, text, class: "small muted prep-hint", lang: lang)
+  end
+
   def note_without_trigger(note_text, trigger_text)
     return note_text.to_s if trigger_text.blank?
 

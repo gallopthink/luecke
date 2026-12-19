@@ -14,6 +14,16 @@ class Exercise < ApplicationRecord
        default: "candidate", prefix: true, validate: true
   enum :source, { seed: "seed", mock: "mock", claude: "claude", manual: "manual", corpus: "corpus" }, prefix: true, validate: true
 
+  # The explanation of a place preposition is built when it is read, from the question type and the answer (Content::PrepWhy), so a
+  # better wording reaches every sentence at once, without rewriting thousands of rows (owner, 2026-12-19: "can't you interpolate at
+  # run time?"). Every other explanation is the stored text.
+  def trigger_text_de
+    g = gap
+    return super unless g.is_a?(Hash) && g["type"] == "prep" && g["kind"].to_s.start_with?("ort_") && Array(answers).first.present?
+
+    Content::PrepWhy.place(g["kind"], Array(answers).first)
+  end
+
   validates :frame_id, :cefr, :normalized_digest, presence: true
   validates :sentence_before, presence: true
   validates :sentence_after, exclusion: { in: [ nil ] }

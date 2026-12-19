@@ -30,7 +30,19 @@ module Content
       }.tap { |h| (label = number_label(exercise)) && h[:number_label] = label }
         .tap { |h| (label = register_label(exercise)) && h[:register_label] = label }
         .tap { |h| h[:needs_prep] = true if exercise.gap["type"] == "prep" } # the preposition has no chip: the view shows an empty slot for it
+        .tap { |h| (hint = prep_hint(exercise)) && h[:prep_hint] = hint }
         .tap { |h| h[:gap_words] = Array(exercise.answers).first.to_s.split.size.clamp(1, 12) } # one box per word, all the same width
+    end
+
+    # What the missing preposition phrase is about, for a hint in the learner's own language: the question it answers and its noun
+    # ("Ist das Saft ___?" -> where from? / shop). Without it the sentence often allows several meanings (owner, 2026-12-19: "I couldn't
+    # tell the meaning of the sentence from the gap, I didn't know which preposition was expected even in English").
+    def prep_hint(exercise)
+      gap = exercise.gap
+      return unless gap["type"] == "prep" && PrepHint::QUESTIONS.key?(gap["kind"].to_s)
+
+      noun = Array(exercise.answers).first.to_s.split.last.to_s
+      { kind: gap["kind"].to_s, noun: noun[0] == noun[0]&.upcase ? noun : nil }
     end
 
     REGISTER_LABELS = { "formal" => "formal", "2sg" => "informal", "2pl" => "informal", "3sg_f" => "third", "3pl" => "third" }.freeze
