@@ -37,7 +37,7 @@ module Learning
     def due?(stat, at) = stat.nil? || stat.due_at.nil? || stat.due_at <= at
 
     # The new column values after one answer. `on` is the day of the answer, `at` the moment.
-    def update(stat, correct:, on:, at:)
+    def update(stat, correct:, on:, at:, kind: nil)
       attempts = stat&.attempts.to_i + 1
       wrong = stat&.wrong.to_i + (correct ? 0 : 1)
       previous = stat ? stat.ewma_error.to_f : PRIOR_ERROR
@@ -48,7 +48,7 @@ module Learning
         same_day = stat && stat.streak.to_i >= 1 && stat.last_correct_on == on
         streak = same_day ? stat.streak.to_i : stat&.streak.to_i + 1
         started = streak == 1 ? (same_day ? stat.streak_started_on || on : on) : (stat&.streak_started_on || on)
-        due = next_due(stat, streak, same_day, wrong, on, at)
+        due = next_due(stat, streak, same_day, wrong, on, at, kind: kind)
         { attempts: attempts, wrong: wrong, streak: streak, streak_started_on: started, last_correct_on: on, ewma_error: ewma, last_result: true,
           last_seen_at: at, due_at: due }
       else
@@ -62,11 +62,14 @@ module Learning
     #     the retry and the check card of the drill are minutes apart and do not count as that look)
     #   - after that look, or for a word never missed: at the START of the day of its next review (a miss at 13:30 is back the next
     #     morning, not after 13:30), with HARD_INTERVAL_DAYS for words missed HARD_WRONG times or more
-    def next_due(stat, streak, same_day, wrong, on, at)
+    #   - a looked-up word (vocab) has no same-day look: the click that saved it is a look-up, not a failed recall, and one word on its
+    #     own is easy to hold for a few hours, so the hours-later card proves nothing (owner, 2026-12-19: "I know imponieren now, you
+    #     should better space the repetition, especially when there is no other vocabulary"); it comes back the next day, then 2, 4 ...
+    def next_due(stat, streak, same_day, wrong, on, at, kind: nil)
       table = wrong >= HARD_WRONG ? HARD_INTERVAL_DAYS : INTERVAL_DAYS
       days = table[[ streak, table.size - 1 ].min]
       next_day = days.zero? ? at : (on + days).in_time_zone.beginning_of_day
-      return next_day unless streak == 1 && wrong.positive?
+      return next_day unless streak == 1 && wrong.positive? && kind != "vocab"
 
       last = stat.respond_to?(:last_seen_at) ? stat.last_seen_at : nil
       if !same_day then [ at + SAME_DAY_HOURS * 3600, next_day ].min

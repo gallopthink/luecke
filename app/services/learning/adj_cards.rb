@@ -119,7 +119,7 @@ module Learning
         return { "format" => "pron", "lemma" => noun, "noun" => noun, "det" => det["form"], "gn" => gn, "case" => kase, "form_case" => kase,
                  "klass" => kase, "sentence" => sentence, "form" => right, "options" => pool.map(&:first).shuffle(random: rng),
                  "cases" => pool.to_h { |x, k, _| [ x, k ] }, "phrase_cases" => pool.to_h { |x, k, _| [ x, k ] },
-                 "phrase_genders" => pool.select { |_, _, g| g }.to_h { |x, _, g| [ x, g ] }, "no_hint" => true,
+                 "phrase_genders" => pool.select { |_, _, g| g }.to_h { |x, _, g| [ x, g ] }, "no_hint" => true, "why" => ex.trigger_text_de.presence,
                  "full" => sentence.sub("___", right), "result" => nil, "answer" => nil }
       end
       nil

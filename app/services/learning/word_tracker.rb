@@ -14,7 +14,7 @@ module Learning
         # a savepoint, so a race on the unique (user, lemma) row can never abort the caller's transaction
         WordStat.transaction(requires_new: true) do
           stat = WordStat.find_or_initialize_by(user_id: user.id, lemma: lemma, kind: kind)
-          stat.assign_attributes(WordMemory.update(stat.persisted? ? stat : nil, correct: correct, on: at.to_date, at: at))
+          stat.assign_attributes(WordMemory.update(stat.persisted? ? stat : nil, correct: correct, on: at.to_date, at: at, kind: kind))
           stat.save!
           DebugLog.note("kind" => kind, "lemma" => lemma, "ok" => correct, "after" => DebugLog.stat_line(stat, at))
         end

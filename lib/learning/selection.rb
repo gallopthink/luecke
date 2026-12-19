@@ -48,7 +48,19 @@ module Learning
         end
         # `pinned` forces the first attempt onto one rule-context (replacement of a reported item); fallbacks follow as usual.
         targets = pinned && i.zero? ? [ pinned ] : TargetPicker.targets(k, state: state, session: session, rng: rng, params: params)
-        targets.first(MAX_TRIES).each do |rc_code|
+        unless (pinned && i.zero?) || k == :placement
+          # variety inside the round (Learning::Mix): another kind than case/declension first when the round has had enough of it, from
+          # what the other slot kinds offer if this one has none
+          if i.zero? && k != :placement && Mix.wants_other?(session) && targets.first(3).all? { |c| Mix.family(c) == "decl" }
+            others = %i[drill review frontier].flat_map { |kk| kk == k ? [] : TargetPicker.targets(kk, state: state, session: session, rng: rng, params: params) }
+            targets = (others.reject { |c| Mix.family(c) == "decl" }.first(3) + targets).uniq
+          end
+          original = targets
+          targets = Mix.order(targets, session)
+          # the moved-back targets keep their chance: the tries cover the original first ones too
+          targets = (targets.first(MAX_TRIES) + original.first(MAX_TRIES)).uniq
+        end
+        targets.first(MAX_TRIES * 2).each do |rc_code|
           choice = ExerciseChooser.choose(rc_code: rc_code, state: state, session: session, pool: pool, rng: rng,
                                           params: params, coverage: coverage)
           next unless choice

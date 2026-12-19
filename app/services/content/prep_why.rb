@@ -16,13 +16,13 @@ module Content
       "ort_wo" => {
         "in" => "„in“: drin, in einem Raum, Haus, Ort oder Land. So: im Kino, in der Stadt, in Köln.",
         "an" => "„an“: direkt daneben, am Rand, nicht drin. So: am Bahnhof, am Strand, an der Wand.",
-        "auf" => "„auf“: oben auf etwas, oder bei einer Party oder der Arbeit. So: auf dem Tisch, auf der Party, auf der Arbeit.",
+        "auf" => "„auf“: oben auf einer Fläche (auf dem Tisch, auf dem Balkon), bei Festen und Veranstaltungen (auf der Party, auf einem Konzert), auf offenen Plätzen und Inseln (auf dem Markt, auf der Straße, auf Mallorca), und: auf der Arbeit, auf der Post.",
         "bei" => "„bei“: bei einer Person oder in ihrem Laden, ihrer Praxis. So: beim Arzt, bei Oma, bei der Bank."
       },
       "ort_wohin" => {
         "in" => "„in“: hinein, in einen Raum, ein Haus oder ein Land mit Artikel. So: ins Kino, in die Stadt, in die Schweiz.",
         "an" => "„an“: bis an den Rand, nicht hinein. So: ans Meer, an den See, an die Wand.",
-        "auf" => "„auf“: oben auf etwas, oder zu einer Party. So: auf den Tisch, auf die Party.",
+        "auf" => "„auf“: auf eine Fläche (auf den Tisch, auf den Balkon), zu Festen und Veranstaltungen (auf die Party, auf ein Konzert), auf offene Plätze und Inseln (auf den Markt, auf die Straße, auf eine Insel), und: auf die Post, auf die Toilette.",
         "zu" => "„zu“: zu einer Person oder zu einem Ort, wo man etwas macht, nicht hinein. So: zum Arzt, zur Bank, zur Arbeit.",
         "nach" => "„nach“: Städte und Länder ohne Artikel, und „nach Hause“. So: nach Köln, nach Spanien."
       },

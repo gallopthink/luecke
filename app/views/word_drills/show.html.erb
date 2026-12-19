@@ -124,7 +124,17 @@
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p lang="de"><b><%= glossed(card["full"].to_s) %></b></p>
       <%# the reason, right or wrong (owner, 2026-12-18: "no explanation at all?"); a miss is then practised in the next card %>
-      <p><%= case_fact(card) %></p>
+      <% if card["phrase_genders"] && card["noun"] %>
+        <%# an article + noun card: the noun's gender and the sentence's own reason for the case, never "Wunder verlangt den Akkusativ"
+            (owner, 2026-12-19: "I gave the Akkusativ form but it's wrong???": einen Wunder, the case was right, the gender not) %>
+        <% picked_gender = card["phrase_genders"][card["answer"]] %>
+        <% if !correct && picked_gender %>
+          <p><%= t("ui.drill.phrase_gender", noun: card["noun"], gender: t("ui.drill.gender_name.#{card["gn"]}"), article: t("ui.drill.gender_article.#{card["gn"]}"), form: card["form"]) %></p>
+        <% end %>
+        <% if card["why"] %><p lang="de"><%= card["why"] %></p><% end %>
+      <% else %>
+        <p><%= case_fact(card) %></p>
+      <% end %>
     <% end %>
     <%= choice_strip(card) %>
     <p class="drill__cue"><%= t("ui.drill.rule.#{card["drill_kind"] == "prep" ? "prep" : "verb"}.#{card["klass"]}") %></p>

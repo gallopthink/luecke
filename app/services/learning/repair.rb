@@ -103,7 +103,15 @@ module Learning
       forms = [ this, other ].compact.map { |_, answer, _| answer }.uniq
       { question: forms.size == 2 ? "#{forms[0]} oder #{forms[1]}?" : Turbo.title(code), title: Turbo.title(code),
         example: this&.first(3), counter: (other&.first(3) if forms.size == 2),
-        rule: verb_why(code, this, contrast, (other if forms.size == 2)) || cue(code, cefr: cefr) }
+        rule: own_why(this, (other if forms.size == 2)) || verb_why(code, this, contrast, (other if forms.size == 2)) || cue(code, cefr: cefr) }
+    end
+
+    # Each sentence's own reason (its stored explanation), so "Warum" explains these two sentences and not the whole topic (owner,
+    # 2026-12-19: "einer Waffe oder eine Kaffeemaschine … the explanation doesn't match the example": the rule card spoke of
+    # Wechselpräpositionen, the sentences were "suchen nach" and "bestellen")
+    def own_why(this, other)
+      texts = [ this, other ].compact.map { |e| e[4].to_s.strip }.reject(&:empty?)
+      texts.size == [ this, other ].compact.size && texts.any? ? texts.uniq.join(" ") : nil
     end
 
     CASE_NAMES = { "AKK" => "Akkusativ", "DAT" => "Dativ", "NOM" => "Nominativ", "GEN" => "Genitiv" }.freeze
@@ -113,7 +121,7 @@ module Learning
     def verb_why(code, this, contrast, other)
       return nil unless this && other && !code.to_s.include?(".REFL.") # reflexive: the Akkusativ object decides, not the verb (rule card)
 
-      parts = [ [ code, this ], [ contrast, other ] ].map do |c, (_, answer, _, trigger)|
+      parts = [ [ code, this ], [ contrast, other ] ].map do |c, (_, answer, _, trigger, _)|
         verb = trigger.to_s[/\Averb:(?:sich_)?(.+)\z/, 1] or return nil
         kase = CASE_NAMES[c.to_s.split(".").find { |x| CASE_NAMES.key?(x) }] or return nil
         "„#{verb.tr("_", " ")}“ will den #{kase}: #{answer}."
@@ -128,7 +136,7 @@ module Learning
       scope = ::Exercise.where(status: "active", primary_rule_context_id: rc.id)
       ex = scope.where(trigger_key: words.first).first if words.any?
       ex ||= scope.where(source: "seed").first || scope.first
-      ex && [ ex.sentence_before.to_s, Array(ex.answers).first.to_s, ex.sentence_after.to_s, ex.trigger_key.to_s ]
+      ex && [ ex.sentence_before.to_s, Array(ex.answers).first.to_s, ex.sentence_after.to_s, ex.trigger_key.to_s, ex.trigger_text_de.to_s ]
     end
 
     # The rule card's rule for the learner's level, e.g. "Manchmal steht „mir“ oder „dir“ … wenn im Satz schon ein Akkusativ steht."

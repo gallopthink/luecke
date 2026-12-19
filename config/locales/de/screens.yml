@@ -154,6 +154,15 @@ de:
       quantifier_item: "Nach viele / einige / mehrere: dieselbe Endung wie das Wort davor (%{case} Plural)"
       adj_prompt: Welche Endung passt?
       adj_phrase_prompt: Welche Form passt?
+      phrase_gender: "Der Fall war richtig, das Genus nicht: „%{noun}“ ist %{gender} (%{article} %{noun}). Darum: „%{form}“."
+      gender_name:
+        m: maskulin
+        f: feminin
+        n: neutral
+      gender_article:
+        m: der
+        f: die
+        n: das
       probe_right: "Artikel richtig: %{phrase}."
       probe_wrong: "Artikel: %{phrase}, nicht „%{given}“."
       case_fact:
