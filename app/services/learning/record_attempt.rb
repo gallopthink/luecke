@@ -151,6 +151,7 @@ module Learning
         ok = adj.all?(&:correct)
         WordTracker.record!(user, key, ok, at: at, kind: "adj") if !ok || WordStat.exists?(user_id: user.id, kind: "adj", lemma: key)
         track_pair(user, exercise, slot, ok, reading, at)
+        track_strong_copy(user, exercise, slot, raw_answer, at) unless ok
       end
     rescue StandardError => e
       Rails.logger.warn("track_word failed: #{e.class}: #{e.message}")
@@ -166,6 +167,19 @@ module Learning
       elsif Array(reading&.dig(:causes)).any? { |c| c[:slot] == slot && c[:cause] == :declension }
         WordTracker.record!(user, pair, false, at: at, kind: "adj")
       end
+    end
+
+    # "ein neuem": the no-article ending after an article (AdjCards.strong_copy_key): that case with and without article comes in the quiz
+    def track_strong_copy(user, exercise, slot, raw_answer, at)
+      t = Array(exercise.token_info)[slot] or return
+      f = Array(t["facets"]).first or return
+      form = t["form"].to_s
+      stem = form.delete_suffix(Grammar::Registry.current.paradigms.adj_ending(f["decl"], f["case"], f["gn"]).to_s)
+      given = raw_answer.to_s.split[slot].to_s
+      return unless given.downcase.start_with?(stem.downcase) && !given.casecmp?(form)
+
+      key = AdjCards.strong_copy_key(f["decl"], f["case"], f["gn"], given[stem.size..].to_s.downcase) or return
+      WordTracker.record!(user, key, false, at: at, kind: "adj")
     end
 
     # The plural itself was right and only the Dativ-Plural -n is missing ("mit schwarzen Haare"): not a plural mistake for the word memory

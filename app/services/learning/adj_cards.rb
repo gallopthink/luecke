@@ -221,6 +221,7 @@ module Learning
       elsif !card.dig("phrase_genders", answer) && declension_slip_answer?(card, answer) && (pair = ContrastCards.key_for(card["decl"], card["case"], card["gn"]))
         [ "adj", pair ] # "ein müde Mann": the look-alike pair side by side (Learning::ContrastCards)
       elsif quantifier(card) && declension_slip_answer?(card, answer) then [ "adj", "q:#{card["case"]}" ]
+      elsif (sc = strong_copy_key(card["decl"], card["case"], card["gn"], answer_ending(card, answer))) then [ "adj", sc ]
       else [ "adj", card["lemma"] ]
       end
     end
@@ -484,6 +485,23 @@ module Learning
     def adj_part(answer, card = nil) = answer.to_s.split[card ? card["adj_index"].to_i : -1].to_s
 
     # the ending of the adjective in an answer ("kaltem Wasser" -> "em"), against the card's own stem
+    # "ein neuem": after an article (der-/ein-word) the ending of the adjective WITHOUT article (strong) in some case: the belief that the
+    # adjective must show the case even when the article already does (owner, 2026-12-19: "I mess up the weak/strong ending between Akk
+    # and the other cases, you should detect this and create adequate exercises"). The contrast to practise: that case with and
+    # without article side by side ("mit kaltem Wasser" / "mit dem kalten Wasser"), ContrastCards.key_for("strong", case, gn).
+    # nil when the ending is not such a copy, or when it is also the article type's own ending somewhere (then it is a case or gender slip).
+    def strong_copy_key(decl, kase, gn, ending)
+      return nil unless %w[weak mixed].include?(decl.to_s) && ending.present?
+
+      p = Grammar::Registry.current.paradigms
+      cases = %w[nom akk dat gen]
+      return nil if cases.any? { |c| p.adj_ending(decl, c, gn) == ending }
+
+      strong = cases.select { |c| p.adj_ending("strong", c, gn) == ending }
+      c = strong.include?(kase) ? kase : strong.first or return nil
+      ContrastCards.key_for("strong", c, gn)
+    end
+
     def answer_ending(card, answer)
       stem = adj_part(card["form"], card).delete_suffix(card["ending"].to_s)
       adj = adj_part(answer, card)
