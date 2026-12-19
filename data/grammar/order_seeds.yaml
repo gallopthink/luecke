@@ -2303,7 +2303,7 @@ sentences:
     chips: [schicke, sie, Ihnen, morgen]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_kunden
@@ -2317,7 +2317,7 @@ sentences:
     chips: [leihe, es, dir, gern]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: freunde
@@ -2331,7 +2331,7 @@ sentences:
     chips: [fahren, morgen, mit, dem, Zug, nach, Berlin]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: reisen
@@ -2345,7 +2345,7 @@ sentences:
     chips: [habe, ihn, gestern, im, Büro, gesehen]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_buero
@@ -2359,7 +2359,7 @@ sentences:
     chips: [ihm, die, Datei, schicken]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_kunden
@@ -2373,7 +2373,7 @@ sentences:
     chips: [gibt, dem, Kunden, die, Rechnung]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_kunden
@@ -2387,7 +2387,7 @@ sentences:
     chips: [gebe, ihn, ihr, nachher]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_team
@@ -2401,7 +2401,7 @@ sentences:
     chips: [geht, jeden, Morgen, zu, Fuß, zur, Arbeit]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: mobilitaet
@@ -2415,7 +2415,7 @@ sentences:
     chips: [erkläre, es, dir, später]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: freunde
@@ -2429,7 +2429,7 @@ sentences:
     chips: [treffen, uns, heute, Abend, im, "Café"]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: freunde
@@ -2443,7 +2443,7 @@ sentences:
     chips: [zeige, sie, euch, gleich]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_meeting
@@ -2457,7 +2457,7 @@ sentences:
     chips: [hat, seiner, Mutter, Blumen, gekauft]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: familie
@@ -2471,7 +2471,7 @@ sentences:
     chips: [fahre, am, Wochenende, mit, Freunden, ans, Meer]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: urlaub
@@ -2485,7 +2485,7 @@ sentences:
     chips: [mache, sie, dir, warm]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: essen
@@ -2499,7 +2499,7 @@ sentences:
     chips: [haben, gestern, lange, im, Garten, gesessen]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: freizeit
@@ -2513,7 +2513,7 @@ sentences:
     chips: [sage, es, dir, morgen]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_it
@@ -2527,7 +2527,7 @@ sentences:
     chips: [arbeitet, seit, Montag, wieder, im, Büro]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_homeoffice
@@ -2541,7 +2541,7 @@ sentences:
     chips: [schenken, ihm, einen, Gutschein]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_team
@@ -2555,7 +2555,7 @@ sentences:
     chips: [habe, es, ihr, gestern, erzählt]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: freunde
@@ -2569,7 +2569,7 @@ sentences:
     chips: [kommt, heute, wegen, des, Streiks, später]
     rc: [WO.MF.ORDER]
     primary: WO.MF.ORDER
-    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort."}
+    trigger: {kind: construction, id: wortstellung_mittelfeld, text_de: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: mobilitaet

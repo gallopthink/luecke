@@ -36,6 +36,26 @@ module Content
         end
       end
 
+      # The lines holding a preferred word (any of its noun forms, else the word itself), each word at most per_word lines, the words
+      # with the fewest lines first.
+      def preferred_lines(lines, prefer, per_word)
+        forms = Hash.new { |h, k| h[k] = [] }
+        prefer.each { |w| forms[w] << w }
+        @extractor.noun_forms.each { |form, ids| ids.each { |id| forms[form] << id if prefer.include?(id) } }
+        # verbs, adjectives, adverbs come inflected ("überprüfen" -> "überprüft", "national" -> "nationale"): their stem, at least 4 letters
+        stems = prefer.reject { |w| w.match?(/\A[[:upper:]]/) }.to_h { |w| [ w, w.downcase.sub(/(en|n|e)\z/, "") ] }.select { |_, st| st.size >= 4 }
+        by_stem = stems.group_by { |_, st| st[0, 4] }
+        by_word = Hash.new { |h, k| h[k] = [] }
+        lines.each do |l|
+          l.split("\t", 2).last.to_s.scan(/[[:alpha:]]+/).uniq.each do |t|
+            forms[t].each { |w| by_word[w] << l } if forms.key?(t)
+            low = t.downcase
+            by_stem.fetch(low[0, 4], []).each { |w, st| by_word[w] << l if low.start_with?(st) && low.size <= st.size + 4 }
+          end
+        end
+        by_word.sort_by { |_, ls| ls.size }.flat_map { |_, ls| ls.first(per_word) }.uniq
+      end
+
       def prepare(tsv_path)
         FileUtils.mkdir_p(@dir)
         counts = Hash.new(0)
@@ -66,10 +86,13 @@ module Content
       Result = Struct.new(:scanned, :hits, :created, :rejected, keyword_init: true)
 
       # Import up to LIMIT items from known.tsv. Idempotent: (source "corpus", source_ref "tatoeba:<id>:<n>").
-      def import!(limit: 500, seed: 1, out: nil, only: nil)
+      # prefer: words (lemmas) whose sentences come first, at most per_word sentences each, rarest first (FrequentWordsImportJob);
+      # with prefer only those lines are read
+      def import!(limit: 500, seed: 1, out: nil, only: nil, prefer: nil, per_word: 8)
         res = Result.new(scanned: 0, hits: 0, created: 0, rejected: Hash.new(0))
         existing = ::Exercise.where(source: "corpus").pluck(:source_ref).to_set
         lines = File.readlines(@dir.join("known.tsv"), chomp: true).shuffle(random: Random.new(seed))
+        lines = preferred_lines(lines, prefer, per_word) if prefer
         view = Content::PoolView.new
         lines.each do |l|
           break if res.created >= limit

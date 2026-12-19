@@ -207,6 +207,9 @@
       <button class="btn drill__option" type="submit" name="answer" value="<%= opt %>" data-shortcut-target="option" aria-keyshortcuts="<%= i + 1 %>"><span><%= opt %></span> <kbd class="key" aria-hidden="true"><%= i + 1 %></kbd></button>
     <% end %>
   <% end %>
+  <%# a word the learner looked up can be left out of practice (owner, 2026-12-19); clicking it again brings it back %>
+  <%= button_to t("ui.drill.vocab_drop"), word_drill_drop_path(drill.public_id), params: { card: drill.position }, method: :post,
+                class: "btn btn--ghost btn--sm drill__drop", form: { class: "mt-3" } %>
 <% elsif card["format"] == "pair" %>
   <%# the instruction stays small: the two sentences are what to look at (owner, 2026-12-13) %>
   <h1 class="pair__prompt"><%= t({ "gen-dat" => "ui.drill.pair.prompt_gen", "case" => "ui.drill.pair.prompt_case" }.fetch(card["kind"].to_s, "ui.drill.pair.prompt")) %></h1>

@@ -25,6 +25,7 @@ Rails.application.routes.draw do
   post "quiz", to: "word_drills#create", as: :word_drills
   get "quiz/:id", to: "word_drills#show", as: :word_drill
   post "quiz/:id/antworten", to: "word_drills#answer", as: :word_drill_answers
+  post "quiz/:id/weglassen", to: "word_drills#drop", as: :word_drill_drop
   get "quiz/:id/auswertung", to: "word_drills#recap", as: :word_drill_recap
   # Old /woerter links (open tabs, history) still land on the same quiz.
   get "woerter/:id", to: redirect { |p, req| "/quiz/#{p[:id]}#{"?#{req.query_string}" if req.query_string.present?}" }

@@ -75,12 +75,60 @@ module Learning
       position == SLOTS.last && plan[:repair_contrast] ? plan[:repair_contrast] : plan[:repair]
     end
 
-    # The cue is said once: above the first repair sentence of the rule's first repair round.
-    def cue?(session, position)
+    # The cue screen (owner, 2026-12-19: "it needs to be a full screen, not clickable away immediately; then the next related question,
+    # and if that fails you show the text again; then move on"): before the first repair sentence of a repair round, and again after a
+    # repair sentence answered wrong. Each time once (plan["cues"] holds the positions it was shown before).
+    def cue_due?(session, item)
       plan = session.plan
-      return false unless plan.is_a?(Hash) && plan["repair"] && position == SLOTS.first
+      return false unless item && plan.is_a?(Hash) && plan["repair"] && item.status_served?
+      return false if Array(plan["cues"]).include?(item.position)
+      return true if item.position == SLOTS.first
 
-      history(session.user, plan["repair"]).first&.id == session.id
+      prev = session.session_items.find_by(position: item.position - 1)
+      SLOTS.include?(prev&.position) && prev.attempt && !prev.attempt.correct
+    end
+
+    def cue_shown!(session, item)
+      session.update!(plan: session.plan.merge("cues" => (Array(session.plan["cues"]) | [ item.position ])))
+    end
+
+    # The screen's content, examples first and the rule after (owner, 2026-12-19: "too linguistic, start with the example, then the
+    # theory, and give a counter-example where it works differently, to make it vivid"): the question in the learner's own forms
+    # ("Sie oder Ihnen?"), a sentence of the rule, a sentence of its look-alike where the other form is right, then the rule.
+    def cue_screen(session, cefr: "B1")
+      code = session.plan["repair"]
+      contrast = session.plan["repair_contrast"]
+      this = example(session.user, code)
+      other = contrast && example(session.user, contrast)
+      forms = [ this, other ].compact.map { |_, answer, _| answer }.uniq
+      { question: forms.size == 2 ? "#{forms[0]} oder #{forms[1]}?" : Turbo.title(code), title: Turbo.title(code),
+        example: this&.first(3), counter: (other&.first(3) if forms.size == 2),
+        rule: verb_why(code, this, contrast, (other if forms.size == 2)) || cue(code, cefr: cefr) }
+    end
+
+    CASE_NAMES = { "AKK" => "Akkusativ", "DAT" => "Dativ", "NOM" => "Nominativ", "GEN" => "Genitiv" }.freeze
+
+    # When both sentences hang on their verb, the verb is the reason, said plainly: "„hören“ will den Akkusativ: Sie. „raten“ will den
+    # Dativ: Ihnen." (the rule card's text is about the whole pronoun table, not about this choice)
+    def verb_why(code, this, contrast, other)
+      return nil unless this && other && !code.to_s.include?(".REFL.") # reflexive: the Akkusativ object decides, not the verb (rule card)
+
+      parts = [ [ code, this ], [ contrast, other ] ].map do |c, (_, answer, _, trigger)|
+        verb = trigger.to_s[/\Averb:(?:sich_)?(.+)\z/, 1] or return nil
+        kase = CASE_NAMES[c.to_s.split(".").find { |x| CASE_NAMES.key?(x) }] or return nil
+        "„#{verb.tr("_", " ")}“ will den #{kase}: #{answer}."
+      end
+      parts.join(" ")
+    end
+
+    # A sentence of the rule with its answer: one the learner missed if there is one (their own word), else any.
+    def example(user, code)
+      rc = ::RuleContext.find_by(code: code) or return nil
+      words = Turbo.missed_words(user, code)
+      scope = ::Exercise.where(status: "active", primary_rule_context_id: rc.id)
+      ex = scope.where(trigger_key: words.first).first if words.any?
+      ex ||= scope.where(source: "seed").first || scope.first
+      ex && [ ex.sentence_before.to_s, Array(ex.answers).first.to_s, ex.sentence_after.to_s, ex.trigger_key.to_s ]
     end
 
     # The rule card's rule for the learner's level, e.g. "Manchmal steht „mir“ oder „dir“ … wenn im Satz schon ein Akkusativ steht."

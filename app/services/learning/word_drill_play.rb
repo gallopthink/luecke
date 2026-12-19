@@ -621,6 +621,25 @@ module Learning
       end
     end
 
+    # "Nicht mehr üben" on a looked-up word's card (owner, 2026-12-19: "a button on the word exercises trained after a click on the word,
+    # so they're not trained anymore … only for words that were checked for translation"): the word leaves the word memory, the card
+    # and its later repeats leave this quiz. Clicking the word again brings it back.
+    def drop_vocab!(drill, card_index)
+      drill.with_lock do
+        card = drill.cards[card_index]
+        return false unless card && card["format"] == "vocab" && card_index == drill.position && card["result"].nil?
+
+        word = card["lemma"]
+        WordStat.where(user_id: drill.user_id, kind: "vocab", lemma: word).delete_all
+        later = drill.cards.each_index.select { |i| i >= card_index && drill.cards[i]["format"] == "vocab" && drill.cards[i]["lemma"] == word && drill.cards[i]["result"].nil? }
+        drill.cards = drill.cards.reject.with_index { |_, i| later.include?(i) }
+        drill.size -= later.size
+        finish(drill, Time.current) if drill.position >= drill.size
+        drill.save!
+        true
+      end
+    end
+
     # The look-alike pairs in turn by gender (masculine, neuter, feminine, plural), the most missed of each first, so one gender does not
     # take every pair card of a drill (owner, 2026-12-13: "a lot of plural, but I'm equally bad at masculine and neuter"). Within a
     # gender, the pairs missed most often (share of misses) come first.

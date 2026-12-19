@@ -1,0 +1,15 @@
+<%# Learning::Repair: the stuck rule's cue, a screen of its own: example, counter-example, then the rule; "Weiter" locked for a moment %>
+<% page_title t("ui.repair.label") %>
+<% chrome(topbar: :session, tabs: false, footer: false) %>
+<% sentence = ->((before, answer, after)) { safe_join([ before, " ", content_tag(:strong, answer), (after.to_s.match?(/\A[[:alpha:]]/) ? " " : ""), after ]) } %>
+<section class="repair-screen" aria-labelledby="repair-title">
+  <p class="repair-screen__kicker"><%= t("ui.repair.kicker") %></p>
+  <h1 id="repair-title" class="repair-screen__title" lang="de"><%= @cue[:question] %></h1>
+  <ul class="repair-screen__examples">
+    <% if @cue[:example] %><li><span class="repair-screen__tag"><%= t("ui.repair.so") %></span> <span lang="de"><%= sentence.call(@cue[:example]) %></span></li><% end %>
+    <% if @cue[:counter] %><li class="repair-screen__counter"><span class="repair-screen__tag"><%= t("ui.repair.but") %></span> <span lang="de"><%= sentence.call(@cue[:counter]) %></span></li><% end %>
+  </ul>
+  <% if @cue[:rule] %><p class="repair-screen__rule" lang="de"><span class="repair-screen__tag"><%= t("ui.repair.why") %></span> <%= @cue[:rule] %></p><% end %>
+  <%= link_to t("ui.repair.next"), round_exercise_path(@round_id), class: "btn btn--primary btn--block btn--lg",
+              data: { controller: "hold focus", hold_ms_value: 8000, autofocus: true } %>
+</section>

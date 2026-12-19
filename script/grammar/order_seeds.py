@@ -18,7 +18,7 @@ WHY = {
  "klammer": lambda w: "Das konjugierte Verb steht an zweiter Stelle, der zweite Teil (Vorsilbe, Infinitiv, Partizip) ganz am Ende.",
  "frage": lambda w: "Frage: Das Verb steht auf Platz 1. Mit „wann“, „wo“, „was“ steht das Verb auf Platz 2. Der zweite Teil vom Verb steht am Ende.",
  "nicht": lambda w: "„nicht“ steht nach dem Objekt und nach der Zeitangabe, aber vor dem zweiten Verbteil, vor Ort, Adjektiv und Präposition + Nomen.",
- "mittelfeld": lambda w: "In der Mitte: Pronomen zuerst (Akkusativ vor Dativ), dann Zeit, Art, Ort.",
+ "mittelfeld": lambda w: "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch). Danach Zeit, Art, Ort.",
  "relativ": lambda w: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende.",
  "zu_inf": lambda w: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen).",
  "ersatzinf": lambda w: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven.",

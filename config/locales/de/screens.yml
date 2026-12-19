@@ -111,6 +111,10 @@ de:
     repair:
       label: Fokus auf eine Regel
       kicker: "Das klappt noch nicht:"
+      next: Verstanden, weiter
+      so: "So:"
+      but: "Aber:"
+      why: "Warum:"
     turbo:
       label: Turbo-Runde
       kicker: TURBO · eine Regel, die ganze Runde
@@ -228,6 +232,7 @@ de:
       noun_form: "Artikel und Adjektiv stimmen. Nur das Nomen: %{case} %{number} heißt es „%{expected}“, nicht „%{given}“ (-n bekommt das Nomen nur im Dativ Plural)."
       eyebrow_vocab: 'Wortschatz: nachgeschlagene Wörter'
       vocab_prompt: Was heißt das?
+      vocab_drop: Nicht mehr üben
       decl_table:
         caption: "Mit oder ohne Artikel? (%{gn})"
         pl:

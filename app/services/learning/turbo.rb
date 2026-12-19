@@ -70,8 +70,6 @@ module Learning
     # The words (trigger verbs, prepositions, constructions) of this rule-context with more misses than right answers, most misses
     # first; each at most WORD_REPEAT times a round, a sentence not answered before preferred (the rule, not the memory of one sentence).
     # nil when no such word has a sentence left: the usual selection fills the slot.
-    WORD_REPEAT = 2
-
     def missed_words(user, code)
       rows = ::Attempt.joins(:exercise, attempt_rule_contexts: :rule_context)
                       .where(user_id: user.id, rule_contexts: { code: code }).where.not(exercises: { trigger_key: [ nil, "" ] })
@@ -81,19 +79,29 @@ module Learning
       net.select { |_, v| v.positive? }.sort_by { |k, v| [ -v, k ] }.map(&:first)
     end
 
+    # One word at a time (owner, 2026-12-19: "three very similar sentences with three different verbs, how am I supposed to learn from
+    # that? I don't even remember which one I got wrong"): the most-missed word stays until it was answered right in this round, up to
+    # WORD_REPEAT times; first the very sentence the learner got wrong with it, then other sentences of the same word. Only then the
+    # next word.
+    WORD_REPEAT = 3
+
     def missed_word_exercise(user, session, code)
       rc = ::RuleContext.find_by(code: code) or return nil
       words = missed_words(user, code)
       return nil if words.empty?
 
-      served = session.session_items.includes(:exercise).map(&:exercise)
+      items = session.session_items.includes(:exercise, :attempt).to_a
+      served = items.map(&:exercise)
+      done = items.select { |i| i.attempt&.correct }.map { |i| i.exercise.trigger_key }.to_set
       used = served.map(&:trigger_key).tally
+      wrong_ids = ::Attempt.joins(:exercise).where(user_id: user.id, correct: false, exercises: { primary_rule_context_id: rc.id }).order(answered_at: :desc).pluck(:exercise_id)
       answered = ::Attempt.where(user_id: user.id).select(:exercise_id)
       words.each do |word|
-        next if used[word].to_i >= WORD_REPEAT
+        next if done.include?(word) || used[word].to_i >= WORD_REPEAT
 
         scope = ::Exercise.where(status: "active", primary_rule_context_id: rc.id, trigger_key: word).where.not(id: served.map(&:id))
-        ex = scope.where.not(id: answered).order(Arel.sql("RANDOM()")).first || scope.order(Arel.sql("RANDOM()")).first
+        ex = scope.where(id: wrong_ids).first || scope.where.not(id: answered).order(Arel.sql("RANDOM()")).first ||
+             scope.order(Arel.sql("RANDOM()")).first
         return ex if ex
       end
       nil

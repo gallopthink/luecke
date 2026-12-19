@@ -98,7 +98,10 @@ module UiHelper
   # style, correct words stay green, a pure word-order error is neutral with a "Reihenfolge" marker.
   def sentence_html(exercise, fill: nil, fill_state: nil, diff: nil)
     before = glossed(exercise[:sentence_before].to_s.strip)
-    after = glossed(exercise[:sentence_after].to_s.strip)
+    after_text = exercise[:sentence_after].to_s
+    # answered: the filled answer carries the given noun ("kurzer Sätze"), so it is not repeated after the gap
+    after_text = after_text.sub(/\A\s*#{Regexp.escape(exercise[:noun_given])}(?![[:alpha:]])/, "") if fill && exercise[:noun_given]
+    after = glossed(after_text.strip)
     gap =
       if fill.nil?
         number = exercise[:number_label].to_s

@@ -22297,6 +22297,4238 @@ nouns:
     sem: [abstract]
     plural_affinity: normal
 
+  - lemma: Ebene
+    gender: f
+    plural: Ebenen
+    plural_class: "n"
+    gen_sg: [Ebene]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Aspekt
+    gender: m
+    plural: Aspekte
+    plural_class: e
+    gen_sg: [Aspekts, Aspektes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Einführung
+    gender: f
+    plural: Einführungen
+    plural_class: en
+    gen_sg: [Einführung]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Forum
+    gender: "n"
+    plural: Foren
+    plural_class: irregular
+    gen_sg: [Forums]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Kommission
+    gender: f
+    plural: Kommissionen
+    plural_class: en
+    gen_sg: [Kommission]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Basis
+    gender: f
+    plural: Basen
+    plural_class: irregular
+    gen_sg: [Basis]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Verlag
+    gender: m
+    plural: Verlage
+    plural_class: e
+    gen_sg: [Verlags, Verlages]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Ansatz
+    gender: m
+    plural: Ansätze
+    plural_class: umlaut_e
+    gen_sg: [Ansatzes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Osten
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Ostens]
+    n_decl: false
+    cefr: A2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [place]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Institution
+    gender: f
+    plural: Institutionen
+    plural_class: en
+    gen_sg: [Institution]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Reform
+    gender: f
+    plural: Reformen
+    plural_class: en
+    gen_sg: [Reform]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Nutzung
+    gender: f
+    plural: Nutzungen
+    plural_class: en
+    gen_sg: [Nutzung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Bund
+    gender: m
+    plural: Bünde
+    plural_class: umlaut_e
+    gen_sg: [Bundes, Bunds]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Bundesregierung
+    gender: f
+    plural: Bundesregierungen
+    plural_class: en
+    gen_sg: [Bundesregierung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Masse
+    gender: f
+    plural: Massen
+    plural_class: "n"
+    gen_sg: [Masse]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Phase
+    gender: f
+    plural: Phasen
+    plural_class: "n"
+    gen_sg: [Phase]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [time]
+    plural_affinity: normal
+  - lemma: Bestimmung
+    gender: f
+    plural: Bestimmungen
+    plural_class: en
+    gen_sg: [Bestimmung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Aufbau
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Aufbaus, Aufbaues]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Auffassung
+    gender: f
+    plural: Auffassungen
+    plural_class: en
+    gen_sg: [Auffassung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Kategorie
+    gender: f
+    plural: Kategorien
+    plural_class: "n"
+    gen_sg: [Kategorie]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Bundesrepublik
+    gender: f
+    plural: Bundesrepubliken
+    plural_class: en
+    gen_sg: [Bundesrepublik]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Verwendung
+    gender: f
+    plural: Verwendungen
+    plural_class: en
+    gen_sg: [Verwendung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Industrie
+    gender: f
+    plural: Industrien
+    plural_class: "n"
+    gen_sg: [Industrie]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Wachstum
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Wachstums]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Umfang
+    gender: m
+    plural: Umfänge
+    plural_class: umlaut_e
+    gen_sg: [Umfangs, Umfanges]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Verlauf
+    gender: m
+    plural: Verläufe
+    plural_class: umlaut_e
+    gen_sg: [Verlaufs, Verlaufes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Kooperation
+    gender: f
+    plural: Kooperationen
+    plural_class: en
+    gen_sg: [Kooperation]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Effekt
+    gender: m
+    plural: Effekte
+    plural_class: e
+    gen_sg: [Effekts, Effektes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Vorgang
+    gender: m
+    plural: Vorgänge
+    plural_class: umlaut_e
+    gen_sg: [Vorgangs, Vorganges]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Grundsatz
+    gender: m
+    plural: Grundsätze
+    plural_class: umlaut_e
+    gen_sg: [Grundsatzes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Beteiligung
+    gender: f
+    plural: Beteiligungen
+    plural_class: en
+    gen_sg: [Beteiligung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Zeitraum
+    gender: m
+    plural: Zeiträume
+    plural_class: umlaut_e
+    gen_sg: [Zeitraums, Zeitraumes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [time]
+    plural_affinity: normal
+  - lemma: Bundestag
+    gender: m
+    plural: Bundestage
+    plural_class: e
+    gen_sg: [Bundestags, Bundestages]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Tipp
+    gender: m
+    plural: Tipps
+    plural_class: s
+    gen_sg: [Tipps]
+    n_decl: false
+    cefr: A2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Schwerpunkt
+    gender: m
+    plural: Schwerpunkte
+    plural_class: e
+    gen_sg: [Schwerpunkts, Schwerpunktes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Veröffentlichung
+    gender: f
+    plural: Veröffentlichungen
+    plural_class: en
+    gen_sg: [Veröffentlichung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Standort
+    gender: m
+    plural: Standorte
+    plural_class: e
+    gen_sg: [Standorts, Standortes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Mitgliedstaat
+    gender: m
+    plural: Mitgliedstaaten
+    plural_class: en
+    gen_sg: [Mitgliedstaats, Mitgliedstaates]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Anmerkung
+    gender: f
+    plural: Anmerkungen
+    plural_class: en
+    gen_sg: [Anmerkung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Rezension
+    gender: f
+    plural: Rezensionen
+    plural_class: en
+    gen_sg: [Rezension]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Bundesland
+    gender: "n"
+    plural: Bundesländer
+    plural_class: umlaut_er
+    gen_sg: [Bundeslands, Bundeslandes]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Durchführung
+    gender: f
+    plural: Durchführungen
+    plural_class: en
+    gen_sg: [Durchführung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Status
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Status]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Ministerpräsident
+    gender: m
+    plural: Ministerpräsidenten
+    plural_class: en
+    gen_sg: [Ministerpräsidenten]
+    n_decl: true
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Gestaltung
+    gender: f
+    plural: Gestaltungen
+    plural_class: en
+    gen_sg: [Gestaltung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Variante
+    gender: f
+    plural: Varianten
+    plural_class: "n"
+    gen_sg: [Variante]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Beobachtung
+    gender: f
+    plural: Beobachtungen
+    plural_class: en
+    gen_sg: [Beobachtung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Koalition
+    gender: f
+    plural: Koalitionen
+    plural_class: en
+    gen_sg: [Koalition]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Äußerung
+    gender: f
+    plural: Äußerungen
+    plural_class: en
+    gen_sg: [Äußerung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Bezeichnung
+    gender: f
+    plural: Bezeichnungen
+    plural_class: en
+    gen_sg: [Bezeichnung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Gründung
+    gender: f
+    plural: Gründungen
+    plural_class: en
+    gen_sg: [Gründung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Senat
+    gender: m
+    plural: Senate
+    plural_class: e
+    gen_sg: [Senats, Senates]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Bündnis
+    gender: "n"
+    plural: Bündnisse
+    plural_class: e
+    gen_sg: [Bündnisses]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Bewohner
+    gender: m
+    plural: Bewohner
+    plural_class: zero
+    gen_sg: [Bewohners]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Finanzierung
+    gender: f
+    plural: Finanzierungen
+    plural_class: en
+    gen_sg: [Finanzierung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [money]
+    plural_affinity: normal
+  - lemma: Kommune
+    gender: f
+    plural: Kommunen
+    plural_class: "n"
+    gen_sg: [Kommune]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Management
+    gender: "n"
+    plural: Managements
+    plural_class: s
+    gen_sg: [Managements]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Tabelle
+    gender: f
+    plural: Tabellen
+    plural_class: "n"
+    gen_sg: [Tabelle]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Fläche
+    gender: f
+    plural: Flächen
+    plural_class: "n"
+    gen_sg: [Fläche]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Merkmal
+    gender: "n"
+    plural: Merkmale
+    plural_class: e
+    gen_sg: [Merkmals, Merkmales]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Globalisierung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Globalisierung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Einschätzung
+    gender: f
+    plural: Einschätzungen
+    plural_class: en
+    gen_sg: [Einschätzung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Stiftung
+    gender: f
+    plural: Stiftungen
+    plural_class: en
+    gen_sg: [Stiftung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Vorbild
+    gender: "n"
+    plural: Vorbilder
+    plural_class: er
+    gen_sg: [Vorbilds, Vorbildes]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Kern
+    gender: m
+    plural: Kerne
+    plural_class: e
+    gen_sg: [Kerns, Kernes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Motto
+    gender: "n"
+    plural: Mottos
+    plural_class: s
+    gen_sg: [Mottos]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Begegnung
+    gender: f
+    plural: Begegnungen
+    plural_class: en
+    gen_sg: [Begegnung]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Vereinbarung
+    gender: f
+    plural: Vereinbarungen
+    plural_class: en
+    gen_sg: [Vereinbarung]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Ausmaß
+    gender: "n"
+    plural: Ausmaße
+    plural_class: e
+    gen_sg: [Ausmaßes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Archiv
+    gender: "n"
+    plural: Archive
+    plural_class: e
+    gen_sg: [Archivs]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Fax
+    gender: "n"
+    plural: Faxe
+    plural_class: e
+    gen_sg: [Fax, Faxes]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Verbot
+    gender: "n"
+    plural: Verbote
+    plural_class: e
+    gen_sg: [Verbots, Verbotes]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Norm
+    gender: f
+    plural: Normen
+    plural_class: en
+    gen_sg: [Norm]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Vision
+    gender: f
+    plural: Visionen
+    plural_class: en
+    gen_sg: [Vision]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Kombination
+    gender: f
+    plural: Kombinationen
+    plural_class: en
+    gen_sg: [Kombination]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Einsicht
+    gender: f
+    plural: Einsichten
+    plural_class: en
+    gen_sg: [Einsicht]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Träger
+    gender: m
+    plural: Träger
+    plural_class: zero
+    gen_sg: [Trägers]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Übernahme
+    gender: f
+    plural: Übernahmen
+    plural_class: "n"
+    gen_sg: [Übernahme]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Austausch
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Austauschs, Austausches]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Ausbau
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Ausbaus, Ausbaues]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Verbreitung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Verbreitung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Vorjahr
+    gender: "n"
+    plural: Vorjahre
+    plural_class: e
+    gen_sg: [Vorjahrs, Vorjahres]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [time]
+    plural_affinity: normal
+  - lemma: Betrachtung
+    gender: f
+    plural: Betrachtungen
+    plural_class: en
+    gen_sg: [Betrachtung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Erhöhung
+    gender: f
+    plural: Erhöhungen
+    plural_class: en
+    gen_sg: [Erhöhung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Übergang
+    gender: m
+    plural: Übergänge
+    plural_class: umlaut_e
+    gen_sg: [Übergangs, Überganges]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Bundeskanzler
+    gender: m
+    plural: Bundeskanzler
+    plural_class: zero
+    gen_sg: [Bundeskanzlers]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Auflösung
+    gender: f
+    plural: Auflösungen
+    plural_class: en
+    gen_sg: [Auflösung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Ministerium
+    gender: "n"
+    plural: Ministerien
+    plural_class: irregular
+    gen_sg: [Ministeriums]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Substanz
+    gender: f
+    plural: Substanzen
+    plural_class: en
+    gen_sg: [Substanz]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Versorgung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Versorgung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [service]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Anschlag
+    gender: m
+    plural: Anschläge
+    plural_class: umlaut_e
+    gen_sg: [Anschlags, Anschlages]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [conflict]
+    plural_affinity: normal
+  - lemma: Arbeitsmarkt
+    gender: m
+    plural: Arbeitsmärkte
+    plural_class: umlaut_e
+    gen_sg: [Arbeitsmarkts, Arbeitsmarktes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Betreuung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Betreuung]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [service]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Symptom
+    gender: "n"
+    plural: Symptome
+    plural_class: e
+    gen_sg: [Symptoms]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Vordergrund
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Vordergrunds, Vordergrundes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Herstellung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Herstellung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Verteidigung
+    gender: f
+    plural: Verteidigungen
+    plural_class: en
+    gen_sg: [Verteidigung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [conflict]
+    plural_affinity: normal
+  - lemma: Erzählung
+    gender: f
+    plural: Erzählungen
+    plural_class: en
+    gen_sg: [Erzählung]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Solidarität
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Solidarität]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Umfrage
+    gender: f
+    plural: Umfragen
+    plural_class: "n"
+    gen_sg: [Umfrage]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Sozialismus
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Sozialismus]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Übersicht
+    gender: f
+    plural: Übersichten
+    plural_class: en
+    gen_sg: [Übersicht]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Einschränkung
+    gender: f
+    plural: Einschränkungen
+    plural_class: en
+    gen_sg: [Einschränkung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Aufwand
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Aufwands, Aufwandes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Abhängigkeit
+    gender: f
+    plural: Abhängigkeiten
+    plural_class: en
+    gen_sg: [Abhängigkeit]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Anliegen
+    gender: "n"
+    plural: Anliegen
+    plural_class: zero
+    gen_sg: [Anliegens]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Fazit
+    gender: "n"
+    plural: Fazits
+    plural_class: s
+    gen_sg: [Fazits]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Infrastruktur
+    gender: f
+    plural: Infrastrukturen
+    plural_class: en
+    gen_sg: [Infrastruktur]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Arbeitskraft
+    gender: f
+    plural: Arbeitskräfte
+    plural_class: umlaut_e
+    gen_sg: [Arbeitskraft]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Ablehnung
+    gender: f
+    plural: Ablehnungen
+    plural_class: en
+    gen_sg: [Ablehnung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Marke
+    gender: f
+    plural: Marken
+    plural_class: "n"
+    gen_sg: [Marke]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Fraktion
+    gender: f
+    plural: Fraktionen
+    plural_class: en
+    gen_sg: [Fraktion]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Vorlage
+    gender: f
+    plural: Vorlagen
+    plural_class: "n"
+    gen_sg: [Vorlage]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Transport
+    gender: m
+    plural: Transporte
+    plural_class: e
+    gen_sg: [Transports, Transportes]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [service]
+    plural_affinity: normal
+  - lemma: Sender
+    gender: m
+    plural: Sender
+    plural_class: zero
+    gen_sg: [Senders]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Eingriff
+    gender: m
+    plural: Eingriffe
+    plural_class: e
+    gen_sg: [Eingriffs, Eingriffes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Quartal
+    gender: "n"
+    plural: Quartale
+    plural_class: e
+    gen_sg: [Quartals]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [time]
+    plural_affinity: normal
+  - lemma: Komponente
+    gender: f
+    plural: Komponenten
+    plural_class: "n"
+    gen_sg: [Komponente]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Sicherung
+    gender: f
+    plural: Sicherungen
+    plural_class: en
+    gen_sg: [Sicherung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Front
+    gender: f
+    plural: Fronten
+    plural_class: en
+    gen_sg: [Front]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Rang
+    gender: m
+    plural: Ränge
+    plural_class: umlaut_e
+    gen_sg: [Rangs, Ranges]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Fakultät
+    gender: f
+    plural: Fakultäten
+    plural_class: en
+    gen_sg: [Fakultät]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Befreiung
+    gender: f
+    plural: Befreiungen
+    plural_class: en
+    gen_sg: [Befreiung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Beurteilung
+    gender: f
+    plural: Beurteilungen
+    plural_class: en
+    gen_sg: [Beurteilung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Staatsanwaltschaft
+    gender: f
+    plural: Staatsanwaltschaften
+    plural_class: en
+    gen_sg: [Staatsanwaltschaft]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Vermittlung
+    gender: f
+    plural: Vermittlungen
+    plural_class: en
+    gen_sg: [Vermittlung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [service]
+    plural_affinity: normal
+  - lemma: Regime
+    gender: "n"
+    plural: Regime
+    plural_class: zero
+    gen_sg: [Regimes]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Verteilung
+    gender: f
+    plural: Verteilungen
+    plural_class: en
+    gen_sg: [Verteilung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Anpassung
+    gender: f
+    plural: Anpassungen
+    plural_class: en
+    gen_sg: [Anpassung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Berücksichtigung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Berücksichtigung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Terrorismus
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Terrorismus]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [conflict]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Übertragung
+    gender: f
+    plural: Übertragungen
+    plural_class: en
+    gen_sg: [Übertragung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Einzelfall
+    gender: m
+    plural: Einzelfälle
+    plural_class: umlaut_e
+    gen_sg: [Einzelfalls, Einzelfalles]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Behinderung
+    gender: f
+    plural: Behinderungen
+    plural_class: en
+    gen_sg: [Behinderung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Berufung
+    gender: f
+    plural: Berufungen
+    plural_class: en
+    gen_sg: [Berufung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Verbraucher
+    gender: m
+    plural: Verbraucher
+    plural_class: zero
+    gen_sg: [Verbrauchers]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Klägerin
+    gender: f
+    plural: Klägerinnen
+    plural_class: nen
+    gen_sg: [Klägerin]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Impuls
+    gender: m
+    plural: Impulse
+    plural_class: e
+    gen_sg: [Impulses]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Formulierung
+    gender: f
+    plural: Formulierungen
+    plural_class: en
+    gen_sg: [Formulierung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Terror
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Terrors]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [conflict]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Börse
+    gender: f
+    plural: Börsen
+    plural_class: "n"
+    gen_sg: [Börse]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Stichwort
+    gender: "n"
+    plural: Stichwörter
+    plural_class: umlaut_er
+    gen_sg: [Stichworts, Stichwortes]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Kanzler
+    gender: m
+    plural: Kanzler
+    plural_class: zero
+    gen_sg: [Kanzlers]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Zins
+    gender: m
+    plural: Zinsen
+    plural_class: en
+    gen_sg: [Zinses]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [money]
+    plural_affinity: normal
+  - lemma: Kloster
+    gender: "n"
+    plural: Klöster
+    plural_class: umlaut
+    gen_sg: [Klosters]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Kläger
+    gender: m
+    plural: Kläger
+    plural_class: zero
+    gen_sg: [Klägers]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Partnerschaft
+    gender: f
+    plural: Partnerschaften
+    plural_class: en
+    gen_sg: [Partnerschaft]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Bundeswehr
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Bundeswehr]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Aufruf
+    gender: m
+    plural: Aufrufe
+    plural_class: e
+    gen_sg: [Aufrufs, Aufrufes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Fürst
+    gender: m
+    plural: Fürsten
+    plural_class: en
+    gen_sg: [Fürsten]
+    n_decl: true
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Verordnung
+    gender: f
+    plural: Verordnungen
+    plural_class: en
+    gen_sg: [Verordnung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Motivation
+    gender: f
+    plural: Motivationen
+    plural_class: en
+    gen_sg: [Motivation]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [feeling]
+    plural_affinity: normal
+  - lemma: Öffnung
+    gender: f
+    plural: Öffnungen
+    plural_class: en
+    gen_sg: [Öffnung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Wahlkampf
+    gender: m
+    plural: Wahlkämpfe
+    plural_class: umlaut_e
+    gen_sg: [Wahlkampfs, Wahlkampfes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Grundgesetz
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Grundgesetzes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Gelände
+    gender: "n"
+    plural: Gelände
+    plural_class: zero
+    gen_sg: [Geländes]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Distanz
+    gender: f
+    plural: Distanzen
+    plural_class: en
+    gen_sg: [Distanz]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Innovation
+    gender: f
+    plural: Innovationen
+    plural_class: en
+    gen_sg: [Innovation]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Diagnose
+    gender: f
+    plural: Diagnosen
+    plural_class: "n"
+    gen_sg: [Diagnose]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Ökonomie
+    gender: f
+    plural: Ökonomien
+    plural_class: "n"
+    gen_sg: [Ökonomie]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Mittelalter
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Mittelalters]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [time]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Potenzial
+    gender: "n"
+    plural: Potenziale
+    plural_class: e
+    gen_sg: [Potenzials]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Überprüfung
+    gender: f
+    plural: Überprüfungen
+    plural_class: en
+    gen_sg: [Überprüfung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Format
+    gender: "n"
+    plural: Formate
+    plural_class: e
+    gen_sg: [Formats]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Bekämpfung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Bekämpfung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Anwender
+    gender: m
+    plural: Anwender
+    plural_class: zero
+    gen_sg: [Anwenders]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Verfasser
+    gender: m
+    plural: Verfasser
+    plural_class: zero
+    gen_sg: [Verfassers]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Wende
+    gender: f
+    plural: Wenden
+    plural_class: "n"
+    gen_sg: [Wende]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Installation
+    gender: f
+    plural: Installationen
+    plural_class: en
+    gen_sg: [Installation]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Einleitung
+    gender: f
+    plural: Einleitungen
+    plural_class: en
+    gen_sg: [Einleitung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Steigerung
+    gender: f
+    plural: Steigerungen
+    plural_class: en
+    gen_sg: [Steigerung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Show
+    gender: f
+    plural: Shows
+    plural_class: s
+    gen_sg: [Show]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Organismus
+    gender: m
+    plural: Organismen
+    plural_class: irregular
+    gen_sg: [Organismus]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Regie
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Regie]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Besonderheit
+    gender: f
+    plural: Besonderheiten
+    plural_class: en
+    gen_sg: [Besonderheit]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Sachverhalt
+    gender: m
+    plural: Sachverhalte
+    plural_class: e
+    gen_sg: [Sachverhalts, Sachverhaltes]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Terrorist
+    gender: m
+    plural: Terroristen
+    plural_class: en
+    gen_sg: [Terroristen]
+    n_decl: true
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Justiz
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Justiz]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Rücksicht
+    gender: f
+    plural: Rücksichten
+    plural_class: en
+    gen_sg: [Rücksicht]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [feeling]
+    plural_affinity: normal
+  - lemma: Abbau
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Abbaus, Abbaues]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Stabilität
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Stabilität]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Landtag
+    gender: m
+    plural: Landtage
+    plural_class: e
+    gen_sg: [Landtags, Landtages]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Priorität
+    gender: f
+    plural: Prioritäten
+    plural_class: en
+    gen_sg: [Priorität]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Christentum
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Christentums]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Gesetzgeber
+    gender: m
+    plural: Gesetzgeber
+    plural_class: zero
+    gen_sg: [Gesetzgebers]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Ergänzung
+    gender: f
+    plural: Ergänzungen
+    plural_class: en
+    gen_sg: [Ergänzung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Stärkung
+    gender: f
+    plural: Stärkungen
+    plural_class: en
+    gen_sg: [Stärkung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Bindung
+    gender: f
+    plural: Bindungen
+    plural_class: en
+    gen_sg: [Bindung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Besetzung
+    gender: f
+    plural: Besetzungen
+    plural_class: en
+    gen_sg: [Besetzung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Genuss
+    gender: m
+    plural: Genüsse
+    plural_class: umlaut_e
+    gen_sg: [Genusses]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [feeling]
+    plural_affinity: normal
+  - lemma: Anordnung
+    gender: f
+    plural: Anordnungen
+    plural_class: en
+    gen_sg: [Anordnung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Block
+    gender: m
+    plural: Blöcke
+    plural_class: umlaut_e
+    gen_sg: [Blocks, Blockes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Einblick
+    gender: m
+    plural: Einblicke
+    plural_class: e
+    gen_sg: [Einblicks, Einblickes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Schlussfolgerung
+    gender: f
+    plural: Schlussfolgerungen
+    plural_class: en
+    gen_sg: [Schlussfolgerung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Gen
+    gender: "n"
+    plural: Gene
+    plural_class: e
+    gen_sg: [Gens]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Verzeichnis
+    gender: "n"
+    plural: Verzeichnisse
+    plural_class: e
+    gen_sg: [Verzeichnisses]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Bearbeitung
+    gender: f
+    plural: Bearbeitungen
+    plural_class: en
+    gen_sg: [Bearbeitung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Elternteil
+    gender: m
+    plural: Elternteile
+    plural_class: e
+    gen_sg: [Elternteils, Elternteiles]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Instanz
+    gender: f
+    plural: Instanzen
+    plural_class: en
+    gen_sg: [Instanz]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Akademie
+    gender: f
+    plural: Akademien
+    plural_class: "n"
+    gen_sg: [Akademie]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Europäer
+    gender: m
+    plural: Europäer
+    plural_class: zero
+    gen_sg: [Europäers]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Fragestellung
+    gender: f
+    plural: Fragestellungen
+    plural_class: en
+    gen_sg: [Fragestellung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Argumentation
+    gender: f
+    plural: Argumentationen
+    plural_class: en
+    gen_sg: [Argumentation]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Herzog
+    gender: m
+    plural: Herzöge
+    plural_class: umlaut_e
+    gen_sg: [Herzogs, Herzoges]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Spektrum
+    gender: "n"
+    plural: Spektren
+    plural_class: irregular
+    gen_sg: [Spektrums]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Ausgleich
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Ausgleichs, Ausgleiches]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Weiterentwicklung
+    gender: f
+    plural: Weiterentwicklungen
+    plural_class: en
+    gen_sg: [Weiterentwicklung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Betriebssystem
+    gender: "n"
+    plural: Betriebssysteme
+    plural_class: e
+    gen_sg: [Betriebssystems]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [software]
+    plural_affinity: normal
+  - lemma: Zone
+    gender: f
+    plural: Zonen
+    plural_class: "n"
+    gen_sg: [Zone]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Unsicherheit
+    gender: f
+    plural: Unsicherheiten
+    plural_class: en
+    gen_sg: [Unsicherheit]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [feeling]
+    plural_affinity: normal
+  - lemma: Unterscheidung
+    gender: f
+    plural: Unterscheidungen
+    plural_class: en
+    gen_sg: [Unterscheidung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Rassismus
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Rassismus]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [conflict]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Dynamik
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Dynamik]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Rückgang
+    gender: m
+    plural: Rückgänge
+    plural_class: umlaut_e
+    gen_sg: [Rückgangs, Rückganges]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Story
+    gender: f
+    plural: Storys
+    plural_class: s
+    gen_sg: [Story]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Rubrik
+    gender: f
+    plural: Rubriken
+    plural_class: en
+    gen_sg: [Rubrik]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Abschaffung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Abschaffung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Kammer
+    gender: f
+    plural: Kammern
+    plural_class: "n"
+    gen_sg: [Kammer]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Lücke
+    gender: f
+    plural: Lücken
+    plural_class: "n"
+    gen_sg: [Lücke]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Aufstieg
+    gender: m
+    plural: Aufstiege
+    plural_class: e
+    gen_sg: [Aufstiegs, Aufstieges]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Intervention
+    gender: f
+    plural: Interventionen
+    plural_class: en
+    gen_sg: [Intervention]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Empfänger
+    gender: m
+    plural: Empfänger
+    plural_class: zero
+    gen_sg: [Empfängers]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Landkreis
+    gender: m
+    plural: Landkreise
+    plural_class: e
+    gen_sg: [Landkreises]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Partie
+    gender: f
+    plural: Partien
+    plural_class: "n"
+    gen_sg: [Partie]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Beschränkung
+    gender: f
+    plural: Beschränkungen
+    plural_class: en
+    gen_sg: [Beschränkung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Verzicht
+    gender: m
+    plural: Verzichte
+    plural_class: e
+    gen_sg: [Verzichts, Verzichtes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Auszug
+    gender: m
+    plural: Auszüge
+    plural_class: umlaut_e
+    gen_sg: [Auszugs, Auszuges]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Ausstattung
+    gender: f
+    plural: Ausstattungen
+    plural_class: en
+    gen_sg: [Ausstattung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Bestätigung
+    gender: f
+    plural: Bestätigungen
+    plural_class: en
+    gen_sg: [Bestätigung]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Agentur
+    gender: f
+    plural: Agenturen
+    plural_class: en
+    gen_sg: [Agentur]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Ethik
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Ethik]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Diskriminierung
+    gender: f
+    plural: Diskriminierungen
+    plural_class: en
+    gen_sg: [Diskriminierung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [conflict]
+    plural_affinity: normal
+  - lemma: Privatisierung
+    gender: f
+    plural: Privatisierungen
+    plural_class: en
+    gen_sg: [Privatisierung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Diktatur
+    gender: f
+    plural: Diktaturen
+    plural_class: en
+    gen_sg: [Diktatur]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Überwachung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Überwachung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Gottesdienst
+    gender: m
+    plural: Gottesdienste
+    plural_class: e
+    gen_sg: [Gottesdiensts, Gottesdienstes]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Zunahme
+    gender: f
+    plural: Zunahmen
+    plural_class: "n"
+    gen_sg: [Zunahme]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Übereinstimmung
+    gender: f
+    plural: Übereinstimmungen
+    plural_class: en
+    gen_sg: [Übereinstimmung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Lizenz
+    gender: f
+    plural: Lizenzen
+    plural_class: en
+    gen_sg: [Lizenz]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Allianz
+    gender: f
+    plural: Allianzen
+    plural_class: en
+    gen_sg: [Allianz]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Exemplar
+    gender: "n"
+    plural: Exemplare
+    plural_class: e
+    gen_sg: [Exemplars]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Akzeptanz
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Akzeptanz]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Rundfunk
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Rundfunks]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Wirksamkeit
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Wirksamkeit]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Gerichtshof
+    gender: m
+    plural: Gerichtshöfe
+    plural_class: umlaut_e
+    gen_sg: [Gerichtshofs, Gerichtshofes]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Inhaltsverzeichnis
+    gender: "n"
+    plural: Inhaltsverzeichnisse
+    plural_class: e
+    gen_sg: [Inhaltsverzeichnisses]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Mönch
+    gender: m
+    plural: Mönche
+    plural_class: e
+    gen_sg: [Mönchs, Mönches]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Ausgangspunkt
+    gender: m
+    plural: Ausgangspunkte
+    plural_class: e
+    gen_sg: [Ausgangspunkts, Ausgangspunktes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Cent
+    gender: m
+    plural: Cent
+    plural_class: zero
+    gen_sg: [Cents]
+    n_decl: false
+    cefr: A1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [money]
+    plural_affinity: normal
+  - lemma: Begleitung
+    gender: f
+    plural: Begleitungen
+    plural_class: en
+    gen_sg: [Begleitung]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [service]
+    plural_affinity: normal
+  - lemma: Verarbeitung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Verarbeitung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Moderator
+    gender: m
+    plural: Moderatoren
+    plural_class: en
+    gen_sg: [Moderators]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Verhaltensweise
+    gender: f
+    plural: Verhaltensweisen
+    plural_class: "n"
+    gen_sg: [Verhaltensweise]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Studiengang
+    gender: m
+    plural: Studiengänge
+    plural_class: umlaut_e
+    gen_sg: [Studiengangs, Studienganges]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Transparenz
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Transparenz]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Errichtung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Errichtung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Image
+    gender: "n"
+    plural: Images
+    plural_class: s
+    gen_sg: [Images]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Autonomie
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Autonomie]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Konsum
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Konsums]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Festplatte
+    gender: f
+    plural: Festplatten
+    plural_class: "n"
+    gen_sg: [Festplatte]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [device]
+    plural_affinity: normal
+  - lemma: Zielgruppe
+    gender: f
+    plural: Zielgruppen
+    plural_class: "n"
+    gen_sg: [Zielgruppe]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Vernichtung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Vernichtung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Einhaltung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Einhaltung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Empfindung
+    gender: f
+    plural: Empfindungen
+    plural_class: en
+    gen_sg: [Empfindung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [feeling]
+    plural_affinity: normal
+  - lemma: Aufhebung
+    gender: f
+    plural: Aufhebungen
+    plural_class: en
+    gen_sg: [Aufhebung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Zielsetzung
+    gender: f
+    plural: Zielsetzungen
+    plural_class: en
+    gen_sg: [Zielsetzung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Berichterstattung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Berichterstattung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Revision
+    gender: f
+    plural: Revisionen
+    plural_class: en
+    gen_sg: [Revision]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Agenda
+    gender: f
+    plural: Agenden
+    plural_class: irregular
+    gen_sg: [Agenda]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Liga
+    gender: f
+    plural: Ligen
+    plural_class: irregular
+    gen_sg: [Liga]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Anleitung
+    gender: f
+    plural: Anleitungen
+    plural_class: en
+    gen_sg: [Anleitung]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Index
+    gender: m
+    plural: Indizes
+    plural_class: irregular
+    gen_sg: [Index, Indexes]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Ausrichtung
+    gender: f
+    plural: Ausrichtungen
+    plural_class: en
+    gen_sg: [Ausrichtung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Benutzung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Benutzung]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Hardware
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Hardware]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [device]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Marktwirtschaft
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Marktwirtschaft]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Beachtung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Beachtung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Recherche
+    gender: f
+    plural: Recherchen
+    plural_class: "n"
+    gen_sg: [Recherche]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Schöpfung
+    gender: f
+    plural: Schöpfungen
+    plural_class: en
+    gen_sg: [Schöpfung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Heilung
+    gender: f
+    plural: Heilungen
+    plural_class: en
+    gen_sg: [Heilung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Wohnort
+    gender: m
+    plural: Wohnorte
+    plural_class: e
+    gen_sg: [Wohnorts, Wohnortes]
+    n_decl: false
+    cefr: A2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Vorgänger
+    gender: m
+    plural: Vorgänger
+    plural_class: zero
+    gen_sg: [Vorgängers]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Schätzung
+    gender: f
+    plural: Schätzungen
+    plural_class: en
+    gen_sg: [Schätzung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Abweichung
+    gender: f
+    plural: Abweichungen
+    plural_class: en
+    gen_sg: [Abweichung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Handbuch
+    gender: "n"
+    plural: Handbücher
+    plural_class: umlaut_er
+    gen_sg: [Handbuchs, Handbuches]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Ausbeutung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Ausbeutung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Jahrgang
+    gender: m
+    plural: Jahrgänge
+    plural_class: umlaut_e
+    gen_sg: [Jahrgangs, Jahrganges]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [time]
+    plural_affinity: normal
+  - lemma: Auftraggeber
+    gender: m
+    plural: Auftraggeber
+    plural_class: zero
+    gen_sg: [Auftraggebers]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Herausgeber
+    gender: m
+    plural: Herausgeber
+    plural_class: zero
+    gen_sg: [Herausgebers]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Türke
+    gender: m
+    plural: Türken
+    plural_class: "n"
+    gen_sg: [Türken]
+    n_decl: true
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Faschismus
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Faschismus]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Erstellung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Erstellung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Kapazität
+    gender: f
+    plural: Kapazitäten
+    plural_class: en
+    gen_sg: [Kapazität]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Evangelium
+    gender: "n"
+    plural: Evangelien
+    plural_class: irregular
+    gen_sg: [Evangeliums]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Lesung
+    gender: f
+    plural: Lesungen
+    plural_class: en
+    gen_sg: [Lesung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Belang
+    gender: m
+    plural: Belange
+    plural_class: e
+    gen_sg: [Belangs, Belanges]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Zulassung
+    gender: f
+    plural: Zulassungen
+    plural_class: en
+    gen_sg: [Zulassung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Anklage
+    gender: f
+    plural: Anklagen
+    plural_class: "n"
+    gen_sg: [Anklage]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Sozialhilfe
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Sozialhilfe]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [money]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Ausbruch
+    gender: m
+    plural: Ausbrüche
+    plural_class: umlaut_e
+    gen_sg: [Ausbruchs, Ausbruches]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Erwerb
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Erwerbs, Erwerbes]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Beleg
+    gender: m
+    plural: Belege
+    plural_class: e
+    gen_sg: [Belegs, Beleges]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Fachbereich
+    gender: m
+    plural: Fachbereiche
+    plural_class: e
+    gen_sg: [Fachbereichs, Fachbereiches]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Erhebung
+    gender: f
+    plural: Erhebungen
+    plural_class: en
+    gen_sg: [Erhebung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Theologie
+    gender: f
+    plural: Theologien
+    plural_class: "n"
+    gen_sg: [Theologie]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Anleger
+    gender: m
+    plural: Anleger
+    plural_class: zero
+    gen_sg: [Anlegers]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Galerie
+    gender: f
+    plural: Galerien
+    plural_class: "n"
+    gen_sg: [Galerie]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Modul
+    gender: "n"
+    plural: Module
+    plural_class: e
+    gen_sg: [Moduls]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Zusammenbruch
+    gender: m
+    plural: Zusammenbrüche
+    plural_class: umlaut_e
+    gen_sg: [Zusammenbruchs, Zusammenbruches]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Verlängerung
+    gender: f
+    plural: Verlängerungen
+    plural_class: en
+    gen_sg: [Verlängerung]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Konvention
+    gender: f
+    plural: Konventionen
+    plural_class: en
+    gen_sg: [Konvention]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Erhalt
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Erhalts, Erhaltes]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Einklang
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Einklangs, Einklanges]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Haft
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Haft]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Patent
+    gender: "n"
+    plural: Patente
+    plural_class: e
+    gen_sg: [Patents, Patentes]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Interaktion
+    gender: f
+    plural: Interaktionen
+    plural_class: en
+    gen_sg: [Interaktion]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Kriminalität
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Kriminalität]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [conflict]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Tourismus
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Tourismus]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Abgabe
+    gender: f
+    plural: Abgaben
+    plural_class: "n"
+    gen_sg: [Abgabe]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [money]
+    plural_affinity: normal
+  - lemma: Resolution
+    gender: f
+    plural: Resolutionen
+    plural_class: en
+    gen_sg: [Resolution]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Stellenwert
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Stellenwerts, Stellenwertes]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Mythos
+    gender: m
+    plural: Mythen
+    plural_class: irregular
+    gen_sg: [Mythos]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Laie
+    gender: m
+    plural: Laien
+    plural_class: "n"
+    gen_sg: [Laien]
+    n_decl: true
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Eingabe
+    gender: f
+    plural: Eingaben
+    plural_class: "n"
+    gen_sg: [Eingabe]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Befragung
+    gender: f
+    plural: Befragungen
+    plural_class: en
+    gen_sg: [Befragung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Passage
+    gender: f
+    plural: Passagen
+    plural_class: "n"
+    gen_sg: [Passage]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Komposition
+    gender: f
+    plural: Kompositionen
+    plural_class: en
+    gen_sg: [Komposition]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Modernisierung
+    gender: f
+    plural: Modernisierungen
+    plural_class: en
+    gen_sg: [Modernisierung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Ritual
+    gender: "n"
+    plural: Rituale
+    plural_class: e
+    gen_sg: [Rituals]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Zusammensetzung
+    gender: f
+    plural: Zusammensetzungen
+    plural_class: en
+    gen_sg: [Zusammensetzung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Realisierung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Realisierung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Präsenz
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Präsenz]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Vorgehensweise
+    gender: f
+    plural: Vorgehensweisen
+    plural_class: "n"
+    gen_sg: [Vorgehensweise]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Außenpolitik
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Außenpolitik]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Mandat
+    gender: "n"
+    plural: Mandate
+    plural_class: e
+    gen_sg: [Mandats, Mandates]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Flexibilität
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Flexibilität]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Bundestagswahl
+    gender: f
+    plural: Bundestagswahlen
+    plural_class: en
+    gen_sg: [Bundestagswahl]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Verweis
+    gender: m
+    plural: Verweise
+    plural_class: e
+    gen_sg: [Verweises]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Klient
+    gender: m
+    plural: Klienten
+    plural_class: en
+    gen_sg: [Klienten]
+    n_decl: true
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Drama
+    gender: "n"
+    plural: Dramen
+    plural_class: irregular
+    gen_sg: [Dramas]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Säule
+    gender: f
+    plural: Säulen
+    plural_class: "n"
+    gen_sg: [Säule]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Steuerung
+    gender: f
+    plural: Steuerungen
+    plural_class: en
+    gen_sg: [Steuerung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Mehrzahl
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Mehrzahl]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Ankündigung
+    gender: f
+    plural: Ankündigungen
+    plural_class: en
+    gen_sg: [Ankündigung]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Befürchtung
+    gender: f
+    plural: Befürchtungen
+    plural_class: en
+    gen_sg: [Befürchtung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [feeling]
+    plural_affinity: normal
+  - lemma: Spekulation
+    gender: f
+    plural: Spekulationen
+    plural_class: en
+    gen_sg: [Spekulation]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Siedlung
+    gender: f
+    plural: Siedlungen
+    plural_class: en
+    gen_sg: [Siedlung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Beendigung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Beendigung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Ausübung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Ausübung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Abzug
+    gender: m
+    plural: Abzüge
+    plural_class: umlaut_e
+    gen_sg: [Abzugs, Abzuges]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Agent
+    gender: m
+    plural: Agenten
+    plural_class: en
+    gen_sg: [Agenten]
+    n_decl: true
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Innenminister
+    gender: m
+    plural: Innenminister
+    plural_class: zero
+    gen_sg: [Innenministers]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Auslegung
+    gender: f
+    plural: Auslegungen
+    plural_class: en
+    gen_sg: [Auslegung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Monitor
+    gender: m
+    plural: Monitore
+    plural_class: e
+    gen_sg: [Monitors]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [device]
+    plural_affinity: normal
+  - lemma: Komplexität
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Komplexität]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Territorium
+    gender: "n"
+    plural: Territorien
+    plural_class: irregular
+    gen_sg: [Territoriums]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [place]
+    plural_affinity: normal
+  - lemma: Kardinal
+    gender: m
+    plural: Kardinäle
+    plural_class: umlaut_e
+    gen_sg: [Kardinals]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Gesetzgebung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Gesetzgebung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Zeichnung
+    gender: f
+    plural: Zeichnungen
+    plural_class: en
+    gen_sg: [Zeichnung]
+    n_decl: false
+    cefr: B1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [document]
+    plural_affinity: normal
+  - lemma: Anreiz
+    gender: m
+    plural: Anreize
+    plural_class: e
+    gen_sg: [Anreizes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Bekenntnis
+    gender: "n"
+    plural: Bekenntnisse
+    plural_class: e
+    gen_sg: [Bekenntnisses]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Fundament
+    gender: "n"
+    plural: Fundamente
+    plural_class: e
+    gen_sg: [Fundaments, Fundamentes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Abwehr
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Abwehr]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [conflict]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Ausrüstung
+    gender: f
+    plural: Ausrüstungen
+    plural_class: en
+    gen_sg: [Ausrüstung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Untergang
+    gender: m
+    plural: Untergänge
+    plural_class: umlaut_e
+    gen_sg: [Untergangs, Unterganges]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Umbau
+    gender: m
+    plural: Umbauten
+    plural_class: irregular
+    gen_sg: [Umbaus, Umbaues]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+  - lemma: Ertrag
+    gender: m
+    plural: Erträge
+    plural_class: umlaut_e
+    gen_sg: [Ertrags, Ertrages]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [money]
+    plural_affinity: normal
+  - lemma: Geste
+    gender: f
+    plural: Gesten
+    plural_class: "n"
+    gen_sg: [Geste]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Gesundheitswesen
+    gender: "n"
+    plural: null
+    plural_class: null
+    gen_sg: [Gesundheitswesens]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Sturz
+    gender: m
+    plural: Stürze
+    plural_class: umlaut_e
+    gen_sg: [Sturzes]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [event]
+    plural_affinity: normal
+  - lemma: Erläuterung
+    gender: f
+    plural: Erläuterungen
+    plural_class: en
+    gen_sg: [Erläuterung]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [message]
+    plural_affinity: normal
+  - lemma: Offenheit
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Offenheit]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [feeling]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Beseitigung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Beseitigung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Segen
+    gender: m
+    plural: Segen
+    plural_class: zero
+    gen_sg: [Segens]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+  - lemma: Schwangerschaft
+    gender: f
+    plural: Schwangerschaften
+    plural_class: en
+    gen_sg: [Schwangerschaft]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [body]
+    plural_affinity: normal
+  - lemma: Überwindung
+    gender: f
+    plural: null
+    plural_class: null
+    gen_sg: [Überwindung]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [process]
+    plural_affinity: normal
+    singular_only: true
+  - lemma: Hilfsmittel
+    gender: "n"
+    plural: Hilfsmittel
+    plural_class: zero
+    gen_sg: [Hilfsmittels]
+    n_decl: false
+    cefr: B2
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [object]
+    plural_affinity: normal
+  - lemma: Nationalismus
+    gender: m
+    plural: null
+    plural_class: null
+    gen_sg: [Nationalismus]
+    n_decl: false
+    cefr: C1
+    domains: [gesellschaft]
+    register: [neutral]
+    sem: [abstract]
+    plural_affinity: normal
+    singular_only: true
 adjectives:
   - lemma: klein
     cefr: A1

@@ -23,6 +23,15 @@ class WordDrillsController < ApplicationController
     end
   end
 
+  # "Nicht mehr üben" on a looked-up word (Learning::WordDrillPlay.drop_vocab!)
+  def drop
+    Learning::WordDrillPlay.drop_vocab!(@drill, params[:card].to_i)
+    @drill.reload
+    return redirect_to(word_drill_recap_path(@drill.public_id), status: :see_other) if @drill.completed?
+
+    redirect_to word_drill_path(@drill.public_id), status: :see_other
+  end
+
   def answer
     index = params[:card].to_i
     # a pair card sends one pick per sentence (answer[0], answer[1])

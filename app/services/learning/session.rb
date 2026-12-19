@@ -69,6 +69,8 @@ module Learning
                now: Time.current, params: Config.params)
       raise AppError.new("empty_answer") if answer.to_s.strip.empty?
 
+      answer = Content::Exercises.full_answer(item.exercise, answer) # "___ Sätze": the given noun completes the answer
+
       replay = Attempt.exists?(user_id: item.user_id, client_attempt_id: client_attempt_id)
       unless replay
         guard_item!(item)

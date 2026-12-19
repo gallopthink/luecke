@@ -49,6 +49,7 @@ de:
     not_form_of: "„%{given}“ ist keine Form von „%{lemma}“."
     other_word: "„%{given}“ ist ein anderes Wort%{what}."
     other_word_simple: "„%{given}“ passt hier nicht."
+    look_word: "Im Kästchen steht „%{lemma}“, nicht „%{given}“."
     plural_class:
       e: " (-e)"
       en: " (-en)"

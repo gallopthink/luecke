@@ -41,9 +41,15 @@ class RoundsController < ApplicationController
     end
 
     item = Learning::Play.visible_item(session) || Learning::Play.next_item(session)
+    # the stuck rule's cue as a screen of its own before its sentence (Learning::Repair.cue_due?)
+    if Learning::Repair.cue_due?(session, item)
+      Learning::Repair.cue_shown!(session, item)
+      @cue = Learning::Repair.cue_screen(session, cefr: current_user.try(:level_estimate).presence || "B1")
+      @round_id = session.public_id
+      return render :focus
+    end
     @screen = exercise_screen(session, item)
     @turbo = turbo_title(session)
-    @repair_cue = repair_cue(session, item)
   end
 
   # "Weiter": binds the next item (idempotent while unanswered); after the 10th answer the recap.
@@ -68,15 +74,6 @@ class RoundsController < ApplicationController
   private
 
   # The rule of a turbo round (Learning::Turbo), for the turbo look; nil for a normal round.
-  # The stuck rule's cue, once, above its first repair sentence (Learning::Repair)
-  def repair_cue(session, item)
-    return nil unless item && Learning::Repair.cue?(session, item.position)
-
-    code = session.plan["repair"]
-    text = Learning::Repair.cue(code, cefr: current_user.try(:level_estimate).presence || "B1") or return nil
-    { title: Learning::Turbo.title(code), text: text }
-  end
-
   def turbo_title(session)
     code = session.plan.is_a?(Hash) && session.plan["turbo"]
     code && Learning::Turbo.title(code)

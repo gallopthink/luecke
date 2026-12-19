@@ -706,3 +706,13 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .mrow__state { flex-wrap: wrap; white-space: normal; }
 .ana { overflow-x: auto; }
 @media (max-width: 30rem) { .ana__table { display: block; overflow-x: auto; } }
+
+/* Learning::Repair: the stuck rule's cue, a screen of its own (rounds/focus) */
+.repair-screen { min-height: 72vh; display: flex; flex-direction: column; justify-content: center; gap: 1rem; max-width: 40rem; margin: 0 auto; padding: 1.5rem 0; }
+.repair-screen__kicker { margin: 0; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: var(--color-danger, #b42318); font-weight: 600; }
+.repair-screen__title { margin: 0; font-size: 1.6rem; line-height: 1.25; }
+.repair-screen__rule { margin: 0; font-size: 1.15rem; line-height: 1.5; }
+.repair-screen__examples { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.repair-screen__examples li { padding: .75rem 1rem; border-radius: .6rem; background: var(--color-surface-2, rgba(0,0,0,.04)); font-size: 1.1rem; }
+.repair-screen__tag { font-weight: 700; margin-right: .35rem; }
+.repair-screen__counter { outline: 2px dashed var(--color-border, rgba(0,0,0,.2)); }

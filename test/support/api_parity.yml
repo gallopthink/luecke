@@ -18,6 +18,7 @@ html_routes:
   word_drills#show: { exempt: "the quiz (multiple-choice drill) is HTML-only so far, no API operation yet" }
   word_drills#answer: { exempt: "the quiz (multiple-choice drill) is HTML-only so far, no API operation yet" }
   word_drills#recap: { exempt: "the quiz (multiple-choice drill) is HTML-only so far, no API operation yet" }
+  word_drills#drop: { exempt: "the quiz (multiple-choice drill) is HTML-only so far, no API operation yet" }
   accounts#language: { exempt: "translation-language prompt screen; the setting itself is HTML-only so far" }
   accounts#update_translation_language: { exempt: "translation-language setting, HTML-only so far" }
   lookups#create: { exempt: "word look-up from a translation popover (HTML pages), records vocabulary" }

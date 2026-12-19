@@ -1,0 +1,383 @@
+# Nouns of the 5,000 most frequent German lemmas (Leipzig corpora lemma list) that had no or few sentences (owner, 2026-12-19:
+# "look at the list of the 5000 most used words in German and make sure they are mostly present"). Same format as nouns_a.txt.
+# Old spellings (Anlaß, Schluß ...), adjectival nouns (der/die Angestellte ...) and names are left out.
+## d=gesellschaft r=n
+Ebene f Ebenen B2 abs
+Aspekt m Aspekte B2 abs gen=Aspekts|Aspektes
+Einführung f Einführungen B1 prc
+Forum n Foren B2 evt gen=Forums
+Kommission f Kommissionen B2 org
+Basis f Basen B2 abs
+Verlag m Verlage B2 org gen=Verlags|Verlages
+Ansatz m Ansätze B2 abs gen=Ansatzes
+Osten m - A2 plc gen=Ostens
+Institution f Institutionen B2 org
+Reform f Reformen B2 prc
+Nutzung f Nutzungen B2 prc
+Bund m Bünde B2 org gen=Bundes|Bunds
+Bundesregierung f Bundesregierungen B2 org
+Masse f Massen B2 abs
+Phase f Phasen B2 tim
+Bestimmung f Bestimmungen B2 doc
+Aufbau m - B2 prc gen=Aufbaus|Aufbaues
+Auffassung f Auffassungen B2 abs
+Kategorie f Kategorien B2 abs
+Bundesrepublik f Bundesrepubliken B1 plc
+Verwendung f Verwendungen B2 prc
+Industrie f Industrien B1 org
+Wachstum n - B2 prc gen=Wachstums
+Umfang m Umfänge B2 abs gen=Umfangs|Umfanges
+Verlauf m Verläufe B2 prc gen=Verlaufs|Verlaufes
+Kooperation f Kooperationen B2 prc
+Effekt m Effekte B2 abs gen=Effekts|Effektes
+Vorgang m Vorgänge B2 prc gen=Vorgangs|Vorganges
+Grundsatz m Grundsätze B2 abs gen=Grundsatzes
+Beteiligung f Beteiligungen B2 prc
+Zeitraum m Zeiträume B2 tim gen=Zeitraums|Zeitraumes
+Bundestag m Bundestage B2 org gen=Bundestags|Bundestages
+Tipp m Tipps A2 msg gen=Tipps
+Schwerpunkt m Schwerpunkte B2 abs gen=Schwerpunkts|Schwerpunktes
+Veröffentlichung f Veröffentlichungen B2 doc
+Standort m Standorte B2 plc gen=Standorts|Standortes
+Mitgliedstaat m Mitgliedstaaten C1 org gen=Mitgliedstaats|Mitgliedstaates
+Anmerkung f Anmerkungen B2 msg
+Rezension f Rezensionen B2 doc
+Bundesland n Bundesländer B1 plc gen=Bundeslands|Bundeslandes
+Durchführung f Durchführungen B2 prc
+Status m - B2 abs gen=Status
+Ministerpräsident m Ministerpräsidenten B2 per N
+Gestaltung f Gestaltungen B2 prc
+Variante f Varianten B2 abs
+Beobachtung f Beobachtungen B2 prc
+Koalition f Koalitionen B2 org
+Äußerung f Äußerungen B2 msg
+Bezeichnung f Bezeichnungen B2 abs
+Gründung f Gründungen B2 evt
+Senat m Senate C1 org gen=Senats|Senates
+Bündnis n Bündnisse B2 org
+Bewohner m Bewohner B1 per
+Finanzierung f Finanzierungen B2 mon
+Kommune f Kommunen B2 org
+Management n Managements B2 org
+Tabelle f Tabellen B1 doc
+Fläche f Flächen B1 plc
+Merkmal n Merkmale B2 abs gen=Merkmals|Merkmales
+Globalisierung f - B2 prc
+Einschätzung f Einschätzungen B2 abs
+Stiftung f Stiftungen B2 org
+Vorbild n Vorbilder B1 per gen=Vorbilds|Vorbildes
+Kern m Kerne B2 abs gen=Kerns|Kernes
+Motto n Mottos B1 msg
+Begegnung f Begegnungen B1 evt
+Vereinbarung f Vereinbarungen B1 doc
+Ausmaß n Ausmaße B2 abs gen=Ausmaßes
+Archiv n Archive B2 plc gen=Archivs
+Fax n Faxe B1 msg gen=Fax|Faxes
+Verbot n Verbote B1 doc gen=Verbots|Verbotes
+Norm f Normen B2 abs
+Vision f Visionen B2 abs
+Kombination f Kombinationen B2 abs
+Einsicht f Einsichten B2 abs
+Träger m Träger B2 org
+Übernahme f Übernahmen B2 prc
+Austausch m - B1 prc gen=Austauschs|Austausches
+Ausbau m - B2 prc gen=Ausbaus|Ausbaues
+Verbreitung f - B2 prc
+Vorjahr n Vorjahre B2 tim gen=Vorjahrs|Vorjahres
+Betrachtung f Betrachtungen B2 prc
+Erhöhung f Erhöhungen B2 prc
+Übergang m Übergänge B2 prc gen=Übergangs|Überganges
+Bundeskanzler m Bundeskanzler B1 per
+Auflösung f Auflösungen B2 prc
+Ministerium n Ministerien B2 org gen=Ministeriums
+Substanz f Substanzen B2 obj
+Versorgung f - B2 srv
+Anschlag m Anschläge B2 con gen=Anschlags|Anschlages
+Arbeitsmarkt m Arbeitsmärkte B2 abs gen=Arbeitsmarkts|Arbeitsmarktes
+Betreuung f - B1 srv
+Symptom n Symptome B2 body gen=Symptoms
+Vordergrund m - B2 abs gen=Vordergrunds|Vordergrundes
+Herstellung f - B2 prc
+Verteidigung f Verteidigungen B2 con
+Erzählung f Erzählungen B1 doc
+Solidarität f - B2 fee
+Umfrage f Umfragen B1 evt
+Sozialismus m - C1 abs gen=Sozialismus
+Übersicht f Übersichten B1 doc
+Einschränkung f Einschränkungen B2 abs
+Aufwand m - B2 abs gen=Aufwands|Aufwandes
+Abhängigkeit f Abhängigkeiten B2 abs
+Anliegen n Anliegen B2 msg
+Fazit n Fazits B2 msg gen=Fazits
+Infrastruktur f Infrastrukturen B2 abs
+Arbeitskraft f Arbeitskräfte B2 per
+Ablehnung f Ablehnungen B2 msg
+Marke f Marken B1 abs
+Fraktion f Fraktionen C1 org
+Vorlage f Vorlagen B2 doc
+Transport m Transporte B1 srv gen=Transports|Transportes
+Sender m Sender B1 org
+Eingriff m Eingriffe B2 prc gen=Eingriffs|Eingriffes
+Quartal n Quartale B2 tim gen=Quartals
+Komponente f Komponenten B2 obj
+Sicherung f Sicherungen B2 obj
+Front f Fronten B2 plc
+Rang m Ränge B2 abs gen=Rangs|Ranges
+Fakultät f Fakultäten B2 org
+Befreiung f Befreiungen B2 evt
+Beurteilung f Beurteilungen B2 doc
+Staatsanwaltschaft f Staatsanwaltschaften C1 org
+Vermittlung f Vermittlungen B2 srv
+Regime n Regime C1 org gen=Regimes
+Verteilung f Verteilungen B2 prc
+Anpassung f Anpassungen B2 prc
+Berücksichtigung f - C1 prc
+Terrorismus m - B2 con gen=Terrorismus
+Übertragung f Übertragungen B2 prc
+Einzelfall m Einzelfälle B2 evt gen=Einzelfalls|Einzelfalles
+Behinderung f Behinderungen B2 body
+Berufung f Berufungen C1 prc
+Verbraucher m Verbraucher B2 per
+Klägerin f Klägerinnen C1 per
+Impuls m Impulse B2 abs gen=Impulses
+Formulierung f Formulierungen B2 msg
+Terror m - B2 con gen=Terrors
+Börse f Börsen B2 org
+Stichwort n Stichwörter B1 msg gen=Stichworts|Stichwortes
+Kanzler m Kanzler B2 per
+Zins m Zinsen B2 mon gen=Zinses
+Kloster n Klöster B1 plc
+Kläger m Kläger C1 per
+Partnerschaft f Partnerschaften B2 abs
+Bundeswehr f - B2 org
+Aufruf m Aufrufe B2 msg gen=Aufrufs|Aufrufes
+Fürst m Fürsten B2 per N
+Verordnung f Verordnungen C1 doc
+Motivation f Motivationen B1 fee
+Öffnung f Öffnungen B2 prc
+Wahlkampf m Wahlkämpfe B2 evt gen=Wahlkampfs|Wahlkampfes
+Grundgesetz n - B2 doc gen=Grundgesetzes
+Gelände n Gelände B1 plc gen=Geländes
+Distanz f Distanzen B2 abs
+Innovation f Innovationen B2 abs
+Diagnose f Diagnosen B2 msg
+Ökonomie f Ökonomien C1 abs
+Mittelalter n - B1 tim gen=Mittelalters
+Potenzial n Potenziale B2 abs gen=Potenzials
+Überprüfung f Überprüfungen B2 prc
+Format n Formate B2 abs gen=Formats
+Bekämpfung f - B2 prc
+Anwender m Anwender B2 per
+Verfasser m Verfasser B2 per
+Wende f Wenden B2 evt
+Installation f Installationen B2 prc
+Einleitung f Einleitungen B2 doc
+Steigerung f Steigerungen B2 prc
+Show f Shows B1 evt
+Organismus m Organismen C1 body gen=Organismus
+Regie f - B2 abs
+Besonderheit f Besonderheiten B2 abs
+Sachverhalt m Sachverhalte C1 abs gen=Sachverhalts|Sachverhaltes
+Terrorist m Terroristen B2 per N
+Justiz f - C1 org
+Rücksicht f Rücksichten B1 fee
+Abbau m - B2 prc gen=Abbaus|Abbaues
+Stabilität f - B2 abs
+Landtag m Landtage C1 org gen=Landtags|Landtages
+Priorität f Prioritäten B2 abs
+Christentum n - B2 abs gen=Christentums
+Gesetzgeber m Gesetzgeber C1 org
+Ergänzung f Ergänzungen B2 abs
+Stärkung f Stärkungen B2 prc
+Bindung f Bindungen B2 abs
+Besetzung f Besetzungen B2 abs
+Genuss m Genüsse B2 fee gen=Genusses
+Anordnung f Anordnungen B2 doc
+Block m Blöcke B2 obj gen=Blocks|Blockes
+Einblick m Einblicke B2 abs gen=Einblicks|Einblickes
+Schlussfolgerung f Schlussfolgerungen B2 abs
+Gen n Gene C1 body gen=Gens
+Verzeichnis n Verzeichnisse B2 doc
+Bearbeitung f Bearbeitungen B2 prc
+Elternteil m Elternteile B2 per gen=Elternteils|Elternteiles
+Instanz f Instanzen C1 org
+Akademie f Akademien B2 org
+Europäer m Europäer B1 per
+Fragestellung f Fragestellungen C1 abs
+Argumentation f Argumentationen B2 abs
+Herzog m Herzöge B2 per gen=Herzogs|Herzoges
+Spektrum n Spektren C1 abs gen=Spektrums
+Ausgleich m - B2 abs gen=Ausgleichs|Ausgleiches
+Weiterentwicklung f Weiterentwicklungen B2 prc
+Betriebssystem n Betriebssysteme B2 sw gen=Betriebssystems
+Zone f Zonen B2 plc
+Unsicherheit f Unsicherheiten B2 fee
+Unterscheidung f Unterscheidungen B2 abs
+Rassismus m - B2 con gen=Rassismus
+Dynamik f - C1 abs
+Rückgang m Rückgänge B2 prc gen=Rückgangs|Rückganges
+Story f Storys B1 doc
+Rubrik f Rubriken B2 doc
+Abschaffung f - B2 prc
+Kammer f Kammern B2 org
+Lücke f Lücken B1 abs
+Aufstieg m Aufstiege B2 prc gen=Aufstiegs|Aufstieges
+Intervention f Interventionen C1 prc
+Empfänger m Empfänger B1 per
+Landkreis m Landkreise B2 plc gen=Landkreises
+Partie f Partien B2 evt
+Beschränkung f Beschränkungen B2 abs
+Verzicht m Verzichte B2 prc gen=Verzichts|Verzichtes
+Auszug m Auszüge B2 doc gen=Auszugs|Auszuges
+Ausstattung f Ausstattungen B2 obj
+Bestätigung f Bestätigungen B1 msg
+Agentur f Agenturen B1 org
+Ethik f - C1 abs
+Diskriminierung f Diskriminierungen B2 con
+Privatisierung f Privatisierungen C1 prc
+Diktatur f Diktaturen B2 org
+Überwachung f - B2 prc
+Gottesdienst m Gottesdienste B1 evt gen=Gottesdiensts|Gottesdienstes
+Zunahme f Zunahmen B2 prc
+Übereinstimmung f Übereinstimmungen C1 abs
+Lizenz f Lizenzen B2 doc
+Allianz f Allianzen C1 org
+Exemplar n Exemplare B2 obj gen=Exemplars
+Akzeptanz f - C1 abs
+Rundfunk m - B2 org gen=Rundfunks
+Wirksamkeit f - C1 abs
+Gerichtshof m Gerichtshöfe C1 org gen=Gerichtshofs|Gerichtshofes
+Inhaltsverzeichnis n Inhaltsverzeichnisse B1 doc
+Mönch m Mönche B2 per gen=Mönchs|Mönches
+Ausgangspunkt m Ausgangspunkte B2 abs gen=Ausgangspunkts|Ausgangspunktes
+Cent m Cent A1 mon gen=Cents
+Begleitung f Begleitungen B1 srv
+Verarbeitung f - B2 prc
+Moderator m Moderatoren B2 per gen=Moderators
+Verhaltensweise f Verhaltensweisen B2 abs
+Studiengang m Studiengänge B2 abs gen=Studiengangs|Studienganges
+Transparenz f - C1 abs
+Errichtung f - C1 prc
+Image n Images B2 abs gen=Images
+Autonomie f - C1 abs
+Konsum m - B2 prc gen=Konsums
+Festplatte f Festplatten B1 dev
+Zielgruppe f Zielgruppen B2 per
+Vernichtung f - C1 prc
+Einhaltung f - C1 prc
+Empfindung f Empfindungen B2 fee
+Aufhebung f Aufhebungen C1 prc
+Zielsetzung f Zielsetzungen C1 abs
+Berichterstattung f - C1 msg
+Revision f Revisionen C1 prc
+Agenda f Agenden C1 doc
+Liga f Ligen B2 org
+Anleitung f Anleitungen B1 doc
+Index m Indizes C1 doc gen=Index|Indexes
+Ausrichtung f Ausrichtungen C1 abs
+Benutzung f - B1 prc
+Hardware f - B2 dev
+Marktwirtschaft f - C1 abs
+Beachtung f - C1 abs
+Recherche f Recherchen B2 prc
+Schöpfung f Schöpfungen C1 abs
+Heilung f Heilungen B2 prc
+Wohnort m Wohnorte A2 plc gen=Wohnorts|Wohnortes
+Vorgänger m Vorgänger B2 per
+Schätzung f Schätzungen B2 abs
+Abweichung f Abweichungen C1 abs
+Handbuch n Handbücher B1 doc gen=Handbuchs|Handbuches
+Ausbeutung f - C1 prc
+Jahrgang m Jahrgänge B2 tim gen=Jahrgangs|Jahrganges
+Auftraggeber m Auftraggeber B2 per
+Herausgeber m Herausgeber B2 per
+Türke m Türken B1 per N
+Faschismus m - C1 abs gen=Faschismus
+Erstellung f - B2 prc
+Kapazität f Kapazitäten B2 abs
+Evangelium n Evangelien C1 doc gen=Evangeliums
+Lesung f Lesungen B2 evt
+Belang m Belange C1 abs gen=Belangs|Belanges
+Zulassung f Zulassungen B2 doc
+Anklage f Anklagen B2 doc
+Sozialhilfe f - B2 mon
+Ausbruch m Ausbrüche B2 evt gen=Ausbruchs|Ausbruches
+Erwerb m - C1 prc gen=Erwerbs|Erwerbes
+Beleg m Belege B2 doc gen=Belegs|Beleges
+Fachbereich m Fachbereiche B2 org gen=Fachbereichs|Fachbereiches
+Erhebung f Erhebungen C1 prc
+Theologie f Theologien C1 abs
+Anleger m Anleger C1 per
+Galerie f Galerien B1 plc
+Modul n Module B2 abs gen=Moduls
+Zusammenbruch m Zusammenbrüche B2 evt gen=Zusammenbruchs|Zusammenbruches
+Verlängerung f Verlängerungen B1 prc
+Konvention f Konventionen C1 doc
+Erhalt m - C1 prc gen=Erhalts|Erhaltes
+Einklang m - C1 abs gen=Einklangs|Einklanges
+Haft f - B2 abs
+Patent n Patente C1 doc gen=Patents|Patentes
+Interaktion f Interaktionen C1 prc
+Kriminalität f - B2 con
+Tourismus m - B1 abs gen=Tourismus
+Abgabe f Abgaben B2 mon
+Resolution f Resolutionen C1 doc
+Stellenwert m - C1 abs gen=Stellenwerts|Stellenwertes
+Mythos m Mythen C1 abs gen=Mythos
+Laie m Laien B2 per N
+Eingabe f Eingaben B2 msg
+Befragung f Befragungen B2 evt
+Passage f Passagen B2 doc
+Komposition f Kompositionen C1 abs
+Modernisierung f Modernisierungen B2 prc
+Ritual n Rituale B2 evt gen=Rituals
+Zusammensetzung f Zusammensetzungen B2 abs
+Missverständnis n Missverständnisse B1 con
+Realisierung f - C1 prc
+Präsenz f - C1 abs
+Vorgehensweise f Vorgehensweisen B2 abs
+Außenpolitik f - B2 abs
+Mandat n Mandate C1 doc gen=Mandats|Mandates
+Flexibilität f - B2 abs
+Bundestagswahl f Bundestagswahlen B2 evt
+Verweis m Verweise B2 msg gen=Verweises
+Klient m Klienten B2 per N
+Drama n Dramen B2 doc gen=Dramas
+Säule f Säulen B2 obj
+Steuerung f Steuerungen B2 prc
+Mehrzahl f - B2 abs
+Ankündigung f Ankündigungen B1 msg
+Befürchtung f Befürchtungen B2 fee
+Spekulation f Spekulationen C1 abs
+Siedlung f Siedlungen B2 plc
+Beendigung f - C1 prc
+Ausübung f - C1 prc
+Abzug m Abzüge B2 prc gen=Abzugs|Abzuges
+Agent m Agenten B2 per N
+Innenminister m Innenminister B2 per
+Auslegung f Auslegungen C1 abs
+Monitor m Monitore B1 dev gen=Monitors
+Komplexität f - C1 abs
+Territorium n Territorien C1 plc gen=Territoriums
+Kardinal m Kardinäle C1 per gen=Kardinals
+Gesetzgebung f - C1 prc
+Zeichnung f Zeichnungen B1 doc
+Anreiz m Anreize B2 abs gen=Anreizes
+Bekenntnis n Bekenntnisse C1 msg
+Fundament n Fundamente B2 obj gen=Fundaments|Fundamentes
+Abwehr f - B2 con
+Ausrüstung f Ausrüstungen B2 obj
+Untergang m Untergänge B2 evt gen=Untergangs|Unterganges
+Umbau m Umbauten B2 prc gen=Umbaus|Umbaues
+Ertrag m Erträge B2 mon gen=Ertrags|Ertrages
+Geste f Gesten B2 abs
+Gesundheitswesen n - B2 org gen=Gesundheitswesens
+Sturz m Stürze B2 evt gen=Sturzes
+Erläuterung f Erläuterungen B2 msg
+Offenheit f - B2 fee
+Beseitigung f - C1 prc
+Segen m Segen B2 abs
+Schwangerschaft f Schwangerschaften B2 body
+Überwindung f - C1 prc
+Hilfsmittel n Hilfsmittel B2 obj
+Nationalismus m - C1 abs gen=Nationalismus

@@ -285,8 +285,19 @@ module Content
       kinds = err[:given_analyses].flat_map(&:facets).filter_map { |f| f["det_type"] }.uniq
       what = kinds.any? ? " (#{I18n.t("notes.det_type.#{kinds.first}")})" : ""
       need_kind = ef["det_type"] ? " (#{I18n.t("notes.det_type.#{ef['det_type']}")})" : ""
+      given_lemma = err[:given_analyses].map(&:lemma).compact.first
+      if given_lemma && DET_MEANING.key?(given_lemma) && DET_MEANING.key?(info["lemma"]) && given_lemma != info["lemma"]
+        # two look-alike articles ("jeder" for "jener", owner 2026-12-19: "the hint says jede but it's jener, with no explanation"):
+        # say which word was asked and what each one means
+        return [ say("look_word", lemma: info["lemma"], given: given_lemma), "„#{info["lemma"]}“: #{DET_MEANING[info["lemma"]]}; „#{given_lemma}“: #{DET_MEANING[given_lemma]}.",
+                 need_form(pos, err[:expected], bare) ].join(" ")
+      end
       [ say("other_word", given: err[:given], what: what), say("need_word", lemma: info["lemma"], what: need_kind), need_form(pos, err[:expected], bare) ].join(" ")
     end
+
+    DET_MEANING = { "jeder" => "alle, einer nach dem anderen (jeder Tag = alle Tage)", "jener" => "der dort, der damals (jener Tag = dieser eine Tag damals)",
+                    "dieser" => "der hier (dieser Tag = heute, dieser hier)", "mancher" => "einige, nicht alle (mancher Tag)",
+                    "welcher" => "die Frage nach einem (welcher Tag?)", "solcher" => "so einer (ein solcher Tag)", "derselbe" => "genau der gleiche" }.freeze
 
     # --- adjectives ----------------------------------------------------------------------------------------------------
     # Shape of every adjective explanation: what the learner wrote, THE RULE for this declension and case (one clear sentence with examples

@@ -32,6 +32,46 @@ module Content
         .tap { |h| h[:needs_prep] = true if exercise.gap["type"] == "prep" } # the preposition has no chip: the view shows an empty slot for it
         .tap { |h| (hint = prep_hint(exercise)) && h[:prep_hint] = hint }
         .tap { |h| h[:gap_words] = Array(exercise.answers).first.to_s.split.size.clamp(1, 12) } # one box per word, all the same width
+        .tap { |h| given_noun!(h, exercise) }
+    end
+
+    # Case is practised on the article and the adjective, not on the plural of the noun (owner, 2026-12-19: "it's just too hard to
+    # teach the case while also teaching every plural ending … just train the case on the determiner and adjective" -> "yes"): in a
+    # plural noun phrase whose rule is the article or adjective ending, the noun stands ready after the gap ("___ Sätze") and the
+    # learner types the rest. Not in the Dativ plural: its -n is a case ending ("mit kurzen Sätzen"). Not when the rule is the noun's own
+    # form (plural, n-Deklination). The answer is completed with the noun before grading (full_answer), so everything after sees the
+    # whole phrase.
+    GIVEN_NOUN_RULES = /\A(ART|ADJ|DET|POSS|NEG|QUANT)\./
+
+    def given_noun(exercise)
+      gap = exercise.gap
+      return nil unless gap.is_a?(Hash) && gap["type"] == "np" && gap["number"] == "pl" && gap["case"] != "dat"
+      return nil unless exercise.primary_rule_context&.code.to_s.match?(GIVEN_NOUN_RULES)
+
+      info = Array(exercise.token_info)
+      return nil unless info.last&.dig("role") == "noun" && info.size >= 2
+
+      noun = Array(exercise.answers).first.to_s.split.last
+      noun if noun.present? && Array(exercise.answers).all? { |a| a.to_s.split.last == noun }
+    end
+
+    def given_noun!(payload, exercise)
+      noun = given_noun(exercise) or return
+      after = payload[:sentence_after].to_s
+      payload[:sentence_after] = " #{noun}#{after.match?(/\A[[:alpha:]]/) ? " " : ""}#{after}"
+      payload[:gap_words] = [ payload[:gap_words].to_i - 1, 1 ].max
+      lemma = Array(exercise.token_info).last["lemma"]
+      payload[:chips] = payload[:chips].reject { |c| c == lemma || c == noun }
+      payload[:noun_given] = noun
+    end
+
+    # The learner's answer with the given noun added, unless they typed it anyway.
+    def full_answer(exercise, typed)
+      noun = given_noun(exercise) or return typed
+      words = typed.to_s.split
+      return typed if words.last.to_s.casecmp?(noun)
+
+      "#{typed.to_s.strip} #{noun}"
     end
 
     # What the missing preposition phrase is about, for a hint in the learner's own language: the question it answers and its noun
