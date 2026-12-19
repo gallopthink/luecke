@@ -32,6 +32,7 @@ module ActiveSupport
       Current.reset
       ActionMailer::Base.deliveries.clear
       Learning::DeclIndex.reset! # sentences differ per test
+      Learning::WordDrillPlay.reset_live_tokens! # live sentences differ per test
     end
   end
 end

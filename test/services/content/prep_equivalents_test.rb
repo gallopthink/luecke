@@ -17,8 +17,9 @@ class Content::PrepEquivalentsTest < ActiveSupport::TestCase
   end
 
   test "place explanations say what the preposition means" do
-    assert_match "an der Seite", Content::PrepWhy.place("ort_wo", "am Bahnhof")
-    assert_match "drin", Content::PrepWhy.place("ort_wohin", "ins Kino")
+    assert_match "an dem", Content::PrepWhy.place("ort_wo", "am Bahnhof")
+    assert_match "Akkusativ", Content::PrepWhy.place("ort_wohin", "ins Ausland")
+    assert_match "hinein", Content::PrepWhy.place("ort_wohin", "ins Kino")
     assert_match "nach Hause", Content::PrepWhy.place("ort_wo", "zu Hause")
   end
 end

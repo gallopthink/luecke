@@ -314,7 +314,7 @@ module Learning
       elsif kind == "plural"
         WordTracker.backfill_plural!(user)
         stats = WordTracker.stats_for(user, kind: "plural")
-        pwords = noun_words(PluralWords.all, user)
+        pwords = plural_in_sentences(noun_words(PluralWords.all, user))
         chosen = pick.call(pwords, recent_nouns(user, pwords), stats)
         [ PluralDrillBuilder.build(words: chosen, stats: stats, at: at, seed: seed, size: [ PluralDrillBuilder::SIZE, chosen.size ].min),
           WordTracker.learned_count(stats, pwords) ]
@@ -340,7 +340,7 @@ module Learning
       stats = WordTracker.stats_for(user, kind: stats_kind_for(kind))
       if CaseWords::CLASSES.key?(kind) then WordTracker.learned_count(stats, trained_words(kind, user))
       elsif kind == "gender" then WordTracker.learned_count(stats, noun_words(GenderWords.all, user))
-      elsif kind == "plural" then WordTracker.learned_count(stats, noun_words(PluralWords.all, user))
+      elsif kind == "plural" then WordTracker.learned_count(stats, plural_in_sentences(noun_words(PluralWords.all, user)))
       else WordTracker.learned_count(stats)
       end
     end
@@ -397,6 +397,29 @@ module Learning
 
     # The nouns of the gender and n-Deklination drills: only words that Lücke itself shows in sentences this learner has had or can reach
     # (sentences they answered, else sentences at their level or below). A short list (fresh database) falls back to the whole bank.
+    # Only nouns whose PLURAL is used in a live sentence: practising "die Radtouren" is pointless when no exercise will ever ask for it
+    # (owner, 2026-12-19: "pointless to review plural if there is no chance for me to see the noun in another exercise again").
+    PLURAL_TOKENS_TTL = 30 * 60
+
+    def plural_in_sentences(words)
+      words.select { |w| live_tokens.include?(w.plural.downcase) }
+    end
+
+    # Every word of every live sentence, lowercased; cached for PLURAL_TOKENS_TTL (about 0.3 s to build on 100,000 sentences).
+    def live_tokens
+      @live_tokens = nil if @live_tokens_at.nil? || Time.current - @live_tokens_at > PLURAL_TOKENS_TTL
+      @live_tokens ||= begin
+        @live_tokens_at = Time.current
+        set = Set.new
+        Exercise.where(status: "active").in_batches(of: 20_000) do |batch|
+          batch.pluck(:sentence_before, :sentence_after, :answers).flatten.compact.join(" ").scan(Content::Glossary::TOKEN) { |t| set << t.downcase }
+        end
+        set
+      end
+    end
+
+    def reset_live_tokens! = (@live_tokens = nil)
+
     def noun_words(words, user)
       tokens = noun_tokens(user)
       found = words.select { |w| tokens.any? { |t| t.start_with?(w.lemma.downcase) && t.size <= w.lemma.size + 3 } }
