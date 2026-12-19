@@ -14,10 +14,11 @@ export default class extends Controller {
     // Wait one frame: the node must be in the document and laid out, and Turbo may still be rendering the body.
     requestAnimationFrame(() => {
       if (!target.isConnected) return
-      // preventScroll: focusing the "Weiter" button below a long feedback panel must not scroll the page past the verdict.
+      // preventScroll: focusing the "Weiter" button below a long feedback panel must not scroll the page past the verdict. The page then
+      // starts at its top, so the sentence and the verdict are seen first (owner, 2026-12-19: "the answer shows a screen half scrolled
+      // down, the top is not visible at first"); Enter still presses the focused "Weiter".
       target.focus({ preventScroll: true })
-      const panel = target.closest("#feedback") || document.querySelector("#feedback .panel")
-      if (panel && target.matches("button, input[type=submit]")) panel.scrollIntoView({ block: "start", behavior: "auto" })
+      if (target.matches("button, input[type=submit]")) window.scrollTo({ top: 0, behavior: "auto" })
       if (this.selectValue && typeof target.select === "function") target.select()
     })
   }
