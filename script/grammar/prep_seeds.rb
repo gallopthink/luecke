@@ -209,7 +209,10 @@ out = S.each_with_index.map do |x, i|
     d["lemma"] = dlemma if dlemma
     gap["np"] = { "number" => "sg", "det" => d, "adj" => [], "noun" => noun }
   end
-  gap["alts"] = x[:alts] unless x[:alts].empty?
+  base_answer = gap["np"] || gap["rest"] ? nil : x[:prep]
+  first = Grammar::Registry.current.inflector.inflect(gap, trap: false).variants.first
+  alts = (x[:alts] + Content::PrepEquivalents.alternatives(x[:kind], first, sentence: "#{x[:before]} #{x[:after]}")).uniq - [ first ]
+  gap["alts"] = alts unless alts.empty?
   infl = inf.inflect(gap, trap: false)
   codes = infl.facets.map { |f| tax.classify!(f) }.uniq
   primary = tax.classify!(infl.facets.first)
@@ -217,8 +220,8 @@ out = S.each_with_index.map do |x, i|
   cefr = codes.map { |c| tax.rc(c).cefr }.push(CEFR.fetch(x[:kind])).max_by { |l| Grammar::Data::CEFR.index(l) }
   # A1 texts may only use the A1 word list (grammar:check AC-30): the question and the answer, the answer quoted
   # A1 texts may only use the A1 word list (grammar:check AC-30); the example after the colon is quoted, so its nouns are exempt
-  why = x[:why]
-  if cefr == "A1" && why.include?(":")
+  why = x[:kind].start_with?("ort_") ? Content::PrepWhy.place(x[:kind], infl.variants.first) : x[:why] # what the preposition means for places
+  if cefr == "A1" && why.include?(":") && !x[:kind].start_with?("ort_")
     head, tail = why.split(":", 2)
     why = "#{head}: „#{tail.strip.delete("„“").sub(/\.\z/, "")}“."
   end

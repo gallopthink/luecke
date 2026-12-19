@@ -46,9 +46,31 @@ module Learning
 
     def prep?(lemma) = TEMPLATES.key?(lemma.to_s)
 
+    # Corpus sentences (data/prep_case_corpus.tsv, script/grammar/prep_case_corpus.py): prep => [[case, sentence, determiner], ...]
+    def corpus
+      @corpus ||= begin
+        path = File.expand_path("../../data/prep_case_corpus.tsv", __dir__)
+        File.exist?(path) ? File.readlines(path, chomp: true).reject { |l| l.start_with?("#") || l.strip.empty? }
+                                  .map { |l| l.split("\t", 4) }.group_by(&:first).transform_values { |v| v.map { |_, c, d, t| [ c, t, d ] } } : {}
+      end
+    end
+
+    # The hand-written sentences half the time (their verbs show the case most clearly), real corpus sentences the other half; for a
+    # Wechselpräposition first Dativ or Akkusativ at even odds, so a preposition with many "Wo?" sentences in the corpus is not all Dativ.
+    def pick(lemma, rng)
+      own = TEMPLATES[lemma] or return nil
+      found = corpus.fetch(lemma, [])
+      pool = found.empty? || rng.rand < 0.5 ? own : found
+      if WECHSEL.include?(lemma)
+        kase = %w[dat akk].sample(random: rng)
+        pool = pool.select { |c, _, _| c == kase }.presence || own.select { |c, _, _| c == kase }.presence || pool
+      end
+      pool.sample(random: rng)
+    end
+
     def card_for(lemma, rng: Random.new)
-      list = TEMPLATES[lemma.to_s] or return nil
-      kase, sentence, det = list.sample(random: rng)
+      picked = pick(lemma.to_s, rng) or return nil
+      kase, sentence, det = picked
       forms = FORMS.fetch(det)
       person = det
       # the noun goes into the gap with the article: "Mithilfe ___ Computers" gave the Genitiv away by the -s (owner, 2026-12-13: "still

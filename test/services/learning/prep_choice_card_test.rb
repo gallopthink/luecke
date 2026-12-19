@@ -24,11 +24,22 @@ class PrepChoiceCardTest < ActiveSupport::TestCase
     end
   end
 
+  test "a held family is typed; the long form of a contraction counts" do
+    item = Learning::PrepChoice.items.find { |i| i["answers"].first.start_with?("ans ") }
+    card = Learning::PrepChoice.card(item, Random.new(1), typed: true)
+    assert card["typed"]
+    assert_equal true, Learning::PrepChoice.grade(card, " Ans ").first
+    assert_equal true, Learning::PrepChoice.grade(card, "an das").first
+    assert_equal false, Learning::PrepChoice.grade(card, "in das").first
+    assert_nil Learning::PrepChoice.grade(card, "  ")
+    assert_includes Learning::PrepChoice.grade(card, "ans").last.keys, "pcf:ort_wohin"
+  end
+
   test "grading" do
     item = Learning::PrepChoice.items.first
     card = Learning::PrepChoice.card(item, Random.new(3))
     wrong = (card["options"] - [ card["form"] ]).first
-    assert_equal [ true, { card["lemma"] => true } ], Learning::PrepChoice.grade(card, card["form"])
+    assert_equal [ true, { card["lemma"] => true, "pcf:#{card["family"]}" => true } ], Learning::PrepChoice.grade(card, card["form"])
     assert_equal false, Learning::PrepChoice.grade(card, wrong).first
     assert_nil Learning::PrepChoice.grade(card, "quatsch")
   end

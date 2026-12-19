@@ -219,6 +219,7 @@ de:
       eyebrow_vfinal: Satzbau
       eyebrow_prepchoice: Präposition wählen
       prepchoice_prompt: Welche Präposition passt?
+      prepchoice_typed_label: Präposition
       noun_form: "Artikel und Adjektiv stimmen. Nur das Nomen: %{case} %{number} heißt es „%{expected}“, nicht „%{given}“ (-n bekommt das Nomen nur im Dativ Plural)."
       eyebrow_vocab: 'Wortschatz: nachgeschlagene Wörter'
       vocab_prompt: Was heißt das?

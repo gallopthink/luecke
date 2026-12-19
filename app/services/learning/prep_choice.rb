@@ -61,6 +61,13 @@ module Learning
       [ prep, rest.join(" ") ]
     end
 
+    # Every way of writing a right answer: the preposition, an alternative with the same rest, a contraction written out ("an das").
+    def accepted(item)
+      prep, rest = split(item["answers"].first)
+      right = item["answers"].filter_map { |a| p, r = split(a); p if r == rest }
+      (right + right.filter_map { |p| LONG[p] }).uniq
+    end
+
     def options(item, rng)
       prep, rest = split(item["answers"].first)
       right = item["answers"].filter_map { |a| p, r = split(a); p if r == rest } # an alternative with the same rest is just as right
@@ -75,10 +82,18 @@ module Learning
       ([ prep ] + distractors).shuffle(random: rng)
     end
 
-    def card(item, rng)
+    # Once a family is held (three right in a row), its cards are typed, not chosen: the four choices let one recognise "ans" where
+    # one would not produce it (owner, 2026-12-19: "I would have got it wrong, but could tell from the multiple choice").
+    TYPED_AFTER = 3
+    LONG = { "am" => "an dem", "ans" => "an das", "im" => "in dem", "ins" => "in das", "zum" => "zu dem", "zur" => "zu der",
+             "beim" => "bei dem", "vom" => "von dem", "aufs" => "auf das" }.freeze
+
+    def family_key(family) = "pcf:#{family}"
+
+    def card(item, rng, typed: false)
       prep, rest = split(item["answers"].first)
       sentence = item["sentence"].sub("___", rest.empty? ? "___" : "___ #{rest}")
-      { "format" => KIND, "drill_kind" => KIND, "lemma" => "pc:#{item["id"]}", "family" => kind_of(item), "sentence" => sentence,
+      { "format" => KIND, "typed" => typed, "accepted" => accepted(item), "drill_kind" => KIND, "lemma" => "pc:#{item["id"]}", "family" => kind_of(item), "sentence" => sentence,
         "form" => prep, "options" => options(item, rng), "why" => item.dig("trigger", "text_de"),
         "full" => item["sentence"].sub("___", item["answers"].first), "result" => nil, "answer" => nil, "new" => false }
     end
@@ -105,20 +120,27 @@ module Learning
         picked << i
         per_family[kind_of(i)] += 1
       end
-      picked.map { |i| card(i, rng) }
+      picked.map { |i| card(i, rng, typed: st[family_key(kind_of(i))]&.streak.to_i >= TYPED_AFTER) }
     end
 
     # Another sentence of the same family, for a retry (never the same sentence).
     def retry_card(user, card, exclude:, rng: Random.new)
       pool = pool_for(user, rng).select { |i| kind_of(i) == card["family"] && !exclude.include?("pc:#{i["id"]}") && reachable?(i, user) }
-      (i = pool.sample(random: rng)) && card(i, rng)
+      (i = pool.sample(random: rng)) && card(i, rng, typed: card["typed"])
     end
 
     def grade(card, answer)
-      return nil unless card["options"].include?(answer)
+      if card["typed"]
+        typed = answer.to_s.strip.downcase.gsub(/\s+/, " ")
+        return nil if typed.empty?
 
-      correct = answer == card["form"]
-      [ correct, { card["lemma"] => correct } ]
+        correct = Array(card["accepted"]).presence&.include?(typed) || typed == card["form"]
+      else
+        return nil unless card["options"].include?(answer)
+
+        correct = answer == card["form"]
+      end
+      [ correct, { card["lemma"] => correct, family_key(card["family"]) => correct } ]
     end
   end
 end

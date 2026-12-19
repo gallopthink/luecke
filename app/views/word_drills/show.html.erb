@@ -226,6 +226,19 @@
     <% end %>
     <button class="btn btn--primary btn--block btn--lg" type="submit"><%= t("ui.drill.vfinal.check") %> <kbd class="key" aria-hidden="true">↵</kbd></button>
   <% end %>
+<% elsif card["format"] == "prepchoice" && card["typed"] %>
+  <%# the family is held: the preposition is typed, no choices to recognise it from (owner, 2026-12-19) %>
+  <h1 class="drill__prompt"><%= t("ui.drill.prepchoice_prompt") %></h1>
+  <p class="drill__word" lang="de"><%= drill_glossed_gap(card["sentence"]) %></p>
+  <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__type" } do %>
+    <%= hidden_field_tag :card, drill.position, id: nil %>
+    <div class="field">
+      <label for="prep-answer" class="drill__typeline"><%= t("ui.drill.prepchoice_typed_label") %></label>
+      <input id="prep-answer" name="answer" type="text" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+             enterkeyhint="go" autofocus data-autofocus data-controller="focus">
+    </div>
+    <%= button_tag t("ui.exercise.check"), class: "btn btn--block btn--lg btn--primary", type: "submit" %>
+  <% end %>
 <% elsif card["format"] == "prepchoice" %>
   <h1 class="drill__prompt"><%= t("ui.drill.prepchoice_prompt") %></h1>
   <p class="drill__word" lang="de"><%= drill_glossed_gap(card["sentence"]) %></p>

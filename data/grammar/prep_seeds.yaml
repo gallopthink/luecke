@@ -20,7 +20,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: Wo? zu Hause. (Wohin? nach Hause.)
+    text_de: Wo? „zu Hause“ (Wohin? „nach Hause“, Woher? „von zu Hause“).
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -52,7 +52,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? bei + Person: „beim Arzt (bei dem Arzt)“.'
+    text_de: 'Wo? „beim Arzt“. „bei“: bei einer Person oder in ihrem Laden, ihrer Praxis. So: beim Arzt, bei Oma.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -84,7 +84,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? in + Dativ: „im Café (in dem Café)“.'
+    text_de: 'Wo? „im Café“. „in“: drin, in einem Raum, Haus, Ort oder Land. So: im Kino, in der Stadt, in Köln.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -111,7 +111,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? in + Stadt: „in Hamburg. (Wohin? nach Hamburg.)“.'
+    text_de: 'Wo? „in Hamburg“. „in“: drin, in einem Raum, Haus, Ort oder Land. So: im Kino, in der Stadt, in Köln.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -147,7 +147,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? auf der Arbeit (auch: „bei der Arbeit)“.'
+    text_de: 'Wo? „auf der Arbeit“. „auf“: oben auf etwas, auf einer Party, auf der Arbeit. So: auf dem Tisch, auf der Party.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -180,7 +180,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? auf + Party: „auf der Party“.'
+    text_de: 'Wo? „auf der Party“. „auf“: oben auf etwas, auf einer Party, auf der Arbeit. So: auf dem Tisch, auf der Party.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -212,7 +212,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? in + Dativ: „im Garten“.'
+    text_de: 'Wo? „im Garten“. „in“: drin, in einem Raum, Haus, Ort oder Land. So: im Kino, in der Stadt, in Köln.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -246,7 +246,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? bei + Person: bei meinem Bruder.'
+    text_de: 'Wo? „bei meinem Bruder“. „bei“: bei einer Person oder in ihrem Laden, ihrer Praxis. So: beim Arzt, bei Oma.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -279,7 +279,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? auf + Dativ: „auf dem Tisch. (Wohin? auf den Tisch.)“.'
+    text_de: 'Wo? „auf dem Tisch“. „auf“: oben auf etwas, auf einer Party, auf der Arbeit. So: auf dem Tisch, auf der Party.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -311,7 +311,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? an + Dativ: „am Bahnhof“.'
+    text_de: 'Wo? „am Bahnhof“. „an“: an der Seite, nicht drin. So: am Bahnhof, am Strand, an der Wand.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -338,7 +338,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: Wo? „im Homeoffice“.
+    text_de: 'Wo? „im Homeoffice“. „in“: drin, in einem Raum, Haus, Ort oder Land. So: im Kino, in der Stadt, in Köln.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -371,7 +371,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? an + Dativ: „an der Haltestelle“.'
+    text_de: 'Wo? „an der Haltestelle“. „an“: an der Seite, nicht drin. So: am Bahnhof, am Strand, an der Wand.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -404,7 +404,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? an + Dativ: „an der Wand. (Wohin? an die Wand.)“.'
+    text_de: 'Wo? „an der Wand“. „an“: an der Seite, nicht drin. So: am Bahnhof, am Strand, an der Wand.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -437,7 +437,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: Wo? „an der Universität“.
+    text_de: 'Wo? „an der Universität“. „an“: an der Seite, nicht drin. So: am Bahnhof, am Strand, an der Wand.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -469,7 +469,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? in + Dativ: „im Kino. (Wohin? ins Kino.)“.'
+    text_de: 'Wo? „im Kino“. „in“: drin, in einem Raum, Haus, Ort oder Land. So: im Kino, in der Stadt, in Köln.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -501,7 +501,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? in + Dativ: „im Kühlschrank“.'
+    text_de: 'Wo? „im Kühlschrank“. „in“: drin, in einem Raum, Haus, Ort oder Land. So: im Kino, in der Stadt, in Köln.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -533,7 +533,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? bei + Geschäft/Person: „beim Bäcker“.'
+    text_de: 'Wo? „beim Bäcker“. „bei“: bei einer Person oder in ihrem Laden, ihrer Praxis. So: beim Arzt, bei Oma.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -565,7 +565,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? an + Dativ: „am Strand“.'
+    text_de: 'Wo? „am Strand“. „an“: an der Seite, nicht drin. So: am Bahnhof, am Strand, an der Wand.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -594,7 +594,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? in + Land mit Artikel: „in der Schweiz“.'
+    text_de: 'Wo? „in der Schweiz“. „in“: drin, in einem Raum, Haus, Ort oder Land. So: im Kino, in der Stadt, in Köln.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -621,7 +621,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: Wo? im Internet.
+    text_de: 'Wo? „im Internet“. „in“: drin, in einem Raum, Haus, Ort oder Land. So: im Kino, in der Stadt, in Köln.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -648,7 +648,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: Wohin? nach Hause. (Wo? zu Hause.)
+    text_de: Wohin? „nach Hause“ (Wo? „zu Hause“, Woher? „von zu Hause“).
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -680,7 +680,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? zu + Person: „zum Arzt (zu dem Arzt)“.'
+    text_de: 'Wohin? „zum Arzt“. „zu“: zu einer Person oder zu einem Ort, wo man etwas macht. So: zum Arzt, zur Bank.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -712,7 +712,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? in + Akkusativ: „ins Kino (in das Kino)“.'
+    text_de: 'Wohin? „ins Kino“. „in“: drin, in einem Raum, Haus, Ort oder Land. So: im Kino, in der Stadt, in Köln.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -739,7 +739,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? nach + Land ohne Artikel: „nach Spanien“.'
+    text_de: 'Wohin? „nach Spanien“. „nach“: Städte und Länder ohne Artikel, und „nach Hause“.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -775,7 +775,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? auf die Party (auch: „zur Party)“.'
+    text_de: 'Wohin? „auf die Party“. „auf“: oben auf etwas, auf einer Party, auf der Arbeit. So: auf dem Tisch, auf der Party.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -807,7 +807,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: Wohin? zur Arbeit (zu der Arbeit).
+    text_de: 'Wohin? „zur Arbeit“. „zu“: zu einer Person oder zu einem Ort, wo man etwas macht. So: zum Arzt, zur Bank.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -839,7 +839,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? an + Akkusativ: „ans Meer (an das Meer)“.'
+    text_de: 'Wohin? „ans Meer“. „an“: an der Seite, nicht drin. So: am Bahnhof, am Strand, an der Wand.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -872,7 +872,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? auf + Akkusativ: „auf den Tisch. (Wo? auf dem Tisch.)“.'
+    text_de: 'Wohin? „auf den Tisch“. „auf“: oben auf etwas, auf einer Party, auf der Arbeit. So: auf dem Tisch, auf der Party.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -904,7 +904,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? zu + Geschäft/Person: „zum Bäcker“.'
+    text_de: 'Wohin? „zum Bäcker“. „zu“: zu einer Person oder zu einem Ort, wo man etwas macht. So: zum Arzt, zur Bank.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -931,7 +931,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? nach + Stadt: „nach Berlin“.'
+    text_de: 'Wohin? „nach Berlin“. „nach“: Städte und Länder ohne Artikel, und „nach Hause“.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -964,7 +964,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? an + Akkusativ: „an die Wand. (Wo? an der Wand.)“.'
+    text_de: 'Wohin? „an die Wand“. „an“: an der Seite, nicht drin. So: am Bahnhof, am Strand, an der Wand.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -996,7 +996,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: Wohin? zur Bank (zu der Bank).
+    text_de: 'Wohin? „zur Bank“. „zu“: zu einer Person oder zu einem Ort, wo man etwas macht. So: zum Arzt, zur Bank.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -1025,7 +1025,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? in + Land mit Artikel: „in die Schweiz“.'
+    text_de: 'Wohin? „in die Schweiz“. „in“: drin, in einem Raum, Haus, Ort oder Land. So: im Kino, in der Stadt, in Köln.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -1058,7 +1058,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? in + Akkusativ: „in den Kühlschrank“.'
+    text_de: 'Wohin? „in den Kühlschrank“. „in“: drin, in einem Raum, Haus, Ort oder Land. So: im Kino, in der Stadt, in Köln.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -1091,7 +1091,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? in + Akkusativ: „in den Park“.'
+    text_de: 'Wohin? „in den Park“. „in“: drin, in einem Raum, Haus, Ort oder Land. So: im Kino, in der Stadt, in Köln.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -1127,7 +1127,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: Wohin? „in die Kita“ (oder „zur Kita“).
+    text_de: 'Wohin? „in die Kita“. „in“: drin, in einem Raum, Haus, Ort oder Land. So: im Kino, in der Stadt, in Köln.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -1160,7 +1160,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? in + Akkusativ: „in die Stadt“.'
+    text_de: 'Wohin? „in die Stadt“. „in“: drin, in einem Raum, Haus, Ort oder Land. So: im Kino, in der Stadt, in Köln.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -1194,7 +1194,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? zu + Person: zu meiner Freundin.'
+    text_de: 'Wohin? „zu meiner Freundin“. „zu“: zu einer Person oder zu einem Ort, wo man etwas macht. So: zum Arzt, zur Bank.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1226,7 +1226,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: Wohin? „zum Flughafen“ („zu dem Flughafen“).
+    text_de: 'Wohin? „zum Flughafen“. „zu“: zu einer Person oder zu einem Ort, wo man etwas macht. So: zum Arzt, zur Bank.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -1258,7 +1258,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: Wohin? „aufs Land“ („auf das Land“).
+    text_de: 'Wohin? „aufs Land“. „auf“: oben auf etwas, auf einer Party, auf der Arbeit. So: auf dem Tisch, auf der Party.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -1285,7 +1285,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: 'Woher? aus + Land/Stadt: aus Spanien.'
+    text_de: 'Woher? „aus Spanien“. „aus“: von drinnen nach draußen. So: aus dem Haus, aus Köln, aus Spanien.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1318,7 +1318,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: Woher? von der Arbeit.
+    text_de: 'Woher? „von der Arbeit“. „von“: von einer Person, Party oder Arbeit, von einem Ort an der Seite. So: vom Arzt, vom Bahnhof.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1350,7 +1350,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: 'Woher? von + Person oder Praxis: vom Arzt (von dem Arzt).'
+    text_de: 'Woher? „vom Arzt“. „von“: von einer Person, Party oder Arbeit, von einem Ort an der Seite. So: vom Arzt, vom Bahnhof.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1383,7 +1383,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: Woher? aus dem Urlaub.
+    text_de: 'Woher? „aus dem Urlaub“. „aus“: von drinnen nach draußen. So: aus dem Haus, aus Köln, aus Spanien.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1416,7 +1416,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: Woher? von der Schule.
+    text_de: 'Woher? „von der Schule“. „von“: von einer Person, Party oder Arbeit, von einem Ort an der Seite. So: vom Arzt, vom Bahnhof.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1449,7 +1449,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: 'Woher? aus + Gebäude: aus dem Kino.'
+    text_de: 'Woher? „aus dem Kino“. „aus“: von drinnen nach draußen. So: aus dem Haus, aus Köln, aus Spanien.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1483,7 +1483,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: 'Woher? von + Person: von meinem Chef.'
+    text_de: 'Woher? „von meinem Chef“. „von“: von einer Person, Party oder Arbeit, von einem Ort an der Seite. So: vom Arzt, vom Bahnhof.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1512,7 +1512,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: Woher? von zu Hause.
+    text_de: Woher? „von zu Hause“ (Wo? „zu Hause“, Wohin? „nach Hause“).
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1545,7 +1545,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: 'Woher? aus + Dativ: aus dem Kühlschrank.'
+    text_de: 'Woher? „aus dem Kühlschrank“. „aus“: von drinnen nach draußen. So: aus dem Haus, aus Köln, aus Spanien.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1572,7 +1572,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: 'Woher? aus + Land: aus China.'
+    text_de: 'Woher? „aus China“. „aus“: von drinnen nach draußen. So: aus dem Haus, aus Köln, aus Spanien.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1605,7 +1605,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: 'Woher? von + Veranstaltung: von der Party.'
+    text_de: 'Woher? „von der Party“. „von“: von einer Person, Party oder Arbeit, von einem Ort an der Seite. So: vom Arzt, vom Bahnhof.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1632,7 +1632,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: 'Woher? aus + Stadt: aus München.'
+    text_de: 'Woher? „aus München“. „aus“: von drinnen nach draußen. So: aus dem Haus, aus Köln, aus Spanien.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1664,7 +1664,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: Woher? vom Bäcker (von dem Bäcker).
+    text_de: 'Woher? „vom Bäcker“. „von“: von einer Person, Party oder Arbeit, von einem Ort an der Seite. So: vom Arzt, vom Bahnhof.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1696,7 +1696,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: Woher? vom Flughafen.
+    text_de: 'Woher? „vom Flughafen“. „von“: von einer Person, Party oder Arbeit, von einem Ort an der Seite. So: vom Arzt, vom Bahnhof.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1729,7 +1729,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: 'Woher? aus + Gebäude: aus der Bibliothek.'
+    text_de: 'Woher? „aus der Bibliothek“. „aus“: von drinnen nach draußen. So: aus dem Haus, aus Köln, aus Spanien.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1761,7 +1761,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: Woher? vom Strand (von dem Strand).
+    text_de: 'Woher? „vom Strand“. „von“: von einer Person, Party oder Arbeit, von einem Ort an der Seite. So: vom Arzt, vom Bahnhof.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1793,7 +1793,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: 'Woher? von + Dativ: vom Tisch.'
+    text_de: 'Woher? „vom Tisch“. „von“: von einer Person, Party oder Arbeit, von einem Ort an der Seite. So: vom Arzt, vom Bahnhof.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1822,7 +1822,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_woher
-    text_de: 'Woher? aus + Land mit Artikel: aus der Schweiz.'
+    text_de: 'Woher? „aus der Schweiz“. „aus“: von drinnen nach draußen. So: aus dem Haus, aus Köln, aus Spanien.'
   number_forced_by:
     kind: fixed
   cefr: A2
@@ -1978,9 +1978,11 @@ sentences:
     - Weihnachten
     alts:
     - an Weihnachten
+    - über Weihnachten
   answers:
   - zu Weihnachten
   - an Weihnachten
+  - über Weihnachten
   chips:
   - Weihnachten
   rc:

@@ -9,9 +9,9 @@ module Content
       CEFR = { "ort_wo" => "A1", "ort_wohin" => "A1", "zeit_punkt" => "A1", "ort_woher" => "A2", "zeit_dauer" => "A2", "verb_akk" => "A2",
                "verb_dat" => "A2", "da" => "B1" }.freeze
       WHY = {
-        "ort_wo" => ->(a) { "Wo? Ein Ort: „#{a}“." },
-        "ort_wohin" => ->(a) { "Wohin? Ein Ziel: „#{a}“." },
-        "ort_woher" => ->(a) { "Woher? Die Herkunft: „#{a}“." },
+        "ort_wo" => ->(a) { PrepWhy.place("ort_wo", a) },
+        "ort_wohin" => ->(a) { PrepWhy.place("ort_wohin", a) },
+        "ort_woher" => ->(a) { PrepWhy.place("ort_woher", a) },
         "zeit_punkt" => ->(a) { "Zeitpunkt: „#{a}“ (am Tag, im Monat, um die Uhrzeit, zu einem Fest)." },
         "zeit_dauer" => ->(a) { "Zeitraum: „#{a}“ (seit: dauert noch an; vor: schon vorbei; in: kommt noch; für: geplante Dauer)." },
         "verb_akk" => ->(a) { "Das Verb (oder Adjektiv) hat eine feste Präposition mit Akkusativ: „#{a}“." },
@@ -53,7 +53,9 @@ module Content
       def gap(row)
         g = { "type" => "prep", "kind" => row[:kind], "prep" => row[:prep], "case" => row[:case] }
         g["rest"] = row[:rest] unless row[:rest].empty?
-        g["alts"] = [ row[:alt] ] if row[:alt].present?
+        answer = ([ row[:prep] ] + row[:rest]).join(" ")
+        alts = [ row[:alt].presence, *PrepEquivalents.alternatives(row[:kind], answer, sentence: "#{row[:before]} #{row[:after]}") ].compact.uniq
+        g["alts"] = alts unless alts.empty?
         g
       end
 
@@ -78,6 +80,10 @@ module Content
           ref = "tatoeba:#{row[:id]}:pp"
           if existing.include?(ref)
             res.existing += 1
+            next
+          end
+          if PrepEquivalents.ambiguous_place?(row[:kind], ([ row[:prep] ] + row[:rest]).join(" "))
+            res.rejected["ambiguous_place"] += 1
             next
           end
           begin

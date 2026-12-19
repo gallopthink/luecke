@@ -3,10 +3,11 @@ module Content
   # pünktlich", "Alle Franzosen essen Schnecken"): the Tatoeba corpus has many, and they have no place in a learning app (owner,
   # 2026-12-18: "that's crap"). A sentence about one person ("Mein Nachbar ist Italiener") is fine; a group in the plural is not.
   module Stereotype
-    # -er nouns look the same in singular and plural: plural only when an article, quantifier or plural verb shows it
+    # -er nouns look the same in singular and plural: plural only when an article, quantifier or plural verb shows it.
+    # City people (Kölner, Berliner) are not on the list: the hand-written Köln sentences use them for local colour.
     ER = %w[Japaner Amerikaner Italiener Spanier Engländer Holländer Niederländer Belgier Schweizer Österreicher Norweger Isländer Iren Schotten
             Kanadier Mexikaner Brasilianer Argentinier Australier Afrikaner Europäer Asiaten Araber Iraner Iraker Syrer Ägypter Marokkaner
-            Algerier Tunesier Libanesen Inder Pakistaner Indonesier Koreaner Vietnamesen Thailänder Berliner Kölner Bayern Sachsen Schwaben
+            Algerier Tunesier Libanesen Inder Pakistaner Indonesier Koreaner Vietnamesen Thailänder
             Ukrainer Ungarn Rumänen Bulgaren Kroaten Serben Albaner Tschechen Slowaken Litauer Letten Esten Ausländer Einwanderer Migranten
             Afroamerikaner Lateinamerikaner Südländer Nordländer Ostdeutschen Westdeutschen].freeze
     # nouns whose plural has its own form; their singular cases look the same ("einen Franzosen"), so the same cues decide
