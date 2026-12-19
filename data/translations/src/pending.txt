@@ -1,0 +1,1 @@
+# nouns clicked before they had a translation (storage/untranslated_words.tsv): lemma|en|fr

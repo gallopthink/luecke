@@ -141,8 +141,16 @@ module UiHelper
     return text if lang.blank? || lang == "no" || text.blank?
 
     pieces = text.to_s.scan(/#{Content::Glossary::TOKEN.source}|[^[:alpha:]ÄÖÜäöüß-]+/)
+    first = true
     html = pieces.map do |piece|
-      key, gloss = piece.match?(Content::Glossary::TOKEN) ? Content::Glossary.resolve(piece, lang) : nil
+      word = piece.match?(Content::Glossary::TOKEN)
+      key, gloss = word ? Content::Glossary.resolve(piece, lang) : nil
+      # a noun without a translation yet is clickable too: the click records it and Claude adds the translation (owner, 2026-12-19)
+      if word && gloss.nil? && (noun = Content::Glossary.pending_noun(piece, first: first))
+        key, gloss = noun, t("ui.gloss.pending")
+      end
+      first = false if word
+      first = true if !word && piece.match?(/[.!?:]/)
       # a button-like word: the translation opens on click / Enter, and the look-up is recorded as a word to learn (gloss_controller.js,
       # LookupsController; owner, 2026-12-13: "force the user to click to show the translation, record the look-up as vocabulary")
       gloss ? content_tag(:span, piece, class: "gl", tabindex: 0, role: "button", data: { gloss: gloss, lemma: key }, lang: "de",

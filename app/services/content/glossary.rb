@@ -97,6 +97,31 @@ module Content
       lang == "fr" && gloss.to_s.match?(/\A[[:alpha:]’'-]+(er|ir|re|oir)\z/)
     end
 
+    # The dictionary form of a capitalised word that has no translation yet ("Wegweisern" -> "Wegweiser"), or nil when it is not a
+    # noun to look up: too short, a grammar word, or a sentence's first word that the word bank does not know as a noun.
+    def pending_noun(word, first: false)
+      w = word.to_s
+      return nil unless w.match?(/\A[[:upper:]][[:lower:]ÄÖÜäöüß-]{2,}\z/) && !function_word?(w)
+
+      nouns = analyses(w).select { |a| a.role == :noun }.map(&:lemma)
+      return nil if first && nouns.empty?
+
+      nouns.first || w
+    end
+
+    # Nouns clicked that had no translation (LookupsController): one per line, "lemma<TAB>word as clicked<TAB>time". Claude adds their
+    # translations to data/translations/src/pending.txt (owner, 2026-12-19: "record every noun that is clicked but not translated yet").
+    def pending_file = Rails.root.join(Rails.env.test? ? "tmp" : "storage", "untranslated_words.tsv")
+
+    def record_pending!(lemma, word)
+      file = pending_file
+      return if file.file? && file.readlines(chomp: true).any? { |l| l.split("\t").first == lemma }
+
+      File.open(file, "a") { |f| f.puts([ lemma, word.to_s.first(80), Time.current.iso8601 ].join("\t")) }
+    rescue StandardError => e
+      Rails.logger.warn("pending word not recorded: #{e.message}")
+    end
+
     def analyses(word)
       Grammar::Registry.current.inflector.analyze(word)
     rescue StandardError

@@ -428,6 +428,7 @@ de:
       your_code: Dein Code
     gloss:
       show: Übersetzung zeigen
+      pending: "Noch keine Übersetzung: kommt bald, das Wort ist gemerkt."
     save_progress:
       title: Dein Fortschritt ist noch nicht gesichert
       stakes: "%{points}, %{words} und %{rules}: das hat die App über dich gelernt – welche Fehler du machst und wann du sie wiederholen musst."

@@ -95,7 +95,17 @@ module Learning
       sentence = item["sentence"].sub("___", rest.empty? ? "___" : "___ #{rest}")
       { "format" => KIND, "typed" => typed, "accepted" => accepted(item), "drill_kind" => KIND, "lemma" => "pc:#{item["id"]}", "family" => kind_of(item), "sentence" => sentence,
         "form" => prep, "options" => options(item, rng), "why" => item.dig("trigger", "text_de"),
-        "full" => item["sentence"].sub("___", item["answers"].first), "result" => nil, "answer" => nil, "new" => false }
+        "full" => item["sentence"].sub("___", item["answers"].first), "result" => nil, "answer" => nil, "new" => false,
+        "hint" => hint(item) }.compact
+    end
+
+    # Place and time sentences: what the phrase is about, for the hint in the learner's language (Content::PrepHint), as in the rounds.
+    def hint(item)
+      kind = kind_of(item).to_s
+      return nil unless Content::PrepHint::QUESTIONS.key?(kind)
+
+      noun = item["answers"].first.to_s.split.last.to_s
+      { "kind" => kind, "noun" => noun.match?(/\A[[:upper:]]/) ? noun : nil }
     end
 
     def reachable?(item, user)

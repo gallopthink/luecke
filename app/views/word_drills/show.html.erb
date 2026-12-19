@@ -231,6 +231,7 @@
   <%# the family is held: the preposition is typed, no choices to recognise it from (owner, 2026-12-19) %>
   <h1 class="drill__prompt"><%= t("ui.drill.prepchoice_prompt") %></h1>
   <p class="drill__word" lang="de"><%= drill_glossed_gap(card["sentence"]) %></p>
+  <%= prep_hint_line(prep_hint: card["hint"]) %>
   <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__type" } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <div class="field">
@@ -243,6 +244,7 @@
 <% elsif card["format"] == "prepchoice" %>
   <h1 class="drill__prompt"><%= t("ui.drill.prepchoice_prompt") %></h1>
   <p class="drill__word" lang="de"><%= drill_glossed_gap(card["sentence"]) %></p>
+  <%= prep_hint_line(prep_hint: card["hint"]) %>
   <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices drill__choices--grid" } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <% card["options"].each_with_index do |form, i| %>

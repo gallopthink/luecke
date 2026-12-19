@@ -8,7 +8,13 @@ class LookupsController < ApplicationController
     user = current_user or return head(:no_content)
     lang = user.translation_language
     lemma = params[:lemma].to_s.strip.first(80)
-    return head(:no_content) if lemma.empty? || !Content::Glossary.entries(lang).key?(lemma)
+    return head(:no_content) if lemma.empty? || !Content::Glossary::LANGUAGES.key?(lang.to_s)
+    # a noun with no translation yet: noted for Claude to translate, and already a word to learn (its card comes once it has one)
+    unless Content::Glossary.entries(lang).key?(lemma)
+      return head(:no_content) unless lemma.match?(/\A[[:upper:]]/) && !Content::Glossary.function_word?(lemma)
+
+      Content::Glossary.record_pending!(lemma, params[:word])
+    end
     # articles, pronouns, possessives: translated on click, but grammar, not vocabulary (the grammar drills cover them)
     return head(:no_content) if Content::Glossary.function_word?(lemma)
 
