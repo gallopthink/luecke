@@ -46,7 +46,7 @@ module Learning
 
     # The hand-written sentences, a random sample of the corpus sentences, and every corpus sentence the learner missed before.
     def pool_for(user, rng)
-      missed = stats(user).select { |l, s| l.start_with?("pc:ex:") && s.last_result == false }.keys.map { |l| l.delete_prefix("pc:ex:") }
+      missed = stats(user).select { |l, s| l.start_with?("pc:ex:") && s.last_result == false && Learning::WordMemory.due?(s, Time.current) }.keys.map { |l| l.delete_prefix("pc:ex:") }
       sample = corpus_scope.where(public_id: missed).to_a + corpus_scope.order(Arel.sql("RANDOM()")).limit(CORPUS_SAMPLE).to_a
       items + sample.uniq(&:id).map { |ex| item_from(ex) }
     end

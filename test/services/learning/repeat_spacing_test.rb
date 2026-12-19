@@ -1,12 +1,12 @@
 require "test_helper"
 
-# A right in-quiz repeat does not move the next review out; any card whose article shows the gender updates the noun's gender memory.
+# A right in-quiz repeat is not counted as recalled, but the next quiz minutes later does not ask the word again (relearned: hours later); any card whose article shows the gender updates the noun's gender memory.
 class RepeatSpacingTest < ActiveSupport::TestCase
   P = Learning::WordDrillPlay
 
   setup { @user = User.create!(kind: "guest", last_seen_at: Time.current) }
 
-  test "das Limit: missed, then right a few cards later in the same quiz -> still due (the right repeat is not counted)" do
+  test "das Limit / die Gärten: missed, then right a few cards later -> the miss stays, the next look waits hours, not the next quiz" do
     word = Learning::GenderWords.all.first
     card = word.to_card.merge("drill_kind" => "gender", "new" => false, "result" => nil, "answer" => nil)
     drill = @user.word_drills.create!(public_id: "wdr_#{SecureRandom.hex(8)}", status: "in_progress", cards: [ card ], size: 1, kind: "mixed", started_at: Time.current)
@@ -19,6 +19,14 @@ class RepeatSpacingTest < ActiveSupport::TestCase
     st = WordStat.find_by(user_id: @user.id, kind: "gender", lemma: word.lemma)
     assert_equal false, st.last_result, "the right repeat did not overwrite the miss"
     assert_equal 1, st.attempts
+    now = Time.current
+    refute P.needed?(st, now + 10.minutes), "not in the next quiz minutes later (owner, 2026-12-19: die Gärten)"
+    assert P.needed?(st, now + Learning::WordMemory::RELEARNED_HOLD_HOURS.hours + 1.minute), "back after the hold"
+  end
+
+  test "a miss never relearned in the quiz (every repeat wrong) stays due at once" do
+    st = WordStat.new(attempts: 2, wrong: 2, streak: 0, ewma_error: 0.6, last_result: false, due_at: Time.current)
+    assert P.needed?(st, Time.current + 1.minute)
   end
 
   test "a phrase card with the noun's own article counts for its gender; another gender's article against it" do

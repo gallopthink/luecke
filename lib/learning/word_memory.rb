@@ -11,6 +11,13 @@ module Learning
     HARD_WRONG = 3
     SAME_DAY_HOURS = 3       # a word just missed and then got right comes back once more the same day, this many hours later
     SAME_DAY_MIN_GAP = 2 * 3600 # a right answer this long after the previous one is that same-day look (not the retry in the same drill)
+    # A word missed and then relearned inside a quiz (its repeat answered right) waits this long before another quiz asks it again
+    # (owner, 2026-12-19: "die Gärten … repeated in too short interval": missed at 19:46, it was in the next two quizzes, 8 and 1 minute
+    # later). Successive relearning: practise until right once, then relearn in a LATER, spaced session; extra right answers in the
+    # same sitting add little once spaced relearning follows (Rawson & Dunlosky 2011; Rawson, Vaughn & Dunlosky 2016). The absolute
+    # spacing between retrievals is what drives long-term retention (Karpicke & Bauernschmidt 2011). The 3 hours are the existing
+    # same-day look; after that the day ladder below (optimal gap ≈ 20-40 % of a one-week retention interval: 1-3 days, Cepeda et al. 2008).
+    RELEARNED_HOLD_HOURS = SAME_DAY_HOURS
     TRIP_MIN_ATTEMPTS = 3
     TRIP_ERROR = 0.45
     TRIP_GAP = 0.3
@@ -66,6 +73,13 @@ module Learning
       elsif last && at - last >= SAME_DAY_MIN_GAP then next_day                       # this was the same-day look
       else [ stat.due_at || (at + SAME_DAY_HOURS * 3600), next_day ].min             # the check card minutes later keeps the look
       end
+    end
+
+    # The due time after a miss was relearned in the same quiz: the next look waits RELEARNED_HOLD_HOURS. The miss itself stays recorded
+    # (streak 0, last_result false): only a right FIRST try in that later quiz counts as recalled ("das Limit", owner 2026-12-13).
+    def relearned_due(stat, at)
+      hold = at + RELEARNED_HOLD_HOURS * 3600
+      stat&.due_at && stat.due_at > hold ? stat.due_at : hold
     end
 
     # Higher = ask sooner: words they trip on, words that are due, words never seen; learned words that are not due drop to the bottom.

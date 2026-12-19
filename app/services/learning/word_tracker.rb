@@ -23,6 +23,16 @@ module Learning
       end
     end
 
+    # A miss relearned inside the quiz (its repeat answered right): nothing about the answer changes, only when the word may be asked again
+    # (WordMemory.relearned_due). Ignored for a word whose last answer is right (a check card after a first-try success).
+    def relearned!(user, lemma, at: Time.current, kind: "word")
+      stat = WordStat.find_by(user_id: user.id, lemma: lemma.to_s.strip.first(80), kind: kind) or return
+      return unless stat.last_result == false
+
+      stat.update_columns(due_at: WordMemory.relearned_due(stat, at), updated_at: at)
+      DebugLog.note("kind" => kind, "lemma" => stat.lemma, "relearned" => true, "after" => DebugLog.stat_line(stat, at))
+    end
+
     # The gender memory from the attempts made before it existed (once per learner, only while they have none): every typed answer on a noun
     # phrase whose article shows the gender counts, a right answer as right, an article of another gender as wrong (Learning::GenderCheck).
     def backfill_gender!(user, paradigms: Grammar::Registry.current.paradigms)

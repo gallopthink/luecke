@@ -187,7 +187,7 @@ module Learning
     # a miss there brings it back (owner, 2026-12-05: "das Rathaus … well mastered, shouldn't have been shown again").
     def needed?(stat, at)
       return false unless WordMemory.seen?(stat) && stat.wrong.to_i.positive?
-      return true if stat.last_result == false
+      return WordMemory.due?(stat, at) if stat.last_result == false # a miss is due at once, unless relearned in a quiz (then hours later)
 
       WordMemory.due?(stat, at) && !WordMemory.learned?(stat) && !settled?(stat)
     end
@@ -358,7 +358,7 @@ module Learning
     # inside that set (missed and due first). Replaces the old "a round under 90 % is repeated with the same words": that kept a just-missed
     # word out of the next drill and made every other press on "Üben" a drill.
     def prefer_recent(words, recent, stats, at)
-      missed = words.select { |w| (s = stats[w.lemma]) && s.last_result == false }
+      missed = words.select { |w| (s = stats[w.lemma]) && s.last_result == false && WordMemory.due?(s, at) }
       # every word met before whose spacing says "now", however long ago it was met: forgotten words come back (owner, 2026-12-02)
       due = words.select { |w| needed?(stats[w.lemma], at) }
       core = (words.select { |w| recent.include?(w.lemma) } + missed + due).uniq
@@ -528,14 +528,19 @@ module Learning
         # first try in 8 quizzes in a row, each time "learned" again by its in-quiz repeat (owner, 2026-12-13).
         in_quiz_repeat = card["retry"] || card["check"]
         touched.each do |lemma, ok|
-          next if ok && in_quiz_repeat
+          if ok && in_quiz_repeat
+            WordTracker.relearned!(drill.user, lemma, at: at, kind: stats_kind_for(card_kind(drill, card)))
+            next
+          end
 
           WordTracker.record!(drill.user, lemma, ok, at: at, kind: stats_kind_for(card_kind(drill, card)))
         end
         # the noun's gender, from any card whose article shows it (a phrase card "diesem neuen Mitglied"): every context counts for the
         # same word memory, not only the der/die/das card (owner, 2026-12-13: "whatever exercise it is shown in, update the repetition")
-        if card["review_of"].nil? && !(g = gender_reading(card, answer)).nil? && !(g == true && in_quiz_repeat)
-          WordTracker.record!(drill.user, card["noun"], g, at: at, kind: "gender")
+        if card["review_of"].nil? && !(g = gender_reading(card, answer)).nil?
+          if g == true && in_quiz_repeat then WordTracker.relearned!(drill.user, card["noun"], at: at, kind: "gender")
+          else WordTracker.record!(drill.user, card["noun"], g, at: at, kind: "gender")
+          end
         end
 
         drill.position += 1
