@@ -106,7 +106,7 @@ default: &default
   variety:
     no_repeat_window: 50
     frame_window: 15
-    lemma_window: 10
+    lemma_window: 20             # the same head word not again within the last 20 sentences of the rule (was 10)
     session_lemma_window: 5
     recent_floor: 10            # never repeat an exercise inside this many served items
     replenish: true             # before a hard window gives way, ask the pool for a fresh item (only a mock-capable pool answers; off in tests)

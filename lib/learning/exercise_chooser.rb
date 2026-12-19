@@ -157,7 +157,10 @@ module Learning
     end
 
     LEMMA_REPEAT_PENALTY = 0.3 # per earlier appearance of the same head word among the learner's loaded history, up to LEMMA_REPEAT_CAP
-    LEMMA_REPEAT_CAP = 4
+    # up to 10 (3.0 points): more than the 2.0 of the slot's own rule, so a word met ten times gives way even to a neighbour rule's
+    # sentence (owner, 2026-12-19: "eines neuen Mitglieds … I see Mitglied so many times, this can't be possible with the thousands of
+    # sentences we have": the only neuter person noun of many generated frames, 25 of the learner's sentences)
+    LEMMA_REPEAT_CAP = 10
 
     SKELETON_REPEAT_PENALTY = 1.2 # per recent exercise built on the same sentence frame ("Mit guten Argumenten überzeugen wir ___ ...")
     SKELETON_REPEAT_CAP = 3
