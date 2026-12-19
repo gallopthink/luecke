@@ -1,0 +1,92 @@
+module Learning
+  # Repair: a rule that does not get in is worked on inside the normal rounds, spaced over days, instead of a whole round of it
+  # (Turbo, retired 2026-12-19). Owner, 2026-12-19: "what is even the goal of the turbo … what does your research say" -> "do that":
+  #   - a whole round on one rule is massed practice: extra trials in one sitting add little a week later (Rohrer & Taylor 2006;
+  #     Rohrer et al. 2005), and confusable forms (dir/dich) are learnt better interleaved than blocked (Brunmair & Richter 2019)
+  #   - what does help: focusing on the one stuck point (focused corrective feedback, Sheen 2007; Ellis et al. 2008) with its cue
+  #     said once, then practice spaced over days (successive relearning, Rawson & Dunlosky 2011)
+  #
+  #   which rule   in reach, at least Turbo::MIN_ATTEMPTS answers, effective mastery under Turbo::BELOW, enough sentences
+  #   in a round   SLOTS positions of a normal round: the learner's missed words of the rule (Turbo.missed_word_exercise), the last one
+  #                its look-alike (Turbo.contrast); the rest of the round is as usual
+  #   when         the first day: up to FIRST_DAY_ROUNDS rounds; then one round on each of the days GAPS apart (1, 2, 4, 8 days)
+  #   until        the rule's repair sentences were all right on RELEASE_DAYS different days in a row (then it leaves; it can come
+  #                back later if it falls under the threshold again)
+  #   the cue      the rule card's rule, once, above the first repair sentence of the rule (rounds/_repair_cue)
+  module Repair
+    SLOTS = [ 3, 6, 9 ].freeze
+    FIRST_DAY_ROUNDS = 3
+    GAPS = [ 1, 2, 4, 8 ].freeze
+    RELEASE_DAYS = 2
+
+    module_function
+
+    # The rule-context code to repair in the round starting now, or nil.
+    def pick(user, state, params, now: Time.current)
+      return nil if state.placement?(params)
+
+      est = state.estimator(params)
+      stuck = state.states.filter_map do |code, st|
+        info = state.catalog[code] or next
+        next if st.n < Turbo::MIN_ATTEMPTS || !TargetPicker.in_reach?(info, est, params)
+
+        eff = est.effective(code, state.now)
+        [ code, eff ] if eff < Turbo::BELOW
+      end
+      stuck.sort_by(&:last).map(&:first).find { |code| Turbo.supply(code) >= Turbo::MIN_SUPPLY && due?(user, code, now) }
+    end
+
+    # The repair rounds of this rule so far: [started_at, session] oldest first.
+    def history(user, code)
+      user.learning_sessions.where.not(status: "abandoned").order(:started_at).select { |s| s.plan.is_a?(Hash) && s.plan["repair"] == code }
+    end
+
+    def due?(user, code, now)
+      rounds = history(user, code)
+      return true if rounds.empty?
+      return false if released?(rounds)
+
+      days = rounds.map { |s| s.started_at.to_date }.uniq
+      today = now.to_date
+      return rounds.count { |s| s.started_at.to_date == today } < FIRST_DAY_ROUNDS if days == [ today ]
+      return false if days.last == today
+
+      gap = GAPS[[ days.size - 1, GAPS.size - 1 ].min]
+      today >= days.last + gap
+    end
+
+    # All repair sentences right on the last RELEASE_DAYS days that had repair rounds (the first day does not count: it is the learning).
+    def released?(rounds)
+      by_day = rounds.group_by { |s| s.started_at.to_date }
+      return false if by_day.size <= RELEASE_DAYS
+
+      by_day.keys.sort.last(RELEASE_DAYS).all? do |day|
+        items = by_day[day].flat_map { |s| repair_items(s) }
+        items.any? && items.all? { |i| i.attempt&.correct }
+      end
+    end
+
+    def repair_items(session) = session.session_items.includes(:attempt).where(position: SLOTS).reject(&:status_replaced?)
+
+    # The rule-context a repair position works on: the rule, the last slot its look-alike.
+    def target_for(plan, position)
+      return nil unless plan[:repair] && SLOTS.include?(position)
+
+      position == SLOTS.last && plan[:repair_contrast] ? plan[:repair_contrast] : plan[:repair]
+    end
+
+    # The cue is said once: above the first repair sentence of the rule's first repair round.
+    def cue?(session, position)
+      plan = session.plan
+      return false unless plan.is_a?(Hash) && plan["repair"] && position == SLOTS.first
+
+      history(session.user, plan["repair"]).first&.id == session.id
+    end
+
+    # The rule card's rule for the learner's level, e.g. "Manchmal steht „mir“ oder „dir“ … wenn im Satz schon ein Akkusativ steht."
+    def cue(code, cefr: "B1")
+      card = Grammar::Registry.current.rule_cards.card_for_rc(code) or return nil
+      card.variant_for(cefr)&.then { |v| v.respond_to?(:rule_de) ? v.rule_de : v["rule_de"] }
+    end
+  end
+end

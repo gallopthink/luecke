@@ -108,6 +108,9 @@ de:
       subtitle_c1: Ich bin ein Berliner.
       next: "Nächstes Ziel: %{next}. Dazu gehören %{rules} Regeln."
       title: Neues Niveau %{level}
+    repair:
+      label: Fokus auf eine Regel
+      kicker: "Das klappt noch nicht:"
     turbo:
       label: Turbo-Runde
       kicker: TURBO · eine Regel, die ganze Runde

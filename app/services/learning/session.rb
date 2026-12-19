@@ -26,9 +26,9 @@ module Learning
         state = StateLoader.call(user, now: now, params: params)
         rng = Random.new(Zlib.crc32("#{user.public_id}:#{user.attempts_count}:#{now.to_i}"))
         plan = Selection.plan_session(state: state, rng: rng, params: params)
-        # a rule that does not get in gets a whole round (Learning::Turbo): every slot on it
-        if (turbo = Turbo.pick(user, state, params, now: now))
-          plan = plan.merge(slots: Array.new(plan[:slots].size, "drill"), turbo: turbo, turbo_contrast: Turbo.contrast(turbo))
+        # a rule that does not get in is repaired inside the round, spaced over days (Learning::Repair; the whole Turbo round is retired)
+        if (repair = Repair.pick(user, state, params, now: now))
+          plan = plan.merge(repair: repair, repair_contrast: Turbo.contrast(repair))
         end
         session = LearningSession.create!(user: user, status: "in_progress", size: plan[:slots].size, placement: state.placement?(params),
                                           plan: stored_plan(plan, state, params, user), started_at: now, last_activity_at: now)
@@ -124,7 +124,7 @@ module Learning
       else
         raw ||= {}
         { slots: Array(raw["slots"]), focus: Array(raw["focus"]), eff0: raw["eff0"] || {}, path0: raw["path0"], turbo: raw["turbo"],
-          turbo_contrast: raw["turbo_contrast"] }
+          turbo_contrast: raw["turbo_contrast"], repair: raw["repair"], repair_contrast: raw["repair_contrast"] }
       end
     end
 
@@ -135,17 +135,18 @@ module Learning
       eff0 = state.states.keys.to_h { |code| [ code, est.effective(code, state.now).round(4) ] }
       # path0: where the learner stood on the way to the next level, replayed on the recap screen (RecapProgress)
       path0 = RecapProgress.snapshot(user, states: state.states, at: state.now, params: params, catalog: state.catalog)
-      { "slots" => plan[:slots], "focus" => plan[:focus], "eff0" => eff0, "path0" => path0, "turbo" => plan[:turbo], "turbo_contrast" => plan[:turbo_contrast] }.compact
+      { "slots" => plan[:slots], "focus" => plan[:focus], "eff0" => eff0, "path0" => path0, "turbo" => plan[:turbo], "turbo_contrast" => plan[:turbo_contrast],
+        "repair" => plan[:repair], "repair_contrast" => plan[:repair_contrast] }.compact
     end
 
     def bind_next(session, now:, params:, pool:, state: nil)
       position = session.session_items.where.not(status: "replaced").count + 1
       plan = plan_of(session)
       kind = plan[:slots][position - 1] or raise AppError.new("session_completed")
-      target = Turbo.target_for(plan[:turbo], plan[:turbo_contrast], position)
-      # a turbo round works on the very words the learner misses in that rule, not on any sentence of it (Turbo.missed_word_exercise)
-      if plan[:turbo] && (ex = Turbo.missed_word_exercise(session.user, session, target))
-        return bind_exercise(session, position, ex, ex.primary_rule_context, kind, at: now)
+      target = Turbo.target_for(plan[:turbo], plan[:turbo_contrast], position) || Repair.target_for(plan, position)
+      # turbo (old rounds still open) and repair work on the very words the learner misses in that rule (Turbo.missed_word_exercise)
+      if (plan[:turbo] || Repair.target_for(plan, position)) && (ex = Turbo.missed_word_exercise(session.user, session, target))
+        return bind_exercise(session, position, ex, ex.primary_rule_context, "drill", at: now)
       end
 
       bind(session, position, kind, target, at: now, params: params, pool: pool, state: state)

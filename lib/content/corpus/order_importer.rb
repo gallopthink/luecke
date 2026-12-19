@@ -31,6 +31,13 @@ module Content
         @file = Pathname(file)
       end
 
+      # "Wer glaubst du, dass gewinnen wird?": the question word belongs to the dass-clause, which then has no subject (or object) of
+      # its own. Colloquial and regional at most, not standard German ("Wer, glaubst du, wird gewinnen?"); not taught (owner, 2026-12-19:
+      # "this can't be correct German, there is no subject in the subordinate clause").
+      WH_EXTRACTION = /\A(Wer|Wen|Wem|Was|Welche[nmrs]?)( genau)? (glaubst|glaubt|glauben|denkst|denkt|denken|dachtest|meinst|meint|meinen|willst|wollt|wollen|möchtest|möchtet|möchten|sagst|sagt|hoffst|hast|schlägst|verlangst|verlangen)\b/
+
+      def self.wh_extraction?(before, words) = %w[dass ob].include?(Array(words).first.to_s.downcase) && before.to_s.match?(WH_EXTRACTION)
+
       def rows
         return [] unless @file.exist?
 
@@ -39,6 +46,7 @@ module Content
 
           id, kind, before, words, after = l.chomp("\n").split("\t", 5)
           next unless WHY.key?(kind) && words.to_s.strip.present?
+          next if self.class.wh_extraction?(before, words.split)
 
           before = before.to_s.strip.empty? ? "Kurze Frage:" : before.to_s # yes/no questions: the verb comes first, so nothing of the sentence stands before the gap
           { id: id, kind: kind, before: before, words: words.split, after: after.to_s }
