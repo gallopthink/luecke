@@ -21,13 +21,11 @@ class ProbeCorrectionTest < ActionDispatch::IntegrationTest
     assert_redirected_to "/quiz/#{probe.public_id}"
     follow_redirect!
     post "/quiz/#{probe.public_id}/antworten", params: { card: 0, answer: probe.cards.first["article"] }
-    follow_redirect! while response.redirect?
-    # the probe's own feedback, then its "Weiter" (recap of a probe goes back to the round)
-    get "/quiz/#{probe.public_id}/auswertung"
-    follow_redirect! while response.redirect? && !request.path.end_with?("/uebung")
-    assert_match %r{/runden/#{round_id}/uebung}, response.location || request.fullpath
-    follow_redirect! if response.redirect?
+    # straight back to the sentence's correction, the article result on top (owner, 2026-12-19)
+    assert_match %r{/runden/#{round_id}/uebung}, response.location
+    follow_redirect!
     assert_response :success
+    assert_match "Artikel richtig", response.body
     assert_select "#sentence .gap--bad, #sentence .gap--filled", minimum: 1 # the correction of the last sentence
     post "/runden/#{round_id}/weiter"
     assert_redirected_to "/runden/#{round_id}/auswertung"

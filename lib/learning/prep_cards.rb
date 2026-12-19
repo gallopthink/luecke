@@ -39,7 +39,145 @@ module Learning
       "unter" => [ [ "dat", "Die Katze schläft unter ___ Tisch.", "der" ], [ "akk", "Die Katze kriecht unter ___ Tisch.", "der" ], [ "dat", "Die Schuhe stehen unter ___ Stuhl.", "der" ], [ "akk", "Ich stelle die Schuhe unter ___ Stuhl.", "der" ], [ "dat", "Der Schlüssel liegt unter ___ Teppich.", "der" ], [ "dat", "Der Hund liegt unter ___ Schreibtisch.", "der" ], [ "akk", "Der Hund legt sich unter ___ Schreibtisch.", "der" ], [ "dat", "Das Geschenk liegt unter ___ Baum.", "der" ], [ "akk", "Ich lege das Geschenk unter ___ Baum.", "der" ], [ "akk", "Der Ball rollt unter ___ Schrank.", "der" ] ],
       "vor" => [ [ "dat", "Ich warte vor ___ Eingang.", "der" ], [ "akk", "Ich stelle das Fahrrad vor ___ Eingang.", "der" ], [ "dat", "Das Taxi wartet vor ___ Bahnhof.", "der" ], [ "akk", "Das Taxi fährt vor ___ Bahnhof.", "der" ], [ "dat", "Der Lieferwagen steht vor ___ Laden.", "der" ], [ "akk", "Er stellt den Lieferwagen vor ___ Laden.", "der" ], [ "dat", "Die Schuhe stehen vor ___ Eingang.", "der" ], [ "akk", "Ich stelle die Schuhe vor ___ Eingang.", "der" ], [ "dat", "Sie steht lange vor ___ Spiegel.", "der" ], [ "akk", "Sie stellt sich vor ___ Spiegel.", "der" ] ],
       "zwischen" => [ [ "dat", "Das Café liegt zwischen ___ Bahnhof und der Post.", "der" ], [ "akk", "Ich stelle das Rad zwischen ___ Baum und die Wand.", "der" ], [ "dat", "Der Park liegt zwischen ___ Fluss und der Altstadt.", "der" ], [ "akk", "Ich lege das Handy zwischen ___ Laptop und die Tasse.", "der" ], [ "dat", "Der Stuhl steht zwischen ___ Tisch und der Wand.", "der" ], [ "akk", "Ich stelle den Stuhl zwischen ___ Tisch und die Wand.", "der" ], [ "dat", "Der Brief liegt zwischen ___ Kalender und den Büchern.", "der" ], [ "akk", "Ich lege den Brief zwischen ___ Kalender und die Bücher.", "der" ] ]
-    }.freeze
+    }.merge(
+      # more sentences for the prepositions with only three of their own and (almost) none in the corpus, so the same one does not keep
+      # coming back (owner, 2026-12-19: "its always gemäß dem Vertrag? don't you have more sentences with gemäß??")
+      {
+      "gemäß" => [
+        [ "dat", "Gemäß ___ Fahrplan fährt der Bus um acht.", "der" ],
+        [ "dat", "Gemäß ___ Mietvertrag ist Rauchen im Haus verboten.", "der" ],
+        [ "dat", "Gemäß ___ Wetterbericht regnet es morgen.", "der" ],
+        [ "dat", "Gemäß ___ Arbeitsvertrag habe ich dreißig Tage Urlaub.", "der" ],
+        [ "dat", "Gemäß ___ Vorschlag des Chefs fangen wir früher an.", "der" ],
+        [ "dat", "Gemäß ___ Bericht der Polizei war die Straße nass.", "der" ],
+        [ "dat", "Gemäß ___ Wunsch des Kunden liefern wir am Montag.", "der" ],
+        [ "dat", "Der Zug fährt pünktlich ___ Fahrplan gemäß.", "der" ],
+        [ "dat", "Gemäß ___ Rat des Arztes bleibe ich im Bett.", "der" ],
+        [ "dat", "Gemäß ___ Zeitplan sind wir schon fertig.", "der" ]
+      ],
+      "entlang" => [
+        [ "akk", "Wir gehen ___ Fluss entlang.", "der" ],
+        [ "akk", "Sie joggt jeden Morgen ___ Strand entlang.", "der" ],
+        [ "akk", "Wir fahren mit dem Rad ___ Rhein entlang.", "der" ],
+        [ "akk", "Geh einfach ___ Weg entlang.", "der" ],
+        [ "akk", "Die Kinder laufen ___ Zaun entlang.", "der" ],
+        [ "akk", "Wir spazieren ___ Bach entlang.", "der" ],
+        [ "akk", "Der Radweg führt ___ See entlang.", "der" ]
+      ],
+      "außer" => [
+        [ "dat", "Außer ___ Hund wohnt niemand bei mir.", "der" ],
+        [ "dat", "Außer ___ Chef sind alle schon da.", "der" ],
+        [ "dat", "Außer ___ Kuchen haben wir nichts gegessen.", "der" ],
+        [ "dat", "Alle Läden sind zu, außer ___ Supermarkt.", "der" ],
+        [ "dat", "Außer ___ Bruder kenne ich hier niemanden.", "der" ]
+      ],
+      "ab" => [
+        [ "dat", "Ab ___ Sommer wohnen wir in Köln.", "der" ],
+        [ "dat", "Der Bus fährt ab ___ Bahnhof.", "der" ],
+        [ "dat", "Ab ___ Herbst lerne ich Spanisch.", "der" ],
+        [ "dat", "Ab ___ Abend ist das Büro geschlossen.", "der" ],
+        [ "dat", "Ab ___ Mittag ist der Laden zu.", "der" ],
+        [ "dat", "Ab ___ Nachmittag regnet es.", "der" ]
+      ],
+      "statt" => [
+        [ "gen", "Statt ___ Kaffees trinke ich lieber Tee.", "der" ],
+        [ "gen", "Statt ___ Briefs schreibe ich eine Mail.", "der" ],
+        [ "gen", "Statt ___ Kuchens gibt es heute Obst.", "der" ],
+        [ "gen", "Statt ___ Busses fährt heute ein Taxi.", "der" ],
+        [ "gen", "Statt ___ Urlaubs am Meer bleiben wir zu Hause.", "der" ]
+      ],
+      "aufgrund" => [
+        [ "gen", "Aufgrund ___ Regens fällt das Spiel aus.", "der" ],
+        [ "gen", "Aufgrund ___ Unfalls ist die Straße gesperrt.", "der" ],
+        [ "gen", "Aufgrund ___ Schnees kommt der Zug später.", "der" ],
+        [ "gen", "Aufgrund ___ Fehlers müssen wir neu rechnen.", "der" ],
+        [ "gen", "Aufgrund ___ Termins kann ich nicht kommen.", "der" ],
+        [ "gen", "Aufgrund ___ Sturms bleiben die Schulen zu.", "der" ]
+      ],
+      "innerhalb" => [
+        [ "gen", "Innerhalb ___ Monats bekommen Sie eine Antwort.", "der" ],
+        [ "gen", "Innerhalb ___ Zentrums fahren keine Autos.", "der" ],
+        [ "gen", "Innerhalb ___ Vereins kennt jeder jeden.", "der" ],
+        [ "gen", "Innerhalb ___ Kurses lernen wir viel.", "der" ],
+        [ "gen", "Innerhalb ___ Gartens spielen die Kinder.", "der" ],
+        [ "gen", "Innerhalb ___ Termins klären wir alles.", "der" ],
+        [ "gen", "Innerhalb ___ Parks fahren keine Autos.", "der" ]
+      ],
+      "außerhalb" => [
+        [ "gen", "Wir wohnen außerhalb ___ Zentrums.", "der" ],
+        [ "gen", "Außerhalb ___ Parks ist es laut.", "der" ],
+        [ "gen", "Außerhalb ___ Urlaubs habe ich wenig Zeit.", "der" ],
+        [ "gen", "Der Flughafen liegt außerhalb ___ Ortes.", "der" ],
+        [ "gen", "Außerhalb ___ Gartens ist es laut.", "der" ],
+        [ "gen", "Außerhalb ___ Kurses sprechen wir Deutsch.", "der" ]
+      ],
+      "angesichts" => [
+        [ "gen", "Angesichts ___ Regens bleiben wir drinnen.", "der" ],
+        [ "gen", "Angesichts ___ Staus nehmen wir die Bahn.", "der" ],
+        [ "gen", "Angesichts ___ Preises kaufe ich das nicht.", "der" ],
+        [ "gen", "Angesichts ___ Fehlers entschuldigt er sich.", "der" ],
+        [ "gen", "Angesichts ___ Termins müssen wir uns beeilen.", "der" ],
+        [ "gen", "Angesichts ___ Schnees fahren wir langsam.", "der" ],
+        [ "gen", "Angesichts ___ Erfolgs feiern wir heute.", "der" ]
+      ],
+      "mithilfe" => [
+        [ "gen", "Mithilfe ___ Lehrers hat er die Prüfung bestanden.", "der" ],
+        [ "gen", "Mithilfe ___ Nachbarn haben wir das Sofa getragen.", "der" ],
+        [ "gen", "Mithilfe ___ Kollegen bin ich schneller fertig.", "der" ],
+        [ "gen", "Mithilfe ___ Arztes geht es ihr besser.", "der" ],
+        [ "gen", "Mithilfe ___ Freundes geht der Umzug schnell.", "der" ],
+        [ "gen", "Mithilfe ___ Plans finden wir die Straße.", "der" ]
+      ],
+      "anlässlich" => [
+        [ "gen", "Anlässlich ___ Geburtstags feiern wir am Samstag.", "der" ],
+        [ "gen", "Anlässlich ___ Besuchs räumen wir auf.", "der" ],
+        [ "gen", "Anlässlich ___ Feiertags ist das Geschäft zu.", "der" ],
+        [ "gen", "Anlässlich ___ Abschieds gehen wir essen.", "der" ],
+        [ "gen", "Anlässlich ___ Umzugs machen wir eine Party.", "der" ],
+        [ "gen", "Anlässlich ___ Erfolgs trinken wir Sekt.", "der" ]
+      ],
+      "infolge" => [
+        [ "gen", "Infolge ___ Regens ist der Keller nass.", "der" ],
+        [ "gen", "Infolge ___ Streiks fällt der Unterricht aus.", "der" ],
+        [ "gen", "Infolge ___ Schnees bleiben die Busse stehen.", "der" ],
+        [ "gen", "Infolge ___ Staus kam er zu spät.", "der" ],
+        [ "gen", "Infolge ___ Krieges flohen viele Menschen.", "der" ],
+        [ "gen", "Infolge ___ Unfalls war die Autobahn gesperrt.", "der" ]
+      ],
+      "mittels" => [
+        [ "gen", "Mittels ___ Schlüssels öffnet er die Tür.", "der" ],
+        [ "gen", "Mittels ___ Computers rechnen wir alles nach.", "der" ],
+        [ "gen", "Mittels ___ Codes kommen Sie ins Haus.", "der" ],
+        [ "gen", "Mittels ___ Tests finden wir den Fehler.", "der" ],
+        [ "gen", "Mittels ___ Antrags bekommen Sie das Geld.", "der" ],
+        [ "gen", "Mittels ___ Plans finden wir den Weg.", "der" ]
+      ],
+      "zugunsten" => [
+        [ "gen", "Zugunsten ___ Kindergartens spenden wir Geld.", "der" ],
+        [ "gen", "Das Gericht entschied zugunsten ___ Arbeiters.", "der" ],
+        [ "gen", "Er verzichtet zugunsten ___ Bruders auf das Haus.", "der" ],
+        [ "gen", "Er verzichtet zugunsten ___ Freundes auf den Platz.", "der" ],
+        [ "gen", "Der Chef entschied zugunsten ___ Kunden.", "der" ],
+        [ "gen", "Das Spiel endet zugunsten ___ Gegners.", "der" ]
+      ],
+      "hinsichtlich" => [
+        [ "gen", "Hinsichtlich ___ Preises sind wir uns einig.", "der" ],
+        [ "gen", "Hinsichtlich ___ Termins schreibe ich Ihnen morgen.", "der" ],
+        [ "gen", "Hinsichtlich ___ Vertrags habe ich noch Fragen.", "der" ],
+        [ "gen", "Hinsichtlich ___ Urlaubs entscheidet der Chef.", "der" ],
+        [ "gen", "Hinsichtlich ___ Plans gibt es noch Probleme.", "der" ],
+        [ "gen", "Hinsichtlich ___ Umzugs brauchen wir Hilfe.", "der" ]
+      ],
+      "bezüglich" => [
+        [ "gen", "Bezüglich ___ Vertrags rufe ich Sie morgen an.", "der" ],
+        [ "gen", "Bezüglich ___ Preises fragen Sie bitte den Chef.", "der" ],
+        [ "gen", "Ich habe eine Frage bezüglich ___ Kurses.", "der" ],
+        [ "gen", "Bezüglich ___ Umzugs melde ich mich später.", "der" ],
+        [ "gen", "Bezüglich ___ Fehlers haben wir eine Lösung.", "der" ],
+        [ "gen", "Bezüglich ___ Plans sprechen wir am Montag.", "der" ]
+      ]
+      }
+    ) { |_, own, more| own + more }.freeze
     WECHSEL = %w[an auf hinter in neben über unter vor zwischen].freeze
 
     module_function
@@ -66,6 +204,13 @@ module Learning
         pool = pool.select { |c, _, _| c == kase }.presence || own.select { |c, _, _| c == kase }.presence || pool
       end
       pool.sample(random: rng)
+    end
+
+    # One whole example sentence for the preposition, a different one each time ("Gemäß dem Fahrplan fährt der Bus um acht."), for the
+    # correction of a case card; nil for a word without sentences here.
+    def example(lemma, rng: Random.new)
+      card = card_for(lemma, rng: rng) or return nil
+      card["sentence"].sub("___", card["form"])
     end
 
     def card_for(lemma, rng: Random.new)

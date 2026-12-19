@@ -21,14 +21,15 @@
   <% if card["format"] == "case" %>
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
-      <%# a miss shows the word used, not the case name: the next card practises it in a sentence (owner, 2026-12-13) %>
-      <% if correct %><p><%= case_fact(card) %></p><% end %>
+      <%# the reason, right or wrong: this card asks for the case, so a miss says which one and why (owner, 2026-12-19: "Nicht ganz. Ich
+          nehme den Bus." alone "makes no sense whatsoever"); the next card then practises the word in a sentence %>
+      <p><%= case_fact(card) %></p>
     <% end %>
-    <% example = Learning::CaseWords.example(card["kind"], card["lemma"]) %>
-    <% if correct %>
-      <%= case_class_strip(card) %>
-      <p class="drill__cue"><%= t("ui.drill.rule.#{card["kind"]}.#{card["klass"]}") %></p>
-    <% end %>
+    <%# a preposition: another of its sentences each time, not always the same one ("always gemäß dem Vertrag", owner 2026-12-19) %>
+    <% example = (card["kind"] == "prep" && Learning::PrepCards.example(card["lemma"], rng: Random.new(drill.id.to_i * 1000 + @answered.to_i))) ||
+                 Learning::CaseWords.example(card["kind"], card["lemma"]) %>
+    <%= case_class_strip(card) %>
+    <p class="drill__cue"><%= t("ui.drill.rule.#{card["kind"]}.#{card["klass"]}") %></p>
     <% if example %><p class="drill__cue" lang="de"><%= example %></p><% end %>
   <% elsif card["format"] == "vocab" %>
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>

@@ -422,6 +422,15 @@ Praxis
 Länder
 Land
 Seite
+direkt
+daneben
+Rand
+hinein
+heraus
+Schweiz
+ans
+bis
+aufs
 
 # ---- generated from lexicon.yaml (cefr: A1) ----
 abend

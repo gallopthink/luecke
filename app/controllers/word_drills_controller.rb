@@ -33,6 +33,16 @@ class WordDrillsController < ApplicationController
     # a gender check inserted after a wrong adjective is asked before that card's correction (owner, 2026-12-13), and its answer leads
     # to the correction
     # the quick questions after an unclear adjective ending come one after another; the last one leads to the correction
+    # the quick der/die/das question after a sentence: straight back to THAT sentence's correction, the article result as one line on
+    # top (owner, 2026-12-19: "the correction need to be of the original question, not the quick mc test")
+    if Learning::GenderProbe.probe?(@drill) && @drill.completed? && (back = @drill.cards.first["return_to"].presence)
+      card = @drill.cards.first
+      phrase = "#{card["article"]} #{card["lemma"]}"
+      if card["result"] then flash[:notice] = t("ui.drill.probe_right", phrase: phrase)
+      else flash[:alert] = t("ui.drill.probe_wrong", phrase: phrase, given: card["answer"].to_s)
+      end
+      return redirect_to(back, status: :see_other)
+    end
     origin = @drill.cards[index]&.dig("probe_for") || index
     if @drill.cards[@drill.position]&.dig("probe_for") == origin && !@drill.completed?
       return redirect_to(word_drill_path(@drill.public_id), status: :see_other)

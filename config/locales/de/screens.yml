@@ -147,6 +147,8 @@ de:
       quantifier_item: "Nach viele / einige / mehrere: dieselbe Endung wie das Wort davor (%{case} Plural)"
       adj_prompt: Welche Endung passt?
       adj_phrase_prompt: Welche Form passt?
+      probe_right: "Artikel richtig: %{phrase}."
+      probe_wrong: "Artikel: %{phrase}, nicht „%{given}“."
       case_fact:
         akk: "%{word} verlangt den Akkusativ."
         dat: "%{word} verlangt den Dativ."
