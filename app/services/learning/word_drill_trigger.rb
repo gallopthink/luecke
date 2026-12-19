@@ -7,15 +7,26 @@ module Learning
   #   :review    REVIEW_DUE words of that kind the learner has got WRONG before are due again by their spacing (WordMemory: a miss is due
   #              at once, then 1, 2, 4, 8 … days after each right answer), learned ones included (owner, 2026-12-02: "it needs to remember
   #              more of what I forgot"). Words only ever answered right are never reviewed here (2026-12-03: "plenty are easy").
-  # Up to MAX_IN_A_ROW drills in a row when there is still something due (owner, 2026-12-02), then a normal round comes first.
   # When several kinds are due, the one that had its drill longest ago (or never) comes first.
+  #
+  # Sentences are the main work, the quiz repairs (owner, 2026-12-19: "the switch between mc and Lücke too much in favor of mc … I don't
+  # want a fixed rule, something to not make it mechanical and break monotony"; 10 sentences against 173 quiz cards the day before).
+  # Writing the answer teaches more than picking it (Kang, McDermott & Roediger 2007), and alternating kinds of practice beats blocks
+  # (Rohrer & Taylor 2007; Brunmair & Richter 2019). So:
+  #   - never two quizzes in a row: a round always comes between them
+  #   - when something is due, a quiz comes with a CHANCE, not by a rule: likelier the more is due (and after new mistakes), and
+  #     pulled toward QUIZ_SHARE of the learner's recent answers: below it a quiz is likely, above it unlikely, from QUIZ_SHARE_MAX never
+  #   - the chance is drawn once per finished round, so reloading the page does not change the answer
   module WordDrillTrigger
     MISTAKES = 2
     GENDER_WORDS = 1
     PLURAL_WORDS = 2
     CASE_WORDS = 2
     WINDOW_DAYS = 30
-    MAX_IN_A_ROW = 3
+    MAX_IN_A_ROW = 1
+    QUIZ_SHARE = 0.3      # quiz cards in the learner's recent answers, aimed at
+    QUIZ_SHARE_MAX = 0.45 # from here no quiz (except the short one before new words)
+    SHARE_WINDOW = 60     # recent answers looked at (about six rounds of sentences)
     REVIEW_DUE = 3
 
     module_function
@@ -31,8 +42,38 @@ module Learning
       return nil if in_a_row >= MAX_IN_A_ROW
 
       due = due_kinds(user, at: at)
-      due.empty? ? nil : [ WordDrillPlay::MIXED, due.first[1] ]
+      return nil if due.empty?
+      return nil unless rng_for(user).rand < chance(due, quiz_share(user))
+
+      [ WordDrillPlay::MIXED, due.first[1] ]
     end
+
+    # How likely a quiz is now, from how much is due and how much of the recent practice was quiz already.
+    def chance(due, share)
+      return 1.0 if share < QUIZ_SHARE / 2 # far below: catch up
+      return 0.0 if share >= QUIZ_SHARE_MAX
+
+      need = (0.4 + 0.1 * (due.size - 1) + (due.any? { |_, reason, _| reason == :mistakes } ? 0.2 : 0.0)).clamp(0.3, 0.9)
+      share <= QUIZ_SHARE ? need : need * (QUIZ_SHARE_MAX - share) / (QUIZ_SHARE_MAX - QUIZ_SHARE)
+    end
+
+    # Share of quiz cards among the learner's last SHARE_WINDOW answers (sentences and quiz cards, by time).
+    def quiz_share(user)
+      sentences = Attempt.where(user_id: user.id).order(answered_at: :desc).limit(SHARE_WINDOW).pluck(:answered_at)
+      quiz = []
+      user.word_drills.where.not(completed_at: nil).where("word_drills.reason IS NULL OR word_drills.reason <> ?", GenderProbe::REASON)
+          .order(completed_at: :desc).limit(20).pluck(:completed_at, :cards).each do |at, cards|
+        quiz.concat([ at ] * Array(cards).count { |c| !c["result"].nil? })
+        break if quiz.size >= SHARE_WINDOW
+      end
+      recent = (sentences.map { |t| [ t, :s ] } + quiz.map { |t| [ t, :q ] }).sort_by { |t, _| -t.to_f }.first(SHARE_WINDOW)
+      return 0.0 if recent.empty?
+
+      recent.count { |_, k| k == :q }.fdiv(recent.size)
+    end
+
+    # One draw per finished round: the same answer on every reload until the next round is done.
+    def rng_for(user) = Random.new(user.id.to_i * 100_003 + user.learning_sessions.completed.count)
 
     # [[kind, reason, last drill of that kind], ...], the longest-undrilled kind first. A mixed drill counts as a drill of every kind.
     def due_kinds(user, at: Time.current)

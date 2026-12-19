@@ -22,16 +22,24 @@ class Learning::WordDrillTriggerTest < ActiveSupport::TestCase
     assert_equal :mistakes, Learning::WordDrillTrigger.call(@user, at: @now)&.last
   end
 
-  test "drills may follow each other up to three times while something is due, then a normal round comes first" do
+  test "never two quizzes in a row: a round comes between them (owner, 2026-12-19)" do
     round!(@now - 2.hours)
     gender!("Gesetz", last_result: false)
-    drill!(@now - 30.minutes)
-    drill!(@now - 20.minutes)
-    assert_equal :mistakes, Learning::WordDrillTrigger.call(@user, at: @now)&.last, "a third drill in a row"
+    assert_equal :mistakes, Learning::WordDrillTrigger.call(@user, at: @now)&.last
     drill!(@now - 10.minutes)
-    assert_nil Learning::WordDrillTrigger.call(@user, at: @now), "three in a row: a round first"
+    assert_nil Learning::WordDrillTrigger.call(@user, at: @now), "a quiz just now: a round first"
     round!(@now - 5.minutes)
     assert_equal :mistakes, Learning::WordDrillTrigger.call(@user, at: @now)&.last
+  end
+
+  test "the chance follows what is due and the share of quiz in recent practice" do
+    t = Learning::WordDrillTrigger
+    one = [ [ "gender", :review, nil ] ]
+    assert_equal 1.0, t.chance(one, 0.0), "far below the share: catch up"
+    assert_equal 0.0, t.chance(one, 0.5), "far above: none"
+    assert_in_delta 0.4, t.chance(one, 0.2)
+    assert_operator t.chance(one + [ [ "plural", :mistakes, nil ] ], 0.2), :>, t.chance(one, 0.2), "more due, new mistakes: likelier"
+    assert_operator t.chance(one, 0.4), :<, t.chance(one, 0.3), "above the share: less likely"
   end
 
   test "nouns whose gender is not learned yet and due again bring the drill back without a new mistake" do
