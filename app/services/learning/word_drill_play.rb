@@ -21,7 +21,7 @@ module Learning
     MAX_CARDS = 15
     START_MIN = 8
 
-    def start_cards(user)
+    def self.start_cards(user)
       firsts = user.word_drills.completed.order(id: :desc).limit(3).pluck(:cards).flatten.select { |c| !c["retry"] && !c["result"].nil? && !c["probe_for"] }
       return TARGET_CARDS if firsts.size < 10
 
