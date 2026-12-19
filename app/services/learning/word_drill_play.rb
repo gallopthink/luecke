@@ -13,7 +13,21 @@ module Learning
     # Relearning to criterion (Rawson & Dunlosky: an item missed is retrieved correctly more than once before it is dropped): a missed card
     # comes back until it is answered right, then once more CHECK_GAP cards later; at most MAX_REASKS extra cards per word in one drill.
     CHECK_GAP = 3 # owner, 2026-12-05: 5 was too far
-    MAX_CARDS = 28
+    # How long a quiz is (owner, 2026-12-19: "the 20 question session is just too long … feels like it's never ending … some smart system
+    # that doesn't make it so long"): aimed at TARGET_CARDS answers in all, repeats included. Each miss adds a repeat, so the quiz starts
+    # with fewer cards when the learner's recent first tries miss more (start = TARGET_CARDS / (1 + miss rate), 8 to 12), and repeats
+    # stop at MAX_CARDS; whatever is still missed then comes back in a later quiz through word memory.
+    TARGET_CARDS = 12
+    MAX_CARDS = 15
+    START_MIN = 8
+
+    def start_cards(user)
+      firsts = user.word_drills.completed.order(id: :desc).limit(3).pluck(:cards).flatten.select { |c| !c["retry"] && !c["result"].nil? && !c["probe_for"] }
+      return TARGET_CARDS if firsts.size < 10
+
+      miss = firsts.count { |c| c["result"] == false }.fdiv(firsts.size)
+      (TARGET_CARDS / (1 + miss)).round.clamp(START_MIN, TARGET_CARDS)
+    end
     MAX_REASKS = 3
     ARTICLES = %w[der die das].freeze
     Result = Struct.new(:correct, :card, keyword_init: true)
@@ -33,7 +47,7 @@ module Learning
 
     KINDS = %w[ndecl gender plural verb prep adj vocab].freeze
     MIXED = "mixed"
-    MIXED_SIZE = 12 # at most; fewer when fewer words need practice
+    MIXED_SIZE = 8 # at most; fewer when fewer words need practice
 
     def start(user, reason:, kind: MIXED, at: Time.current)
       return start_mixed(user, reason: reason, at: at) if kind == MIXED
@@ -102,7 +116,16 @@ module Learning
       return nil if cards.empty?
 
       # ride along in every regular drill (not the short one before new words): verb-final clauses and timed checks of well-known words
-      extra = reason.to_s == "intro" ? [] : VerbFinal.cards_for(user, at: at, rng: rng) + PrepChoice.cards_for(user, at: at, rng: rng) + stress_cards(user, at, rng, exclude: cards.map { |c| [ c["drill_kind"], c["lemma"] ] }, clock: clock)
+      extra = if reason.to_s == "intro" then []
+              else
+                kinds = [ VerbFinal.cards_for(user, at: at, rng: rng), PrepChoice.cards_for(user, at: at, rng: rng),
+                          stress_cards(user, at, rng, exclude: cards.map { |c| [ c["drill_kind"], c["lemma"] ] }, clock: clock) ]
+                # one of each kind in turn, until the quiz holds start_cards
+                qs = kinds.map(&:dup)
+                out = []
+                qs.each { |q| out << q.shift if q.any? } while qs.any?(&:any?)
+                out.first([ start_cards(user) - cards.size, 0 ].max)
+              end
 
       # the cards most likely to be missed first, so their retries and checks fit inside the drill instead of piling up at its end
       # (owner, 2026-12-05); words seen in the last minutes still go last
