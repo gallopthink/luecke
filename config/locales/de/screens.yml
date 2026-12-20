@@ -242,7 +242,8 @@ de:
       eyebrow_vocab: 'Wortschatz: nachgeschlagene Wörter'
       vocab_prompt: Was heißt das?
       vocab_drop: Nicht mehr üben
-      adj_typed_label: Schreib das Adjektiv mit Endung
+      adj_typed_label: "Schreib mit der richtigen Endung:"
+      adj_typed_phrase_label: "Schreib diese Wörter in der richtigen Form:"
       quantifier_rule: "„alle“ ist wie „die“: Das Wort zeigt den Fall schon, darum -en (alle neuen Kollegen). „mehrere, viele, einige, wenige, zwei“ sind wie kein Artikel: Das Adjektiv zeigt den Fall, darum -e (mehrere neue Kollegen)."
       decl_table:
         caption: "Mit oder ohne Artikel? (%{gn})"
@@ -359,6 +360,7 @@ de:
       why_form: Warum diese Form?
       why_order: Warum diese Reihenfolge?
       why_prep: Warum diese Präposition?
+      why_verb_prep: "Warum? Das Verb bestimmt die Präposition"
       table_given: Dein Wort
       table_unmatched: "✗ „%{given}“ gibt es in dieser Tabelle nicht."
       table_given_sr: "(dein Wort)"

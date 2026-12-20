@@ -6,10 +6,11 @@ class Learning::RetryQueueTest < ActiveSupport::TestCase
 
   setup { @now = Time.zone.parse("2026-12-01 20:00") }
 
-  test "a missed sentence is due after two other completed rounds, not before" do
+  test "a missed sentence is due the next day after two other completed rounds, not the same day (owner, 2026-12-20)" do
     rows = [ [ 1, false, @now - 2.hours ] ]
     assert_empty Q.due_from(rows, [ @now - 1.hour ], now: @now)
-    assert_equal [ 1 ], Q.due_from(rows, [ @now - 90.minutes, @now - 1.hour ], now: @now)
+    assert_empty Q.due_from(rows, [ @now - 90.minutes, @now - 1.hour ], now: @now), "the same day its answer is just remembered"
+    assert_equal [ 1 ], Q.due_from(rows, [ @now - 90.minutes, @now - 1.hour ], now: @now + 1.day)
   end
 
   test "after the miss: right once -> back the next morning, right twice -> 3 days later, right three times -> done" do
@@ -26,7 +27,7 @@ class Learning::RetryQueueTest < ActiveSupport::TestCase
 
   test "wrong again starts the cycle over; never-missed sentences never come back" do
     rows = [ [ 1, false, @now - 5.days ], [ 1, true, @now - 4.days ], [ 1, false, @now - 3.hours ], [ 2, true, @now - 3.hours ] ]
-    assert_equal [ 1 ], Q.due_from(rows, [ @now - 2.hours, @now - 1.hour ], now: @now)
+    assert_equal [ 1 ], Q.due_from(rows, [ @now - 2.hours, @now - 1.hour ], now: @now + 1.day)
   end
 
   test "the longest-waiting sentence comes first" do

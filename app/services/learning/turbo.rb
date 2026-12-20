@@ -94,12 +94,15 @@ module Learning
       served = items.map(&:exercise)
       done = items.select { |i| i.attempt&.correct }.map { |i| i.exercise.trigger_key }.to_set
       used = served.map(&:trigger_key).tally
-      wrong_ids = ::Attempt.joins(:exercise).where(user_id: user.id, correct: false, exercises: { primary_rule_context_id: rc.id }).order(answered_at: :desc).pluck(:exercise_id)
+      # the very sentence missed, but only from the next day on (the same day its answer is just remembered)
+      wrong_ids = ::Attempt.joins(:exercise).where(user_id: user.id, correct: false, exercises: { primary_rule_context_id: rc.id })
+                           .where("attempts.answered_at < ?", Time.current.beginning_of_day).order(answered_at: :desc).pluck(:exercise_id)
+      today = ::Attempt.where(user_id: user.id).where("answered_at >= ?", Time.current.beginning_of_day).select(:exercise_id)
       answered = ::Attempt.where(user_id: user.id).select(:exercise_id)
       words.each do |word|
         next if done.include?(word) || used[word].to_i >= WORD_REPEAT
 
-        scope = ::Exercise.where(status: "active", primary_rule_context_id: rc.id, trigger_key: word).where.not(id: served.map(&:id))
+        scope = ::Exercise.where(status: "active", primary_rule_context_id: rc.id, trigger_key: word).where.not(id: served.map(&:id)).where.not(id: today)
         ex = scope.where(id: wrong_ids).first || scope.where.not(id: answered).order(Arel.sql("RANDOM()")).first ||
              scope.order(Arel.sql("RANDOM()")).first
         return ex if ex

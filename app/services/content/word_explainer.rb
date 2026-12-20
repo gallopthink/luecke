@@ -74,6 +74,17 @@ module Content
     # gender and the gap's case still say why (owner, 2026-12-20: "„einen“ stimmt hier nicht. Richtig: „ein“." -> "amazing").
     ARTICLE_FORM = /\A(d(er|ie|as|en|em|es)|k?ein(e|en|em|er|es)?|(m|d|s)ein(e|en|em|er|es)?|ihr(e|en|em|er|es)?|unser(e|en|em|er|es)?|eu(e)?r(e|en|em|er|es)?)\z/i
 
+    SG_END = { "m" => { "nom" => "", "akk" => "en", "dat" => "em", "gen" => "es" }, "n" => { "nom" => "", "akk" => "", "dat" => "em", "gen" => "es" },
+               "f" => { "nom" => "e", "akk" => "e", "dat" => "er", "gen" => "er" } }.freeze
+    PL_END = { "nom" => "e", "akk" => "e", "dat" => "en", "gen" => "er" }.freeze
+
+    # an ein-word or possessive ("ihre", "meinen") whose ending fits the plural of this case and not the gender's singular
+    def plural_article?(form, gender, kase)
+      stem = form.to_s.downcase[/\A(k?ein|mein|dein|sein|ihr|unser|eu(e)?r)/] or return false
+      ending = form.to_s.downcase.delete_prefix(stem)
+      ending == PL_END[kase] && ending != SG_END.dig(gender, kase)
+    end
+
     def article_reason(err)
       given, expected = err[:given].to_s, err[:expected].to_s
       return nil unless given.match?(ARTICLE_FORM) && expected.match?(ARTICLE_FORM)
@@ -85,9 +96,13 @@ module Content
       kase = @exercise.gap.is_a?(Hash) ? @exercise.gap["case"].presence : nil
       gender = { "m" => "maskulin", "f" => "feminin", "n" => "neutral" }[entry.gender] or return nil
       art = { "m" => "der", "f" => "die", "n" => "das" }[entry.gender]
-      parts = [ "„#{entry.lemma}“ ist #{gender} (#{art} #{entry.lemma})." ]
-      parts << "#{case_de(kase)}: „#{expected}“, nicht „#{given}“." if kase
-      parts << "„#{given}“ steht nur bei maskulinen Nomen im Akkusativ." if given.downcase.end_with?("einen") && entry.gender != "m"
+      # plural when the expected article does not fit the noun's gender in the singular ("ihre Enkel": Enkel is masculine, so "ihre"
+      # can only be plural; owner, 2026-12-20: "-en is the masculine Akk ending, but this was somehow still wrong")
+      plural = kase && plural_article?(expected, entry.gender, kase)
+      parts = plural ? [ "„#{noun}“ ist hier Plural (die #{entry.plural.presence || noun})." ] : [ "„#{entry.lemma}“ ist #{gender} (#{art} #{entry.lemma})." ]
+      parts << "#{case_de(kase)}#{" Plural" if plural}: „#{expected}“, nicht „#{given}“." if kase
+      parts << "„#{given}“ wäre #{entry.gender == "m" ? "maskulin Singular" : "Singular"}." if plural && given.downcase.end_with?("en") && kase == "akk"
+      parts << "„#{given}“ steht nur bei maskulinen Nomen im Akkusativ." if !plural && given.downcase.end_with?("einen") && entry.gender != "m"
       parts.join(" ")
     end
 

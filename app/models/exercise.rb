@@ -19,6 +19,11 @@ class Exercise < ApplicationRecord
   # run time?"). Every other explanation is the stored text.
   def trigger_text_de
     g = gap
+    # "Was für einen Garten hast du!": "für" is no preposition here, the case is the phrase's role (owner, 2026-12-20: "a very useful edge
+    # case … just not sorted under preposition"); the import had written "Nach „für“ steht der Akkusativ."
+    if g.is_a?(Hash) && g["type"] == "np" && sentence_before.to_s.strip.match?(/(\A|\s)[Ww]as für\z/)
+      return Content::WasFuer.why(g["case"], Array(answers).first, sentence_after) || super
+    end
     return super unless g.is_a?(Hash) && g["type"] == "prep" && Array(answers).first.present?
     return Content::PrepWhy.place(g["kind"], Array(answers).first) if g["kind"].to_s.start_with?("ort_")
     # a fixed preposition: the verb or adjective that asks for it, named (Content::PrepVerbs), else the stored text

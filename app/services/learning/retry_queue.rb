@@ -2,7 +2,7 @@ module Learning
   # A sentence the learner got wrong comes back, as it is (owner decision 2026-12-01: "we can allow ourselves to show some sentences
   # several times"). Everywhere else a sentence is never shown twice; this is the one exception.
   #
-  #   wrong                      -> back after ROUNDS_LATER other completed rounds
+  #   wrong                      -> back the next day (and after ROUNDS_LATER other completed rounds)
   #   then right once            -> back the next day (from the morning on), then right twice -> back 3 days later
   #   right three times after the miss -> done;  wrong again -> the cycle starts over
   #
@@ -46,7 +46,10 @@ module Learning
         after = list[(last_miss + 1)..]
         missed_at = list[last_miss][2]
         if after.empty?
-          due << [ missed_at, id ] if rounds.count { |t| t > missed_at } >= ROUNDS_LATER
+          # the same sentence back the next day, not two rounds later: twenty minutes on, its answer is remembered, not worked out
+          # (owner, 2026-12-20: "this was shown too quickly, I could tell from remembering"); the same day other sentences of the rule
+          # come through the selection and Repair
+          due << [ missed_at, id ] if rounds.count { |t| t > missed_at } >= ROUNDS_LATER && missed_at.in_time_zone.to_date < now.in_time_zone.to_date
         elsif after.size <= CHECK_DAYS.size && after.all? { |_, ok, _| ok }
           # each check is due from the START of its day (a miss at 13:30 is back the next morning) - successive relearning:
           # three sessions on different days after the miss (owner, 2026-12-05: "this feels too spaced out")

@@ -309,7 +309,9 @@
     <%# a pair's side asked often enough: typed, not picked (Learning::WordDrillPlay::TYPED_ADJ_AFTER) %>
     <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__type" } do %>
       <%= hidden_field_tag :card, drill.position, id: nil %>
-      <label class="small muted" for="adj-answer"><%= t("ui.drill.adj_typed_label") %></label>
+      <%# what to type: the base forms of the words in the gap (owner, 2026-12-20: "how do I know what to type?") %>
+      <label class="drill__typeline" for="adj-answer"><%= t(card["form"].to_s.include?(" ") ? "ui.drill.adj_typed_phrase_label" : "ui.drill.adj_typed_label") %>
+        <b lang="de"><%= card["hint"] %></b></label>
       <input id="adj-answer" class="input input--lg" type="text" name="answer" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" required data-autofocus>
       <button class="btn btn--primary btn--block btn--lg mt-2" type="submit"><%= t("ui.exercise.check") %></button>
     <% end %>
