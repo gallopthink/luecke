@@ -8,8 +8,8 @@ class FixedCasePrepositions < ActiveRecord::Migration[8.1]
     Grammar::Registry.reload!
     Content::RuleContextSync.call
     say "seeds: #{Content::SeedLoader.load!.to_h}"
-    result = Content::Corpus::PrepImporter.new(file: Content::Corpus::PrepImporter::FEST_FILE).import!
-    say "fixed-case prepositions: #{result.to_h}"
+    # about 4,000 sentences, a few minutes: in the background, the page does not wait
+    Content::PrepCorpusImportJob.perform_later(nil, "data/prep_corpus_fest.tsv")
   end
 
   def down; end

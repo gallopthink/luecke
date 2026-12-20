@@ -4,9 +4,10 @@ module Content
   class PrepCorpusImportJob < ApplicationJob
     queue_as :default
 
-    def perform(limit = nil)
+    def perform(limit = nil, file = nil)
       started = Time.current
-      result = Content::Corpus::PrepImporter.new.import!(limit: limit)
+      importer = file ? Content::Corpus::PrepImporter.new(file: Rails.root.join(file)) : Content::Corpus::PrepImporter.new
+      result = importer.import!(limit: limit)
       Rails.logger.info("[prep corpus import] #{result.to_h} in #{(Time.current - started).round}s")
     end
   end
