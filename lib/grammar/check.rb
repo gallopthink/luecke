@@ -154,7 +154,7 @@ module Grammar
       end
       Data::ORDER_KINDS.each { |k| facets.merge(inf.inflect({ "type" => "order", "kind" => k, "words" => %w[a b] }, trap: false).facets) }
       Data::PREP_KINDS.each do |k|
-        ({ "da" => [ "" ], "verb_akk" => %w[akk], "verb_dat" => %w[dat] }[k] || %w[akk dat]).each { |c| facets.merge(inf.inflect({ "type" => "prep", "kind" => k, "prep" => "auf", "case" => c, "rest" => %w[x] }, trap: false).facets) }
+        ({ "da" => [ "" ], "verb_akk" => %w[akk], "verb_dat" => %w[dat], "fest_akk" => %w[akk], "fest_dat" => %w[dat], "fest_gen" => %w[gen] }[k] || %w[akk dat]).each { |c| facets.merge(inf.inflect({ "type" => "prep", "kind" => k, "prep" => "auf", "case" => c, "rest" => %w[x] }, trap: false).facets) }
       end
       VerbForms::FORM_KEYS.each do |vf|
         gap = { "type" => "verb", "lemma" => VerbForms::LEMMA, "verb_form" => vf }

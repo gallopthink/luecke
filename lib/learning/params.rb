@@ -27,7 +27,7 @@ module Learning
       placement: { cover_min: 0.25, hold_margin: 0.35, ramp_streak: 2, down_window: 3, down_misses: 2, min_attempts: 3, pass: 0.65, lower_pass: 0.6, weight_cap: 3 },
       variety: { no_repeat_window: 50, frame_window: 15, lemma_window: 10, session_lemma_window: 5, recent_floor: 10, replenish: false },
       low_water: 20,
-      points: { eszett_bonus: 1 },
+      points: { eszett_bonus: 0 },
       leaderboards: { top_n: 50, cache_ttl_seconds: 30, hide_locked_names: false },
       groups: { invite_ttl_days: 30 }
     }.freeze

@@ -112,7 +112,7 @@ default: &default
     replenish: true             # before a hard window gives way, ask the pool for a fresh item (only a mock-capable pool answers; off in tests)
   low_water: 20
   points:
-    eszett_bonus: 1
+    eszett_bonus: 0             # no extra point for typing ß (owner, 2026-12-20: "stop giving extra point for ß")
   leaderboards:
     top_n: 50
     cache_ttl_seconds: 30

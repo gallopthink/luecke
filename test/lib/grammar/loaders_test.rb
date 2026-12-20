@@ -13,7 +13,7 @@ class GrammarLoadersTest < Minitest::Test
     assert_operator r.taxonomy.rcs.size, :>=, 150
     assert_operator r.frames.size, :>=, 500
     assert_operator r.seeds.all.size, :>=, 700
-    assert_equal 32, r.rule_cards.rule_context_cards.size
+    assert_equal 33, r.rule_cards.rule_context_cards.size # + PREP.KASUS (2026-12-20)
     assert_equal 10, r.rule_cards.government_cards.size
     assert_operator r.blocklist.entries.size, :>, 50
     assert_equal "ART.DAT", r.taxonomy.rc("ART.DAT.M.DEF").rule

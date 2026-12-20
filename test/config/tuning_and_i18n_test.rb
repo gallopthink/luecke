@@ -3,7 +3,7 @@ require "test_helper"
 class TuningAndI18nTest < ActiveSupport::TestCase
   test "learning.yml carries the eszett bonus and the plan defaults" do
     learning = Rails.configuration.x.learning
-    assert_equal 1, learning[:points][:eszett_bonus]
+    assert_equal 0, learning[:points][:eszett_bonus] # no extra point for ß (owner, 2026-12-20)
     assert_equal({ drill: 6, frontier: 3, review: 1 }, learning[:plan])
   end
 

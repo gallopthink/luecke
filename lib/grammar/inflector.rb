@@ -207,6 +207,34 @@ module Grammar
         ending = { "m" => "er", "n" => "es", "f" => "e", "pl" => "e" }[gn]
         return ending ? cap.call("#{stem}#{ending}") : w
       end
+      # a pronoun, a noun or an adjective as its base form: "außer dir", "wegen meines Bruders", "während des gesamten Weges" would
+      # otherwise show the case in the chips (owner, 2026-12-20: "you already conjugate the determinant in dativ for mit")
+      return PERSONAL_BASE[w] if PERSONAL_BASE.key?(w)
+      return noun_base(w) if w.match?(/\A[[:upper:]]/)
+
+      adj_stem = low.sub(/(e|en|em|er|es)\z/, "")
+      return adj_stem if adj_stem != low && @lexicon.adjective(adj_stem)
+
+      w
+    end
+
+    NOT_ADJ = %w[sieben sechzehn siebzehn achtzehn neunzehn zwanzig dreißig vierzig fünfzig sechzig siebzig achtzig neunzig hundert
+                 tausend mehreren einigen wenigen vielen anderen allen beiden].freeze
+
+    PERSONAL_BASE = { "mir" => "ich", "mich" => "ich", "dir" => "du", "dich" => "du", "ihm" => "er", "ihn" => "er", "uns" => "wir",
+                      "euch" => "ihr", "ihnen" => "sie", "Ihnen" => "Sie" }.freeze
+
+    # Bruders -> Bruder, Kindern -> Kinder (the nominative plural), Kollegen -> Kollege
+    def noun_base(w)
+      return w if @lexicon.noun(w)
+
+      @plural_index ||= @lexicon.nouns.each_with_object({}) { |n, h| h[n.plural] ||= n if n.plural.present? }
+      return w if @plural_index[w]
+      return w.delete_suffix("n") if w.end_with?("n") && @plural_index[w.delete_suffix("n")]
+
+      [ w.sub(/es\z/, ""), w.sub(/s\z/, ""), w.sub(/en\z/, ""), w.sub(/n\z/, "") ].each do |stem|
+        return stem if stem != w && @lexicon.noun(stem)
+      end
       w
     end
 

@@ -2402,7 +2402,7 @@ sentences:
   - seit drei Jahren
   chips:
   - drei
-  - Jahren
+  - Jahre
   rc:
   - PREP.ZEIT.DAUER
   primary: PREP.ZEIT.DAUER
@@ -2690,7 +2690,7 @@ sentences:
   answers:
   - seit Monaten
   chips:
-  - Monaten
+  - Monate
   rc:
   - PREP.ZEIT.DAUER
   primary: PREP.ZEIT.DAUER
@@ -2775,7 +2775,7 @@ sentences:
   - vor drei Monaten
   chips:
   - drei
-  - Monaten
+  - Monate
   rc:
   - PREP.ZEIT.DAUER
   primary: PREP.ZEIT.DAUER
@@ -2804,7 +2804,7 @@ sentences:
   - seit zehn Jahren
   chips:
   - zehn
-  - Jahren
+  - Jahre
   rc:
   - PREP.ZEIT.DAUER
   primary: PREP.ZEIT.DAUER
@@ -5560,4 +5560,402 @@ sentences:
   domain: einkauf
   register: neutral
   frame: praep.182
+  lemmas: []
+- id: praep.183
+  sentence: Jeden Morgen laufe ich ___ zur Arbeit.
+  gap:
+    type: prep
+    kind: fest_akk
+    prep: durch
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Park
+  answers:
+  - durch den Park
+  chips:
+  - der
+  - Park
+  rc:
+  - PREP.FEST.AKK
+  - ART.AKK.M.DEF
+  primary: PREP.FEST.AKK
+  trigger:
+    kind: construction
+    id: praep_fest_akk
+    text_de: "„durch den Park“: Nach „durch“ steht immer Akkusativ. Das entscheidet nur die Präposition, nicht das Verb und nicht die Bedeutung."
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: freizeit
+  register: neutral
+  frame: praep.183
+  lemmas: []
+- id: praep.184
+  sentence: Ich trinke meinen Kaffee immer ___.
+  gap:
+    type: prep
+    kind: fest_akk
+    prep: ohne
+    case: akk
+    np:
+      number: sg
+      det:
+        type: indef
+      adj: []
+      noun: Zucker
+  answers:
+  - ohne einen Zucker
+  chips:
+  - ein
+  - Zucker
+  rc:
+  - PREP.FEST.AKK
+  - ART.AKK.M.EIN
+  primary: PREP.FEST.AKK
+  trigger:
+    kind: construction
+    id: praep_fest_akk
+    text_de: "„ohne einen Zucker“: Nach „ohne“ steht immer Akkusativ. Das entscheidet nur die Präposition, nicht das Verb und nicht die Bedeutung."
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: essen
+  register: neutral
+  frame: praep.184
+  lemmas: []
+- id: praep.185
+  sentence: Das Auto ist ___ gefahren.
+  gap:
+    type: prep
+    kind: fest_akk
+    prep: gegen
+    case: akk
+    np:
+      number: sg
+      det:
+        type: indef
+      adj: []
+      noun: Baum
+  answers:
+  - gegen einen Baum
+  chips:
+  - ein
+  - Baum
+  rc:
+  - PREP.FEST.AKK
+  - ART.AKK.M.EIN
+  primary: PREP.FEST.AKK
+  trigger:
+    kind: construction
+    id: praep_fest_akk
+    text_de: "„gegen einen Baum“: Nach „gegen“ steht immer Akkusativ. Das entscheidet nur die Präposition, nicht das Verb und nicht die Bedeutung."
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: mobilitaet
+  register: neutral
+  frame: praep.185
+  lemmas: []
+- id: praep.186
+  sentence: Die Kinder sitzen ___ und warten auf das Essen.
+  gap:
+    type: prep
+    kind: fest_akk
+    prep: um
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Tisch
+  answers:
+  - um den Tisch
+  chips:
+  - der
+  - Tisch
+  rc:
+  - PREP.FEST.AKK
+  - ART.AKK.M.DEF
+  primary: PREP.FEST.AKK
+  trigger:
+    kind: construction
+    id: praep_fest_akk
+    text_de: "„um den Tisch“: Nach „um“ steht immer Akkusativ. Das entscheidet nur die Präposition, nicht das Verb und nicht die Bedeutung."
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: familie
+  register: neutral
+  frame: praep.186
+  lemmas: []
+- id: praep.187
+  sentence: Die Apotheke ist direkt ___.
+  gap:
+    type: prep
+    kind: fest_dat
+    prep: gegenüber
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Bahnhof
+  answers:
+  - gegenüber dem Bahnhof
+  chips:
+  - der
+  - Bahnhof
+  rc:
+  - PREP.FEST.DAT
+  - ART.DAT.M.DEF
+  primary: PREP.FEST.DAT
+  trigger:
+    kind: construction
+    id: praep_fest_dat
+    text_de: "„gegenüber dem Bahnhof“: Nach „gegenüber“ steht immer Dativ. Das entscheidet nur die Präposition, nicht das Verb und nicht die Bedeutung."
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: einkauf
+  register: neutral
+  frame: praep.187
+  lemmas: []
+- id: praep.188
+  sentence: Alle waren da ___.
+  gap:
+    type: prep
+    kind: fest_dat
+    prep: außer
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Chef
+  answers:
+  - außer dem Chef
+  chips:
+  - der
+  - Chef
+  rc:
+  - PREP.FEST.DAT
+  - ART.DAT.M.DEF
+  primary: PREP.FEST.DAT
+  trigger:
+    kind: construction
+    id: praep_fest_dat
+    text_de: "„außer dem Chef“: Nach „außer“ steht immer Dativ. Das entscheidet nur die Präposition, nicht das Verb und nicht die Bedeutung."
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: arbeit_team
+  register: neutral
+  frame: praep.188
+  lemmas: []
+- id: praep.189
+  sentence: Ich fahre jeden Tag ___ ins Büro.
+  gap:
+    type: prep
+    kind: fest_dat
+    prep: mit
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Bus
+  answers:
+  - mit dem Bus
+  chips:
+  - der
+  - Bus
+  rc:
+  - PREP.FEST.DAT
+  - ART.DAT.M.DEF
+  primary: PREP.FEST.DAT
+  trigger:
+    kind: construction
+    id: praep_fest_dat
+    text_de: "„mit dem Bus“: Nach „mit“ steht immer Dativ. Das entscheidet nur die Präposition, nicht das Verb und nicht die Bedeutung."
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: mobilitaet
+  register: neutral
+  frame: praep.189
+  lemmas: []
+- id: praep.190
+  sentence: Sie kommt gerade ___.
+  gap:
+    type: prep
+    kind: fest_dat
+    prep: aus
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Supermarkt
+  answers:
+  - aus dem Supermarkt
+  chips:
+  - der
+  - Supermarkt
+  rc:
+  - PREP.FEST.DAT
+  - ART.DAT.M.DEF
+  primary: PREP.FEST.DAT
+  trigger:
+    kind: construction
+    id: praep_fest_dat
+    text_de: "„aus dem Supermarkt“: Nach „aus“ steht immer Dativ. Das entscheidet nur die Präposition, nicht das Verb und nicht die Bedeutung."
+  number_forced_by:
+    kind: fixed
+  cefr: A2
+  domain: einkauf
+  register: neutral
+  frame: praep.190
+  lemmas: []
+- id: praep.191
+  sentence: Das Spiel fällt ___ aus.
+  gap:
+    type: prep
+    kind: fest_gen
+    prep: wegen
+    case: gen
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Regen
+  answers:
+  - wegen des Regens
+  chips:
+  - der
+  - Regen
+  rc:
+  - PREP.FEST.GEN
+  - ART.GEN.M.DEF
+  - NOUN.GEN.SG.S
+  primary: PREP.FEST.GEN
+  trigger:
+    kind: construction
+    id: praep_fest_gen
+    text_de: "„wegen des Regens“: Nach „wegen“ steht immer Genitiv. Das entscheidet nur die Präposition, nicht das Verb und nicht die Bedeutung."
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: freizeit
+  register: neutral
+  frame: praep.191
+  lemmas: []
+- id: praep.192
+  sentence: Wir wandern ___ auf den Berg.
+  gap:
+    type: prep
+    kind: fest_gen
+    prep: trotz
+    case: gen
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Kälte
+  answers:
+  - trotz der Kälte
+  chips:
+  - die
+  - Kälte
+  rc:
+  - PREP.FEST.GEN
+  - ART.GEN.F.DEF
+  primary: PREP.FEST.GEN
+  trigger:
+    kind: construction
+    id: praep_fest_gen
+    text_de: "„trotz der Kälte“: Nach „trotz“ steht immer Genitiv. Das entscheidet nur die Präposition, nicht das Verb und nicht die Bedeutung."
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: freizeit
+  register: neutral
+  frame: praep.192
+  lemmas: []
+- id: praep.193
+  sentence: Bitte schalte das Handy ___ aus.
+  gap:
+    type: prep
+    kind: fest_gen
+    prep: während
+    case: gen
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Besprechung
+  answers:
+  - während der Besprechung
+  chips:
+  - die
+  - Besprechung
+  rc:
+  - PREP.FEST.GEN
+  - ART.GEN.F.DEF
+  primary: PREP.FEST.GEN
+  trigger:
+    kind: construction
+    id: praep_fest_gen
+    text_de: "„während der Besprechung“: Nach „während“ steht immer Genitiv. Das entscheidet nur die Präposition, nicht das Verb und nicht die Bedeutung."
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: arbeit_team
+  register: neutral
+  frame: praep.193
+  lemmas: []
+- id: praep.194
+  sentence: Ich nehme heute ___ das Fahrrad.
+  gap:
+    type: prep
+    kind: fest_gen
+    prep: statt
+    case: gen
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Auto
+  answers:
+  - statt des Autos
+  chips:
+  - das
+  - Auto
+  rc:
+  - PREP.FEST.GEN
+  - ART.GEN.N.DEF
+  - NOUN.GEN.SG.S
+  primary: PREP.FEST.GEN
+  trigger:
+    kind: construction
+    id: praep_fest_gen
+    text_de: "„statt des Autos“: Nach „statt“ steht immer Genitiv. Das entscheidet nur die Präposition, nicht das Verb und nicht die Bedeutung."
+  number_forced_by:
+    kind: fixed
+  cefr: B1
+  domain: mobilitaet
+  register: neutral
+  frame: praep.194
   lemmas: []

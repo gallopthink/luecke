@@ -109,7 +109,7 @@
         <thead><tr><th>Regel</th><th>Niveau</th><th>Antworten</th><th>Beherrschung</th><th>Stand</th><th>Stufe</th><th>Gedächtnis</th><th>Erinnerung heute</th><th>nächste Wiederholung</th></tr></thead>
         <tbody>
           <% rs.sort_by { |r| [ r[:due_at] ? 0 : 1, r[:due_at].to_f ] }.each do |r| %>
-            <tr><td class="small"><%= r[:code] %></td><td><%= r[:cefr] %></td><td><%= r[:answers] %> (<%= r[:right] %> ✓)</td>
+            <tr><td><%= r[:title].presence || r[:code] %><br><span class="muted small"><%= r[:code] %></span></td><td><%= r[:cefr] %></td><td><%= r[:answers] %> (<%= r[:right] %> ✓)</td>
                 <td><%= pct(r[:mastery]) %></td><td><span class="ins-pill ins-pill--<%= r[:status] %>"><%= status_names[r[:status]] %></span></td><td><%= r[:tier] || "–" %></td>
                 <td><%= r[:memory] ? "#{r[:memory].round(1).to_s.sub(".0", "").sub(".", ",")} T." : "–" %></td><td><%= pct(r[:recall]) %></td>
                 <td><%= r[:due_at] ? (r[:due] ? "fällig" : l(r[:due_at], format: "%d.%m.%Y")) : "–" %></td></tr>

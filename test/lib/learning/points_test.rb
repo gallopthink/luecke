@@ -15,13 +15,13 @@ class Learning::PointsTest < ActiveSupport::TestCase
   end
 
   test "eszett bonus applies to correct answers only (AC-75)" do
-    assert_equal 3, Pts.for(correct: true, band: 2, eszett_typed: true)
+    assert_equal 2, Pts.for(correct: true, band: 2, eszett_typed: true), "no bonus by default (owner, 2026-12-20)"
     assert_equal 0, Pts.for(correct: false, band: 2, eszett_typed: true)
     assert_equal 5, Pts.for(correct: true, band: 2, eszett_typed: true, eszett_bonus: 3)
   end
 
   test "breakdown has the API shape" do
-    assert_equal({ base: 2, bonus: 1, awarded: 3, reason: "eszett_typed" }, Pts.breakdown(correct: true, band: 2, eszett_typed: true))
+    assert_equal({ base: 2, bonus: 1, awarded: 3, reason: "eszett_typed" }, Pts.breakdown(correct: true, band: 2, eszett_typed: true, eszett_bonus: 1))
     assert_equal({ base: 2, bonus: 0, awarded: 2, reason: nil }, Pts.breakdown(correct: true, band: 2))
     assert_equal({ base: 0, bonus: 0, awarded: 0, reason: nil }, Pts.breakdown(correct: false, band: 2, eszett_typed: true))
   end

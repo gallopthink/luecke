@@ -230,6 +230,12 @@ rules:
     cefr: A2
     position: 1030
     rulecard: PREP.VERB
+  - id: PREP.KASUS
+    topic: praepositionen
+    title_de: "Präpositionen mit festem Kasus (durch, ohne, mit, gegenüber, wegen, trotz)"
+    cefr: A2
+    position: 1035
+    rulecard: PREP.KASUS
   - id: PREP.PRONADV
     topic: praepositionen
     title_de: "da- und wo-Wörter (darauf, worüber, dafür)"
@@ -2108,6 +2114,36 @@ rule_contexts:
     attrs: {word_class: prep, phenomenon: prep_verb_dat, case: dat}
     triggers: ["construction:praep_verb_dat"]
     confusions: [PREP.VERB.AKK]
+  - code: PREP.FEST.AKK
+    rule: PREP.KASUS
+    cefr: A2
+    title_de: "Immer Akkusativ: durch, für, gegen, ohne, um (durch den Park, ohne meine Brille)"
+    difficulty_weight: 1.3
+    parent: PREP.KASUS
+    prerequisites: []
+    attrs: {word_class: prep, phenomenon: prep_fest_akk, case: akk}
+    triggers: ["construction:praep_fest_akk"]
+    confusions: [PREP.FEST.DAT]
+  - code: PREP.FEST.DAT
+    rule: PREP.KASUS
+    cefr: A2
+    title_de: "Immer Dativ: aus, bei, mit, nach, seit, von, zu, gegenüber, außer (gegenüber der Bank, außer mir)"
+    difficulty_weight: 1.3
+    parent: PREP.KASUS
+    prerequisites: []
+    attrs: {word_class: prep, phenomenon: prep_fest_dat, case: dat}
+    triggers: ["construction:praep_fest_dat"]
+    confusions: [PREP.FEST.AKK]
+  - code: PREP.FEST.GEN
+    rule: PREP.KASUS
+    cefr: B1
+    title_de: "Genitiv: wegen, trotz, während, statt, innerhalb, außerhalb, aufgrund (wegen des Regens)"
+    difficulty_weight: 1.6
+    parent: PREP.KASUS
+    prerequisites: []
+    attrs: {word_class: prep, phenomenon: prep_fest_gen, case: gen}
+    triggers: ["construction:praep_fest_gen"]
+    confusions: [PREP.FEST.DAT]
   - code: PREP.DA
     rule: PREP.PRONADV
     cefr: B1

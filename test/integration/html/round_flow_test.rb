@@ -231,8 +231,8 @@ class RoundFlowTest < ActionDispatch::IntegrationTest
     answer_html(round_id, expected)
     attempt = Attempt.order(:id).last
     assert_equal "correct", attempt.verdict
-    assert_equal "eszett_typed", attempt.feedback["points_breakdown"]["reason"]
-    assert_equal base + 1, attempt.feedback["points_breakdown"]["awarded"]
+    assert_nil attempt.feedback["points_breakdown"]["reason"], "no extra point for ß (owner, 2026-12-20)"
+    assert_equal base, attempt.feedback["points_breakdown"]["awarded"]
   end
 
   test "AC-49: a double submit with the same client_attempt_id is one attempt, one point event" do

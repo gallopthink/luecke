@@ -79,7 +79,7 @@ module Content
     # tell the meaning of the sentence from the gap, I didn't know which preposition was expected even in English").
     def prep_hint(exercise)
       gap = exercise.gap
-      return unless gap["type"] == "prep" && PrepHint::QUESTIONS.key?(gap["kind"].to_s)
+      return unless gap["type"] == "prep" && (PrepHint::QUESTIONS.key?(gap["kind"].to_s) || gap["kind"].to_s.start_with?("fest_"))
 
       noun = Array(exercise.answers).first.to_s.split.last.to_s
       { kind: gap["kind"].to_s, noun: noun[0] == noun[0]&.upcase ? noun : nil, prep: Array(exercise.answers).first.to_s.split.first.to_s.downcase }

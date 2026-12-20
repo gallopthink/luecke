@@ -11,7 +11,7 @@ def s(kind, before, prep, phrase, after, dom, why, kase: nil, reg: "neutral", al
   S << { kind: kind, before: before, prep: prep, phrase: phrase, after: after, dom: dom, why: why, kase: kase, reg: reg, alts: alts }
 end
 
-CEFR = { "ort_wo" => "A1", "ort_wohin" => "A1", "ort_woher" => "A2", "zeit_punkt" => "A1", "zeit_dauer" => "A2", "verb_akk" => "A2", "verb_dat" => "A2", "da" => "B1" }
+CEFR = { "ort_wo" => "A1", "ort_wohin" => "A1", "ort_woher" => "A2", "zeit_punkt" => "A1", "zeit_dauer" => "A2", "verb_akk" => "A2", "verb_dat" => "A2", "da" => "B1", "fest_akk" => "A2", "fest_dat" => "A2", "fest_gen" => "B1" }
 
 # ---- Wo? (place)
 k = "ort_wo"
@@ -224,6 +224,22 @@ s k, "Mit der Fähre fahren wir", "auf", "def Insel", " Rügen.", "urlaub", "", 
 s k, "Nächstes Jahr reisen wir", "auf", "=Kreta", ", weil es dort im Mai schon warm ist.", "urlaub", ""
 s k, "Leg die Bücher bitte", "auf", "def Regal", " über dem Schreibtisch.", "bildung", "", kase: "akk"
 s k, "Er schreibt die Einkaufsliste", "auf", "def Zettel", " und geht los.", "einkauf", "", kase: "akk"
+# prepositions with a fixed case (owner, 2026-12-20: (A) "yes"); appended, so the ids above stay
+k = "fest_akk"
+s k, "Jeden Morgen laufe ich", "durch", "def Park", " zur Arbeit.", "freizeit", "", kase: "akk"
+s k, "Ich trinke meinen Kaffee immer", "ohne", "indef Zucker", ".", "essen", "", kase: "akk"
+s k, "Das Auto ist", "gegen", "indef Baum", " gefahren.", "mobilitaet", "", kase: "akk"
+s k, "Die Kinder sitzen", "um", "def Tisch", " und warten auf das Essen.", "familie", "", kase: "akk"
+k = "fest_dat"
+s k, "Die Apotheke ist direkt", "gegenüber", "def Bahnhof", ".", "einkauf", "", kase: "dat"
+s k, "Alle waren da", "außer", "def Chef", ".", "arbeit_team", "", kase: "dat"
+s k, "Ich fahre jeden Tag", "mit", "def Bus", " ins Büro.", "mobilitaet", "", kase: "dat"
+s k, "Sie kommt gerade", "aus", "def Supermarkt", ".", "einkauf", "", kase: "dat"
+k = "fest_gen"
+s k, "Das Spiel fällt", "wegen", "def Regen", " aus.", "freizeit", "", kase: "gen"
+s k, "Wir wandern", "trotz", "def Kälte", " auf den Berg.", "freizeit", "", kase: "gen"
+s k, "Bitte schalte das Handy", "während", "def Besprechung", " aus.", "arbeit_team", "", kase: "gen"
+s k, "Ich nehme heute", "statt", "def Auto", " das Fahrrad.", "mobilitaet", "", kase: "gen"
 
 
 A1_Q = { "ort_wo" => "Wo?", "ort_wohin" => "Wohin?", "zeit_punkt" => "Wann?" }
@@ -255,7 +271,10 @@ out = S.each_with_index.map do |x, i|
   cefr = codes.map { |c| tax.rc(c).cefr }.push(CEFR.fetch(x[:kind])).max_by { |l| Grammar::Data::CEFR.index(l) }
   # A1 texts may only use the A1 word list (grammar:check AC-30): the question and the answer, the answer quoted
   # A1 texts may only use the A1 word list (grammar:check AC-30); the example after the colon is quoted, so its nouns are exempt
-  why = x[:kind].start_with?("ort_") ? Content::PrepWhy.place(x[:kind], infl.variants.first) : x[:why] # what the preposition means for places
+  why = if x[:kind].start_with?("ort_") then Content::PrepWhy.place(x[:kind], infl.variants.first) # what the preposition means for places
+        elsif x[:kind].start_with?("fest_") then Content::Corpus::PrepImporter.fixed_why(x[:kind], infl.variants.first)
+        else x[:why]
+        end
   if cefr == "A1" && why.include?(":") && !x[:kind].start_with?("ort_")
     head, tail = why.split(":", 2)
     why = "#{head}: „#{tail.strip.delete("„“").sub(/\.\z/, "")}“."

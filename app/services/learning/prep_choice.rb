@@ -15,6 +15,8 @@ module Learning
       "ort_wo" => %w[in an auf bei zu nach aus von], "ort_wohin" => %w[in an auf bei zu nach aus von], "ort_woher" => %w[in an auf bei zu nach aus von],
       "zeit_punkt" => %w[an in um zu seit vor ab bis für nach], "zeit_dauer" => %w[seit vor in ab bis für nach um],
       "verb_akk" => %w[auf an über für um von mit nach vor zu bei], "verb_dat" => %w[auf an über für um von mit nach vor zu bei aus],
+      "fest_akk" => %w[durch für gegen ohne um], "fest_dat" => %w[aus bei mit nach seit von zu gegenüber außer],
+      "fest_gen" => %w[wegen trotz während statt innerhalb außerhalb aufgrund],
       "da" => %w[darauf daran darüber dafür darum davon damit dazu worauf woran worüber wofür worum wovon womit wozu]
     }.freeze
 

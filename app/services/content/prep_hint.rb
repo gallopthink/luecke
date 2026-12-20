@@ -22,6 +22,21 @@ module Content
       "innerhalb" => { "en" => "within", "fr" => "en l'espace de" }, "über" => { "en" => "over (a holiday)", "fr" => "pendant (fête)" }
     }.freeze
 
+    # Prepositions with a fixed case: their meaning, so the learner knows which one is meant; the case is the task (PREP.FEST.*)
+    FIXED_MEANING = {
+      "durch" => { "en" => "through", "fr" => "à travers / par" }, "für" => { "en" => "for", "fr" => "pour" },
+      "gegen" => { "en" => "against", "fr" => "contre" }, "ohne" => { "en" => "without", "fr" => "sans" }, "um" => { "en" => "around", "fr" => "autour de" },
+      "aus" => { "en" => "out of / from", "fr" => "de / hors de" }, "bei" => { "en" => "at / with (someone)", "fr" => "chez / auprès de" },
+      "mit" => { "en" => "with", "fr" => "avec" }, "nach" => { "en" => "after / to", "fr" => "après / vers" }, "seit" => { "en" => "since", "fr" => "depuis" },
+      "von" => { "en" => "from / of", "fr" => "de" }, "zu" => { "en" => "to", "fr" => "à / chez" }, "zum" => { "en" => "to", "fr" => "à" },
+      "zur" => { "en" => "to", "fr" => "à" }, "beim" => { "en" => "at / while", "fr" => "chez / en" }, "vom" => { "en" => "from", "fr" => "du" },
+      "gegenüber" => { "en" => "opposite / towards", "fr" => "en face de / envers" }, "außer" => { "en" => "except", "fr" => "sauf" },
+      "wegen" => { "en" => "because of", "fr" => "à cause de" }, "trotz" => { "en" => "despite", "fr" => "malgré" },
+      "während" => { "en" => "during", "fr" => "pendant" }, "statt" => { "en" => "instead of", "fr" => "au lieu de" },
+      "anstatt" => { "en" => "instead of", "fr" => "au lieu de" }, "innerhalb" => { "en" => "within / inside", "fr" => "à l'intérieur de / en l'espace de" },
+      "außerhalb" => { "en" => "outside", "fr" => "en dehors de" }, "aufgrund" => { "en" => "due to", "fr" => "en raison de" }
+    }.freeze
+
     module_function
 
     # nil when the learner has no translation language or the gap has no hint
@@ -29,6 +44,11 @@ module Content
       return nil if hint.nil? || !Glossary::LANGUAGES.key?(lang.to_s)
 
       hint = hint.transform_keys(&:to_s)
+      if hint["kind"].to_s.start_with?("fest_")
+        meaning = FIXED_MEANING.dig(hint["prep"].to_s, lang.to_s) or return nil
+        gloss = hint["noun"].present? ? Glossary.lookup(hint["noun"], lang.to_s) : nil
+        return [ meaning, gloss ].compact.join(" · ")
+      end
       question = QUESTIONS.dig(hint["kind"], lang.to_s) or return nil
       gloss = hint["noun"].present? ? Glossary.lookup(hint["noun"], lang.to_s) : nil
       meaning = hint["kind"].to_s.start_with?("zeit_") ? TIME_MEANING.dig(hint["prep"].to_s, lang.to_s) : nil

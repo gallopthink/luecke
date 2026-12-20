@@ -1,0 +1,59 @@
+version: 1
+id: PREP.KASUS
+covers:
+- PREP.FEST.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf, 2026-12-20)
+reviewed_at: '2026-12-20'
+title_de: Präpositionen mit festem Kasus
+variants:
+- cefr_min: A1
+  rule_de: 'Nach diesen Präpositionen steht immer der gleiche Kasus. Lerne die Präposition mit ihrem Kasus.'
+  examples:
+  - de: Wir gehen **durch den** Park.
+  - de: Ich fahre **mit dem** Bus.
+  mistake_de: 'Fehler: mit den Bus. Richtig: mit dem Bus.'
+  hook_de: 'durch, für, gegen, ohne, um: Akkusativ. aus, bei, mit, nach, seit, von, zu: Dativ.'
+- cefr_min: A2
+  rule_de: 'Diese Präpositionen haben immer ihren Kasus. Was entscheidet, ist nur die Präposition: nicht die Bedeutung, nicht das Verb. Wechselpräpositionen (in, an, auf, über, unter, vor, hinter, neben, zwischen) sind anders: dort entscheidet wo? (Dativ) oder wohin? (Akkusativ).'
+  table:
+    headers:
+    - Akkusativ
+    - Dativ
+    - Genitiv
+    rows:
+    - - durch den Park
+      - aus dem Haus
+      - wegen des Regens
+    - - für meinen Bruder
+      - bei meiner Tante
+      - trotz der Kälte
+    - - gegen die Wand
+      - mit dem Bus
+      - während des Essens
+    - - ohne meine Brille
+      - gegenüber der Bank
+      - statt des Zuges
+    - - um den Tisch
+      - außer mir
+      - innerhalb einer Woche
+  examples:
+  - de: Ich kann nicht **ohne meine** Brille lesen.
+  - de: Die Schule liegt **gegenüber unserem** Haus.
+  - de: '**Wegen des** Staus komme ich später.'
+  mistake_de: 'Fehler: gegenüber unser Haus. Richtig: gegenüber unserem Haus (Dativ).'
+  hook_de: 'Die Präposition entscheidet: ohne → Akkusativ, gegenüber → Dativ, wegen → Genitiv.'
+error_patterns:
+- id: prep_wrong
+  when:
+    expected:
+      word_class: prep
+    given:
+      word_class: prep
+  note_de: Hier passt „{expected}“, nicht „{given}“.
+  cause_de: Falsche Präposition
+see_also:
+- GOV.PREP.AKK
+- GOV.PREP.DAT
+- GOV.PREP.GEN
+- GOV.PREP.WECHSEL

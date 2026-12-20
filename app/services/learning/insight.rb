@@ -39,7 +39,7 @@ module Learning
                  else "nearly"
                  end
         recall = st&.last_seen_at && st.stability.to_f.positive? ? 2.0**(-((@at - st.last_seen_at) / 86_400.0) / st.stability) : nil
-        { code: info.code, topic: info.topic, cefr: info.cefr, answers: st&.n.to_i, right: st&.n_correct.to_i, mastery: eff, status: status,
+        { code: info.code, title: info.title, topic: info.topic, cefr: info.cefr, answers: st&.n.to_i, right: st&.n_correct.to_i, mastery: eff, status: status,
           tier: st&.tier, memory: st&.stability, recall: recall, due_at: st&.n.to_i.positive? ? st.due_at : nil,
           due: st&.n.to_i.positive? && est.due?(info.code, @at) }
       end

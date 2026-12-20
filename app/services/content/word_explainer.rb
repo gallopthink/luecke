@@ -67,7 +67,32 @@ module Content
     # The grid is still shown when no sentence could be written: the learner can see the forms and find the right cell.
     def fallback(err, info = {})
       Explanation.new(slot: err[:slot], given: err[:given], expected: err[:expected], source: :fallback,
-                      text: article_reason(err) || say("fallback", given: err[:given], expected: err[:expected]), table: table_for(err, info))
+                      text: article_reason(err) || wrong_prep_reason(err) || say("fallback", given: err[:given], expected: err[:expected]), table: table_for(err, info))
+    end
+
+    # A wrong preposition: what the learner's preposition is for, so the mix-up is explained (owner, 2026-12-20: "for such a clear
+    # preposition mix-up, remind the user what the mistaken preposition is for").
+    PREP_USE = {
+      "in" => "„in“: drinnen (wo?) oder hinein (wohin?): im Kino, ins Kino.", "an" => "„an“: direkt am Rand oder daneben: am Fenster, an die Wand.",
+      "auf" => "„auf“: oben auf einer Fläche: auf dem Tisch, auf den Balkon.", "zu" => "„zu“: Ziel, eine Person oder ein Ort, wo man etwas macht, ohne hinein: zum Arzt, zur Haltestelle.",
+      "nach" => "„nach“: Städte und Länder ohne Artikel, nach Hause, und zeitlich danach: nach Berlin, nach dem Essen.",
+      "bei" => "„bei“: bei einer Person, in ihrem Laden oder ihrer Praxis: beim Arzt, bei Oma.", "aus" => "„aus“: von drinnen heraus: aus dem Haus, aus Spanien.",
+      "von" => "„von“: Herkunft von einer Person oder einem Ort daneben: vom Arzt, von der Arbeit.", "mit" => "„mit“: zusammen mit, oder ein Mittel: mit dir, mit dem Bus.",
+      "für" => "„für“: für jemanden, ein Zweck oder eine geplante Dauer: für dich, für zwei Wochen.", "über" => "„über“: oben drüber, quer hinüber oder ein Thema: über dem Tisch, über die Straße.",
+      "unter" => "„unter“: darunter: unter dem Tisch.", "vor" => "„vor“: davor (Ort) oder schon vorbei (Zeit): vor dem Haus, vor einer Woche.",
+      "hinter" => "„hinter“: dahinter: hinter dem Haus.", "neben" => "„neben“: direkt daneben: neben der Tür.", "zwischen" => "„zwischen“: in der Mitte von zwei Dingen: zwischen den Stühlen.",
+      "um" => "„um“: Uhrzeit oder rund herum: um acht Uhr, um den Tisch.", "seit" => "„seit“: begann in der Vergangenheit und dauert noch: seit einem Jahr.",
+      "durch" => "„durch“: auf einer Seite hinein, auf der anderen hinaus: durch den Park.", "gegen" => "„gegen“: dagegen, oder ungefähr (Zeit): gegen die Wand, gegen acht.",
+      "ohne" => "„ohne“: nicht mit: ohne Zucker.", "wegen" => "„wegen“: der Grund: wegen des Regens.", "trotz" => "„trotz“: obwohl etwas dagegen spricht: trotz des Regens.",
+      "während" => "„während“: in der gleichen Zeit: während des Essens.", "ab" => "„ab“: von einem Zeitpunkt an: ab Montag.", "bis" => "„bis“: das Ende: bis Montag."
+    }.freeze
+    PREP_LONG = { "im" => "in", "ins" => "in", "am" => "an", "ans" => "an", "aufs" => "auf", "zum" => "zu", "zur" => "zu", "beim" => "bei", "vom" => "von" }.freeze
+
+    def wrong_prep_reason(err)
+      given, expected = [ err[:given], err[:expected] ].map { |w| w.to_s.downcase }.map { |w| PREP_LONG.fetch(w, w) }
+      return nil unless given != expected && PREP_USE.key?(given) && PREP_USE.key?(expected)
+
+      [ say("fallback", given: err[:given], expected: err[:expected]), "Wofür „#{err[:given]}“ ist: #{PREP_USE[given]}", "Hier: #{PREP_USE[expected]}" ].join(" ")
     end
 
     # A fixed article in a preposition gap ("durch ein Wunder") has no grammar facets, so the usual text cannot be written; the noun's

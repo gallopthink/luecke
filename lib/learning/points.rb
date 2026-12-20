@@ -2,7 +2,7 @@ module Learning
   # Points (docs/02-architecture.md 6.6, AC-48/49/75). Strictly increasing with the rule's difficulty band, never negative.
   module Points
     BAND = { "A1" => 1, "A2" => 1, "B1" => 2, "B2" => 2, "C1" => 3 }.freeze
-    DEFAULT_ESZETT_BONUS = 1
+    DEFAULT_ESZETT_BONUS = 0 # no extra point for ß (owner, 2026-12-20)
 
     module_function
 

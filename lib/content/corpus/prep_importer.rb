@@ -7,7 +7,11 @@ module Content
     class PrepImporter
       FILE = Rails.root.join("data/prep_corpus.tsv")
       CEFR = { "ort_wo" => "A1", "ort_wohin" => "A1", "zeit_punkt" => "A1", "ort_woher" => "A2", "zeit_dauer" => "A2", "verb_akk" => "A2",
-               "verb_dat" => "A2", "da" => "B1" }.freeze
+               "verb_dat" => "A2", "da" => "B1", "fest_akk" => "A2", "fest_dat" => "A2", "fest_gen" => "B1" }.freeze
+      FEST_CASE = { "fest_akk" => "Akkusativ", "fest_dat" => "Dativ", "fest_gen" => "Genitiv" }.freeze
+      # data/prep_corpus_fest.tsv (script/grammar/prep_corpus_fest.py): fixed-case prepositions and the rarer two-way ones (owner,
+      # 2026-12-20: "why am I not seeing more exotic prepositions")
+      FEST_FILE = Rails.root.join("data/prep_corpus_fest.tsv")
       WHY = {
         "ort_wo" => ->(a) { PrepWhy.place("ort_wo", a) },
         "ort_wohin" => ->(a) { PrepWhy.place("ort_wohin", a) },
@@ -16,12 +20,23 @@ module Content
         "zeit_dauer" => ->(a) { "Zeitraum: „#{a}“ (seit: dauert noch an; vor: schon vorbei; in: kommt noch; für: geplante Dauer)." },
         "verb_akk" => ->(a) { "Das Verb (oder Adjektiv) hat eine feste Präposition mit Akkusativ: „#{a}“." },
         "verb_dat" => ->(a) { "Das Verb (oder Adjektiv) hat eine feste Präposition mit Dativ: „#{a}“." },
-        "da" => ->(a) { PrepImporter.pronominal_why(a) }
+        "da" => ->(a) { PrepImporter.pronominal_why(a) },
+        "fest_akk" => ->(a) { PrepImporter.fixed_why("fest_akk", a) },
+        "fest_dat" => ->(a) { PrepImporter.fixed_why("fest_dat", a) },
+        "fest_gen" => ->(a) { PrepImporter.fixed_why("fest_gen", a) }
       }.freeze
       Result = OrderImporter::Result
 
       # darüber = über + das (a thing): "über es" does not exist; worüber = the question about it (owner, 2026-12-18: the old text was
       # not understandable)
+      # The preposition decides the case, nothing else: not the meaning, not the verb (owner, 2026-12-20: "the meaning doesn't determine
+      # the case"). Example first, then the rule.
+      def self.fixed_why(kind, answer)
+        prep = answer.to_s.split.first.to_s.downcase
+        prep = { "zum" => "zu", "zur" => "zu", "beim" => "bei", "vom" => "von" }.fetch(prep, prep)
+        "„#{answer}“: Nach „#{prep}“ steht immer #{FEST_CASE.fetch(kind)}. Das entscheidet nur die Präposition, nicht das Verb und nicht die Bedeutung."
+      end
+
       def self.pronominal_why(word)
         prep = word.sub(/\A(da|wo)r?/, "")
         if word.start_with?("wo")
