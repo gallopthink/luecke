@@ -147,7 +147,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? „auf der Arbeit“. „auf“ + Wo? → Dativ. „auf“: oben auf etwas, oder bei einer Party oder der Arbeit. So: auf dem Tisch, auf der Party, auf der Arbeit.'
+    text_de: 'Wo? „auf der Arbeit“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -180,7 +180,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? „auf der Party“. „auf“ + Wo? → Dativ. „auf“: oben auf etwas, oder bei einer Party oder der Arbeit. So: auf dem Tisch, auf der Party, auf der Arbeit.'
+    text_de: 'Wo? „auf der Party“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -279,7 +279,7 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wo
-    text_de: 'Wo? „auf dem Tisch“. „auf“ + Wo? → Dativ. „auf“: oben auf etwas, oder bei einer Party oder der Arbeit. So: auf dem Tisch, auf der Party, auf der Arbeit.'
+    text_de: 'Wo? „auf dem Tisch“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
   number_forced_by:
     kind: fixed
   cefr: A1
@@ -630,6 +630,456 @@ sentences:
   frame: praep.020
   lemmas: []
 - id: praep.021
+  sentence: Die Katze liegt den ganzen Tag ___ in der Sonne, ganz oben über der Straße.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Dach
+  answers:
+  - auf dem Dach
+  chips:
+  - das
+  - Dach
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.N.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? „auf dem Dach“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: wohnen
+  register: neutral
+  frame: praep.021
+  lemmas: []
+- id: praep.022
+  sentence: Wir frühstücken im Sommer ___ und sehen auf den Park.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Balkon
+  answers:
+  - auf dem Balkon
+  chips:
+  - der
+  - Balkon
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? „auf dem Balkon“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: wohnen
+  register: neutral
+  frame: praep.022
+  lemmas: []
+- id: praep.023
+  sentence: Dein Handy liegt ___, direkt neben der Tastatur.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Schreibtisch
+  answers:
+  - auf dem Schreibtisch
+  chips:
+  - der
+  - Schreibtisch
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? „auf dem Schreibtisch“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: wohnen
+  register: neutral
+  frame: praep.023
+  lemmas: []
+- id: praep.024
+  sentence: Nach dem Essen schläft Opa immer kurz ___ im Wohnzimmer.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Sofa
+  answers:
+  - auf dem Sofa
+  chips:
+  - das
+  - Sofa
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.N.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? „auf dem Sofa“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: familie
+  register: neutral
+  frame: praep.024
+  lemmas: []
+- id: praep.025
+  sentence: Die Kinder sitzen ___ und spielen mit den Autos.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Boden
+  answers:
+  - auf dem Boden
+  chips:
+  - der
+  - Boden
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? „auf dem Boden“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: familie
+  register: neutral
+  frame: praep.025
+  lemmas: []
+- id: praep.026
+  sentence: Die Nummer steht ___ an der Kühlschranktür.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Zettel
+  answers:
+  - auf dem Zettel
+  chips:
+  - der
+  - Zettel
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? „auf dem Zettel“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: wohnen
+  register: neutral
+  frame: praep.026
+  lemmas: []
+- id: praep.027
+  sentence: Der Kuchen steht schon ___, nimm dir ein Stück.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Teller
+  answers:
+  - auf dem Teller
+  chips:
+  - der
+  - Teller
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? „auf dem Teller“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: essen
+  register: neutral
+  frame: praep.027
+  lemmas: []
+- id: praep.028
+  sentence: Wir machen ein Picknick ___ hinter dem See.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Wiese
+  answers:
+  - auf der Wiese
+  chips:
+  - die
+  - Wiese
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.F.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? „auf der Wiese“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: freizeit
+  register: neutral
+  frame: praep.028
+  lemmas: []
+- id: praep.029
+  sentence: Am Sonntag waren wir ___ und hatten eine tolle Aussicht.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Berg
+  answers:
+  - auf dem Berg
+  chips:
+  - der
+  - Berg
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.M.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? „auf dem Berg“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: freizeit
+  register: neutral
+  frame: praep.029
+  lemmas: []
+- id: praep.030
+  sentence: Er wartet ___ über dem Rhein auf uns.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Brücke
+  answers:
+  - auf der Brücke
+  chips:
+  - die
+  - Brücke
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.F.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? „auf der Brücke“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: mobilitaet
+  register: neutral
+  frame: praep.030
+  lemmas: []
+- id: praep.031
+  sentence: Meine Eltern haben ein Ferienhaus ___. Wir fahren jeden Sommer hin.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: ''
+    rest:
+    - Mallorca
+  answers:
+  - auf Mallorca
+  chips:
+  - Mallorca
+  rc:
+  - PREP.ORT.WO
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? „auf Mallorca“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: urlaub
+  register: neutral
+  frame: praep.031
+  lemmas: []
+- id: praep.032
+  sentence: Die Familie lebt seit Jahren ___ Sylt und liebt das Meer.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Insel
+  answers:
+  - auf der Insel
+  chips:
+  - die
+  - Insel
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.F.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? „auf der Insel“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: urlaub
+  register: neutral
+  frame: praep.032
+  lemmas: []
+- id: praep.033
+  sentence: Im Urlaub waren wir ___ und haben viel gebadet.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: ''
+    rest:
+    - Kreta
+  answers:
+  - auf Kreta
+  chips:
+  - Kreta
+  rc:
+  - PREP.ORT.WO
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? „auf Kreta“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: urlaub
+  register: neutral
+  frame: praep.033
+  lemmas: []
+- id: praep.034
+  sentence: Auf der Fähre sind alle müde. Bald sind wir ___.
+  gap:
+    type: prep
+    kind: ort_wo
+    prep: auf
+    case: dat
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Insel
+  answers:
+  - auf der Insel
+  chips:
+  - die
+  - Insel
+  rc:
+  - PREP.ORT.WO
+  - ART.DAT.F.DEF
+  primary: PREP.ORT.WO
+  trigger:
+    kind: construction
+    id: praep_ort_wo
+    text_de: 'Wo? „auf der Insel“. „auf“ + Wo? → Dativ. „auf“: oben auf einer Fläche: auf dem Tisch, auf dem Balkon. Auch bei Festen: auf der Party, auf einem Konzert. Auch auf Plätzen und Inseln: auf dem Markt, auf Mallorca. Und: auf der Arbeit, auf der Post.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: urlaub
+  register: neutral
+  frame: praep.034
+  lemmas: []
+- id: praep.035
   sentence: Es ist spät, ich gehe jetzt ___.
   gap:
     type: prep
@@ -654,9 +1104,9 @@ sentences:
   cefr: A1
   domain: alltag
   register: neutral
-  frame: praep.021
+  frame: praep.035
   lemmas: []
-- id: praep.022
+- id: praep.036
   sentence: Mir geht es schlecht, ich muss ___.
   gap:
     type: prep
@@ -686,9 +1136,9 @@ sentences:
   cefr: A1
   domain: gesundheit
   register: neutral
-  frame: praep.022
+  frame: praep.036
   lemmas: []
-- id: praep.023
+- id: praep.037
   sentence: Heute Abend gehen wir ___. Der neue Film läuft.
   gap:
     type: prep
@@ -718,9 +1168,9 @@ sentences:
   cefr: A1
   domain: freizeit
   register: neutral
-  frame: praep.023
+  frame: praep.037
   lemmas: []
-- id: praep.024
+- id: praep.038
   sentence: Im Sommer fliegen wir ___.
   gap:
     type: prep
@@ -745,9 +1195,9 @@ sentences:
   cefr: A1
   domain: urlaub
   register: neutral
-  frame: praep.024
+  frame: praep.038
   lemmas: []
-- id: praep.025
+- id: praep.039
   sentence: Kommst du am Samstag mit ___? Lena feiert Geburtstag.
   gap:
     type: prep
@@ -775,15 +1225,15 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? „auf die Party“. „auf“ + Wohin? → Akkusativ. „auf“: oben auf etwas, oder zu einer Party. So: auf den Tisch, auf die Party.'
+    text_de: 'Wohin? „auf die Party“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
   number_forced_by:
     kind: fixed
   cefr: A1
   domain: party
   register: neutral
-  frame: praep.025
+  frame: praep.039
   lemmas: []
-- id: praep.026
+- id: praep.040
   sentence: Ich fahre jeden Tag mit dem Rad ___.
   gap:
     type: prep
@@ -813,9 +1263,9 @@ sentences:
   cefr: A1
   domain: mobilitaet
   register: neutral
-  frame: praep.026
+  frame: praep.040
   lemmas: []
-- id: praep.027
+- id: praep.041
   sentence: Am Wochenende fahren wir ___, wir wollen schwimmen.
   gap:
     type: prep
@@ -845,9 +1295,9 @@ sentences:
   cefr: A1
   domain: urlaub
   register: neutral
-  frame: praep.027
+  frame: praep.041
   lemmas: []
-- id: praep.028
+- id: praep.042
   sentence: Leg den Schlüssel bitte ___.
   gap:
     type: prep
@@ -872,15 +1322,15 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? „auf den Tisch“. „auf“ + Wohin? → Akkusativ. „auf“: oben auf etwas, oder zu einer Party. So: auf den Tisch, auf die Party.'
+    text_de: 'Wohin? „auf den Tisch“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
   number_forced_by:
     kind: fixed
   cefr: A1
   domain: wohnen
   register: neutral
-  frame: praep.028
+  frame: praep.042
   lemmas: []
-- id: praep.029
+- id: praep.043
   sentence: Nach der Arbeit gehe ich noch ___ und kaufe Brot.
   gap:
     type: prep
@@ -910,9 +1360,9 @@ sentences:
   cefr: A1
   domain: einkauf
   register: neutral
-  frame: praep.029
+  frame: praep.043
   lemmas: []
-- id: praep.030
+- id: praep.044
   sentence: Wir ziehen nächstes Jahr ___.
   gap:
     type: prep
@@ -937,9 +1387,9 @@ sentences:
   cefr: A1
   domain: wohnen
   register: neutral
-  frame: praep.030
+  frame: praep.044
   lemmas: []
-- id: praep.031
+- id: praep.045
   sentence: Häng das Bild bitte ___.
   gap:
     type: prep
@@ -970,9 +1420,9 @@ sentences:
   cefr: A1
   domain: wohnen
   register: neutral
-  frame: praep.031
+  frame: praep.045
   lemmas: []
-- id: praep.032
+- id: praep.046
   sentence: Ich muss noch ___, ich brauche Bargeld.
   gap:
     type: prep
@@ -1002,9 +1452,9 @@ sentences:
   cefr: A1
   domain: arbeit_finanzen
   register: neutral
-  frame: praep.032
+  frame: praep.046
   lemmas: []
-- id: praep.033
+- id: praep.047
   sentence: Sie fährt im Winter zum Skifahren ___.
   gap:
     type: prep
@@ -1031,9 +1481,9 @@ sentences:
   cefr: A1
   domain: urlaub
   register: neutral
-  frame: praep.033
+  frame: praep.047
   lemmas: []
-- id: praep.034
+- id: praep.048
   sentence: Stell die Milch bitte ___.
   gap:
     type: prep
@@ -1064,9 +1514,9 @@ sentences:
   cefr: A1
   domain: essen
   register: neutral
-  frame: praep.034
+  frame: praep.048
   lemmas: []
-- id: praep.035
+- id: praep.049
   sentence: Es ist so schönes Wetter, wir gehen jetzt ___.
   gap:
     type: prep
@@ -1097,9 +1547,9 @@ sentences:
   cefr: A1
   domain: freizeit
   register: neutral
-  frame: praep.035
+  frame: praep.049
   lemmas: []
-- id: praep.036
+- id: praep.050
   sentence: Er bringt die Kleine jeden Morgen ___.
   gap:
     type: prep
@@ -1133,9 +1583,9 @@ sentences:
   cefr: A1
   domain: familie
   register: neutral
-  frame: praep.036
+  frame: praep.050
   lemmas: []
-- id: praep.037
+- id: praep.051
   sentence: Fährst du heute noch ___? Ich brauche etwas aus der Apotheke.
   gap:
     type: prep
@@ -1166,9 +1616,9 @@ sentences:
   cefr: A1
   domain: einkauf
   register: neutral
-  frame: praep.037
+  frame: praep.051
   lemmas: []
-- id: praep.038
+- id: praep.052
   sentence: Heute Abend gehe ich ___. Sie kocht für uns.
   gap:
     type: prep
@@ -1200,9 +1650,9 @@ sentences:
   cefr: A2
   domain: freunde
   register: neutral
-  frame: praep.038
+  frame: praep.052
   lemmas: []
-- id: praep.039
+- id: praep.053
   sentence: Mein Flug geht um sechs, ich fahre jetzt ___.
   gap:
     type: prep
@@ -1232,9 +1682,9 @@ sentences:
   cefr: A1
   domain: reisen
   register: neutral
-  frame: praep.039
+  frame: praep.053
   lemmas: []
-- id: praep.040
+- id: praep.054
   sentence: Am Sonntag fahren wir ___ zu meinen Eltern.
   gap:
     type: prep
@@ -1258,15 +1708,465 @@ sentences:
   trigger:
     kind: construction
     id: praep_ort_wohin
-    text_de: 'Wohin? „aufs Land“ (aufs = auf das). „auf“ + Wohin? → Akkusativ. „auf“: oben auf etwas, oder zu einer Party. So: auf den Tisch, auf die Party.'
+    text_de: 'Wohin? „aufs Land“ (aufs = auf das). „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
   number_forced_by:
     kind: fixed
   cefr: A1
   domain: familie
   register: neutral
-  frame: praep.040
+  frame: praep.054
   lemmas: []
-- id: praep.041
+- id: praep.055
+  sentence: Stell die Vase bitte ___, mitten zwischen die Teller.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Tisch
+  answers:
+  - auf den Tisch
+  chips:
+  - der
+  - Tisch
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.M.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? „auf den Tisch“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: wohnen
+  register: neutral
+  frame: praep.055
+  lemmas: []
+- id: praep.056
+  sentence: Der Techniker klettert ___, um die Antenne zu reparieren.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Dach
+  answers:
+  - auf das Dach
+  chips:
+  - das
+  - Dach
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.N.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? „auf das Dach“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: wohnen
+  register: neutral
+  frame: praep.056
+  lemmas: []
+- id: praep.057
+  sentence: Leg deine Jacke nicht ___, häng sie an die Garderobe!
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Boden
+  answers:
+  - auf den Boden
+  chips:
+  - der
+  - Boden
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.M.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? „auf den Boden“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: familie
+  register: neutral
+  frame: praep.057
+  lemmas: []
+- id: praep.058
+  sentence: Ich bin so müde, ich lege mich kurz ___.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Sofa
+  answers:
+  - auf das Sofa
+  chips:
+  - das
+  - Sofa
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.N.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? „auf das Sofa“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: familie
+  register: neutral
+  frame: praep.058
+  lemmas: []
+- id: praep.059
+  sentence: Er setzt sich ___ am Fenster und liest.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Stuhl
+  answers:
+  - auf den Stuhl
+  chips:
+  - der
+  - Stuhl
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.M.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? „auf den Stuhl“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: wohnen
+  register: neutral
+  frame: praep.059
+  lemmas: []
+- id: praep.060
+  sentence: Schreib deine Nummer ___, dann rufe ich dich an.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Zettel
+  answers:
+  - auf den Zettel
+  chips:
+  - der
+  - Zettel
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.M.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? „auf den Zettel“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: arbeit_team
+  register: neutral
+  frame: praep.060
+  lemmas: []
+- id: praep.061
+  sentence: Die Kinder rennen ___ und schaukeln.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Spielplatz
+  answers:
+  - auf den Spielplatz
+  chips:
+  - der
+  - Spielplatz
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.M.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? „auf den Spielplatz“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: familie
+  register: neutral
+  frame: praep.061
+  lemmas: []
+- id: praep.062
+  sentence: Wir steigen morgen ___ und machen oben ein Foto.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Berg
+  answers:
+  - auf den Berg
+  chips:
+  - der
+  - Berg
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.M.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? „auf den Berg“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: freizeit
+  register: neutral
+  frame: praep.062
+  lemmas: []
+- id: praep.063
+  sentence: Stell die Blumen ___, da haben sie mehr Sonne.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Balkon
+  answers:
+  - auf den Balkon
+  chips:
+  - der
+  - Balkon
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.M.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? „auf den Balkon“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: wohnen
+  register: neutral
+  frame: praep.063
+  lemmas: []
+- id: praep.064
+  sentence: Im Sommer fliegen wir ___ und mieten ein Ferienhaus.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: ''
+    rest:
+    - Mallorca
+  answers:
+  - auf Mallorca
+  chips:
+  - Mallorca
+  rc:
+  - PREP.ORT.WOHIN
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? „auf Mallorca“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: urlaub
+  register: neutral
+  frame: praep.064
+  lemmas: []
+- id: praep.065
+  sentence: Mit der Fähre fahren wir ___ Rügen.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Insel
+  answers:
+  - auf die Insel
+  chips:
+  - die
+  - Insel
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.F.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? „auf die Insel“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: urlaub
+  register: neutral
+  frame: praep.065
+  lemmas: []
+- id: praep.066
+  sentence: Nächstes Jahr reisen wir ___, weil es dort im Mai schon warm ist.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: ''
+    rest:
+    - Kreta
+  answers:
+  - auf Kreta
+  chips:
+  - Kreta
+  rc:
+  - PREP.ORT.WOHIN
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? „auf Kreta“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: urlaub
+  register: neutral
+  frame: praep.066
+  lemmas: []
+- id: praep.067
+  sentence: Leg die Bücher bitte ___ über dem Schreibtisch.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Regal
+  answers:
+  - auf das Regal
+  chips:
+  - das
+  - Regal
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.N.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? „auf das Regal“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: bildung
+  register: neutral
+  frame: praep.067
+  lemmas: []
+- id: praep.068
+  sentence: Er schreibt die Einkaufsliste ___ und geht los.
+  gap:
+    type: prep
+    kind: ort_wohin
+    prep: auf
+    case: akk
+    np:
+      number: sg
+      det:
+        type: def
+      adj: []
+      noun: Zettel
+  answers:
+  - auf den Zettel
+  chips:
+  - der
+  - Zettel
+  rc:
+  - PREP.ORT.WOHIN
+  - ART.AKK.M.DEF
+  primary: PREP.ORT.WOHIN
+  trigger:
+    kind: construction
+    id: praep_ort_wohin
+    text_de: 'Wohin? „auf den Zettel“. „auf“ + Wohin? → Akkusativ. „auf“: auf eine Fläche: auf den Tisch, auf den Balkon. Auch zu Festen: auf die Party, auf ein Konzert. Auch auf Plätze und Inseln: auf den Markt, auf eine Insel. Und: auf die Post, auf die Toilette.'
+  number_forced_by:
+    kind: fixed
+  cefr: A1
+  domain: einkauf
+  register: neutral
+  frame: praep.068
+  lemmas: []
+- id: praep.069
   sentence: Meine Kollegin kommt ___.
   gap:
     type: prep
@@ -1291,9 +2191,9 @@ sentences:
   cefr: A2
   domain: arbeit_team
   register: neutral
-  frame: praep.041
+  frame: praep.069
   lemmas: []
-- id: praep.042
+- id: praep.070
   sentence: Ich komme gerade ___ und bin total müde.
   gap:
     type: prep
@@ -1324,9 +2224,9 @@ sentences:
   cefr: A2
   domain: arbeit_team
   register: neutral
-  frame: praep.042
+  frame: praep.070
   lemmas: []
-- id: praep.043
+- id: praep.071
   sentence: Er kommt gerade ___ und hat ein Rezept dabei.
   gap:
     type: prep
@@ -1356,9 +2256,9 @@ sentences:
   cefr: A2
   domain: gesundheit
   register: neutral
-  frame: praep.043
+  frame: praep.071
   lemmas: []
-- id: praep.044
+- id: praep.072
   sentence: Wann kommst du ___ zurück?
   gap:
     type: prep
@@ -1389,9 +2289,9 @@ sentences:
   cefr: A2
   domain: urlaub
   register: neutral
-  frame: praep.044
+  frame: praep.072
   lemmas: []
-- id: praep.045
+- id: praep.073
   sentence: Sie holt die Kinder um vier ___ ab.
   gap:
     type: prep
@@ -1422,9 +2322,9 @@ sentences:
   cefr: A2
   domain: familie
   register: neutral
-  frame: praep.045
+  frame: praep.073
   lemmas: []
-- id: praep.046
+- id: praep.074
   sentence: Wir kommen gerade ___, der Film war toll.
   gap:
     type: prep
@@ -1455,9 +2355,9 @@ sentences:
   cefr: A2
   domain: freizeit
   register: neutral
-  frame: praep.046
+  frame: praep.074
   lemmas: []
-- id: praep.047
+- id: praep.075
   sentence: Ich habe gerade eine Nachricht ___ bekommen.
   gap:
     type: prep
@@ -1489,9 +2389,9 @@ sentences:
   cefr: A2
   domain: arbeit_team
   register: neutral
-  frame: praep.047
+  frame: praep.075
   lemmas: []
-- id: praep.048
+- id: praep.076
   sentence: Er arbeitet heute ___. Ins Büro fährt er nicht.
   gap:
     type: prep
@@ -1518,9 +2418,9 @@ sentences:
   cefr: A2
   domain: arbeit_homeoffice
   register: neutral
-  frame: praep.048
+  frame: praep.076
   lemmas: []
-- id: praep.049
+- id: praep.077
   sentence: Nimm bitte die Milch ___.
   gap:
     type: prep
@@ -1551,9 +2451,9 @@ sentences:
   cefr: A2
   domain: essen
   register: neutral
-  frame: praep.049
+  frame: praep.077
   lemmas: []
-- id: praep.050
+- id: praep.078
   sentence: Das Paket kommt direkt ___.
   gap:
     type: prep
@@ -1578,9 +2478,9 @@ sentences:
   cefr: A2
   domain: einkauf
   register: neutral
-  frame: praep.050
+  frame: praep.078
   lemmas: []
-- id: praep.051
+- id: praep.079
   sentence: Wir kommen gerade ___. Sie war super.
   gap:
     type: prep
@@ -1611,9 +2511,9 @@ sentences:
   cefr: A2
   domain: party
   register: neutral
-  frame: praep.051
+  frame: praep.079
   lemmas: []
-- id: praep.052
+- id: praep.080
   sentence: Der Zug ___ hat zehn Minuten Verspätung.
   gap:
     type: prep
@@ -1638,9 +2538,9 @@ sentences:
   cefr: A2
   domain: reisen
   register: neutral
-  frame: praep.052
+  frame: praep.080
   lemmas: []
-- id: praep.053
+- id: praep.081
   sentence: Sie kommt gerade ___ und hat frische Brötchen.
   gap:
     type: prep
@@ -1670,9 +2570,9 @@ sentences:
   cefr: A2
   domain: einkauf
   register: neutral
-  frame: praep.053
+  frame: praep.081
   lemmas: []
-- id: praep.054
+- id: praep.082
   sentence: Ich hole dich ___ ab. Wann landest du?
   gap:
     type: prep
@@ -1702,9 +2602,9 @@ sentences:
   cefr: A2
   domain: reisen
   register: neutral
-  frame: praep.054
+  frame: praep.082
   lemmas: []
-- id: praep.055
+- id: praep.083
   sentence: Er hat die Bücher ___ mitgebracht.
   gap:
     type: prep
@@ -1735,9 +2635,9 @@ sentences:
   cefr: A2
   domain: bildung
   register: neutral
-  frame: praep.055
+  frame: praep.083
   lemmas: []
-- id: praep.056
+- id: praep.084
   sentence: Wir kommen gerade ___, es war total voll.
   gap:
     type: prep
@@ -1767,9 +2667,9 @@ sentences:
   cefr: A2
   domain: urlaub
   register: neutral
-  frame: praep.056
+  frame: praep.084
   lemmas: []
-- id: praep.057
+- id: praep.085
   sentence: Nimm deine Sachen bitte ___, wir essen gleich.
   gap:
     type: prep
@@ -1799,9 +2699,9 @@ sentences:
   cefr: A2
   domain: wohnen
   register: neutral
-  frame: praep.057
+  frame: praep.085
   lemmas: []
-- id: praep.058
+- id: praep.086
   sentence: Wann kommt ihr ___ zurück? Die Kinder vermissen euch.
   gap:
     type: prep
@@ -1828,9 +2728,9 @@ sentences:
   cefr: A2
   domain: familie
   register: neutral
-  frame: praep.058
+  frame: praep.086
   lemmas: []
-- id: praep.059
+- id: praep.087
   sentence: Der Kurs beginnt ___.
   gap:
     type: prep
@@ -1855,9 +2755,9 @@ sentences:
   cefr: A1
   domain: bildung
   register: neutral
-  frame: praep.059
+  frame: praep.087
   lemmas: []
-- id: praep.060
+- id: praep.088
   sentence: Wir fahren ___ nach Italien.
   gap:
     type: prep
@@ -1882,9 +2782,9 @@ sentences:
   cefr: A1
   domain: urlaub
   register: neutral
-  frame: praep.060
+  frame: praep.088
   lemmas: []
-- id: praep.061
+- id: praep.089
   sentence: Der Zug fährt ___ ab.
   gap:
     type: prep
@@ -1911,9 +2811,9 @@ sentences:
   cefr: A1
   domain: reisen
   register: neutral
-  frame: praep.061
+  frame: praep.089
   lemmas: []
-- id: praep.062
+- id: praep.090
   sentence: Was machst du ___? Hast du schon Pläne?
   gap:
     type: prep
@@ -1938,9 +2838,9 @@ sentences:
   cefr: A1
   domain: freizeit
   register: neutral
-  frame: praep.062
+  frame: praep.090
   lemmas: []
-- id: praep.063
+- id: praep.091
   sentence: In Köln ist es ___ oft grau.
   gap:
     type: prep
@@ -1965,9 +2865,9 @@ sentences:
   cefr: A1
   domain: koeln
   register: neutral
-  frame: praep.063
+  frame: praep.091
   lemmas: []
-- id: praep.064
+- id: praep.092
   sentence: Wir sehen uns ___ bei meinen Eltern.
   gap:
     type: prep
@@ -1997,9 +2897,9 @@ sentences:
   cefr: A1
   domain: familie
   register: neutral
-  frame: praep.064
+  frame: praep.092
   lemmas: []
-- id: praep.065
+- id: praep.093
   sentence: Ich jogge immer ___, bevor ich arbeite.
   gap:
     type: prep
@@ -2024,9 +2924,9 @@ sentences:
   cefr: A1
   domain: freizeit
   register: neutral
-  frame: praep.065
+  frame: praep.093
   lemmas: []
-- id: praep.066
+- id: praep.094
   sentence: Das Meeting ist ___ um zehn.
   gap:
     type: prep
@@ -2051,9 +2951,9 @@ sentences:
   cefr: A1
   domain: arbeit_meeting
   register: neutral
-  frame: praep.066
+  frame: praep.094
   lemmas: []
-- id: praep.067
+- id: praep.095
   sentence: Er hat ___ Geburtstag.
   gap:
     type: prep
@@ -2078,9 +2978,9 @@ sentences:
   cefr: A1
   domain: familie
   register: neutral
-  frame: praep.067
+  frame: praep.095
   lemmas: []
-- id: praep.068
+- id: praep.096
   sentence: Ich kann ___ nicht schlafen, die Nachbarn sind so laut.
   gap:
     type: prep
@@ -2093,7 +2993,7 @@ sentences:
   answers:
   - in der Nacht
   chips:
-  - der
+  - die
   - Nacht
   rc:
   - PREP.ZEIT.PUNKT
@@ -2107,9 +3007,9 @@ sentences:
   cefr: A1
   domain: wohnen
   register: neutral
-  frame: praep.068
+  frame: praep.096
   lemmas: []
-- id: praep.069
+- id: praep.097
   sentence: Die Party fängt ___ an.
   gap:
     type: prep
@@ -2136,9 +3036,9 @@ sentences:
   cefr: A1
   domain: party
   register: neutral
-  frame: praep.069
+  frame: praep.097
   lemmas: []
-- id: praep.070
+- id: praep.098
   sentence: Wir grillen ___ jeden Samstag.
   gap:
     type: prep
@@ -2163,9 +3063,9 @@ sentences:
   cefr: A1
   domain: freizeit
   register: neutral
-  frame: praep.070
+  frame: praep.098
   lemmas: []
-- id: praep.071
+- id: praep.099
   sentence: Wir essen ___ zusammen, mittags hat keiner Zeit.
   gap:
     type: prep
@@ -2190,9 +3090,9 @@ sentences:
   cefr: A1
   domain: familie
   register: neutral
-  frame: praep.071
+  frame: praep.099
   lemmas: []
-- id: praep.072
+- id: praep.100
   sentence: Die Bäckerei hat ___ geschlossen.
   gap:
     type: prep
@@ -2217,9 +3117,9 @@ sentences:
   cefr: A1
   domain: einkauf
   register: neutral
-  frame: praep.072
+  frame: praep.100
   lemmas: []
-- id: praep.073
+- id: praep.101
   sentence: Wir treffen uns ___ vor dem Kino.
   gap:
     type: prep
@@ -2246,9 +3146,9 @@ sentences:
   cefr: A1
   domain: freizeit
   register: neutral
-  frame: praep.073
+  frame: praep.101
   lemmas: []
-- id: praep.074
+- id: praep.102
   sentence: Ich habe ___ drei Wochen Urlaub.
   gap:
     type: prep
@@ -2273,9 +3173,9 @@ sentences:
   cefr: A1
   domain: arbeit_team
   register: neutral
-  frame: praep.074
+  frame: praep.102
   lemmas: []
-- id: praep.075
+- id: praep.103
   sentence: Wir fahren ___ zu meiner Oma.
   gap:
     type: prep
@@ -2305,9 +3205,9 @@ sentences:
   cefr: A1
   domain: familie
   register: neutral
-  frame: praep.075
+  frame: praep.103
   lemmas: []
-- id: praep.076
+- id: praep.104
   sentence: Die Kita schließt ___ schon um drei.
   gap:
     type: prep
@@ -2332,9 +3232,9 @@ sentences:
   cefr: A1
   domain: familie
   register: neutral
-  frame: praep.076
+  frame: praep.104
   lemmas: []
-- id: praep.077
+- id: praep.105
   sentence: Der Laden öffnet erst ___.
   gap:
     type: prep
@@ -2359,9 +3259,9 @@ sentences:
   cefr: A1
   domain: einkauf
   register: neutral
-  frame: praep.077
+  frame: praep.105
   lemmas: []
-- id: praep.078
+- id: praep.106
   sentence: Wir fliegen ___ nach Portugal.
   gap:
     type: prep
@@ -2386,9 +3286,9 @@ sentences:
   cefr: A1
   domain: urlaub
   register: neutral
-  frame: praep.078
+  frame: praep.106
   lemmas: []
-- id: praep.079
+- id: praep.107
   sentence: Ich wohne ___ in Köln.
   gap:
     type: prep
@@ -2415,9 +3315,9 @@ sentences:
   cefr: A2
   domain: koeln
   register: neutral
-  frame: praep.079
+  frame: praep.107
   lemmas: []
-- id: praep.080
+- id: praep.108
   sentence: Er ist ___ angekommen.
   gap:
     type: prep
@@ -2444,9 +3344,9 @@ sentences:
   cefr: A2
   domain: reisen
   register: neutral
-  frame: praep.080
+  frame: praep.108
   lemmas: []
-- id: praep.081
+- id: praep.109
   sentence: Wartet bitte auf uns, wir sind ___ da.
   gap:
     type: prep
@@ -2473,9 +3373,9 @@ sentences:
   cefr: A2
   domain: freunde
   register: informal
-  frame: praep.081
+  frame: praep.109
   lemmas: []
-- id: praep.082
+- id: praep.110
   sentence: Die neue Regel gilt ___.
   gap:
     type: prep
@@ -2500,9 +3400,9 @@ sentences:
   cefr: A2
   domain: arbeit_team
   register: neutral
-  frame: praep.082
+  frame: praep.110
   lemmas: []
-- id: praep.083
+- id: praep.111
   sentence: Ich bin noch ___ im Urlaub.
   gap:
     type: prep
@@ -2527,9 +3427,9 @@ sentences:
   cefr: A2
   domain: urlaub
   register: neutral
-  frame: praep.083
+  frame: praep.111
   lemmas: []
-- id: praep.084
+- id: praep.112
   sentence: Wir gehen ___ noch spazieren.
   gap:
     type: prep
@@ -2560,9 +3460,9 @@ sentences:
   cefr: A2
   domain: freizeit
   register: neutral
-  frame: praep.084
+  frame: praep.112
   lemmas: []
-- id: praep.085
+- id: praep.113
   sentence: Wir fahren ___ nach Portugal, dann geht die Arbeit wieder los.
   gap:
     type: prep
@@ -2589,9 +3489,9 @@ sentences:
   cefr: A2
   domain: urlaub
   register: neutral
-  frame: praep.085
+  frame: praep.113
   lemmas: []
-- id: praep.086
+- id: praep.114
   sentence: Ich lerne ___ Deutsch und kann schon viel sagen.
   gap:
     type: prep
@@ -2604,7 +3504,7 @@ sentences:
   answers:
   - seit einem Jahr
   chips:
-  - einem
+  - ein
   - Jahr
   rc:
   - PREP.ZEIT.DAUER
@@ -2618,9 +3518,9 @@ sentences:
   cefr: A2
   domain: bildung
   register: neutral
-  frame: praep.086
+  frame: praep.114
   lemmas: []
-- id: praep.087
+- id: praep.115
   sentence: Sie hat die Firma ___ verlassen.
   gap:
     type: prep
@@ -2633,7 +3533,7 @@ sentences:
   answers:
   - vor einem Monat
   chips:
-  - einem
+  - ein
   - Monat
   rc:
   - PREP.ZEIT.DAUER
@@ -2647,9 +3547,9 @@ sentences:
   cefr: A2
   domain: arbeit_bewerbung
   register: neutral
-  frame: praep.087
+  frame: praep.115
   lemmas: []
-- id: praep.088
+- id: praep.116
   sentence: Beeil dich, der Film fängt ___ an!
   gap:
     type: prep
@@ -2676,9 +3576,9 @@ sentences:
   cefr: A2
   domain: freizeit
   register: informal
-  frame: praep.088
+  frame: praep.116
   lemmas: []
-- id: praep.089
+- id: praep.117
   sentence: Ich habe ihn ___ nicht mehr gesehen. Wie geht es ihm?
   gap:
     type: prep
@@ -2703,9 +3603,9 @@ sentences:
   cefr: A2
   domain: freunde
   register: neutral
-  frame: praep.089
+  frame: praep.117
   lemmas: []
-- id: praep.090
+- id: praep.118
   sentence: Kannst du das ___ erledigen? Dann ist das Meeting.
   gap:
     type: prep
@@ -2730,9 +3630,9 @@ sentences:
   cefr: A2
   domain: arbeit_projekt
   register: neutral
-  frame: praep.090
+  frame: praep.118
   lemmas: []
-- id: praep.091
+- id: praep.119
   sentence: Ich arbeite ___ im Homeoffice, vorher noch im Büro.
   gap:
     type: prep
@@ -2759,9 +3659,9 @@ sentences:
   cefr: A2
   domain: arbeit_homeoffice
   register: neutral
-  frame: praep.091
+  frame: praep.119
   lemmas: []
-- id: praep.092
+- id: praep.120
   sentence: Er hat ___ gekündigt und sucht jetzt einen neuen Job.
   gap:
     type: prep
@@ -2788,9 +3688,9 @@ sentences:
   cefr: A2
   domain: arbeit_bewerbung
   register: neutral
-  frame: praep.092
+  frame: praep.120
   lemmas: []
-- id: praep.093
+- id: praep.121
   sentence: Wir sind ___ verheiratet.
   gap:
     type: prep
@@ -2817,9 +3717,9 @@ sentences:
   cefr: A2
   domain: familie
   register: neutral
-  frame: praep.093
+  frame: praep.121
   lemmas: []
-- id: praep.094
+- id: praep.122
   sentence: Ich gehe ___ sofort ins Bett, ich muss früh raus.
   gap:
     type: prep
@@ -2850,9 +3750,9 @@ sentences:
   cefr: A2
   domain: freizeit
   register: neutral
-  frame: praep.094
+  frame: praep.122
   lemmas: []
-- id: praep.095
+- id: praep.123
   sentence: Hab noch etwas Geduld, die Pizza ist ___ fertig.
   gap:
     type: prep
@@ -2879,9 +3779,9 @@ sentences:
   cefr: A2
   domain: essen
   register: informal
-  frame: praep.095
+  frame: praep.123
   lemmas: []
-- id: praep.096
+- id: praep.124
   sentence: Das Büro ist ___ geschlossen. Am Dienstag sind wir wieder da.
   gap:
     type: prep
@@ -2906,9 +3806,9 @@ sentences:
   cefr: A2
   domain: arbeit_buero
   register: neutral
-  frame: praep.096
+  frame: praep.124
   lemmas: []
-- id: praep.097
+- id: praep.125
   sentence: Ich warte schon zwanzig Minuten ___.
   gap:
     type: prep
@@ -2939,9 +3839,9 @@ sentences:
   cefr: A2
   domain: mobilitaet
   register: neutral
-  frame: praep.097
+  frame: praep.125
   lemmas: []
-- id: praep.098
+- id: praep.126
   sentence: Wir freuen uns schon ___. Zwei Wochen Sonne!
   gap:
     type: prep
@@ -2972,9 +3872,9 @@ sentences:
   cefr: A2
   domain: urlaub
   register: neutral
-  frame: praep.098
+  frame: praep.126
   lemmas: []
-- id: praep.099
+- id: praep.127
   sentence: Denk bitte ___! Er ist morgen um neun.
   gap:
     type: prep
@@ -3005,9 +3905,9 @@ sentences:
   cefr: A2
   domain: arbeit_meeting
   register: informal
-  frame: praep.099
+  frame: praep.127
   lemmas: []
-- id: praep.100
+- id: praep.128
   sentence: Er interessiert sich sehr ___ und liest jeden Tag die Zeitung.
   gap:
     type: prep
@@ -3032,9 +3932,9 @@ sentences:
   cefr: A2
   domain: bildung
   register: neutral
-  frame: praep.100
+  frame: praep.128
   lemmas: []
-- id: praep.101
+- id: praep.129
   sentence: Kannst du dich heute ___ kümmern? Ich muss länger arbeiten.
   gap:
     type: prep
@@ -3061,9 +3961,9 @@ sentences:
   cefr: A2
   domain: familie
   register: informal
-  frame: praep.101
+  frame: praep.129
   lemmas: []
-- id: praep.102
+- id: praep.130
   sentence: Sie ärgert sich ___. Er ist schon wieder zu spät.
   gap:
     type: prep
@@ -3096,9 +3996,9 @@ sentences:
   cefr: B1
   domain: arbeit_team
   register: neutral
-  frame: praep.102
+  frame: praep.130
   lemmas: []
-- id: praep.103
+- id: praep.131
   sentence: Ich bedanke mich ___. Es ist wunderschön.
   gap:
     type: prep
@@ -3129,9 +4029,9 @@ sentences:
   cefr: A2
   domain: party
   register: neutral
-  frame: praep.103
+  frame: praep.131
   lemmas: []
-- id: praep.104
+- id: praep.132
   sentence: Wir haben lange ___ gesprochen und eine Lösung gefunden.
   gap:
     type: prep
@@ -3162,9 +4062,9 @@ sentences:
   cefr: A2
   domain: arbeit_projekt
   register: neutral
-  frame: praep.104
+  frame: praep.132
   lemmas: []
-- id: praep.105
+- id: praep.133
   sentence: Sie bewirbt sich ___ bei einer Bank in Köln.
   gap:
     type: prep
@@ -3198,9 +4098,9 @@ sentences:
   cefr: A2
   domain: arbeit_bewerbung
   register: neutral
-  frame: praep.105
+  frame: praep.133
   lemmas: []
-- id: praep.106
+- id: praep.134
   sentence: Pass bitte ___ auf, er ist noch sehr klein.
   gap:
     type: prep
@@ -3231,9 +4131,9 @@ sentences:
   cefr: A2
   domain: familie
   register: informal
-  frame: praep.106
+  frame: praep.134
   lemmas: []
-- id: praep.107
+- id: praep.135
   sentence: Wir müssen noch ___ nachdenken, bevor wir entscheiden.
   gap:
     type: prep
@@ -3264,9 +4164,9 @@ sentences:
   cefr: A2
   domain: arbeit_kunden
   register: neutral
-  frame: praep.107
+  frame: praep.135
   lemmas: []
-- id: praep.108
+- id: praep.136
   sentence: Sie bittet den Kunden ___, weil das Projekt größer ist.
   gap:
     type: prep
@@ -3293,9 +4193,9 @@ sentences:
   cefr: A2
   domain: arbeit_kunden
   register: neutral
-  frame: praep.108
+  frame: praep.136
   lemmas: []
-- id: praep.109
+- id: praep.137
   sentence: Ich erinnere mich gern ___ in Italien.
   gap:
     type: prep
@@ -3326,9 +4226,9 @@ sentences:
   cefr: A2
   domain: urlaub
   register: neutral
-  frame: praep.109
+  frame: praep.137
   lemmas: []
-- id: praep.110
+- id: praep.138
   sentence: Die Kinder freuen sich riesig ___ unter dem Baum.
   gap:
     type: prep
@@ -3355,9 +4255,9 @@ sentences:
   cefr: A2
   domain: familie
   register: neutral
-  frame: praep.110
+  frame: praep.138
   lemmas: []
-- id: praep.111
+- id: praep.139
   sentence: Warum antwortet er nicht ___? Ich habe sie gestern geschickt.
   gap:
     type: prep
@@ -3389,9 +4289,9 @@ sentences:
   cefr: A2
   domain: freunde
   register: informal
-  frame: praep.111
+  frame: praep.139
   lemmas: []
-- id: praep.112
+- id: praep.140
   sentence: Sie macht sich Sorgen ___, er ist seit Tagen krank.
   gap:
     type: prep
@@ -3423,9 +4323,9 @@ sentences:
   cefr: A2
   domain: familie
   register: neutral
-  frame: praep.112
+  frame: praep.140
   lemmas: []
-- id: praep.113
+- id: praep.141
   sentence: Wir streiten uns ständig ___.
   gap:
     type: prep
@@ -3450,9 +4350,9 @@ sentences:
   cefr: A2
   domain: familie_streit
   register: neutral
-  frame: praep.113
+  frame: praep.141
   lemmas: []
-- id: praep.114
+- id: praep.142
   sentence: Er hat sich ___ beschwert, es war kalt.
   gap:
     type: prep
@@ -3483,9 +4383,9 @@ sentences:
   cefr: A2
   domain: essen
   register: neutral
-  frame: praep.114
+  frame: praep.142
   lemmas: []
-- id: praep.115
+- id: praep.143
   sentence: Vielen Dank ___ zur Party!
   gap:
     type: prep
@@ -3516,9 +4416,9 @@ sentences:
   cefr: A2
   domain: party
   register: neutral
-  frame: praep.115
+  frame: praep.143
   lemmas: []
-- id: praep.116
+- id: praep.144
   sentence: Ich habe mich schnell ___ gewöhnt. Jetzt finde ich Köln toll.
   gap:
     type: prep
@@ -3549,9 +4449,9 @@ sentences:
   cefr: A2
   domain: koeln
   register: neutral
-  frame: praep.116
+  frame: praep.144
   lemmas: []
-- id: praep.117
+- id: praep.145
   sentence: Sie träumt ___ am Meer.
   gap:
     type: prep
@@ -3582,9 +4482,9 @@ sentences:
   cefr: A2
   domain: wohnen
   register: neutral
-  frame: praep.117
+  frame: praep.145
   lemmas: []
-- id: praep.118
+- id: praep.146
   sentence: Nimmst du morgen ___ teil?
   gap:
     type: prep
@@ -3617,9 +4517,9 @@ sentences:
   cefr: A2
   domain: arbeit_meeting
   register: neutral
-  frame: praep.118
+  frame: praep.146
   lemmas: []
-- id: praep.119
+- id: praep.147
   sentence: Mein Sohn hat Angst ___. Er schläft nur mit Licht.
   gap:
     type: prep
@@ -3650,9 +4550,9 @@ sentences:
   cefr: A2
   domain: familie
   register: neutral
-  frame: praep.119
+  frame: praep.147
   lemmas: []
-- id: praep.120
+- id: praep.148
   sentence: Der Kunde hat ___ gefragt.
   gap:
     type: prep
@@ -3683,9 +4583,9 @@ sentences:
   cefr: A2
   domain: arbeit_kunden
   register: neutral
-  frame: praep.120
+  frame: praep.148
   lemmas: []
-- id: praep.121
+- id: praep.149
   sentence: Ob wir draußen essen, hängt ___ ab.
   gap:
     type: prep
@@ -3718,9 +4618,9 @@ sentences:
   cefr: A2
   domain: essen
   register: neutral
-  frame: praep.121
+  frame: praep.149
   lemmas: []
-- id: praep.122
+- id: praep.150
   sentence: Ich muss dringend ___ sprechen, es geht um mein Gehalt.
   gap:
     type: prep
@@ -3752,9 +4652,9 @@ sentences:
   cefr: A2
   domain: arbeit_team
   register: neutral
-  frame: praep.122
+  frame: praep.150
   lemmas: []
-- id: praep.123
+- id: praep.151
   sentence: Er hat sich nicht ___ verabschiedet. Das war unhöflich.
   gap:
     type: prep
@@ -3767,7 +4667,7 @@ sentences:
   answers:
   - von den Kollegen
   chips:
-  - den
+  - die
   - Kollegen
   rc:
   - PREP.VERB.DAT
@@ -3781,9 +4681,9 @@ sentences:
   cefr: A2
   domain: arbeit_team
   register: neutral
-  frame: praep.123
+  frame: praep.151
   lemmas: []
-- id: praep.124
+- id: praep.152
   sentence: Wir sind sehr zufrieden ___. Alles hat gut funktioniert.
   gap:
     type: prep
@@ -3814,9 +4714,9 @@ sentences:
   cefr: A2
   domain: arbeit_projekt
   register: neutral
-  frame: praep.124
+  frame: praep.152
   lemmas: []
-- id: praep.125
+- id: praep.153
   sentence: Sie leidet ___ und bleibt heute im Bett.
   gap:
     type: prep
@@ -3847,9 +4747,9 @@ sentences:
   cefr: A2
   domain: gesundheit
   register: neutral
-  frame: praep.125
+  frame: praep.153
   lemmas: []
-- id: praep.126
+- id: praep.154
   sentence: Unser Team besteht ___.
   gap:
     type: prep
@@ -3876,9 +4776,9 @@ sentences:
   cefr: A2
   domain: arbeit_team
   register: neutral
-  frame: praep.126
+  frame: praep.154
   lemmas: []
-- id: praep.127
+- id: praep.155
   sentence: Er erzählt ___ nach Japan.
   gap:
     type: prep
@@ -3910,9 +4810,9 @@ sentences:
   cefr: A2
   domain: reisen
   register: neutral
-  frame: praep.127
+  frame: praep.155
   lemmas: []
-- id: praep.128
+- id: praep.156
   sentence: Ich habe gestern ___ telefoniert, sie kommt morgen.
   gap:
     type: prep
@@ -3944,9 +4844,9 @@ sentences:
   cefr: A2
   domain: familie
   register: neutral
-  frame: praep.128
+  frame: praep.156
   lemmas: []
-- id: praep.129
+- id: praep.157
   sentence: Er gehört ___ und kommt jeden Freitag zum Training.
   gap:
     type: prep
@@ -3979,9 +4879,9 @@ sentences:
   cefr: A2
   domain: freizeit
   register: neutral
-  frame: praep.129
+  frame: praep.157
   lemmas: []
-- id: praep.130
+- id: praep.158
   sentence: Ich lade dich ___ ein, ich habe Geburtstag.
   gap:
     type: prep
@@ -4013,9 +4913,9 @@ sentences:
   cefr: A2
   domain: party
   register: neutral
-  frame: praep.130
+  frame: praep.158
   lemmas: []
-- id: praep.131
+- id: praep.159
   sentence: Kannst du mir ___ helfen? Die Kisten sind schwer.
   gap:
     type: prep
@@ -4048,9 +4948,9 @@ sentences:
   cefr: A2
   domain: wohnen
   register: informal
-  frame: praep.131
+  frame: praep.159
   lemmas: []
-- id: praep.132
+- id: praep.160
   sentence: Sie arbeitet seit Jahren ___.
   gap:
     type: prep
@@ -4081,9 +4981,9 @@ sentences:
   cefr: A2
   domain: arbeit_finanzen
   register: neutral
-  frame: praep.132
+  frame: praep.160
   lemmas: []
-- id: praep.133
+- id: praep.161
   sentence: Wir fangen gleich ___ an.
   gap:
     type: prep
@@ -4114,9 +5014,9 @@ sentences:
   cefr: A2
   domain: arbeit_meeting
   register: neutral
-  frame: praep.133
+  frame: praep.161
   lemmas: []
-- id: praep.134
+- id: praep.162
   sentence: Ehrlich gesagt halte ich nicht viel ___.
   gap:
     type: prep
@@ -4147,9 +5047,9 @@ sentences:
   cefr: A2
   domain: arbeit_projekt
   register: neutral
-  frame: praep.134
+  frame: praep.162
   lemmas: []
-- id: praep.135
+- id: praep.163
   sentence: Hör endlich ___ auf, du machst mich nervös!
   gap:
     type: prep
@@ -4176,9 +5076,9 @@ sentences:
   cefr: A2
   domain: familie_streit
   register: informal
-  frame: praep.135
+  frame: praep.163
   lemmas: []
-- id: praep.136
+- id: praep.164
   sentence: Der Arzt rät ___.
   gap:
     type: prep
@@ -4209,9 +5109,9 @@ sentences:
   cefr: A2
   domain: gesundheit
   register: neutral
-  frame: praep.136
+  frame: praep.164
   lemmas: []
-- id: praep.137
+- id: praep.165
   sentence: Der Urlaub kommt bald. Ich freue mich schon ___.
   gap:
     type: prep
@@ -4234,9 +5134,9 @@ sentences:
   cefr: B1
   domain: urlaub
   register: neutral
-  frame: praep.137
+  frame: praep.165
   lemmas: []
-- id: praep.138
+- id: praep.166
   sentence: Morgen ist der Termin. Denk bitte ___!
   gap:
     type: prep
@@ -4259,9 +5159,9 @@ sentences:
   cefr: B1
   domain: arbeit_meeting
   register: informal
-  frame: praep.138
+  frame: praep.166
   lemmas: []
-- id: praep.139
+- id: praep.167
   sentence: Sag mal, ___ wartest du noch?
   gap:
     type: prep
@@ -4284,9 +5184,9 @@ sentences:
   cefr: B1
   domain: gefuehle
   register: informal
-  frame: praep.139
+  frame: praep.167
   lemmas: []
-- id: praep.140
+- id: praep.168
   sentence: Das Projekt ist schwierig. Wir sprechen morgen ___.
   gap:
     type: prep
@@ -4309,9 +5209,9 @@ sentences:
   cefr: B1
   domain: arbeit_projekt
   register: neutral
-  frame: praep.140
+  frame: praep.168
   lemmas: []
-- id: praep.141
+- id: praep.169
   sentence: Danke für die Hilfe! Ich bedanke mich herzlich ___.
   gap:
     type: prep
@@ -4334,9 +5234,9 @@ sentences:
   cefr: B1
   domain: freunde
   register: neutral
-  frame: praep.141
+  frame: praep.169
   lemmas: []
-- id: praep.142
+- id: praep.170
   sentence: Die App funktioniert nicht. Kümmerst du dich ___?
   gap:
     type: prep
@@ -4359,9 +5259,9 @@ sentences:
   cefr: B1
   domain: arbeit_it
   register: informal
-  frame: praep.142
+  frame: praep.170
   lemmas: []
-- id: praep.143
+- id: praep.171
   sentence: Hast du die Mail gelesen? Was hältst du ___?
   gap:
     type: prep
@@ -4384,9 +5284,9 @@ sentences:
   cefr: B1
   domain: arbeit_buero
   register: informal
-  frame: praep.143
+  frame: praep.171
   lemmas: []
-- id: praep.144
+- id: praep.172
   sentence: Und, ___ habt ihr so lange gesprochen?
   gap:
     type: prep
@@ -4409,9 +5309,9 @@ sentences:
   cefr: B1
   domain: freunde
   register: informal
-  frame: praep.144
+  frame: praep.172
   lemmas: []
-- id: praep.145
+- id: praep.173
   sentence: Sie hat ein neues Fahrrad und fährt jeden Tag ___ zur Arbeit.
   gap:
     type: prep
@@ -4434,9 +5334,9 @@ sentences:
   cefr: B1
   domain: mobilitaet
   register: neutral
-  frame: praep.145
+  frame: praep.173
   lemmas: []
-- id: praep.146
+- id: praep.174
   sentence: Ich habe keine Lust ___, heute zu kochen.
   gap:
     type: prep
@@ -4459,9 +5359,9 @@ sentences:
   cefr: B1
   domain: essen
   register: neutral
-  frame: praep.146
+  frame: praep.174
   lemmas: []
-- id: praep.147
+- id: praep.175
   sentence: Sag mal, ___ hat sich der Chef so geärgert?
   gap:
     type: prep
@@ -4484,9 +5384,9 @@ sentences:
   cefr: B1
   domain: arbeit_team
   register: informal
-  frame: praep.147
+  frame: praep.175
   lemmas: []
-- id: praep.148
+- id: praep.176
   sentence: Ob wir grillen? Das hängt ___ ab, wie das Wetter wird.
   gap:
     type: prep
@@ -4509,9 +5409,9 @@ sentences:
   cefr: B1
   domain: freizeit
   register: neutral
-  frame: praep.148
+  frame: praep.176
   lemmas: []
-- id: praep.149
+- id: praep.177
   sentence: Mein Handy ist kaputt, dabei habe ich mich so ___ gewöhnt.
   gap:
     type: prep
@@ -4534,9 +5434,9 @@ sentences:
   cefr: B1
   domain: alltag
   register: neutral
-  frame: praep.149
+  frame: praep.177
   lemmas: []
-- id: praep.150
+- id: praep.178
   sentence: Weißt du, ___ sie träumt? Von einem Haus am Meer.
   gap:
     type: prep
@@ -4559,9 +5459,9 @@ sentences:
   cefr: B1
   domain: gefuehle
   register: neutral
-  frame: praep.150
+  frame: praep.178
   lemmas: []
-- id: praep.151
+- id: praep.179
   sentence: Das ist eine gute Idee. Ich bin ___.
   gap:
     type: prep
@@ -4584,9 +5484,9 @@ sentences:
   cefr: B1
   domain: arbeit_projekt
   register: neutral
-  frame: praep.151
+  frame: praep.179
   lemmas: []
-- id: praep.152
+- id: praep.180
   sentence: Wir haben einen Fehler gemacht. Wir müssen ___ reden.
   gap:
     type: prep
@@ -4609,9 +5509,9 @@ sentences:
   cefr: B1
   domain: arbeit_team
   register: neutral
-  frame: praep.152
+  frame: praep.180
   lemmas: []
-- id: praep.153
+- id: praep.181
   sentence: Sag mal, ___ interessierst du dich eigentlich?
   gap:
     type: prep
@@ -4634,9 +5534,9 @@ sentences:
   cefr: B1
   domain: freunde
   register: informal
-  frame: praep.153
+  frame: praep.181
   lemmas: []
-- id: praep.154
+- id: praep.182
   sentence: Der Kurs war super. Ich erinnere mich gern ___.
   gap:
     type: prep
@@ -4659,5 +5559,5 @@ sentences:
   cefr: B1
   domain: bildung
   register: neutral
-  frame: praep.154
+  frame: praep.182
   lemmas: []

@@ -31,6 +31,6 @@ class Content::PrepImporterTest < ActiveSupport::TestCase
     res = imp.import!
     assert_equal 4, res.created, res.to_h.inspect
     ex = Exercise.find_by!(source_ref: "tatoeba:1:pp")
-    assert_equal %w[den Bus], ex.chips.sort_by { |w| w == "den" ? 0 : 1 }
+    assert_equal %w[der Bus], ex.chips.sort_by { |w| w == "der" ? 0 : 1 }, "the plain determiner as chip, not the declined one (owner, 2026-12-20)"
   end
 end

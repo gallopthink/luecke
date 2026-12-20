@@ -36,6 +36,22 @@ s k, "Am Wochenende liegen wir", "am", "def Strand", " und schwimmen im Meer.", 
 s k, "Im Winter fahren wir Ski. Wir machen jedes Jahr Urlaub", "in", "=der Schweiz", ".", "urlaub", "Wo? in + Land mit Artikel: in der Schweiz."
 s k, "Ich habe die Jacke", "im", "=Internet", " bestellt.", "einkauf", "Wo? im Internet."
 
+# auf + surface and islands (owner, 2026-12-20: "yes add topics not yet seen in the app"): the sentence makes "auf" the only fit
+s k, "Die Katze liegt den ganzen Tag", "auf", "def Dach", " in der Sonne, ganz oben über der Straße.", "wohnen", "", kase: "dat"
+s k, "Wir frühstücken im Sommer", "auf", "def Balkon", " und sehen auf den Park.", "wohnen", "", kase: "dat"
+s k, "Dein Handy liegt", "auf", "def Schreibtisch", ", direkt neben der Tastatur.", "wohnen", "", kase: "dat"
+s k, "Nach dem Essen schläft Opa immer kurz", "auf", "def Sofa", " im Wohnzimmer.", "familie", "", kase: "dat"
+s k, "Die Kinder sitzen", "auf", "def Boden", " und spielen mit den Autos.", "familie", "", kase: "dat"
+s k, "Die Nummer steht", "auf", "def Zettel", " an der Kühlschranktür.", "wohnen", "", kase: "dat"
+s k, "Der Kuchen steht schon", "auf", "def Teller", ", nimm dir ein Stück.", "essen", "", kase: "dat"
+s k, "Wir machen ein Picknick", "auf", "def Wiese", " hinter dem See.", "freizeit", "", kase: "dat"
+s k, "Am Sonntag waren wir", "auf", "def Berg", " und hatten eine tolle Aussicht.", "freizeit", "", kase: "dat"
+s k, "Er wartet", "auf", "def Brücke", " über dem Rhein auf uns.", "mobilitaet", "", kase: "dat"
+s k, "Meine Eltern haben ein Ferienhaus", "auf", "=Mallorca", ". Wir fahren jeden Sommer hin.", "urlaub", ""
+s k, "Die Familie lebt seit Jahren", "auf", "def Insel", " Sylt und liebt das Meer.", "urlaub", "", kase: "dat"
+s k, "Im Urlaub waren wir", "auf", "=Kreta", " und haben viel gebadet.", "urlaub", ""
+s k, "Auf der Fähre sind alle müde. Bald sind wir", "auf", "def Insel", ".", "urlaub", "", kase: "dat"
+
 # ---- Wohin? (direction)
 k = "ort_wohin"
 s k, "Es ist spät, ich gehe jetzt", "nach", "=Hause", ".", "alltag", "Wohin? nach Hause. (Wo? zu Hause.)"
@@ -60,6 +76,22 @@ s k, "Mein Flug geht um sechs, ich fahre jetzt", "zum", "def Flughafen", ".", "r
 s k, "Am Sonntag fahren wir", "aufs", "def Land", " zu meinen Eltern.", "familie", "Wohin? „aufs Land“ („auf das Land“).", kase: "akk"
 
 # ---- Woher? (origin)
+# auf + surface and islands (owner, 2026-12-20)
+s k, "Stell die Vase bitte", "auf", "def Tisch", ", mitten zwischen die Teller.", "wohnen", "", kase: "akk"
+s k, "Der Techniker klettert", "auf", "def Dach", ", um die Antenne zu reparieren.", "wohnen", "", kase: "akk"
+s k, "Leg deine Jacke nicht", "auf", "def Boden", ", häng sie an die Garderobe!", "familie", "", kase: "akk"
+s k, "Ich bin so müde, ich lege mich kurz", "auf", "def Sofa", ".", "familie", "", kase: "akk"
+s k, "Er setzt sich", "auf", "def Stuhl", " am Fenster und liest.", "wohnen", "", kase: "akk"
+s k, "Schreib deine Nummer", "auf", "def Zettel", ", dann rufe ich dich an.", "arbeit_team", "", kase: "akk"
+s k, "Die Kinder rennen", "auf", "def Spielplatz", " und schaukeln.", "familie", "", kase: "akk"
+s k, "Wir steigen morgen", "auf", "def Berg", " und machen oben ein Foto.", "freizeit", "", kase: "akk"
+s k, "Stell die Blumen", "auf", "def Balkon", ", da haben sie mehr Sonne.", "wohnen", "", kase: "akk"
+s k, "Im Sommer fliegen wir", "auf", "=Mallorca", " und mieten ein Ferienhaus.", "urlaub", ""
+s k, "Mit der Fähre fahren wir", "auf", "def Insel", " Rügen.", "urlaub", "", kase: "akk"
+s k, "Nächstes Jahr reisen wir", "auf", "=Kreta", ", weil es dort im Mai schon warm ist.", "urlaub", ""
+s k, "Leg die Bücher bitte", "auf", "def Regal", " über dem Schreibtisch.", "bildung", "", kase: "akk"
+s k, "Er schreibt die Einkaufsliste", "auf", "def Zettel", " und geht los.", "einkauf", "", kase: "akk"
+
 k = "ort_woher"
 s k, "Meine Kollegin kommt", "aus", "=Spanien", ".", "arbeit_team", "Woher? aus + Land/Stadt: aus Spanien."
 s k, "Ich komme gerade", "von", "def Arbeit", " und bin total müde.", "arbeit_team", "Woher? von der Arbeit.", kase: "dat"

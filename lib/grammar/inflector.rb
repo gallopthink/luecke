@@ -156,7 +156,8 @@ module Grammar
         list = list.drop(1) if contraction && list.first&.role == :det
         list
       else
-        spec.rest.map { |w| Token.new(role: :word, lemma: w, chip: w, forms: [ w ], stem_len_fold: Content::TextNormalizer.fold(w).length, facets: []) }
+        gn = rest_gender(spec.rest)
+        spec.rest.map { |w| Token.new(role: :word, lemma: w, chip: rest_chip(w, gn), forms: [ w ], stem_len_fold: Content::TextNormalizer.fold(w).length, facets: []) }
       end
       facets = [ facet ]
       if contraction && spec.np
@@ -177,6 +178,49 @@ module Grammar
       chips = [ spec.prep.start_with?("wo") ? "wo-" : "da-" ] if chips.empty? # da-/wo-words: one hint chip, the preposition is the task
       Inflected.new(gap: spec, tokens: tokens, variants: variants, chips: chips, facets: tokens.flat_map(&:facets),
                     trap: false, head_lemma: head)
+    end
+
+    # Fixed words after a preposition ("auf meinen Sohn"): a determiner's chip is its plain form, as everywhere (A-37: the nominative
+    # singular of the noun's gender, "mein"), never the declined one, so the case is part of the task and the chip gives nothing away
+    # (owner, 2026-12-19: "sometimes the determiner is declined, sometimes not, let's keep it not declined").
+    DEF_ART = %w[der die das dem den des].freeze
+    EIN_WORDS = %w[ein kein mein dein sein ihr unser euer].freeze
+    DER_WORDS = %w[dies jed jen manch welch solch].freeze
+
+    def rest_chip(word, gn)
+      w = word.to_s
+      low = w.downcase
+      cap = ->(x) { w.match?(/\A[[:upper:]]/) ? x.capitalize : x }
+      if DEF_ART.include?(low)
+        art = { "m" => "der", "f" => "die", "n" => "das", "pl" => "die" }[gn]
+        return art ? cap.call(art) : w
+      end
+      if low.match?(/\Aeu(e)?r(e|en|em|er|es)?\z/)
+        out = { "m" => "euer", "n" => "euer", "f" => "eure", "pl" => "eure" }[gn]
+        return out ? cap.call(out) : w
+      end
+      if (stem = EIN_WORDS.find { |st| low.match?(/\A#{st}(e|en|em|er|es)?\z/) })
+        ending = { "m" => "", "n" => "", "f" => "e", "pl" => "e" }[gn]
+        return ending ? cap.call("#{stem}#{ending}") : w
+      end
+      if (stem = DER_WORDS.find { |st| low.match?(/\A#{st}(e|en|em|er|es)\z/) })
+        ending = { "m" => "er", "n" => "es", "f" => "e", "pl" => "e" }[gn]
+        return ending ? cap.call("#{stem}#{ending}") : w
+      end
+      w
+    end
+
+    # gender (or "pl") of the noun at the end of fixed words, nil when unknown
+    def rest_gender(words)
+      noun = words.to_a.reverse.find { |x| x.to_s.match?(/\A[[:upper:]]/) } or return nil
+      if (n = @lexicon.noun(noun))
+        return n.gender
+      end
+      @plural_index ||= @lexicon.nouns.each_with_object({}) { |n, h| h[n.plural] ||= n if n.plural.present? }
+      return "pl" if @plural_index[noun] || @plural_index[noun.sub(/n\z/, "")]
+
+      stem = [ noun.sub(/(es|s)\z/, ""), noun.sub(/(en|n)\z/, "") ].find { |x| @lexicon.noun(x) }
+      stem && @lexicon.noun(stem).gender
     end
 
     # werden: one token; the chip is the infinitive (it gives no form away), the facets carry the verb form for the rule-context.

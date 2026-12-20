@@ -100,18 +100,33 @@ module Learning
       contrast = session.plan["repair_contrast"]
       this = example(session.user, code)
       other = contrast && example(session.user, contrast)
+      # a noun-form rule (n-Deklination): the point is the noun's ending in every case, a case-vs-case question would mislead;
+      # its rule card's basic rule, and the sentence as the example
+      if code.to_s.start_with?("NOUN.")
+        return { question: Turbo.title(code), title: Turbo.title(code), example: this&.first(3), counter: nil, rule: cue(code, cefr: "A2") || cue(code, cefr: cefr) }
+      end
       forms = [ this, other ].compact.map { |_, answer, _| answer }.uniq
       { question: forms.size == 2 ? "#{forms[0]} oder #{forms[1]}?" : Turbo.title(code), title: Turbo.title(code),
         example: this&.first(3), counter: (other&.first(3) if forms.size == 2),
-        rule: own_why(this, (other if forms.size == 2)) || verb_why(code, this, contrast, (other if forms.size == 2)) || cue(code, cefr: cefr) }
+        rule: own_why(this, (other if forms.size == 2), code: code) || verb_why(code, this, contrast, (other if forms.size == 2)) || cue(code, cefr: cefr) }
     end
 
     # Each sentence's own reason (its stored explanation), so "Warum" explains these two sentences and not the whole topic (owner,
     # 2026-12-19: "einer Waffe oder eine Kaffeemaschine … the explanation doesn't match the example": the rule card spoke of
     # Wechselpräpositionen, the sentences were "suchen nach" and "bestellen")
-    def own_why(this, other)
-      texts = [ this, other ].compact.map { |e| e[4].to_s.strip }.reject(&:empty?)
-      texts.size == [ this, other ].compact.size && texts.any? ? texts.uniq.join(" ") : nil
+    # Used only when every word the text quotes is in its own sentence (a generated sentence can carry a text written for its frame:
+    # "Vertrag – von wem?" under "Die Rechnung des Kunden", owner 2026-12-20: "..."). Noun-form rules (n-Deklination, plural) take the
+    # rule card: there the point is the noun's ending, not why the case.
+    def own_why(this, other, code: nil)
+      return nil if code.to_s.start_with?("NOUN.")
+
+      pairs = [ this, other ].compact
+      ok = pairs.all? do |e|
+        text = e[4].to_s
+        sentence = "#{e[0]} #{e[1]} #{e[2]}".downcase
+        text.present? && text.scan(/„([^“]+)“/).flatten.all? { |q| q.split.all? { |w| sentence.include?(w.downcase[0, [ w.size - 2, 3 ].max]) } }
+      end
+      ok ? pairs.map { |e| e[4].to_s.strip }.uniq.join(" ") : nil
     end
 
     CASE_NAMES = { "AKK" => "Akkusativ", "DAT" => "Dativ", "NOM" => "Nominativ", "GEN" => "Genitiv" }.freeze

@@ -431,6 +431,16 @@ Schweiz
 ans
 bis
 aufs
+balkon
+festen
+fläche
+insel
+inseln
+mallorca
+markt
+offene
+offenen
+veranstaltungen
 
 # ---- generated from lexicon.yaml (cefr: A1) ----
 abend
@@ -590,6 +600,9 @@ büro
 büros
 café
 cafés
+cent
+centn
+cents
 chef
 chefin
 chefinnen
