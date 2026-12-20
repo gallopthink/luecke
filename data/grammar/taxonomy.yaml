@@ -212,6 +212,12 @@ rules:
     cefr: B1
     position: 940
     rulecard: WO.INFINITIV
+  - id: WO.KOMPLEX
+    topic: satzbau
+    title_de: "Schwierige Sätze: je … desto, Bedingung ohne wenn, Partizip vor dem Nomen"
+    cefr: B2
+    position: 950
+    rulecard: WO.KOMPLEX
   - id: PREP.ORT
     topic: praepositionen
     title_de: "Wo? Wohin? Woher? (zu Hause, nach Hause, von zu Hause)"
@@ -2044,6 +2050,66 @@ rule_contexts:
     attrs: {word_class: syntax, phenomenon: wo_ersatzinf}
     triggers: ["construction:wortstellung_ersatzinf"]
     confusions: [WO.NS.VERBGRUPPE]
+  - code: WO.NS.VORFELD
+    rule: WO.NEBENSATZ
+    cefr: B1
+    title_de: "Nebensatz zuerst, dann sofort das Verb (Weil es regnet, bleibe ich zu Hause.)"
+    difficulty_weight: 1.9
+    parent: WO.NEBENSATZ
+    prerequisites: [WO.NS.KONJ]
+    attrs: {word_class: syntax, phenomenon: wo_ns_vorfeld}
+    triggers: ["construction:wortstellung_ns_vorfeld"]
+    confusions: [WO.V2.VORFELD]
+  - code: WO.NS.VERSCHACHTELT
+    rule: WO.NEBENSATZ
+    cefr: C1
+    title_de: "Nebensatz im Nebensatz: das Verb ganz am Ende (…, dass der Mann, der dort steht, mein Nachbar ist.)"
+    difficulty_weight: 2.6
+    parent: WO.NEBENSATZ
+    prerequisites: [WO.NS.RELATIV]
+    attrs: {word_class: syntax, phenomenon: wo_verschachtelt}
+    triggers: ["construction:wortstellung_verschachtelt"]
+    confusions: [WO.NS.KONJ]
+  - code: WO.MF.TEKAMOLO
+    rule: WO.MITTELFELD
+    cefr: B2
+    title_de: "Lange Mitte: Zeit, Art, Ort (Ich fahre morgen mit dem Zug nach Berlin.)"
+    difficulty_weight: 2.0
+    parent: WO.MITTELFELD
+    prerequisites: [WO.MF.ORDER]
+    attrs: {word_class: syntax, phenomenon: wo_tekamolo}
+    triggers: ["construction:wortstellung_tekamolo"]
+    confusions: [WO.MF.ORDER]
+  - code: WO.KX.JE_DESTO
+    rule: WO.KOMPLEX
+    cefr: B2
+    title_de: "je … desto: Je länger ich warte, desto nervöser werde ich."
+    difficulty_weight: 2.2
+    parent: WO.KOMPLEX
+    prerequisites: [WO.NS.KONJ]
+    attrs: {word_class: syntax, phenomenon: wo_je_desto}
+    triggers: ["construction:wortstellung_je_desto"]
+    confusions: [WO.NS.VORFELD]
+  - code: WO.KX.KONDITIONAL
+    rule: WO.KOMPLEX
+    cefr: C1
+    title_de: "Bedingung ohne „wenn“: Verb zuerst (Hätte ich Zeit, würde ich kommen.)"
+    difficulty_weight: 2.6
+    parent: WO.KOMPLEX
+    prerequisites: [WO.NS.VORFELD]
+    attrs: {word_class: syntax, phenomenon: wo_konditional}
+    triggers: ["construction:wortstellung_konditional"]
+    confusions: [WO.NS.VORFELD]
+  - code: WO.KX.PARTIZIP
+    rule: WO.KOMPLEX
+    cefr: C1
+    title_de: "Partizip vor dem Nomen: die seit Jahren leer stehende Fabrik"
+    difficulty_weight: 3.0
+    parent: WO.KOMPLEX
+    prerequisites: [WO.KX.JE_DESTO]
+    attrs: {word_class: syntax, phenomenon: wo_partizip}
+    triggers: ["construction:wortstellung_partizip"]
+    confusions: [WO.NS.RELATIV]
   - code: PREP.ORT.WO
     rule: PREP.ORT
     cefr: A1

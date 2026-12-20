@@ -1,0 +1,37 @@
+version: 1
+id: WO.KOMPLEX
+covers:
+- WO.KX.*
+reviewed: false
+reviewed_by: nicht geprüft (KI-Entwurf, 2026-12-20)
+reviewed_at: '2026-12-20'
+title_de: Schwierige Sätze
+variants:
+- cefr_min: A1
+  rule_de: 'Das kommt später. Erst: Das Verb steht auf Platz 2.'
+  examples:
+  - de: Heute **habe ich** Zeit.
+  - de: Morgen **kommt** sie.
+  mistake_de: 'Fehler: Heute ich habe Zeit. Richtig: Heute habe ich Zeit.'
+  hook_de: 'Das Verb steht auf Platz 2.'
+- cefr_min: B2
+  rule_de: 'je … desto: Der erste Teil ist ein Nebensatz (Verb am Ende). Nach „desto“ kommt der Komparativ, dann sofort das Verb, dann das Subjekt. Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte). Partizip vor dem Nomen: Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip (die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht).'
+  table:
+    headers:
+    - Satz
+    - So ist die Reihenfolge
+    rows:
+    - - Je mehr ich lerne, desto mehr weiß ich.
+      - desto + Komparativ + Verb + Subjekt
+    - - Hätte ich Zeit, würde ich kommen.
+      - Verb + Subjekt + Rest, dann Verb des Hauptsatzes
+    - - die mit Blumen geschmückte Bahre
+      - Artikel + Ergänzung + Partizip + Nomen
+  examples:
+  - de: Je länger wir leben, **desto mehr lernen wir**.
+  - de: '**Hätte ich es gewusst**, hätte ich es dir gesagt.'
+  - de: Das ist eine **sehr häufig vorkommende** Verletzung.
+  mistake_de: 'Fehler: Je länger wir leben, desto wir lernen mehr. Richtig: desto mehr lernen wir.'
+  hook_de: 'Nach „desto“: Komparativ, Verb, Subjekt.'
+error_patterns: []
+see_also: []

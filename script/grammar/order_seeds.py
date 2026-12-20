@@ -7,9 +7,12 @@ The Ruby engine recomputes and checks every seed (grammar:check)."""
 import yaml
 from yamlout import record
 RC = {"ns_konj": "WO.NS.KONJ", "ns_w": "WO.NS.WFRAGE", "ns_gruppe": "WO.NS.VERBGRUPPE", "v2": "WO.V2.VORFELD", "klammer": "WO.KLAMMER",
-      "frage": "WO.FRAGE.VERB", "nicht": "WO.NICHT", "mittelfeld": "WO.MF.ORDER", "relativ": "WO.NS.RELATIV", "zu_inf": "WO.INF.ZU", "ersatzinf": "WO.INF.ERSATZ"}
+      "frage": "WO.FRAGE.VERB", "nicht": "WO.NICHT", "mittelfeld": "WO.MF.ORDER", "relativ": "WO.NS.RELATIV", "zu_inf": "WO.INF.ZU", "ersatzinf": "WO.INF.ERSATZ",
+      "ns_vorfeld": "WO.NS.VORFELD", "verschachtelt": "WO.NS.VERSCHACHTELT", "tekamolo": "WO.MF.TEKAMOLO", "je_desto": "WO.KX.JE_DESTO",
+      "konditional": "WO.KX.KONDITIONAL", "partizip": "WO.KX.PARTIZIP"}
 CEFR = {"ns_konj": "A2", "ns_w": "B1", "ns_gruppe": "B1", "v2": "A2", "klammer": "A2",
-        "frage": "A1", "nicht": "A2", "mittelfeld": "B1", "relativ": "B1", "zu_inf": "B1", "ersatzinf": "B2"}
+        "frage": "A1", "nicht": "A2", "mittelfeld": "B1", "relativ": "B1", "zu_inf": "B1", "ersatzinf": "B2",
+        "ns_vorfeld": "B1", "verschachtelt": "C1", "tekamolo": "B2", "je_desto": "B2", "konditional": "C1", "partizip": "C1"}
 def why_konj(w): return f"Nach „{w}“ steht das konjugierte Verb am Ende des Nebensatzes."
 WHY = {
  "ns_w": lambda w: f"Eine indirekte Frage mit „{w}“ ist ein Nebensatz: Das konjugierte Verb steht am Ende.",
@@ -22,6 +25,12 @@ WHY = {
  "relativ": lambda w: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende.",
  "zu_inf": lambda w: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen).",
  "ersatzinf": lambda w: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven.",
+ "ns_vorfeld": lambda w: "Weil es regnet, bleibe ich zu Hause. Der ganze Nebensatz steht auf Platz 1. Darum kommt danach sofort das Verb (Platz 2), dann das Subjekt. Nicht: „…, ich bleibe zu Hause“.",
+ "verschachtelt": lambda w: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende.",
+ "tekamolo": lambda w: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo.",
+ "je_desto": lambda w: "Je länger ich warte, desto nervöser werde ich. Nach „desto“ kommt der Komparativ, dann sofort das Verb, dann das Subjekt.",
+ "konditional": lambda w: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte).",
+ "partizip": lambda w: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen.",
 }
 S = []
 def a(kind, before, words, after, dom, alts=(), reg="neutral"):
@@ -289,6 +298,32 @@ a(K, "Wegen des Streiks war alles chaotisch. Wir", "haben den Flug umbuchen müs
 a(K, "Er hat niemanden gefragt. Er", "hat das Problem allein lösen wollen", ".", "arbeit_it")
 a(K, "Ich weiß,", "dass du nicht hast kommen können", ".", "party", alts=["dass du hast nicht kommen können"])
 a(K, "Jetzt stehen wir im Stau. Wir", "hätten früher losfahren sollen", ".", "mobilitaet")
+# ---- B1 to C2 (owner, 2026-12-20: "this needs to go up to C2"); appended, so the ids above stay
+K = "ns_vorfeld"
+a(K, "Weil es regnet,", "bleiben wir heute zu Hause", ".", "familie")
+a(K, "Wenn du Zeit hast,", "kannst du mir helfen", ".", "freunde", reg="informal")
+a(K, "Als ich nach Hause kam,", "war das Essen schon kalt", ".", "familie")
+a(K, "Obwohl er müde war,", "arbeitete er bis Mitternacht", ".", "arbeit_projekt")
+K = "verschachtelt"
+a(K, "Ich glaube, dass der Mann, der dort steht,", "unser neuer Nachbar ist", ".", "wohnen")
+a(K, "Sie sagt, dass das Buch, das ich ihr geliehen habe,", "sehr spannend war", ".", "freizeit")
+a(K, "Wir wissen, dass die Kollegin, die heute fehlt,", "krank geworden ist", ".", "arbeit_team")
+K = "tekamolo"
+a(K, "Ich", "fahre morgen mit dem Zug nach Berlin", ".", "reisen")
+a(K, "Wir", "gehen heute mit den Kindern in den Zoo", ".", "familie")
+a(K, "Sie", "fährt jeden Tag mit dem Fahrrad zur Arbeit", ".", "mobilitaet")
+K = "je_desto"
+a(K, "Je länger ich warte, desto", "nervöser werde ich", ".", "gesundheit")
+a(K, "Je mehr wir üben, desto", "besser sprechen wir", ".", "bildung")
+a(K, "Je früher du kommst, desto", "mehr Zeit haben wir", ".", "freunde", reg="informal")
+K = "konditional"
+a(K, "Ohne „wenn“:", "hätte ich mehr Zeit", ", würde ich öfter kochen.", "essen")
+a(K, "Ohne „wenn“:", "wäre das Wetter besser", ", könnten wir wandern.", "freizeit")
+a(K, "Ohne „wenn“:", "hätte ich es gewusst", ", hätte ich dich angerufen.", "freunde")
+K = "partizip"
+a(K, "Das ist die", "seit Jahren leer stehende", " Fabrik.", "wohnen")
+a(K, "Wir warten auf den", "um zehn Uhr ankommenden", " Zug.", "mobilitaet")
+a(K, "Sie liest den", "gestern veröffentlichten", " Bericht.", "arbeit_projekt")
 lines = ["version: 1", "sentences:"]
 for i, (kind, before, words, after, dom, alts, reg) in enumerate(S, 1):
     sid = f"wort.{i:03d}"

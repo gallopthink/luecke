@@ -3360,3 +3360,269 @@ sentences:
     register: neutral
     frame: wort.240
     lemmas: []
+  - id: wort.241
+    sentence: "Weil es regnet, ___."
+    gap: {type: order, kind: ns_vorfeld, words: [bleiben, wir, heute, zu, Hause]}
+    answers: [bleiben wir heute zu Hause]
+    chips: [bleiben, wir, heute, zu, Hause]
+    rc: [WO.NS.VORFELD]
+    primary: WO.NS.VORFELD
+    trigger: {kind: construction, id: wortstellung_ns_vorfeld, text_de: "Weil es regnet, bleibe ich zu Hause. Der ganze Nebensatz steht auf Platz 1. Darum kommt danach sofort das Verb (Platz 2), dann das Subjekt. Nicht: „…, ich bleibe zu Hause“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: familie
+    register: neutral
+    frame: wort.241
+    lemmas: []
+  - id: wort.242
+    sentence: "Wenn du Zeit hast, ___."
+    gap: {type: order, kind: ns_vorfeld, words: [kannst, du, mir, helfen]}
+    answers: [kannst du mir helfen]
+    chips: [kannst, du, mir, helfen]
+    rc: [WO.NS.VORFELD]
+    primary: WO.NS.VORFELD
+    trigger: {kind: construction, id: wortstellung_ns_vorfeld, text_de: "Weil es regnet, bleibe ich zu Hause. Der ganze Nebensatz steht auf Platz 1. Darum kommt danach sofort das Verb (Platz 2), dann das Subjekt. Nicht: „…, ich bleibe zu Hause“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: freunde
+    register: informal
+    frame: wort.242
+    lemmas: []
+  - id: wort.243
+    sentence: "Als ich nach Hause kam, ___."
+    gap: {type: order, kind: ns_vorfeld, words: [war, das, Essen, schon, kalt]}
+    answers: [war das Essen schon kalt]
+    chips: [war, das, Essen, schon, kalt]
+    rc: [WO.NS.VORFELD]
+    primary: WO.NS.VORFELD
+    trigger: {kind: construction, id: wortstellung_ns_vorfeld, text_de: "Weil es regnet, bleibe ich zu Hause. Der ganze Nebensatz steht auf Platz 1. Darum kommt danach sofort das Verb (Platz 2), dann das Subjekt. Nicht: „…, ich bleibe zu Hause“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: familie
+    register: neutral
+    frame: wort.243
+    lemmas: []
+  - id: wort.244
+    sentence: "Obwohl er müde war, ___."
+    gap: {type: order, kind: ns_vorfeld, words: [arbeitete, er, bis, Mitternacht]}
+    answers: [arbeitete er bis Mitternacht]
+    chips: [arbeitete, er, bis, Mitternacht]
+    rc: [WO.NS.VORFELD]
+    primary: WO.NS.VORFELD
+    trigger: {kind: construction, id: wortstellung_ns_vorfeld, text_de: "Weil es regnet, bleibe ich zu Hause. Der ganze Nebensatz steht auf Platz 1. Darum kommt danach sofort das Verb (Platz 2), dann das Subjekt. Nicht: „…, ich bleibe zu Hause“."}
+    number_forced_by: {kind: fixed}
+    cefr: B1
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.244
+    lemmas: []
+  - id: wort.245
+    sentence: "Ich glaube, dass der Mann, der dort steht, ___."
+    gap: {type: order, kind: verschachtelt, words: [unser, neuer, Nachbar, ist]}
+    answers: [unser neuer Nachbar ist]
+    chips: [unser, neuer, Nachbar, ist]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: wohnen
+    register: neutral
+    frame: wort.245
+    lemmas: []
+  - id: wort.246
+    sentence: "Sie sagt, dass das Buch, das ich ihr geliehen habe, ___."
+    gap: {type: order, kind: verschachtelt, words: [sehr, spannend, war]}
+    answers: [sehr spannend war]
+    chips: [sehr, spannend, war]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: freizeit
+    register: neutral
+    frame: wort.246
+    lemmas: []
+  - id: wort.247
+    sentence: "Wir wissen, dass die Kollegin, die heute fehlt, ___."
+    gap: {type: order, kind: verschachtelt, words: [krank, geworden, ist]}
+    answers: [krank geworden ist]
+    chips: [krank, geworden, ist]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.247
+    lemmas: []
+  - id: wort.248
+    sentence: Ich ___.
+    gap: {type: order, kind: tekamolo, words: [fahre, morgen, mit, dem, Zug, nach, Berlin]}
+    answers: [fahre morgen mit dem Zug nach Berlin]
+    chips: [fahre, morgen, mit, dem, Zug, nach, Berlin]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: reisen
+    register: neutral
+    frame: wort.248
+    lemmas: []
+  - id: wort.249
+    sentence: Wir ___.
+    gap: {type: order, kind: tekamolo, words: [gehen, heute, mit, den, Kindern, in, den, Zoo]}
+    answers: [gehen heute mit den Kindern in den Zoo]
+    chips: [gehen, heute, mit, den, Kindern, in, den, Zoo]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: familie
+    register: neutral
+    frame: wort.249
+    lemmas: []
+  - id: wort.250
+    sentence: Sie ___.
+    gap: {type: order, kind: tekamolo, words: [fährt, jeden, Tag, mit, dem, Fahrrad, zur, Arbeit]}
+    answers: [fährt jeden Tag mit dem Fahrrad zur Arbeit]
+    chips: [fährt, jeden, Tag, mit, dem, Fahrrad, zur, Arbeit]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: mobilitaet
+    register: neutral
+    frame: wort.250
+    lemmas: []
+  - id: wort.251
+    sentence: "Je länger ich warte, desto ___."
+    gap: {type: order, kind: je_desto, words: [nervöser, werde, ich]}
+    answers: [nervöser werde ich]
+    chips: [nervöser, werde, ich]
+    rc: [WO.KX.JE_DESTO]
+    primary: WO.KX.JE_DESTO
+    trigger: {kind: construction, id: wortstellung_je_desto, text_de: "Je länger ich warte, desto nervöser werde ich. Nach „desto“ kommt der Komparativ, dann sofort das Verb, dann das Subjekt."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: gesundheit
+    register: neutral
+    frame: wort.251
+    lemmas: []
+  - id: wort.252
+    sentence: "Je mehr wir üben, desto ___."
+    gap: {type: order, kind: je_desto, words: [besser, sprechen, wir]}
+    answers: [besser sprechen wir]
+    chips: [besser, sprechen, wir]
+    rc: [WO.KX.JE_DESTO]
+    primary: WO.KX.JE_DESTO
+    trigger: {kind: construction, id: wortstellung_je_desto, text_de: "Je länger ich warte, desto nervöser werde ich. Nach „desto“ kommt der Komparativ, dann sofort das Verb, dann das Subjekt."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: bildung
+    register: neutral
+    frame: wort.252
+    lemmas: []
+  - id: wort.253
+    sentence: "Je früher du kommst, desto ___."
+    gap: {type: order, kind: je_desto, words: [mehr, Zeit, haben, wir]}
+    answers: [mehr Zeit haben wir]
+    chips: [mehr, Zeit, haben, wir]
+    rc: [WO.KX.JE_DESTO]
+    primary: WO.KX.JE_DESTO
+    trigger: {kind: construction, id: wortstellung_je_desto, text_de: "Je länger ich warte, desto nervöser werde ich. Nach „desto“ kommt der Komparativ, dann sofort das Verb, dann das Subjekt."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: freunde
+    register: informal
+    frame: wort.253
+    lemmas: []
+  - id: wort.254
+    sentence: "Ohne „wenn“: ___, würde ich öfter kochen."
+    gap: {type: order, kind: konditional, words: [hätte, ich, mehr, Zeit]}
+    answers: [hätte ich mehr Zeit]
+    chips: [hätte, ich, mehr, Zeit]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: essen
+    register: neutral
+    frame: wort.254
+    lemmas: []
+  - id: wort.255
+    sentence: "Ohne „wenn“: ___, könnten wir wandern."
+    gap: {type: order, kind: konditional, words: [wäre, das, Wetter, besser]}
+    answers: [wäre das Wetter besser]
+    chips: [wäre, das, Wetter, besser]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: freizeit
+    register: neutral
+    frame: wort.255
+    lemmas: []
+  - id: wort.256
+    sentence: "Ohne „wenn“: ___, hätte ich dich angerufen."
+    gap: {type: order, kind: konditional, words: [hätte, ich, es, gewusst]}
+    answers: [hätte ich es gewusst]
+    chips: [hätte, ich, es, gewusst]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: freunde
+    register: neutral
+    frame: wort.256
+    lemmas: []
+  - id: wort.257
+    sentence: Das ist die ___ Fabrik.
+    gap: {type: order, kind: partizip, words: [seit, Jahren, leer, stehende]}
+    answers: [seit Jahren leer stehende]
+    chips: [seit, Jahren, leer, stehende]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: wohnen
+    register: neutral
+    frame: wort.257
+    lemmas: []
+  - id: wort.258
+    sentence: Wir warten auf den ___ Zug.
+    gap: {type: order, kind: partizip, words: [um, zehn, Uhr, ankommenden]}
+    answers: [um zehn Uhr ankommenden]
+    chips: [um, zehn, Uhr, ankommenden]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: mobilitaet
+    register: neutral
+    frame: wort.258
+    lemmas: []
+  - id: wort.259
+    sentence: Sie liest den ___ Bericht.
+    gap: {type: order, kind: partizip, words: [gestern, veröffentlichten]}
+    answers: [gestern veröffentlichten]
+    chips: [gestern, veröffentlichten]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.259
+    lemmas: []

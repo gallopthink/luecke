@@ -11,7 +11,7 @@ module Grammar
     DET_TYPES = %w[def indef neg poss dem none].freeze
     DECLS = %w[weak strong mixed].freeze
     # Word order (Satzbau): verb last after a conjunction / a question word / in a verb group, verb second after a fronted element, verb bracket.
-    ORDER_KINDS = %w[ns_konj ns_w ns_gruppe v2 klammer frage nicht mittelfeld relativ zu_inf ersatzinf].freeze
+    ORDER_KINDS = %w[ns_konj ns_w ns_gruppe v2 klammer frage nicht mittelfeld relativ zu_inf ersatzinf ns_vorfeld verschachtelt tekamolo je_desto konditional partizip].freeze
     # Choosing the preposition (Präpositionen): place (wo / wohin / woher), time (point / span), verb + fixed preposition, da-/wo-words.
     PREP_KINDS = %w[ort_wo ort_wohin ort_woher zeit_punkt zeit_dauer verb_akk verb_dat da fest_akk fest_dat fest_gen].freeze
     # preposition + definite article in one word: the article's case is fixed by the contraction
