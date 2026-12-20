@@ -88,6 +88,9 @@ module Learning
 
       shown = Array(plan["cues"])
       return true if shown.empty?
+      # twice a round at most: once before, once more after a miss, then the round moves on (owner, 2026-12-20: "I'm seeing this for
+      # the 3rd time in a row")
+      return false if shown.size >= 2
 
       prev = session.session_items.where("position < ?", item.position).order(position: :desc).includes(:attempt).find { |i| repair_item?(session, i) }
       prev&.attempt && !prev.attempt.correct && !shown.include?(prev.position + 1) && shown.max < item.position
