@@ -208,8 +208,9 @@ module Learning
 
       list = state.catalog.select do |info|
         st = state.states[info.code]
-        # Already secure (own answers, or the strong siblings of the same family: uns/euch in every case): not new ground, nothing to explore.
-        (st.nil? || st.n < sel.frontier_max_attempts) && info.cefr_index <= cap && est.effective(info.code, state.now) < th.mastered &&
+        # Not yet tried by the learner: new ground even when its siblings make it look known (WO.NS.RELATIV was never asked because the
+        # other word-order rules made it look mastered; owner, 2026-12-20: "if nothing is due something new should be learned").
+        (st.nil? || st.n < sel.frontier_max_attempts) && info.cefr_index <= cap &&
           info.prerequisites.all? { |pre| !state.catalog.key?(pre) || (state.states.key?(pre) && est.effective(pre, state.now) >= th.prereq) }
       end
       # Above the learner's level: the further, the later. At or below it, an unseen rule-context is a gap, not old news: it competes with the
@@ -258,8 +259,8 @@ module Learning
 
     # A secure rule-context that is NOT due is no review: it was served anyway once nothing else was left ("Ich besuche euch wirklich gern …
     # here we go again with the euch / uns that I already fully master", owner, 2026-12-20). So: the due secure ones first, then the rules
-    # that are started but not yet secure (weakest first, whether due or not: these are where learning happens), and only then, if
-    # nothing else is left, a secure one that is not due.
+    # that are new (never or barely tried), then the ones started but not yet secure (weakest first, whether due or not: these are
+    # where learning happens), and only then, if nothing else is left, a secure one that is not due.
     def review(est, state, session)
       seen_in_session = session.items.map(&:rc_code).to_set
       served_at = {} # position in the learner's history, 0 = most recent
@@ -276,7 +277,10 @@ module Learning
         info = state.catalog[code]
         info && !secure_set.include?(code) && !seen_in_session.include?(code) && in_reach?(info, est, est.params) && state.states[code].n.positive?
       end.sort_by { |code| [ est.effective(code, state.now), code ] }
-      due + unsettled + idle
+      # nothing due: something NEW is learned before anything known is repeated (owner, 2026-12-20: "if nothing is due something new
+      # should be learned!!!")
+      fresh = frontier_candidates(est, state, est.params).reject { |code| seen_in_session.include?(code) || secure_set.include?(code) }
+      (due + fresh + unsettled + idle).uniq
     end
 
     # --- placement -----------------------------------------------------------------------------------------------

@@ -28227,6 +28227,60 @@ adjectives:
     sem_fit: [conflict, abstract, event, feeling]
     stem: null
 
+  - lemma: furchtbar
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem_fit: [any]
+    stem: null
+  - lemma: wundervoll
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem_fit: [any]
+    stem: null
+  - lemma: großartig
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem_fit: [any]
+    stem: null
+  - lemma: angenehm
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem_fit: [any]
+    stem: null
+  - lemma: herrlich
+    cefr: B1
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem_fit: [any]
+    stem: null
+  - lemma: kühl
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem_fit: [any]
+    stem: null
+  - lemma: prachtvoll
+    cefr: B2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem_fit: [any]
+    stem: null
+  - lemma: wunderbar
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem_fit: [any]
+    stem: null
+  - lemma: wunderschön
+    cefr: A2
+    domains: [alltag]
+    register: [informal, neutral, formal]
+    sem_fit: [any]
+    stem: null
 verbs:
   - id: sein
     lemma: sein
