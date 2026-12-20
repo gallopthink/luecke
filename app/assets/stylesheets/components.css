@@ -758,3 +758,11 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 /* "Fehler melden" at the top right of the feedback panel (owner, 2026-12-20) */
 .panel--reportable { position: relative; }
 .report-icon--corner { position: absolute; top: .5rem; right: .5rem; z-index: 1; }
+
+.ins-svg { width: 100%; height: auto; display: block; overflow: visible; }
+.ins-t { font-size: 13px; fill: var(--c-text, #1f2328); }
+.ins-t--s { font-size: 11px; fill: var(--c-text-muted, #6B7280); }
+.ins-axis { stroke: var(--line, #E5E7EB); }
+.ins-f--a { fill: #2f4fa2; } .ins-f--b { fill: #e08a2c; } .ins-f--c { fill: #8a5cc2; }
+svg .ins-st--mastered { fill: #2e8b57; } svg .ins-st--nearly { fill: #84b9f3; } svg .ins-st--learning { fill: #2f4fa2; }
+svg .ins-st--weak { fill: #d9534f; } svg .ins-st--new { fill: #d1d5db; }

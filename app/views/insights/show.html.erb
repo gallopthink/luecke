@@ -11,19 +11,22 @@
 <section class="ana" id="leiter">
   <h2>Wann kommt etwas wieder?</h2>
   <p class="muted small">Jede richtige Antwort in Folge schiebt die nächste Wiederholung weiter hinaus. Eine Regel wächst erst langsam (×2), ab der 3. richtigen Antwort in Folge schnell (×3,5). Ein Wort folgt einer festen Leiter. Ein Fehler halbiert das Gedächtnis einer Regel und startet die Leiter eines Worts neu.</p>
+  <%# SVG, not inline styles: the CSP blocks style attributes (owner, 2026-12-20: "css is fucked") %>
   <% max = d[:ladder].map { |r| [ r[:rule], r[:word], r[:hard_word] ].max }.max.to_f %>
-  <div class="ins-ladder">
-    <% d[:ladder].each do |r| %>
-      <div class="ins-ladder__row">
-        <div class="ins-ladder__n"><%= r[:n] %>× richtig</div>
-        <div class="ins-ladder__bars">
-          <% [ [ :rule, "Regel", "ins-bar--a" ], [ :word, "Wort", "ins-bar--b" ], [ :hard_word, "schweres Wort", "ins-bar--c" ] ].each do |k, label, cls| %>
-            <div class="ins-bar <%= cls %>" style="width: <%= [ (r[k] / max * 100).round(1), 0.8 ].max %>%" title="<%= label %>: nach <%= r[k] %> Tagen"></div><span class="ins-bar__v"><%= label %> <%= r[k].to_s.sub(".0", "").sub(".", ",") %> T.</span>
-          <% end %>
-        </div>
-      </div>
+  <% series = [ [ :rule, "Regel", "ins-f--a" ], [ :word, "Wort", "ins-f--b" ], [ :hard_word, "Wort mit 3+ Fehlern", "ins-f--c" ] ] %>
+  <ul class="ins-legend"><% series.each do |_, label, cls| %><li><svg width="10" height="10" aria-hidden="true"><rect width="10" height="10" rx="2" class="<%= cls %>"/></svg><%= label %></li><% end %></ul>
+  <% row_h = 46; w = 640; lx = 86; bar_w = w - lx - 70 %>
+  <svg class="ins-svg" viewBox="0 0 <%= w %> <%= d[:ladder].size * row_h %>" role="img" aria-label="Tage bis zur nächsten Wiederholung nach 1 bis 7 richtigen Antworten in Folge">
+    <% d[:ladder].each_with_index do |r, i| %>
+      <% y = i * row_h %>
+      <text x="0" y="<%= y + 24 %>" class="ins-t"><%= r[:n] %>× richtig</text>
+      <% series.each_with_index do |(k, label, cls), j| %>
+        <% bw = [ (r[k] / max * bar_w), 2 ].max.round(1) %>
+        <rect x="<%= lx %>" y="<%= y + 4 + j * 13 %>" width="<%= bw %>" height="10" rx="2" class="<%= cls %>"><title><%= label %>: nach <%= r[k] %> Tagen</title></rect>
+        <text x="<%= lx + bw + 5 %>" y="<%= y + 13 + j * 13 %>" class="ins-t ins-t--s"><%= r[k].to_s.sub(/\.0\z/, "").sub(".", ",") %> T.</text>
+      <% end %>
     <% end %>
-  </div>
+  </svg>
 </section>
 
 <section class="ana" id="regeln-zeit">
@@ -47,35 +50,40 @@
 <section class="ana" id="themen">
   <h2>Deine Regeln nach Thema</h2>
   <ul class="ins-legend">
-    <% Learning::Insight::STATUSES.each do |s| %><li><span class="ins-sw ins-st--<%= s %>"></span><%= status_names[s] %></li><% end %>
+    <% Learning::Insight::STATUSES.each do |s| %><li><svg width="10" height="10" aria-hidden="true"><rect width="10" height="10" rx="2" class="ins-st--<%= s %>"/></svg><%= status_names[s] %></li><% end %>
   </ul>
-  <% tmax = d[:topics].map { _1[:total] }.max.to_f %>
-  <% d[:topics].each do |tp| %>
-    <div class="ins-topic">
-      <div class="ins-topic__name"><%= tp[:topic] %></div>
-      <div class="ins-topic__bar" style="width: <%= (tp[:total] / tmax * 100).round(1) %>%">
-        <% Learning::Insight::STATUSES.each do |s| %><% n = tp[:counts][s] %><% next if n.zero? %><span class="ins-st--<%= s %>" style="flex: <%= n %>" title="<%= tp[:topic] %>: <%= n %> <%= status_names[s] %>"></span><% end %>
-      </div>
-      <div class="ins-topic__n"><%= tp[:counts]["mastered"] %>/<%= tp[:total] %></div>
-    </div>
-  <% end %>
+  <% tmax = d[:topics].map { _1[:total] }.max.to_f; w = 640; lx = 150; bar_w = w - lx - 60; row_h = 26 %>
+  <svg class="ins-svg" viewBox="0 0 <%= w %> <%= d[:topics].size * row_h %>" role="img" aria-label="Regeln pro Thema nach Stand">
+    <% d[:topics].each_with_index do |tp, i| %>
+      <% y = i * row_h; x = lx.to_f %>
+      <text x="0" y="<%= y + 16 %>" class="ins-t"><%= tp[:topic] %></text>
+      <% Learning::Insight::STATUSES.each do |st| %><% n = tp[:counts][st] %><% next if n.zero? %>
+        <% bw = (n / tmax * bar_w) %>
+        <rect x="<%= x.round(1) %>" y="<%= y + 5 %>" width="<%= [ bw - 2, 1 ].max.round(1) %>" height="14" rx="2" class="ins-st--<%= st %>"><title><%= tp[:topic] %>: <%= n %> <%= status_names[st] %></title></rect>
+        <% x += bw %>
+      <% end %>
+      <text x="<%= (x + 6).round(1) %>" y="<%= y + 16 %>" class="ins-t ins-t--s"><%= tp[:counts]["mastered"] %>/<%= tp[:total] %></text>
+    <% end %>
+  </svg>
 </section>
 
 <section class="ana" id="kalender">
   <h2>Die nächsten 3 Wochen</h2>
   <p class="muted small">Wann Regeln und Wörter wieder fällig sind. Der erste Balken enthält alles Überfällige.</p>
-  <% [ [ :rules, "Regeln", "ins-bar--a" ], [ :words, "Wörter", "ins-bar--b" ] ].each do |k, label, cls| %>
-    <% cmax = [ d[:calendar].map { _1[k] }.max.to_f, 1 ].max %>
+  <% [ [ :rules, "Regeln", "ins-f--a" ], [ :words, "Wörter", "ins-f--b" ] ].each do |k, label, cls| %>
+    <% cmax = [ d[:calendar].map { _1[k] }.max.to_f, 1 ].max; w = 640; h = 150; top = 16; base = h - 20; col = w / d[:calendar].size.to_f %>
     <p class="small mt-3"><b><%= label %> pro Tag</b></p>
-    <div class="ins-cal">
+    <svg class="ins-svg" viewBox="0 0 <%= w %> <%= h %>" role="img" aria-label="<%= label %> pro Tag in den nächsten 3 Wochen">
+      <line x1="0" x2="<%= w %>" y1="<%= base %>" y2="<%= base %>" class="ins-axis"/>
       <% d[:calendar].each_with_index do |c, i| %>
-        <div class="ins-cal__col" title="<%= i.zero? ? "heute + überfällig" : l(c[:date], format: "%a %d.%m.") %>: <%= c[k] %> <%= label %>">
-          <span class="ins-cal__v"><%= c[k] if c[k].positive? %></span>
-          <div class="ins-cal__bar <%= cls %>" style="height: <%= (c[k] / cmax * 100).round(1) %>%"></div>
-          <span class="ins-cal__d"><%= i.zero? ? "heute" : l(c[:date], format: "%d.") %></span>
-        </div>
+        <% bh = (c[k] / cmax * (base - top)); x = i * col %>
+        <% if c[k].positive? %>
+          <rect x="<%= (x + col * 0.15).round(1) %>" y="<%= (base - bh).round(1) %>" width="<%= (col * 0.7).round(1) %>" height="<%= [ bh, 1 ].max.round(1) %>" rx="2" class="<%= cls %>"><title><%= i.zero? ? "heute + überfällig" : l(c[:date], format: "%a %d.%m.") %>: <%= c[k] %> <%= label %></title></rect>
+          <text x="<%= (x + col / 2).round(1) %>" y="<%= (base - bh - 3).round(1) %>" text-anchor="middle" class="ins-t ins-t--s"><%= c[k] %></text>
+        <% end %>
+        <text x="<%= (x + col / 2).round(1) %>" y="<%= h - 5 %>" text-anchor="middle" class="ins-t ins-t--s"><%= i.zero? ? "heute" : l(c[:date], format: "%d.") %></text>
       <% end %>
-    </div>
+    </svg>
   <% end %>
 </section>
 
