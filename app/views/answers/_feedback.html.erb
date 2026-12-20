@@ -2,8 +2,8 @@
 <% fb = screen.feedback %>
 <% correct = fb[:correct] %>
 <% cards = Array(fb[:rule_cards]) %>
-<div class="panel panel--<%= correct ? "ok" : "bad" %> panel--reportable">
-  <%# "report a mistake" at the top right of the panel (owner, 2026-12-20) %>
+<div class="panel panel--<%= correct ? "ok" : "bad" %>">
+  <%# "report a mistake": positioned at the top right of .exercise-wrap, beside the sentence (owner, 2026-12-20) %>
   <%= link_to new_report_path(satz: screen.item_id), id: "report-link", class: "report-icon report-icon--corner", title: t("ui.exercise.report"), "aria-label": t("ui.exercise.report"), data: { turbo_frame: "modal" } do %>⚑<% end %>
   <p class="panel__title<%= " vh" unless correct %>"><%= icon(correct ? :ok : :bad) %> <%= correct ? t("ui.feedback.correct") : t("ui.feedback.wrong") %></p>
 

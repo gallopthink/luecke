@@ -755,9 +755,9 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .ins-pill--mastered { border-color: #2e8b57; color: #2e8b57; } .ins-pill--nearly { border-color: #84b9f3; } .ins-pill--learning { border-color: #2f4fa2; }
 .ins-pill--weak { border-color: #d9534f; color: #b52b27; } .ins-pill--new { border-color: #d1d5db; color: #6B7280; }
 
-/* "Fehler melden" at the top right of the feedback panel (owner, 2026-12-20) */
-.panel--reportable { position: relative; }
-.report-icon--corner { position: absolute; top: .5rem; right: .5rem; z-index: 1; }
+/* "Fehler melden" at the top right of the exercise, beside the sentence (owner, 2026-12-20) */
+.exercise-wrap { position: relative; }
+.report-icon--corner { position: absolute; top: 0; right: -.5rem; z-index: 1; }
 
 .ins-svg { width: 100%; height: auto; display: block; overflow: visible; }
 .ins-t { font-size: 13px; fill: var(--c-text, #1f2328); }
