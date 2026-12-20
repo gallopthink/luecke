@@ -256,16 +256,27 @@ module Learning
     # seconds go last, never out: a review slot must still find a target.
     REVIEW_COOLDOWN = 3 * 3600
 
+    # A secure rule-context that is NOT due is no review: it was served anyway once nothing else was left ("Ich besuche euch wirklich gern …
+    # here we go again with the euch / uns that I already fully master", owner, 2026-12-20). So: the due secure ones first, then the rules
+    # that are started but not yet secure (weakest first, whether due or not: these are where learning happens), and only then, if
+    # nothing else is left, a secure one that is not due.
     def review(est, state, session)
       seen_in_session = session.items.map(&:rc_code).to_set
       served_at = {} # position in the learner's history, 0 = most recent
       state.recent_served.each_with_index { |s, i| served_at[s.rc_code] ||= i }
-      secure_codes(est, state).sort_by do |code|
+      secure = secure_codes(est, state).sort_by do |code|
         st = state.states[code]
         recent = st.last_seen_at && (state.now - st.last_seen_at) < REVIEW_COOLDOWN
         [ seen_in_session.include?(code) ? 1 : 0, recent ? 1 : 0, est.due?(code, state.now) ? 0 : 1, -served_at.fetch(code, 100_000),
           (st.due_at || st.last_seen_at || state.now).to_f, code ]
       end
+      due, idle = secure.partition { |code| !seen_in_session.include?(code) && est.due?(code, state.now) }
+      secure_set = secure.to_set
+      unsettled = state.states.keys.select do |code|
+        info = state.catalog[code]
+        info && !secure_set.include?(code) && !seen_in_session.include?(code) && in_reach?(info, est, est.params) && state.states[code].n.positive?
+      end.sort_by { |code| [ est.effective(code, state.now), code ] }
+      due + unsettled + idle
     end
 
     # --- placement -----------------------------------------------------------------------------------------------

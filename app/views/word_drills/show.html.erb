@@ -257,7 +257,7 @@
     <div class="field">
       <label for="prep-answer" class="drill__typeline"><%= t("ui.drill.prepchoice_typed_label") %></label>
       <input id="prep-answer" name="answer" type="text" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
-             enterkeyhint="go" autofocus data-autofocus data-controller="focus">
+             enterkeyhint="go" data-autofocus data-controller="focus">
     </div>
     <%= button_tag t("ui.exercise.check"), class: "btn btn--block btn--lg btn--primary", type: "submit" %>
   <% end %>
@@ -309,11 +309,18 @@
     <%# a pair's side asked often enough: typed, not picked (Learning::WordDrillPlay::TYPED_ADJ_AFTER) %>
     <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__type" } do %>
       <%= hidden_field_tag :card, drill.position, id: nil %>
-      <%# what to type: the base forms of the words in the gap (owner, 2026-12-20: "how do I know what to type?") %>
-      <label class="drill__typeline" for="adj-answer"><%= t(card["form"].to_s.include?(" ") ? "ui.drill.adj_typed_phrase_label" : "ui.drill.adj_typed_label") %>
-        <b lang="de"><%= card["hint"] %></b></label>
-      <input id="adj-answer" class="input input--lg" type="text" name="answer" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" required data-autofocus>
-      <button class="btn btn--primary btn--block btn--lg mt-2" type="submit"><%= t("ui.exercise.check") %></button>
+      <%# what to type: the base forms of the words in the gap (owner, 2026-12-20: "how do I know what to type?"); the same field as the
+          typed preposition card (.field), not a bare thin input (owner, 2026-12-20: "the design is still fucked") %>
+      <%# the base words as chips, as in the sentence rounds (owner, 2026-12-20: "also no pill") %>
+      <ul class="chips" aria-label="<%= t("ui.exercise.chips_label") %>">
+        <% card["hint"].to_s.split(", ").each do |w| %><li class="chip" lang="de"><%= w %></li><% end %>
+      </ul>
+      <div class="field">
+        <label for="adj-answer" class="vh"><%= t(card["form"].to_s.include?(" ") ? "ui.drill.adj_typed_phrase_label" : "ui.drill.adj_typed_label") %></label>
+        <input id="adj-answer" name="answer" type="text" lang="de" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+               enterkeyhint="go" required data-autofocus data-controller="focus">
+      </div>
+      <%= button_tag t("ui.exercise.check"), class: "btn btn--block btn--lg btn--primary", type: "submit" %>
     <% end %>
   <% else %>
   <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices drill__choices--grid" } do %>

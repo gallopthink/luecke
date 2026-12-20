@@ -32,8 +32,15 @@ module WordDrillHelper
     before, after = card["sentence"].to_s.split("___", 2)
     plural = card["gn"] == "pl"
     pill = plural ? content_tag(:span, content_tag(:span, t("ui.exercise.number_label.pl"), class: "gap__tag gap__tag--pl"), class: "gap__tags", "aria-hidden": "true") : "".html_safe
-    gap = content_tag(:span, pill, class: [ "gap", ("gap--pl" if plural) ].compact.join(" "), role: "img", "aria-label": t("ui.exercise.gap"))
-    safe_join([ glossed(before.to_s), gap, glossed(after.to_s) ])
+    classes = [ "gap", ("gap--pl" if plural) ].compact.join(" ")
+    n = card["form"].to_s.split.size
+    # one box per word, as in the sentence rounds (owner, 2026-12-20: "no separated space for each word")
+    gap = if n > 1
+      content_tag(:span, safe_join(Array.new(n) { |i| content_tag(:span, (i.zero? ? pill : "".html_safe), class: classes) }), class: "gaps", role: "img", "aria-label": t("ui.exercise.gap_words", count: n))
+    else
+      content_tag(:span, pill, class: classes, role: "img", "aria-label": t("ui.exercise.gap"))
+    end
+    safe_join([ glossed(before.to_s), " ", gap, " ", glossed(after.to_s) ])
   end
 
   # A quiz sentence with one gap ("___") and the word popovers of the learner's language around it (as in the sentence rounds; owner,
