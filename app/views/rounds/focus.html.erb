@@ -11,5 +11,5 @@
   </ul>
   <% if @cue[:rule] %><p class="repair-screen__rule" lang="de"><span class="repair-screen__tag"><%= t("ui.repair.why") %></span> <%= @cue[:rule] %></p><% end %>
   <%= link_to t("ui.repair.next"), round_exercise_path(@round_id), class: "btn btn--primary btn--block btn--lg",
-              data: { controller: "hold focus", hold_ms_value: 8000, autofocus: true } %>
+              data: { controller: "hold focus", hold_ms_value: 3000, hold_quiet_value: true, autofocus: true } %>
 </section>

@@ -5,13 +5,15 @@ import { Controller } from "@hotwired/stimulus"
 // is swallowed until the time is up; a bar fills inside the button meanwhile. A right answer gets no lock (the view simply does not attach
 // this controller).
 export default class extends Controller {
-  static values = { ms: { type: Number, default: 2500 } }
+  // quiet: no filling bar, the button is simply greyed until released (the Fokus screen, owner 2026-12-20: "the timer is very
+  // distracting … grey out the button for 3 seconds … so the time pressure doesn't interfere with reading")
+  static values = { ms: { type: Number, default: 2500 }, quiet: { type: Boolean, default: false } }
 
   connect() {
     this.button = this.element.matches("a, button") ? this.element : this.element.querySelector("a, button, input[type=submit]")
     if (!this.button) return
     this.locked = true
-    this.button.classList.add("btn--hold")
+    this.button.classList.add(this.quietValue ? "btn--waiting" : "btn--hold")
     this.button.style.setProperty("--hold-ms", `${this.msValue}ms`)
     this.button.setAttribute("aria-disabled", "true")
     this.swallow = (event) => {
@@ -28,7 +30,7 @@ export default class extends Controller {
   release() {
     this.locked = false
     if (!this.button) return
-    this.button.classList.remove("btn--hold")
+    this.button.classList.remove("btn--hold", "btn--waiting")
     this.button.removeAttribute("aria-disabled")
   }
 
