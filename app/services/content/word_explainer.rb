@@ -67,7 +67,28 @@ module Content
     # The grid is still shown when no sentence could be written: the learner can see the forms and find the right cell.
     def fallback(err, info = {})
       Explanation.new(slot: err[:slot], given: err[:given], expected: err[:expected], source: :fallback,
-                      text: say("fallback", given: err[:given], expected: err[:expected]), table: table_for(err, info))
+                      text: article_reason(err) || say("fallback", given: err[:given], expected: err[:expected]), table: table_for(err, info))
+    end
+
+    # A fixed article in a preposition gap ("durch ein Wunder") has no grammar facets, so the usual text cannot be written; the noun's
+    # gender and the gap's case still say why (owner, 2026-12-20: "„einen“ stimmt hier nicht. Richtig: „ein“." -> "amazing").
+    ARTICLE_FORM = /\A(d(er|ie|as|en|em|es)|k?ein(e|en|em|er|es)?|(m|d|s)ein(e|en|em|er|es)?|ihr(e|en|em|er|es)?|unser(e|en|em|er|es)?|eu(e)?r(e|en|em|er|es)?)\z/i
+
+    def article_reason(err)
+      given, expected = err[:given].to_s, err[:expected].to_s
+      return nil unless given.match?(ARTICLE_FORM) && expected.match?(ARTICLE_FORM)
+
+      words = Array(@exercise.answers).first.to_s.split
+      noun = words.drop(err[:slot].to_i + 1).find { |w| w.match?(/\A[[:upper:]]/) } or return nil
+      lex = Grammar::Registry.current.lexicon
+      entry = lex.noun(noun) || lex.noun(noun.sub(/(e?s|e?n)\z/, "")) or return nil
+      kase = @exercise.gap.is_a?(Hash) ? @exercise.gap["case"].presence : nil
+      gender = { "m" => "maskulin", "f" => "feminin", "n" => "neutral" }[entry.gender] or return nil
+      art = { "m" => "der", "f" => "die", "n" => "das" }[entry.gender]
+      parts = [ "„#{entry.lemma}“ ist #{gender} (#{art} #{entry.lemma})." ]
+      parts << "#{case_de(kase)}: „#{expected}“, nicht „#{given}“." if kase
+      parts << "„#{given}“ steht nur bei maskulinen Nomen im Akkusativ." if given.downcase.end_with?("einen") && entry.gender != "m"
+      parts.join(" ")
     end
 
     # --- labels --------------------------------------------------------------------------------------------------------
