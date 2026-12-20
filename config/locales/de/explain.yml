@@ -81,6 +81,8 @@ de:
     pron_possessive: "„%{lemma}“, %{case} %{gn}"
     pron_reflexive: Reflexivpronomen im %{case}
     pron_relative: Relativpronomen, %{case} %{gn}
+    pron_relative_long_gen: "Beispiel: Der Mann, dessen Auto hier steht. Die Kollegin, deren Stelle frei ist. Sonst ist das Relativpronomen wie der Artikel (der, den, dem …). Nur im Genitiv ist es länger: „dessen“ statt „des“ (maskulin, neutral), „deren“ statt „der“ (feminin, Plural)."
+    pron_relative_long_dat_pl: "Beispiel: Die Kinder, denen ich helfe. Sonst ist das Relativpronomen wie der Artikel. Im Dativ Plural ist es länger: „denen“ statt „den“."
     reading: "„%{given}“ ist %{reading}."
     reading_alt: "„%{given}“ ist %{reading} (auch: %{alt})."
     reason_generic: Hier braucht man den %{case}.

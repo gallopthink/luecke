@@ -571,7 +571,21 @@ module Content
 
     def verb_form_label(form) = I18n.t("grammar_terms.verb_form.#{form}")
 
+    # The relative pronoun is the article except in four places, where it is longer: Genitiv dessen / deren, Dativ Plural denen.
+    # Said every time one of those is asked (owner, 2026-12-20: "it is rather confusing why suddenly Genitiv is not des, des, der, der
+    # but this weird construct. Should be better communicated").
     def pron_text(err, info)
+      text = pron_text_core(err, info)
+      ef = facet(info)
+      return text unless text && ef["pron_type"] == "relative"
+
+      note = if ef["case"] == "gen" then say("pron_relative_long_gen")
+             elsif ef["case"] == "dat" && ef["gn"] == "pl" then say("pron_relative_long_dat_pl")
+             end
+      [ text, note ].compact.join(" ")
+    end
+
+    def pron_text_core(err, info)
       ef = facet(info)
       type = ef["pron_type"]
       return person_pron_text(err, info, ef) if %w[personal reflexive].include?(type) && ef["person"]

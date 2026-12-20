@@ -1,0 +1,119 @@
+<% d = @data %>
+<% page_title "So entscheidet Lücke" %>
+<% chrome(topbar: :brand, title: "So entscheidet Lücke", tab: :strengths) %>
+<% status_names = { "mastered" => "gemeistert", "nearly" => "fast (55–75 %)", "learning" => "im Aufbau (35–55 %)", "weak" => "schwach (< 35 %)", "new" => "neu" } %>
+<% t = d[:totals] %>
+
+<h1>So entscheidet Lücke</h1>
+<p class="muted">Du hast <b><%= t[:mastered] %></b> von <b><%= t[:total] %></b> Regeln gemeistert, <b><%= t[:weak] %></b> sind noch schwach, <b><%= t[:new] %></b> sind neu.
+  Heute fällig: <b><%= d[:calendar].first[:rules] %></b> Regeln und <b><%= d[:calendar].first[:words] %></b> Wörter (mit Überfälligen).</p>
+
+<section class="ana" id="leiter">
+  <h2>Wann kommt etwas wieder?</h2>
+  <p class="muted small">Jede richtige Antwort in Folge schiebt die nächste Wiederholung weiter hinaus. Eine Regel wächst erst langsam (×2), ab der 3. richtigen Antwort in Folge schnell (×3,5). Ein Wort folgt einer festen Leiter. Ein Fehler halbiert das Gedächtnis einer Regel und startet die Leiter eines Worts neu.</p>
+  <% max = d[:ladder].map { |r| [ r[:rule], r[:word], r[:hard_word] ].max }.max.to_f %>
+  <div class="ins-ladder">
+    <% d[:ladder].each do |r| %>
+      <div class="ins-ladder__row">
+        <div class="ins-ladder__n"><%= r[:n] %>× richtig</div>
+        <div class="ins-ladder__bars">
+          <% [ [ :rule, "Regel", "ins-bar--a" ], [ :word, "Wort", "ins-bar--b" ], [ :hard_word, "schweres Wort", "ins-bar--c" ] ].each do |k, label, cls| %>
+            <div class="ins-bar <%= cls %>" style="width: <%= [ (r[k] / max * 100).round(1), 0.8 ].max %>%" title="<%= label %>: nach <%= r[k] %> Tagen"></div><span class="ins-bar__v"><%= label %> <%= r[k].to_s.sub(".0", "").sub(".", ",") %> T.</span>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</section>
+
+<section class="ana" id="regeln-zeit">
+  <h2>Alle Zeit-Regeln</h2>
+  <p class="muted small">Was eine Regel auslöst, wie lange sie wartet, was dann passiert. Die Zahlen kommen direkt aus dem Code.</p>
+  <div class="ana__scroll">
+  <table class="ana__table">
+    <thead><tr><th>Regel</th><th>Wann</th><th>Warten</th><th>Dann</th></tr></thead>
+    <tbody>
+      <% d[:timing].each do |area, rows| %>
+        <tr><th colspan="4" class="ins-group"><%= area %></th></tr>
+        <% rows.each do |name, whn, wait, thn| %>
+          <tr><td><b><%= name %></b></td><td><%= whn %></td><td><%= wait %></td><td><%= thn %></td></tr>
+        <% end %>
+      <% end %>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="ana" id="themen">
+  <h2>Deine Regeln nach Thema</h2>
+  <ul class="ins-legend">
+    <% Learning::Insight::STATUSES.each do |s| %><li><span class="ins-sw ins-st--<%= s %>"></span><%= status_names[s] %></li><% end %>
+  </ul>
+  <% tmax = d[:topics].map { _1[:total] }.max.to_f %>
+  <% d[:topics].each do |tp| %>
+    <div class="ins-topic">
+      <div class="ins-topic__name"><%= tp[:topic] %></div>
+      <div class="ins-topic__bar" style="width: <%= (tp[:total] / tmax * 100).round(1) %>%">
+        <% Learning::Insight::STATUSES.each do |s| %><% n = tp[:counts][s] %><% next if n.zero? %><span class="ins-st--<%= s %>" style="flex: <%= n %>" title="<%= tp[:topic] %>: <%= n %> <%= status_names[s] %>"></span><% end %>
+      </div>
+      <div class="ins-topic__n"><%= tp[:counts]["mastered"] %>/<%= tp[:total] %></div>
+    </div>
+  <% end %>
+</section>
+
+<section class="ana" id="kalender">
+  <h2>Die nächsten 3 Wochen</h2>
+  <p class="muted small">Wann Regeln und Wörter wieder fällig sind. Der erste Balken enthält alles Überfällige.</p>
+  <% [ [ :rules, "Regeln", "ins-bar--a" ], [ :words, "Wörter", "ins-bar--b" ] ].each do |k, label, cls| %>
+    <% cmax = [ d[:calendar].map { _1[k] }.max.to_f, 1 ].max %>
+    <p class="small mt-3"><b><%= label %> pro Tag</b></p>
+    <div class="ins-cal">
+      <% d[:calendar].each_with_index do |c, i| %>
+        <div class="ins-cal__col" title="<%= i.zero? ? "heute + überfällig" : l(c[:date], format: "%a %d.%m.") %>: <%= c[k] %> <%= label %>">
+          <span class="ins-cal__v"><%= c[k] if c[k].positive? %></span>
+          <div class="ins-cal__bar <%= cls %>" style="height: <%= (c[k] / cmax * 100).round(1) %>%"></div>
+          <span class="ins-cal__d"><%= i.zero? ? "heute" : l(c[:date], format: "%d.") %></span>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</section>
+
+<section class="ana" id="woerter">
+  <h2>Deine Wörter im Quiz</h2>
+  <p class="muted small">Gelernt = 3-mal richtig in Folge an verschiedenen Tagen. Knifflig = mindestens 3 Antworten und Fehlerquote ab 45 %.</p>
+  <div class="ana__scroll">
+  <table class="ana__table">
+    <thead><tr><th>Art</th><th>Wörter</th><th>gelernt</th><th>jetzt fällig</th><th>knifflig</th></tr></thead>
+    <tbody><% d[:words].each do |w| %><tr><td><%= w[:kind] %></td><td><%= w[:words] %></td><td><%= w[:learned] %></td><td><%= w[:due] %></td><td><%= w[:tricky] %></td></tr><% end %></tbody>
+  </table>
+  </div>
+</section>
+
+<section class="ana" id="alle-regeln">
+  <h2>Jede Regel mit nächster Wiederholung</h2>
+  <p class="muted small">Beherrschung enthält das Vergessen seit der letzten Antwort. Gedächtnis = Tage, bis die Erinnerung sich halbiert. Erinnerung heute = Chance, dass du es heute noch weißt. Stufe = wie schwer ihre Sätze sind (1–5).</p>
+  <% d[:rules].group_by { _1[:topic] }.each do |topic, rs| %>
+    <details class="ana__kind">
+      <summary><b><%= topic %></b> <span class="muted small">— <%= rs.count { _1[:status] == "mastered" } %> von <%= rs.size %> gemeistert, <%= rs.count { _1[:due] } %> fällig</span></summary>
+      <div class="ana__scroll">
+      <table class="ana__table">
+        <thead><tr><th>Regel</th><th>Niveau</th><th>Antworten</th><th>Beherrschung</th><th>Stand</th><th>Stufe</th><th>Gedächtnis</th><th>Erinnerung heute</th><th>nächste Wiederholung</th></tr></thead>
+        <tbody>
+          <% rs.sort_by { |r| [ r[:due_at] ? 0 : 1, r[:due_at].to_f ] }.each do |r| %>
+            <tr><td class="small"><%= r[:code] %></td><td><%= r[:cefr] %></td><td><%= r[:answers] %> (<%= r[:right] %> ✓)</td>
+                <td><%= pct(r[:mastery]) %></td><td><span class="ins-pill ins-pill--<%= r[:status] %>"><%= status_names[r[:status]] %></span></td><td><%= r[:tier] || "–" %></td>
+                <td><%= r[:memory] ? "#{r[:memory].round(1).to_s.sub(".0", "").sub(".", ",")} T." : "–" %></td><td><%= pct(r[:recall]) %></td>
+                <td><%= r[:due_at] ? (r[:due] ? "fällig" : l(r[:due_at], format: "%d.%m.%Y")) : "–" %></td></tr>
+          <% end %>
+        </tbody>
+      </table>
+      </div>
+    </details>
+  <% end %>
+</section>
+
+<details class="ana__kind">
+  <summary>Wie Beherrschung und Gedächtnis berechnet werden</summary>
+  <p class="small muted">Jede Antwort zählt als Beleg: richtige auf die eine Seite, Fehler auf die andere; ältere Antworten verblassen mit jeder neuen etwas (×0,92). Die Beherrschung ist dieses Verhältnis, mal wie viel du wahrscheinlich noch weißt: die Erinnerung halbiert sich alle „Gedächtnis“-Tage, und durch bloßes Vergessen fällt die Beherrschung nie unter 60 % des Verhältnisses. Eine Regel ist fällig, wenn die Erinnerung auf 85 % fällt, also nach etwa 0,23 × Gedächtnis. Eine richtige Antwort weniger als 10 Minuten nach einem Fehler in derselben Regel zählt nur 40 % und verlängert das Gedächtnis nicht, weil du dich vielleicht nur an den Satz erinnerst.</p>
+</details>

@@ -39,6 +39,7 @@ Rails.application.routes.draw do
   get "niveau", to: "level_ups#show", as: :level_up
   get "staerken", to: "strengths#show", as: :strengths
   get "analyse", to: "analyses#show", as: :analysis
+  get "so-entscheidet-luecke", to: "insights#show", as: :insight
   post "nachschlagen", to: "lookups#create", as: :lookups
   get "regeln", to: "rule_cards#index", as: :rule_cards
   get "regeln/:slug", to: "rule_cards#show", as: :rule_card, constraints: { slug: %r{[^/]+} } # card ids contain dots (ART.DAT)
