@@ -15,7 +15,7 @@ WHY = {
  "praet": "Vergangenheit erzählen (gestern, damals, als Kind): „werden“ steht im Präteritum: wurde, wurden.",
  "konj2": "Wunsch oder Möglichkeit (wenn … hätte, an deiner Stelle): „werden“ steht im Konjunktiv II: würde, würden.",
  "part_voll": "Perfekt mit „sein“ (ist … geworden): „werden“ als Vollverb hat das Partizip „geworden“.",
- "part_passiv": "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+ "part_passiv": "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
 # (form, person, sentence, cefr, domain, register)
 S = []
 def a(form, person, sent, cefr, dom, reg="neutral"): S.append((form, person, sent, cefr, dom, reg))

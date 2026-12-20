@@ -18,6 +18,8 @@ module Learning
     # with fewer cards when the learner's recent first tries miss more (start = TARGET_CARDS / (1 + miss rate), 8 to 12), and repeats
     # stop at MAX_CARDS; whatever is still missed then comes back in a later quiz through word memory.
     TARGET_CARDS = 12
+    PAIR_SHOWN_MAX = 2   # side-by-side pair cards in all, then one side alone
+    TYPED_ADJ_AFTER = 4  # a pair's sides typed once it was asked this often
     MAX_CARDS = 15
     START_MIN = 8
 
@@ -281,9 +283,13 @@ module Learning
         #   right once          its two sides as two ordinary cards in a row, different sentences (compared in memory, not on screen)
         #   right SOLO_AFTER+   one side alone, mixed in with the rest
         streak = stat&.streak.to_i
-        if streak >= SOLO_AFTER && (solo = ContrastCards.solo_card(lemma, rng: rng, exclude: shown.to_a))
+        # The side-by-side card at most PAIR_SHOWN_MAX times in all (owner, 2026-12-20: "what are we doing so that I'm not memorising"
+        # -> "build"): two near-identical sentences give each other's answer away, so after that each side comes alone, in its own new
+        # sentence, mixed in with the rest; once it was asked TYPED_ADJ_AFTER times it is typed, not picked (recall over recognition,
+        # Kang, McDermott & Roediger 2007). A miss no longer brings the pair back.
+        if (streak >= SOLO_AFTER || stat&.attempts.to_i >= PAIR_SHOWN_MAX) && (solo = ContrastCards.solo_card(lemma, rng: rng, exclude: shown.to_a))
           shown << solo["sentence"]
-          return solo
+          return stat&.attempts.to_i >= TYPED_ADJ_AFTER ? solo.merge("typed" => true) : solo
         end
         if streak == 1 && (seq = ContrastCards.sequence_cards(lemma, rng: rng, exclude: shown.to_a))
           seq.each { |c| shown << c["sentence"] }
@@ -740,7 +746,12 @@ module Learning
         return nil unless trained_words(kind, drill.user).any? { |w| w.lemma == lemma }
         CaseWords.card_for(word).merge(again)
       elsif kind == "adj" && lemma.to_s.start_with?("pair:")
-        seen = drill.cards.filter_map { |c| c.dig("lines", 0, "full") }
+        seen = drill.cards.filter_map { |c| c.dig("lines", 0, "full") || c["sentence"] }
+        stat = WordTracker.stats_for(drill.user, kind: "adj")[lemma]
+        # past the side-by-side stage the repeat is one side alone, in another sentence (see cards_for)
+        if stat&.attempts.to_i >= PAIR_SHOWN_MAX && (solo = ContrastCards.solo_card(lemma, rng: Random.new(drill.cards.size), exclude: seen))
+          return solo.merge(again).merge(stat.attempts.to_i >= TYPED_ADJ_AFTER ? { "typed" => true } : {})
+        end
         ContrastCards.card_for(lemma, rng: Random.new(drill.cards.size), exclude: seen)&.merge(again)
       elsif kind == "adj"
         seen = drill.cards.select { |c| c["lemma"] == lemma }.map { |c| c["sentence"] }
@@ -798,7 +809,13 @@ module Learning
         card["notes"] = notes.presence
         [ correct, { card["lemma"] => correct, "level:#{card["level"]}" => correct } ]
       when "pron", "adj"
-        return nil unless card["options"].include?(answer)
+        # a typed card: the learner's own word, compared as typed (case and spacing aside)
+        if card["typed"]
+          typed = answer.to_s.strip.squeeze(" ")
+          answer = card["options"].find { |o| o.casecmp?(typed) } || typed
+          card["answer"] = answer
+        end
+        return nil unless card["typed"] || card["options"].include?(answer)
 
         correct = answer == card["form"]
         # a phrase card asked for a gender review: the noun's gender is what counts (an article of its own gender, any case)

@@ -19,9 +19,14 @@ class Exercise < ApplicationRecord
   # run time?"). Every other explanation is the stored text.
   def trigger_text_de
     g = gap
-    return super unless g.is_a?(Hash) && g["type"] == "prep" && g["kind"].to_s.start_with?("ort_") && Array(answers).first.present?
+    return super unless g.is_a?(Hash) && g["type"] == "prep" && Array(answers).first.present?
+    return Content::PrepWhy.place(g["kind"], Array(answers).first) if g["kind"].to_s.start_with?("ort_")
+    # a fixed preposition: the verb or adjective that asks for it, named (Content::PrepVerbs), else the stored text
+    if g["kind"].to_s.start_with?("verb_")
+      return Content::PrepVerbs.why(g["kind"], Array(answers).first, "#{sentence_before} #{sentence_after}") || super
+    end
 
-    Content::PrepWhy.place(g["kind"], Array(answers).first)
+    super
   end
 
   validates :frame_id, :cefr, :normalized_digest, presence: true

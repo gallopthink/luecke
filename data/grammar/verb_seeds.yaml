@@ -679,7 +679,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: wohnen
@@ -693,7 +693,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_recht
@@ -707,7 +707,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: geld
@@ -721,7 +721,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: party
@@ -735,7 +735,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: einkauf
@@ -749,7 +749,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: mobilitaet
@@ -763,7 +763,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_feedback
@@ -777,7 +777,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: wohnen
@@ -791,7 +791,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_buero
@@ -805,7 +805,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_projekt
@@ -819,7 +819,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: stadt
@@ -833,7 +833,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: wohnen
@@ -1295,7 +1295,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: party
@@ -1309,7 +1309,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_projekt
@@ -1323,7 +1323,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: mobilitaet
@@ -1337,7 +1337,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: tech
@@ -1351,7 +1351,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: arbeit_team
@@ -1365,7 +1365,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: wohnen
@@ -1379,7 +1379,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: bildung
@@ -1393,7 +1393,7 @@ sentences:
     chips: [werden]
     rc: [VERB.WERDEN.PART_PASSIV]
     primary: VERB.WERDEN.PART_PASSIV
-    trigger: {kind: construction, id: werden_part_passiv, text_de: "Passiv im Perfekt (ist … gebaut worden): nach einem Partizip II steht das Partizip „worden“."}
+    trigger: {kind: construction, id: werden_part_passiv, text_de: "„Das Haus ist gebaut worden“ heißt: Jemand hat das Haus gebaut. In diesem Satz heißt es „worden“, nicht „geworden“. „geworden“ steht nur allein, ohne zweites Verb: Er ist Arzt geworden."}
     number_forced_by: {kind: fixed}
     cefr: B1
     domain: essen

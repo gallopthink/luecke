@@ -84,6 +84,10 @@
       <% if card["why"].present? %><p lang="de"><%= card["why"] %></p><% end %>
       <% if card["case"] %><p><%= adj_fact(card) %></p><% end %>
       <% if (rule = adj_rule(card)) %><p class="small"><%= rule %></p><% end %>
+      <%# alle vs. mehrere/viele/einige: the one-line rule after a miss (owner, 2026-12-20) %>
+      <% if !correct && card["gn"] == "pl" && (q = card["det"].to_s.downcase).present? && (q == "alle" || %w[mehrere viele einige wenige zwei drei vier].include?(q)) %>
+        <p lang="de"><%= t("ui.drill.quantifier_rule") %></p>
+      <% end %>
       <% if !correct && Learning::AdjCards.noun_slip?(card, card["answer"]) %>
         <p class="small" lang="de"><%= t("ui.drill.noun_form", given: card["answer"].to_s.split.last, expected: card["form"].to_s.split.last, case: t("ui.drill.adj.case.#{card["case"]}", default: card["case"]), number: card["gn"] == "pl" ? "Plural" : "Singular") %></p>
       <% end %>
@@ -301,11 +305,21 @@
   <h1 class="drill__prompt"><%= card["form"].to_s.include?(" ") ? t("ui.drill.adj_phrase_prompt") : t("ui.drill.adj_prompt") %></h1>
   <%# no "(neu)" hint: the choices already show the words (owner, 2026-12-13) %>
   <p class="drill__word" lang="de"><%= drill_sentence(card) %></p>
+  <% if card["typed"] %>
+    <%# a pair's side asked often enough: typed, not picked (Learning::WordDrillPlay::TYPED_ADJ_AFTER) %>
+    <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__type" } do %>
+      <%= hidden_field_tag :card, drill.position, id: nil %>
+      <label class="small muted" for="adj-answer"><%= t("ui.drill.adj_typed_label") %></label>
+      <input id="adj-answer" class="input input--lg" type="text" name="answer" lang="de" autocomplete="off" autocapitalize="off" spellcheck="false" required data-autofocus>
+      <button class="btn btn--primary btn--block btn--lg mt-2" type="submit"><%= t("ui.exercise.check") %></button>
+    <% end %>
+  <% else %>
   <%= form_with url: word_drill_answers_path(drill.public_id), method: :post, html: { class: "drill__choices drill__choices--grid" } do %>
     <%= hidden_field_tag :card, drill.position, id: nil %>
     <% card["options"].each_with_index do |form, i| %>
       <button class="btn btn--block btn--lg drill__option" type="submit" name="answer" value="<%= form %>" lang="de" data-shortcut-target="key" data-key="<%= i + 1 %>" aria-keyshortcuts="<%= i + 1 %>"><%= form %> <kbd class="key" aria-hidden="true"><%= i + 1 %></kbd></button>
     <% end %>
+  <% end %>
   <% end %>
 <% elsif card["format"] == "pron" %>
   <h1 class="drill__prompt"><%= t("ui.drill.pron_prompt") %></h1>
