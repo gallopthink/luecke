@@ -716,3 +716,9 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .repair-screen__examples li { padding: .75rem 1rem; border-radius: .6rem; background: var(--color-surface-2, rgba(0,0,0,.04)); font-size: 1.1rem; }
 .repair-screen__tag { font-weight: 700; margin-right: .35rem; }
 .repair-screen__counter { outline: 2px dashed var(--color-border, rgba(0,0,0,.2)); }
+
+/* "Nicht mehr üben" on a looked-up word's card: a cross at the top right (owner, 2026-12-20) */
+.drill-wrap { position: relative; }
+.drill__drop-form { position: absolute; top: 0; right: 0; margin: 0; }
+.drill__drop { width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--color-border, rgba(0,0,0,.15)); background: transparent; font-size: 1.35rem; line-height: 1; cursor: pointer; color: inherit; opacity: .7; }
+.drill__drop:hover, .drill__drop:focus-visible { opacity: 1; background: var(--color-surface-2, rgba(0,0,0,.05)); }

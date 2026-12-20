@@ -105,7 +105,7 @@ module Learning
       return nil unless Content::PrepHint::QUESTIONS.key?(kind)
 
       noun = item["answers"].first.to_s.split.last.to_s
-      { "kind" => kind, "noun" => noun.match?(/\A[[:upper:]]/) ? noun : nil }
+      { "kind" => kind, "noun" => noun.match?(/\A[[:upper:]]/) ? noun : nil, "prep" => item["answers"].first.to_s.split.first.to_s.downcase }
     end
 
     def reachable?(item, user)

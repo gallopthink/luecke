@@ -82,7 +82,7 @@ module Content
       return unless gap["type"] == "prep" && PrepHint::QUESTIONS.key?(gap["kind"].to_s)
 
       noun = Array(exercise.answers).first.to_s.split.last.to_s
-      { kind: gap["kind"].to_s, noun: noun[0] == noun[0]&.upcase ? noun : nil }
+      { kind: gap["kind"].to_s, noun: noun[0] == noun[0]&.upcase ? noun : nil, prep: Array(exercise.answers).first.to_s.split.first.to_s.downcase }
     end
 
     REGISTER_LABELS = { "formal" => "formal", "2sg" => "informal", "2pl" => "informal", "3sg_f" => "third", "3pl" => "third" }.freeze

@@ -4,7 +4,7 @@
 <% shown = @answered ? @answered + 1 : [ drill.position + 1, drill.size ].min %>
 <% chrome(topbar: :session, progress: { position: shown, of: drill.size, cards: true }, tabs: false, footer: false) %>
 
-<div data-controller="shortcut">
+<div class="drill-wrap" data-controller="shortcut">
 <p class="small muted"><%= drill_eyebrow(drill, card) %></p>
 
 <%# a card under the clock (verb-final clauses once right without it; well-known words asked again under load): the bar shrinks, at zero
@@ -218,8 +218,11 @@
     <% end %>
   <% end %>
   <%# a word the learner looked up can be left out of practice (owner, 2026-12-19); clicking it again brings it back %>
-  <%= button_to t("ui.drill.vocab_drop"), word_drill_drop_path(drill.public_id), params: { card: drill.position }, method: :post,
-                class: "btn btn--ghost btn--sm drill__drop", form: { class: "mt-3" } %>
+  <%# a cross at the top right of the card (owner, 2026-12-20) %>
+  <%= button_to word_drill_drop_path(drill.public_id), params: { card: drill.position }, method: :post,
+                class: "drill__drop", title: t("ui.drill.vocab_drop"), "aria-label": t("ui.drill.vocab_drop"), form: { class: "drill__drop-form" } do %>
+    <span aria-hidden="true">×</span>
+  <% end %>
 <% elsif card["format"] == "pair" %>
   <%# the instruction stays small: the two sentences are what to look at (owner, 2026-12-13) %>
   <h1 class="pair__prompt"><%= t({ "gen-dat" => "ui.drill.pair.prompt_gen", "case" => "ui.drill.pair.prompt_case" }.fetch(card["kind"].to_s, "ui.drill.pair.prompt")) %></h1>
