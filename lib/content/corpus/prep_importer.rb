@@ -41,6 +41,10 @@ module Content
       DETS = %w[der die das den dem des ein eine einen einem einer eines].freeze
       NUMBERS = %w[eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf halb].freeze
 
+      # "Was für ein schöner Tag!": "was für" asks "what kind of", it is no preposition; the case comes from the phrase's role in the
+      # sentence (here Nominativ), so a preposition gap is wrong (owner, 2026-12-20: "why is für suddenly Nominativ")
+      def self.was_fuer?(before, prep) = prep.to_s.downcase == "für" && before.to_s.strip.match?(/(\A|\s)[Ww]as\z/)
+
       def self.two_phrases?(rest)
         words = Array(rest).map { |w| w.to_s.downcase }
         return true if words.count { |w| DETS.include?(w) } >= 2
@@ -92,6 +96,10 @@ module Content
           ref = "tatoeba:#{row[:id]}:pp"
           if existing.include?(ref)
             res.existing += 1
+            next
+          end
+          if self.class.was_fuer?(row[:before], row[:prep])
+            res.rejected["was_fuer"] += 1
             next
           end
           if self.class.two_phrases?(row[:rest])
