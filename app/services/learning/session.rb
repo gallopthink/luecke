@@ -147,8 +147,9 @@ module Learning
       kind = plan[:slots][position - 1] or raise AppError.new("session_completed")
       target = Turbo.target_for(plan[:turbo], plan[:turbo_contrast], position) || Repair.target_for(plan, position)
       # turbo (old rounds still open) and repair work on the very words the learner misses in that rule (Turbo.missed_word_exercise)
-      if (plan[:turbo] || Repair.target_for(plan, position)) && (ex = Turbo.missed_word_exercise(session.user, session, target))
-        return bind_exercise(session, position, ex, ex.primary_rule_context, "drill", at: now)
+      if plan[:turbo] || Repair.target_for(plan, position)
+        ex = Turbo.missed_word_exercise(session.user, session, target) || (Repair.target_for(plan, position) && Repair.any_exercise(session, target))
+        return bind_exercise(session, position, ex, ex.primary_rule_context, "drill", at: now) if ex
       end
 
       bind(session, position, kind, target, at: now, params: params, pool: pool, state: state)

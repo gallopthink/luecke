@@ -220,6 +220,10 @@ module Learning
       # sentences have no noun in the gap, their context nouns were never counted
       context = context_nouns(cand.text_key)
       score -= CONTEXT_REPEAT_PENALTY * [ context.sum { |n| lemma_counts.fetch("ctx:#{n}", 0) }, CONTEXT_REPEAT_CAP ].min
+      # the owner's people balance (data/grammar/noun_balance.yml): more family and varied jobs, fewer office staples
+      nouns = (context + [ cand.head_lemma.to_s.downcase ]).to_set
+      score += NOUN_BALANCE_STEP if nouns.intersect?(noun_balance[:more])
+      score -= NOUN_BALANCE_STEP if nouns.intersect?(noun_balance[:less])
       repeats = (skeleton_keys(cand.text_key) + [ carrier_key(cand.text_key) ].compact).sum { |k| skeleton_counts.fetch(k, 0) }
       score -= SKELETON_REPEAT_PENALTY * [ repeats, SKELETON_REPEAT_CAP ].min
       score - (0.05 * cand.served_count) - (0.3 * cand.reports_count)
@@ -232,6 +236,16 @@ module Learning
         context_nouns(s.text_key).each { |n| h["ctx:#{n}"] += 1 }
       end.tap do |h|
         env.state.recent_served.drop(CONTEXT_WINDOW).each { |s| h[s.head_lemma] += 1 if s.head_lemma }
+      end
+    end
+
+    NOUN_BALANCE_STEP = 0.6
+    NOUN_BALANCE_FILE = File.expand_path("../../data/grammar/noun_balance.yml", __dir__)
+
+    def noun_balance
+      @noun_balance ||= begin
+        raw = File.exist?(NOUN_BALANCE_FILE) ? YAML.safe_load_file(NOUN_BALANCE_FILE) : {}
+        { more: Array(raw["more"]).map { |w| w.to_s.downcase }.to_set, less: Array(raw["less"]).map { |w| w.to_s.downcase }.to_set }
       end
     end
 

@@ -1,0 +1,5 @@
+# The owner's balance of the people in the sentences (2026-12-20: "more Sohn and Schwester, Kandidat, also Makler, Leitung … to replace
+# some of the Chef"). Learning::ExerciseChooser: a sentence with a "more" noun wins a little, one with a "less" noun loses a little;
+# generated sentences with a "less" noun were retired where the rule keeps 20 others (db/migrate/20261220100000).
+more: [Sohn, Tochter, Schwester, Bruder, Kandidat, Kandidatin, Makler, Maklerin, Leitung, Arbeitnehmer, Arbeitnehmerin, Rezeptionist, Rezeptionistin, Manager, Managerin, Arzt, Ärztin, Internist, Internistin, Krankenschwester, Nichte, Neffe, Schwiegermutter, Schwiegervater, Stiefvater, Stiefmutter, Exfreund, Exfreundin, Tante, Onkel, Cousin, Cousine, Enkel, Enkelin]
+less: [Chef, Chefin, Kollege, Kollegin, Kunde, Kundin, Team, Büro, Mitglied, Mitarbeiter, Mitarbeiterin]

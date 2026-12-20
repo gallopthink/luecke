@@ -1,0 +1,18 @@
+# People the owner asked for, to replace part of Chef/Kollege/Kunde/Team (2026-12-20). Same format as nouns_a.txt.
+## d=arbeit_team r=n
+Makler m Makler B1 per gen=Maklers
+Maklerin f Maklerinnen B1 per
+Leitung f Leitungen B1 org
+Rezeptionist m Rezeptionisten B1 per N
+Rezeptionistin f Rezeptionistinnen B1 per
+Manager m Manager B1 per gen=Managers
+Managerin f Managerinnen B1 per
+Internist m Internisten B2 per N
+Internistin f Internistinnen B2 per
+## d=familie r=n
+Stiefvater m Stiefväter B1 per gen=Stiefvaters
+Stiefmutter f Stiefmütter B1 per
+Exfreund m Exfreunde B1 per gen=Exfreunds|Exfreundes
+Exfreundin f Exfreundinnen B1 per
+Schwiegervater m Schwiegerväter B1 per gen=Schwiegervaters
+Neffe m Neffen B1 per N

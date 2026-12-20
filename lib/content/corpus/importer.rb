@@ -92,7 +92,10 @@ module Content
         res = Result.new(scanned: 0, hits: 0, created: 0, rejected: Hash.new(0))
         existing = ::Exercise.where(source: "corpus").pluck(:source_ref).to_set
         lines = File.readlines(@dir.join("known.tsv"), chomp: true).shuffle(random: Random.new(seed))
-        lines = preferred_lines(lines, prefer, per_word) if prefer
+        if prefer
+          seen_ids = existing.to_set { |r| r.to_s.split(":")[1] }
+          lines = preferred_lines(lines.reject { |l| seen_ids.include?(l.split("\t", 2).first) }, prefer, per_word)
+        end
         view = Content::PoolView.new
         lines.each do |l|
           break if res.created >= limit

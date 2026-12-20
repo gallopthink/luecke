@@ -26529,6 +26529,160 @@ nouns:
     sem: [abstract]
     plural_affinity: normal
     singular_only: true
+  - lemma: Makler
+    gender: m
+    plural: Makler
+    plural_class: zero
+    gen_sg: [Maklers]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Maklerin
+    gender: f
+    plural: Maklerinnen
+    plural_class: nen
+    gen_sg: [Maklerin]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Leitung
+    gender: f
+    plural: Leitungen
+    plural_class: en
+    gen_sg: [Leitung]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [neutral]
+    sem: [organisation]
+    plural_affinity: normal
+  - lemma: Rezeptionist
+    gender: m
+    plural: Rezeptionisten
+    plural_class: en
+    gen_sg: [Rezeptionisten]
+    n_decl: true
+    cefr: B1
+    domains: [arbeit_team]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Rezeptionistin
+    gender: f
+    plural: Rezeptionistinnen
+    plural_class: nen
+    gen_sg: [Rezeptionistin]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Manager
+    gender: m
+    plural: Manager
+    plural_class: zero
+    gen_sg: [Managers]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Managerin
+    gender: f
+    plural: Managerinnen
+    plural_class: nen
+    gen_sg: [Managerin]
+    n_decl: false
+    cefr: B1
+    domains: [arbeit_team]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Internist
+    gender: m
+    plural: Internisten
+    plural_class: en
+    gen_sg: [Internisten]
+    n_decl: true
+    cefr: B2
+    domains: [arbeit_team]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Internistin
+    gender: f
+    plural: Internistinnen
+    plural_class: nen
+    gen_sg: [Internistin]
+    n_decl: false
+    cefr: B2
+    domains: [arbeit_team]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Stiefvater
+    gender: m
+    plural: Stiefväter
+    plural_class: umlaut
+    gen_sg: [Stiefvaters]
+    n_decl: false
+    cefr: B1
+    domains: [familie]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Stiefmutter
+    gender: f
+    plural: Stiefmütter
+    plural_class: umlaut
+    gen_sg: [Stiefmutter]
+    n_decl: false
+    cefr: B1
+    domains: [familie]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Exfreund
+    gender: m
+    plural: Exfreunde
+    plural_class: e
+    gen_sg: [Exfreunds, Exfreundes]
+    n_decl: false
+    cefr: B1
+    domains: [familie]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Exfreundin
+    gender: f
+    plural: Exfreundinnen
+    plural_class: nen
+    gen_sg: [Exfreundin]
+    n_decl: false
+    cefr: B1
+    domains: [familie]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
+  - lemma: Schwiegervater
+    gender: m
+    plural: Schwiegerväter
+    plural_class: umlaut
+    gen_sg: [Schwiegervaters]
+    n_decl: false
+    cefr: B1
+    domains: [familie]
+    register: [neutral]
+    sem: [person]
+    plural_affinity: normal
 adjectives:
   - lemma: klein
     cefr: A1

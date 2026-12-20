@@ -78,14 +78,31 @@ module Learning
     # The cue screen (owner, 2026-12-19: "it needs to be a full screen, not clickable away immediately; then the next related question,
     # and if that fails you show the text again; then move on"): before the first repair sentence of a repair round, and again after a
     # repair sentence answered wrong. Each time once (plan["cues"] holds the positions it was shown before).
+    # Only in front of a sentence of the rule or its look-alike (owner, 2026-12-20: "the reminder bei vs ohne did not follow with a
+    # related exercise"): the screen comes before the first such sentence of the round, and again before the next one after a miss.
     def cue_due?(session, item)
       plan = session.plan
       return false unless item && plan.is_a?(Hash) && plan["repair"] && item.status_served?
       return false if Array(plan["cues"]).include?(item.position)
-      return true if item.position == SLOTS.first
+      return false unless repair_item?(session, item)
 
-      prev = session.session_items.find_by(position: item.position - 1)
-      SLOTS.include?(prev&.position) && prev.attempt && !prev.attempt.correct
+      shown = Array(plan["cues"])
+      return true if shown.empty?
+
+      prev = session.session_items.where("position < ?", item.position).order(position: :desc).includes(:attempt).find { |i| repair_item?(session, i) }
+      prev&.attempt && !prev.attempt.correct && !shown.include?(prev.position + 1) && shown.max < item.position
+    end
+
+    def repair_item?(session, item)
+      code = item.rule_context&.code or return false
+      [ session.plan["repair"], session.plan["repair_contrast"] ].compact.include?(code)
+    end
+
+    # A sentence of the rule for a repair slot when the learner's missed words have none left: any active one not yet in the round.
+    def any_exercise(session, code)
+      rc = ::RuleContext.find_by(code: code) or return nil
+      used = session.session_items.pluck(:exercise_id)
+      ::Exercise.where(status: "active", primary_rule_context_id: rc.id).where.not(id: used).order(Arel.sql("RANDOM()")).first
     end
 
     def cue_shown!(session, item)

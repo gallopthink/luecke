@@ -14,7 +14,7 @@ The rules are deliberately narrow (TIGER part-of-speech tags), so that the order
   nicht / klammer / mittelfeld / ersatzinf   "Ich ___."    pronoun subject stays; the rest is the gap
 Gaps have 3 to 7 words and at most three words between the first word and the verb group, so other orders are rare.
 """
-import sys, re, random, collections
+import os, sys, re, random, collections
 import spacy
 
 NAME_BLOCK = re.compile(r"\b(Tom|Maria|Mary|John|Boston|Marika|Mujo)\b")
@@ -164,7 +164,14 @@ def classify(doc):
         return "v2", 1, e
     return None
 
+ONLY = os.environ.get("ONLY_WORDS")  # a file of nouns: only sentences with one of them (data/grammar/people_targets.txt)
+OUT = os.environ.get("OUT", "data/order_corpus.tsv")
+
 def main(paths):
+    only = None
+    if ONLY:
+        ws = [w.strip() for w in open(ONLY, encoding="utf-8") if w.strip() and not w.startswith("#")]
+        only = re.compile(r"\b(" + "|".join(map(re.escape, ws)) + r")(s|es|en|n|e|innen)?\b")
     nlp = spacy.load("de_core_news_md", disable=["ner", "parser", "lemmatizer"] if False else ["ner", "parser"])
     rows = []
     for p in paths:
@@ -175,6 +182,8 @@ def main(paths):
             sid, text = parts[0], (parts[2] if len(parts) >= 3 and parts[1] == "deu" else parts[1])
             n = len(text.split())
             if not (4 <= n <= 14) or BAD.search(text) or NAME_BLOCK.search(text) or not text[-1] in ".!?":
+                continue
+            if only and not only.search(text):
                 continue
             rows.append((sid, text))
     print("candidates", len(rows), file=sys.stderr)
@@ -208,7 +217,7 @@ def main(paths):
         rng.shuffle(items)
         print(kind, len(items), file=sys.stderr)
         lines += ["\t".join(x) for x in items[:CAP]]
-    with open("data/order_corpus.tsv", "w", encoding="utf-8") as f:
+    with open(OUT, "w", encoding="utf-8") as f:
         f.write("# tatoeba_id\tkind\tbefore\tgap words\tafter  (script/grammar/order_corpus.py; Tatoeba, CC BY 2.0 FR)\n")
         f.write("\n".join(lines) + "\n")
     print("written", len(lines), file=sys.stderr)

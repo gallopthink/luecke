@@ -37,10 +37,11 @@ class Learning::RepairTest < ActiveSupport::TestCase
 
   test "the cue screen comes before the first repair sentence, once, and again after a wrong repair answer" do
     session = @user.learning_sessions.create!(status: "in_progress", size: 10, plan: { "slots" => [], "repair" => CODE }, started_at: Time.current)
-    item = Struct.new(:position, :served) { def status_served? = served }
-    assert R.cue_due?(session, item.new(3, true))
+    rc = Struct.new(:code)
+    item = Struct.new(:position, :served, :rule_context) { def status_served? = served }
+    refute R.cue_due?(session, item.new(3, true, rc.new("ART.DAT.M.DEF"))), "not before a sentence of another rule"
+    assert R.cue_due?(session, item.new(3, true, rc.new(CODE)))
     session.update!(plan: session.plan.merge("cues" => [ 3 ]))
-    refute R.cue_due?(session, item.new(3, true)), "once"
-    refute R.cue_due?(session, item.new(5, true)), "not after a normal sentence"
+    refute R.cue_due?(session, item.new(3, true, rc.new(CODE))), "once"
   end
 end
