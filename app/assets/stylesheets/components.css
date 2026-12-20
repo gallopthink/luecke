@@ -754,3 +754,7 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .ins-pill { display: inline-block; padding: 0 .45rem; border-radius: 999px; font-size: .75rem; border: 1px solid; white-space: nowrap; }
 .ins-pill--mastered { border-color: #2e8b57; color: #2e8b57; } .ins-pill--nearly { border-color: #84b9f3; } .ins-pill--learning { border-color: #2f4fa2; }
 .ins-pill--weak { border-color: #d9534f; color: #b52b27; } .ins-pill--new { border-color: #d1d5db; color: #6B7280; }
+
+/* "Fehler melden" at the top right of the feedback panel (owner, 2026-12-20) */
+.panel--reportable { position: relative; }
+.report-icon--corner { position: absolute; top: .5rem; right: .5rem; z-index: 1; }

@@ -2,7 +2,9 @@
 <% fb = screen.feedback %>
 <% correct = fb[:correct] %>
 <% cards = Array(fb[:rule_cards]) %>
-<div class="panel panel--<%= correct ? "ok" : "bad" %>">
+<div class="panel panel--<%= correct ? "ok" : "bad" %> panel--reportable">
+  <%# "report a mistake" at the top right of the panel (owner, 2026-12-20) %>
+  <%= link_to new_report_path(satz: screen.item_id), id: "report-link", class: "report-icon report-icon--corner", title: t("ui.exercise.report"), "aria-label": t("ui.exercise.report"), data: { turbo_frame: "modal" } do %>⚑<% end %>
   <p class="panel__title<%= " vh" unless correct %>"><%= icon(correct ? :ok : :bad) %> <%= correct ? t("ui.feedback.correct") : t("ui.feedback.wrong") %></p>
 
   <% if correct %>
@@ -92,7 +94,6 @@
 <%# one line under the button: the rule on the left, "report a mistake" as a small icon on the right, out of the way (owner, 2026-12-13) %>
 <div class="after-links">
   <% if correct && cards.any? %><%= link_to t("ui.feedback.rule_view_plain"), rule_card_path(cards.first[:slug]), class: "link-btn" %><% else %><span></span><% end %>
-  <%= link_to new_report_path(satz: screen.item_id), id: "report-link", class: "report-icon", title: t("ui.exercise.report"), "aria-label": t("ui.exercise.report"), data: { turbo_frame: "modal" } do %>⚑<% end %>
 </div>
 <%# the owner's debug view of a sentence answer (admins only, Learning::RecordAttempt#debug_info) %>
 <% if current_user&.admin? && fb[:debug].present? %><%= render "shared/debug_sentence", debug: fb[:debug].to_h.deep_stringify_keys %><% end %>
