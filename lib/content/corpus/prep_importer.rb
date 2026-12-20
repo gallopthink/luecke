@@ -36,6 +36,18 @@ module Content
         @file = Pathname(file)
       end
 
+      # "um drei die Toilette", "auf der dem Hotel": the gap runs over two phrases (a time and an object, or a parse slip), nobody can
+      # guess it (owner, 2026-12-20: "Wer hat heute Nacht ___ aufgesucht?" with "um drei die Toilette")
+      DETS = %w[der die das den dem des ein eine einen einem einer eines].freeze
+      NUMBERS = %w[eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf halb].freeze
+
+      def self.two_phrases?(rest)
+        words = Array(rest).map { |w| w.to_s.downcase }
+        return true if words.count { |w| DETS.include?(w) } >= 2
+
+        words.each_cons(2).any? { |a, b| (NUMBERS.include?(a) || a.match?(/\A\d+\z/)) && DETS.include?(b) }
+      end
+
       def rows
         return [] unless @file.exist?
 
@@ -80,6 +92,10 @@ module Content
           ref = "tatoeba:#{row[:id]}:pp"
           if existing.include?(ref)
             res.existing += 1
+            next
+          end
+          if self.class.two_phrases?(row[:rest])
+            res.rejected["two_phrases"] += 1
             next
           end
           if PrepEquivalents.ambiguous_place?(row[:kind], ([ row[:prep] ] + row[:rest]).join(" "))
