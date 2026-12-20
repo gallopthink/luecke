@@ -34,4 +34,5 @@ variants:
   mistake_de: 'Fehler: Je länger wir leben, desto wir lernen mehr. Richtig: desto mehr lernen wir.'
   hook_de: 'Nach „desto“: Komparativ, Verb, Subjekt.'
 error_patterns: []
-see_also: []
+see_also:
+- GOV.ERKENNEN
