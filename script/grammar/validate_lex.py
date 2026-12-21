@@ -37,7 +37,7 @@ for n in lex["nouns"]:
         w=set().union(*[r["dat"] for r in rows]) if rows else set(); wg=set().union(*[r["gen"] for r in rows]) if rows else set()
         if rows and (obl not in w or gen not in wg): warns.append(("ndecl vs wikt",L,obl,w,gen,wg))
         if n["plural"] not in (obl,): warns.append(("ndecl plural != obl",L,n["plural"],obl))
-    if n["cefr"] not in("A1","A2","B1","B2","C1"): errs.append(("cefr",L))
+    if n["cefr"] not in("A1","A2","B1","B2","C1","C2"): errs.append(("cefr",L))
 adjs=Counter(a["lemma"] for a in lex["adjectives"])
 for k,v in adjs.items():
     if v>1: errs.append(("dup adj",k))

@@ -7,7 +7,7 @@ FR = yaml.safe_load(open(os.path.join(D, "frames.yaml"), encoding="utf-8"))["fra
 TOP = yaml.safe_load(open(os.path.join(D, "topics.yaml"), encoding="utf-8"))
 DOM = {x["id"]: x for x in TOP["domains"]}
 VERBS = {v["id"] for v in m.LEX["verbs"]}; PREPS = {p["id"] for p in m.LEX["prepositions"]}
-CEFR = ["A1", "A2", "B1", "B2", "C1"]
+CEFR = ["A1", "A2", "B1", "B2", "C1", "C2"]
 errs = []; warns = []
 def E(i, msg): errs.append((i, msg))
 BYN = {(n.get("id") or n["lemma"]): n for n in m.LEX["nouns"]}

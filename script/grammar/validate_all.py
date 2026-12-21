@@ -4,7 +4,7 @@ Usage: python3 script/grammar/validate_all.py   (any working directory)"""
 import os, sys, re, glob, subprocess, collections, fnmatch, yaml
 import miniinfl as m
 D = m.D
-LV = ["A1", "A2", "B1", "B2", "C1"]
+LV = ["A1", "A2", "B1", "B2", "C1", "C2"]
 errs = []; warns = []; info = []
 def E(where, msg): errs.append((where, msg))
 def W(where, msg): warns.append((where, msg))

@@ -208,7 +208,7 @@ module Content
 
       private
 
-      LEVEL = %w[A1 A2 B1 B2 C1].freeze
+      LEVEL = %w[A1 A2 B1 B2 C1 C2].freeze
 
       def candidate_for(hit, id)
         gap = hit.gap

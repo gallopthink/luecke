@@ -2102,7 +2102,7 @@ rule_contexts:
     confusions: [WO.NS.VORFELD]
   - code: WO.KX.PARTIZIP
     rule: WO.KOMPLEX
-    cefr: C1
+    cefr: C2
     title_de: "Partizip vor dem Nomen: die seit Jahren leer stehende Fabrik"
     difficulty_weight: 3.0
     parent: WO.KOMPLEX

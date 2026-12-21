@@ -1,7 +1,7 @@
 module Learning
   # Points (docs/02-architecture.md 6.6, AC-48/49/75). Strictly increasing with the rule's difficulty band, never negative.
   module Points
-    BAND = { "A1" => 1, "A2" => 1, "B1" => 2, "B2" => 2, "C1" => 3 }.freeze
+    BAND = { "A1" => 1, "A2" => 1, "B1" => 2, "B2" => 2, "C1" => 3, "C2" => 3 }.freeze
     DEFAULT_ESZETT_BONUS = 0 # no extra point for ß (owner, 2026-12-20)
 
     module_function
@@ -18,7 +18,7 @@ module Learning
 
     # Weight of one grammar decision by the level of its rule-context: one step per level, so a hard form counts for more than an easy one
     # ("deren", B2: 4; "die Fans", two A1 decisions: 2). Finer than BAND (which stays the band of a whole exercise).
-    DECISION_WEIGHT = { "A1" => 1, "A2" => 2, "B1" => 3, "B2" => 4, "C1" => 5 }.freeze
+    DECISION_WEIGHT = { "A1" => 1, "A2" => 2, "B1" => 3, "B2" => 4, "C1" => 5, "C2" => 6 }.freeze
 
     # Points of one gap, decision by decision (owner decisions 2026-11-29). Every rule-context the gap tests is one decision, worth
     # DECISION_WEIGHT of its level (`cefr_of`: rc_code -> "A1".."C1"; `band` when a level is unknown):

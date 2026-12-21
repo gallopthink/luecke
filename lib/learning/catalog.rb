@@ -4,7 +4,7 @@ module Learning
   # Static facts about rule-contexts the engine needs, independent of where they come from (DB rows, taxonomy.yaml,
   # test doubles). The Catalog is the only view of the taxonomy the pure engine has.
   class Catalog
-    LEVELS = %w[A1 A2 B1 B2 C1].freeze
+    LEVELS = %w[A1 A2 B1 B2 C1 C2].freeze
 
     RcInfo = Data.define(:code, :rule_code, :parent_code, :topic, :cefr, :position, :prerequisites, :difficulty_weight, :title) do
       def cefr_index = LEVELS.index(cefr)

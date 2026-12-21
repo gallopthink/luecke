@@ -3593,7 +3593,7 @@ sentences:
     primary: WO.KX.PARTIZIP
     trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
     number_forced_by: {kind: fixed}
-    cefr: C1
+    cefr: C2
     domain: wohnen
     register: neutral
     frame: wort.257
@@ -3607,7 +3607,7 @@ sentences:
     primary: WO.KX.PARTIZIP
     trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
     number_forced_by: {kind: fixed}
-    cefr: C1
+    cefr: C2
     domain: mobilitaet
     register: neutral
     frame: wort.258
@@ -3621,8 +3621,848 @@ sentences:
     primary: WO.KX.PARTIZIP
     trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
     number_forced_by: {kind: fixed}
-    cefr: C1
+    cefr: C2
     domain: arbeit_projekt
     register: neutral
     frame: wort.259
+    lemmas: []
+  - id: wort.260
+    sentence: Er geht ___.
+    gap: {type: order, kind: tekamolo, words: [jeden, Morgen, mit, dem, Hund, in, den, Park]}
+    answers: [jeden Morgen mit dem Hund in den Park]
+    chips: [jeden, Morgen, mit, dem, Hund, in, den, Park]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: freizeit
+    register: neutral
+    frame: wort.260
+    lemmas: []
+  - id: wort.261
+    sentence: Wir ___.
+    gap: {type: order, kind: tekamolo, words: [fliegen, nächste, Woche, mit, der, Familie, nach, Spanien]}
+    answers: [fliegen nächste Woche mit der Familie nach Spanien]
+    chips: [fliegen, nächste, Woche, mit, der, Familie, nach, Spanien]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: reisen
+    register: neutral
+    frame: wort.261
+    lemmas: []
+  - id: wort.262
+    sentence: Ich ___.
+    gap: {type: order, kind: tekamolo, words: [komme, heute, mit, dem, Taxi, nach, Hause]}
+    answers: [komme heute mit dem Taxi nach Hause]
+    chips: [komme, heute, mit, dem, Taxi, nach, Hause]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: mobilitaet
+    register: neutral
+    frame: wort.262
+    lemmas: []
+  - id: wort.263
+    sentence: Sie fährt ___.
+    gap: {type: order, kind: tekamolo, words: [am, Wochenende, mit, ihrer, Schwester, an, die, Ostsee]}
+    answers: [am Wochenende mit ihrer Schwester an die Ostsee]
+    chips: [am, Wochenende, mit, ihrer, Schwester, an, die, Ostsee]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: familie
+    register: neutral
+    frame: wort.263
+    lemmas: []
+  - id: wort.264
+    sentence: Der Chef ___.
+    gap: {type: order, kind: tekamolo, words: [kommt, morgen, mit, dem, Kunden, ins, Büro]}
+    answers: [kommt morgen mit dem Kunden ins Büro]
+    chips: [kommt, morgen, mit, dem, Kunden, ins, Büro]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: arbeit_meeting
+    register: neutral
+    frame: wort.264
+    lemmas: []
+  - id: wort.265
+    sentence: Meine Eltern ___.
+    gap: {type: order, kind: tekamolo, words: [ziehen, im, Sommer, mit, dem, Hund, aufs, Land]}
+    answers: [ziehen im Sommer mit dem Hund aufs Land]
+    chips: [ziehen, im, Sommer, mit, dem, Hund, aufs, Land]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: familie
+    register: neutral
+    frame: wort.265
+    lemmas: []
+  - id: wort.266
+    sentence: Ich gehe ___.
+    gap: {type: order, kind: tekamolo, words: [nach, der, Arbeit, mit, Kollegen, in, die, Kneipe]}
+    answers: [nach der Arbeit mit Kollegen in die Kneipe]
+    chips: [nach, der, Arbeit, mit, Kollegen, in, die, Kneipe]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.266
+    lemmas: []
+  - id: wort.267
+    sentence: Er ___.
+    gap: {type: order, kind: tekamolo, words: [fährt, jeden, Tag, mit, der, U-Bahn, zur, Uni]}
+    answers: [fährt jeden Tag mit der U-Bahn zur Uni]
+    chips: [fährt, jeden, Tag, mit, der, U-Bahn, zur, Uni]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: bildung
+    register: neutral
+    frame: wort.267
+    lemmas: []
+  - id: wort.268
+    sentence: Wir ___.
+    gap: {type: order, kind: tekamolo, words: [laufen, heute, Abend, mit, Freunden, zum, Stadion]}
+    answers: [laufen heute Abend mit Freunden zum Stadion]
+    chips: [laufen, heute, Abend, mit, Freunden, zum, Stadion]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: freizeit
+    register: neutral
+    frame: wort.268
+    lemmas: []
+  - id: wort.269
+    sentence: Sie bringt ___.
+    gap: {type: order, kind: tekamolo, words: [morgens, ihre, Tochter, mit, dem, Auto, zur, Schule]}
+    answers: [morgens ihre Tochter mit dem Auto zur Schule]
+    chips: [morgens, ihre, Tochter, mit, dem, Auto, zur, Schule]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: familie
+    register: neutral
+    frame: wort.269
+    lemmas: []
+  - id: wort.270
+    sentence: Ich ___.
+    gap: {type: order, kind: tekamolo, words: [fahre, am, Montag, mit, dem, Nachtzug, nach, Wien]}
+    answers: [fahre am Montag mit dem Nachtzug nach Wien]
+    chips: [fahre, am, Montag, mit, dem, Nachtzug, nach, Wien]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: reisen
+    register: neutral
+    frame: wort.270
+    lemmas: []
+  - id: wort.271
+    sentence: Die Kinder ___.
+    gap: {type: order, kind: tekamolo, words: [gehen, nachmittags, mit, der, Oma, auf, den, Spielplatz]}
+    answers: [gehen nachmittags mit der Oma auf den Spielplatz]
+    chips: [gehen, nachmittags, mit, der, Oma, auf, den, Spielplatz]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: familie
+    register: neutral
+    frame: wort.271
+    lemmas: []
+  - id: wort.272
+    sentence: Wir ___.
+    gap: {type: order, kind: tekamolo, words: [fahren, übermorgen, mit, dem, Wohnmobil, in, die, Berge]}
+    answers: [fahren übermorgen mit dem Wohnmobil in die Berge]
+    chips: [fahren, übermorgen, mit, dem, Wohnmobil, in, die, Berge]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: reisen
+    register: neutral
+    frame: wort.272
+    lemmas: []
+  - id: wort.273
+    sentence: Er ___.
+    gap: {type: order, kind: tekamolo, words: [geht, heute, ohne, Schirm, aus, dem, Haus]}
+    answers: [geht heute ohne Schirm aus dem Haus]
+    chips: [geht, heute, ohne, Schirm, aus, dem, Haus]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: alltag
+    register: neutral
+    frame: wort.273
+    lemmas: []
+  - id: wort.274
+    sentence: Ich bringe ___.
+    gap: {type: order, kind: tekamolo, words: [gleich, mit, dem, Fahrrad, die, Pakete, zur, Post]}
+    answers: [gleich mit dem Fahrrad die Pakete zur Post]
+    chips: [gleich, mit, dem, Fahrrad, die, Pakete, zur, Post]
+    rc: [WO.MF.TEKAMOLO]
+    primary: WO.MF.TEKAMOLO
+    trigger: {kind: construction, id: wortstellung_tekamolo, text_de: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo."}
+    number_forced_by: {kind: fixed}
+    cefr: B2
+    domain: einkauf
+    register: neutral
+    frame: wort.274
+    lemmas: []
+  - id: wort.275
+    sentence: "Ich weiß, dass die Wohnung, die wir gestern gesehen haben, ___."
+    gap: {type: order, kind: verschachtelt, words: [zu, teuer, ist]}
+    answers: [zu teuer ist]
+    chips: [zu, teuer, ist]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: wohnen
+    register: neutral
+    frame: wort.275
+    lemmas: []
+  - id: wort.276
+    sentence: "Er hofft, dass der Zug, mit dem er fahren will, ___."
+    gap: {type: order, kind: verschachtelt, words: [pünktlich, kommt]}
+    answers: [pünktlich kommt]
+    chips: [pünktlich, kommt]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: mobilitaet
+    register: neutral
+    frame: wort.276
+    lemmas: []
+  - id: wort.277
+    sentence: "Sie erzählt, dass der Arzt, bei dem sie war, ___."
+    gap: {type: order, kind: verschachtelt, words: [sehr, freundlich, war]}
+    answers: [sehr freundlich war]
+    chips: [sehr, freundlich, war]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: gesundheit
+    register: neutral
+    frame: wort.277
+    lemmas: []
+  - id: wort.278
+    sentence: "Wir glauben, dass das Projekt, an dem wir arbeiten, ___."
+    gap: {type: order, kind: verschachtelt, words: [bald, fertig, wird]}
+    answers: [bald fertig wird]
+    chips: [bald, fertig, wird]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.278
+    lemmas: []
+  - id: wort.279
+    sentence: "Er sagt, dass die Frau, die neben ihm wohnt, ___."
+    gap: {type: order, kind: verschachtelt, words: [Lehrerin, ist]}
+    answers: [Lehrerin ist]
+    chips: [Lehrerin, ist]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: wohnen
+    register: neutral
+    frame: wort.279
+    lemmas: []
+  - id: wort.280
+    sentence: "Ich finde, dass der Film, den wir gesehen haben, ___."
+    gap: {type: order, kind: verschachtelt, words: [zu, lang, war]}
+    answers: [zu lang war]
+    chips: [zu, lang, war]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: freizeit
+    register: neutral
+    frame: wort.280
+    lemmas: []
+  - id: wort.281
+    sentence: "Weißt du, ob der Kollege, der heute fehlt, ___?"
+    gap: {type: order, kind: verschachtelt, words: [krank, ist]}
+    answers: [krank ist]
+    chips: [krank, ist]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: arbeit_team
+    register: informal
+    frame: wort.281
+    lemmas: []
+  - id: wort.282
+    sentence: "Sie fragt, ob das Paket, das ich bestellt habe, ___."
+    gap: {type: order, kind: verschachtelt, words: [schon, angekommen, ist]}
+    answers: [schon angekommen ist]
+    chips: [schon, angekommen, ist]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: einkauf
+    register: neutral
+    frame: wort.282
+    lemmas: []
+  - id: wort.283
+    sentence: "Wir hoffen, dass das Wetter, das sie angekündigt haben, ___."
+    gap: {type: order, kind: verschachtelt, words: [wirklich, besser, wird]}
+    answers: [wirklich besser wird]
+    chips: [wirklich, besser, wird]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: freizeit
+    register: neutral
+    frame: wort.283
+    lemmas: []
+  - id: wort.284
+    sentence: "Es ist klar, dass die Fehler, die wir gemacht haben, ___."
+    gap: {type: order, kind: verschachtelt, words: [teuer, waren]}
+    answers: [teuer waren]
+    chips: [teuer, waren]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.284
+    lemmas: []
+  - id: wort.285
+    sentence: "Ich glaube nicht, dass das Restaurant, in dem wir gegessen haben, ___."
+    gap: {type: order, kind: verschachtelt, words: [noch, offen, ist]}
+    answers: [noch offen ist]
+    chips: [noch, offen, ist]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: essen
+    register: neutral
+    frame: wort.285
+    lemmas: []
+  - id: wort.286
+    sentence: "Er merkt, dass die Schuhe, die er gekauft hat, ___."
+    gap: {type: order, kind: verschachtelt, words: [zu, klein, sind]}
+    answers: [zu klein sind]
+    chips: [zu, klein, sind]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: einkauf
+    register: neutral
+    frame: wort.286
+    lemmas: []
+  - id: wort.287
+    sentence: "Sie weiß, dass der Mann, mit dem sie spricht, ___."
+    gap: {type: order, kind: verschachtelt, words: [ihr, neuer, Chef, ist]}
+    answers: [ihr neuer Chef ist]
+    chips: [ihr, neuer, Chef, ist]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.287
+    lemmas: []
+  - id: wort.288
+    sentence: "Ich habe gehört, dass die Kollegin, die nach Berlin gezogen ist, ___."
+    gap: {type: order, kind: verschachtelt, words: [jetzt, Kinder, hat]}
+    answers: [jetzt Kinder hat]
+    chips: [jetzt, Kinder, hat]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.288
+    lemmas: []
+  - id: wort.289
+    sentence: "Wir wussten nicht, dass der Laden, in dem wir immer einkaufen, ___."
+    gap: {type: order, kind: verschachtelt, words: [schließen, muss]}
+    answers: [schließen muss]
+    chips: [schließen, muss]
+    rc: [WO.NS.VERSCHACHTELT]
+    primary: WO.NS.VERSCHACHTELT
+    trigger: {kind: construction, id: wortstellung_verschachtelt, text_de: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: einkauf
+    register: neutral
+    frame: wort.289
+    lemmas: []
+  - id: wort.290
+    sentence: "Ohne „wenn“: ___, würde ich ein Haus kaufen."
+    gap: {type: order, kind: konditional, words: [hätte, ich, mehr, Geld]}
+    answers: [hätte ich mehr Geld]
+    chips: [hätte, ich, mehr, Geld]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: wohnen
+    register: neutral
+    frame: wort.290
+    lemmas: []
+  - id: wort.291
+    sentence: "Ohne „wenn“: ___, hätte ich den Bus erreicht."
+    gap: {type: order, kind: konditional, words: [wäre, ich, früher, aufgestanden]}
+    answers: [wäre ich früher aufgestanden]
+    chips: [wäre, ich, früher, aufgestanden]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: mobilitaet
+    register: neutral
+    frame: wort.291
+    lemmas: []
+  - id: wort.292
+    sentence: "Ohne „wenn“: ___, hätte ich dir geholfen."
+    gap: {type: order, kind: konditional, words: [hättest, du, mich, gefragt]}
+    answers: [hättest du mich gefragt]
+    chips: [hättest, du, mich, gefragt]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: freunde
+    register: informal
+    frame: wort.292
+    lemmas: []
+  - id: wort.293
+    sentence: "Ohne „wenn“: ___, wären wir rechtzeitig angekommen."
+    gap: {type: order, kind: konditional, words: [wäre, der, Zug, pünktlich, gewesen]}
+    answers: [wäre der Zug pünktlich gewesen]
+    chips: [wäre, der, Zug, pünktlich, gewesen]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: reisen
+    register: neutral
+    frame: wort.293
+    lemmas: []
+  - id: wort.294
+    sentence: "Ohne „wenn“: ___, könnten wir ins Museum gehen."
+    gap: {type: order, kind: konditional, words: [hätten, wir, mehr, Zeit]}
+    answers: [hätten wir mehr Zeit]
+    chips: [hätten, wir, mehr, Zeit]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: freizeit
+    register: neutral
+    frame: wort.294
+    lemmas: []
+  - id: wort.295
+    sentence: "Ohne „wenn“: ___, würde ich das Angebot annehmen."
+    gap: {type: order, kind: konditional, words: [wäre, ich, du]}
+    answers: [wäre ich du]
+    chips: [wäre, ich, du]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.295
+    lemmas: []
+  - id: wort.296
+    sentence: "Ohne „wenn“: ___, hätte er die Prüfung bestanden."
+    gap: {type: order, kind: konditional, words: [hätte, er, besser, gelernt]}
+    answers: [hätte er besser gelernt]
+    chips: [hätte, er, besser, gelernt]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: bildung
+    register: neutral
+    frame: wort.296
+    lemmas: []
+  - id: wort.297
+    sentence: "Ohne „wenn“: ___, bleiben wir zu Hause."
+    gap: {type: order, kind: konditional, words: [sollte, es, morgen, regnen]}
+    answers: [sollte es morgen regnen]
+    chips: [sollte, es, morgen, regnen]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: familie
+    register: neutral
+    frame: wort.297
+    lemmas: []
+  - id: wort.298
+    sentence: "Ohne „wenn“: ___, rufen Sie uns bitte an."
+    gap: {type: order, kind: konditional, words: [sollten, Sie, Fragen, haben]}
+    answers: [sollten Sie Fragen haben]
+    chips: [sollten, Sie, Fragen, haben]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: behoerde
+    register: formal
+    frame: wort.298
+    lemmas: []
+  - id: wort.299
+    sentence: "Ohne „wenn“: ___, wäre alles gut gegangen."
+    gap: {type: order, kind: konditional, words: [hätte, sie, den, Termin, nicht, vergessen]}
+    answers: [hätte sie den Termin nicht vergessen]
+    chips: [hätte, sie, den, Termin, nicht, vergessen]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: arbeit_meeting
+    register: neutral
+    frame: wort.299
+    lemmas: []
+  - id: wort.300
+    sentence: "Ohne „wenn“: ___, würden die Kinder es essen."
+    gap: {type: order, kind: konditional, words: [wäre, das, Essen, nicht, so, scharf]}
+    answers: [wäre das Essen nicht so scharf]
+    chips: [wäre, das, Essen, nicht, so, scharf]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: essen
+    register: neutral
+    frame: wort.300
+    lemmas: []
+  - id: wort.301
+    sentence: "Ohne „wenn“: ___, hätten wir anders entschieden."
+    gap: {type: order, kind: konditional, words: [hätten, wir, das, früher, gewusst]}
+    answers: [hätten wir das früher gewusst]
+    chips: [hätten, wir, das, früher, gewusst]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: arbeit_projekt
+    register: neutral
+    frame: wort.301
+    lemmas: []
+  - id: wort.302
+    sentence: "Ohne „wenn“: ___, würde ich in Paris arbeiten."
+    gap: {type: order, kind: konditional, words: [könnte, ich, Französisch, sprechen]}
+    answers: [könnte ich Französisch sprechen]
+    chips: [könnte, ich, Französisch, sprechen]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: arbeit_team
+    register: neutral
+    frame: wort.302
+    lemmas: []
+  - id: wort.303
+    sentence: "Ohne „wenn“: ___, könnten wir einen Hund haben."
+    gap: {type: order, kind: konditional, words: [wäre, die, Wohnung, größer]}
+    answers: [wäre die Wohnung größer]
+    chips: [wäre, die, Wohnung, größer]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: wohnen
+    register: neutral
+    frame: wort.303
+    lemmas: []
+  - id: wort.304
+    sentence: "Ohne „wenn“: ___, melden Sie sich bei der IT."
+    gap: {type: order, kind: konditional, words: [sollte, der, Drucker, wieder, streiken]}
+    answers: [sollte der Drucker wieder streiken]
+    chips: [sollte, der, Drucker, wieder, streiken]
+    rc: [WO.KX.KONDITIONAL]
+    primary: WO.KX.KONDITIONAL
+    trigger: {kind: construction, id: wortstellung_konditional, text_de: "Hätte ich Zeit, würde ich kommen. Eine Bedingung ohne „wenn“: Das Verb steht ganz vorne (Hätte ich Zeit = Wenn ich Zeit hätte)."}
+    number_forced_by: {kind: fixed}
+    cefr: C1
+    domain: arbeit_it
+    register: formal
+    frame: wort.304
+    lemmas: []
+  - id: wort.305
+    sentence: Wir wohnen in einem ___ Haus.
+    gap: {type: order, kind: partizip, words: [vor, hundert, Jahren, gebauten]}
+    answers: [vor hundert Jahren gebauten]
+    chips: [vor, hundert, Jahren, gebauten]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C2
+    domain: wohnen
+    register: neutral
+    frame: wort.305
+    lemmas: []
+  - id: wort.306
+    sentence: Er trinkt einen ___ Orangensaft.
+    gap: {type: order, kind: partizip, words: [frisch, gepressten]}
+    answers: [frisch gepressten]
+    chips: [frisch, gepressten]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C2
+    domain: essen
+    register: neutral
+    frame: wort.306
+    lemmas: []
+  - id: wort.307
+    sentence: Die ___ Feier fällt leider aus.
+    gap: {type: order, kind: partizip, words: [seit, Wochen, geplante]}
+    answers: [seit Wochen geplante]
+    chips: [seit, Wochen, geplante]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C2
+    domain: party
+    register: neutral
+    frame: wort.307
+    lemmas: []
+  - id: wort.308
+    sentence: Sie hat die ___ Präsentation gehalten.
+    gap: {type: order, kind: partizip, words: [von, allen, gelobte]}
+    answers: [von allen gelobte]
+    chips: [von, allen, gelobte]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C2
+    domain: arbeit_meeting
+    register: neutral
+    frame: wort.308
+    lemmas: []
+  - id: wort.309
+    sentence: Das ist der ___ Schlüssel.
+    gap: {type: order, kind: partizip, words: [gestern, im, Park, gefundene]}
+    answers: [gestern im Park gefundene]
+    chips: [gestern, im, Park, gefundene]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C2
+    domain: alltag
+    register: neutral
+    frame: wort.309
+    lemmas: []
+  - id: wort.310
+    sentence: Wir sprechen über die ___ Preise.
+    gap: {type: order, kind: partizip, words: [im, letzten, Jahr, gestiegenen]}
+    answers: [im letzten Jahr gestiegenen]
+    chips: [im, letzten, Jahr, gestiegenen]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C2
+    domain: einkauf
+    register: neutral
+    frame: wort.310
+    lemmas: []
+  - id: wort.311
+    sentence: Der ___ Kunde wird langsam ungeduldig.
+    gap: {type: order, kind: partizip, words: [seit, drei, Stunden, wartende]}
+    answers: [seit drei Stunden wartende]
+    chips: [seit, drei, Stunden, wartende]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C2
+    domain: arbeit_team
+    register: neutral
+    frame: wort.311
+    lemmas: []
+  - id: wort.312
+    sentence: Ich suche das ___ Rezept.
+    gap: {type: order, kind: partizip, words: [von, meiner, Oma, geschriebene]}
+    answers: [von meiner Oma geschriebene]
+    chips: [von, meiner, Oma, geschriebene]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C2
+    domain: essen
+    register: neutral
+    frame: wort.312
+    lemmas: []
+  - id: wort.313
+    sentence: Die ___ Kinder lachen laut.
+    gap: {type: order, kind: partizip, words: [im, Garten, spielenden]}
+    answers: [im Garten spielenden]
+    chips: [im, Garten, spielenden]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C2
+    domain: familie
+    register: neutral
+    frame: wort.313
+    lemmas: []
+  - id: wort.314
+    sentence: Er liest den ___ Brief.
+    gap: {type: order, kind: partizip, words: [heute, Morgen, angekommenen]}
+    answers: [heute Morgen angekommenen]
+    chips: [heute, Morgen, angekommenen]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C2
+    domain: alltag
+    register: neutral
+    frame: wort.314
+    lemmas: []
+  - id: wort.315
+    sentence: "Das ___ Café ist sehr beliebt."
+    gap: {type: order, kind: partizip, words: [nur, am, Wochenende, geöffnete]}
+    answers: [nur am Wochenende geöffnete]
+    chips: [nur, am, Wochenende, geöffnete]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C2
+    domain: freizeit
+    register: neutral
+    frame: wort.315
+    lemmas: []
+  - id: wort.316
+    sentence: Wir haben die ___ Besprechung verschoben.
+    gap: {type: order, kind: partizip, words: [für, Montag, geplante]}
+    answers: [für Montag geplante]
+    chips: [für, Montag, geplante]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C2
+    domain: arbeit_meeting
+    register: neutral
+    frame: wort.316
+    lemmas: []
+  - id: wort.317
+    sentence: Die ___ Lastwagen stehen seit Stunden im Stau.
+    gap: {type: order, kind: partizip, words: [an, der, Grenze, wartenden]}
+    answers: [an der Grenze wartenden]
+    chips: [an, der, Grenze, wartenden]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C2
+    domain: mobilitaet
+    register: neutral
+    frame: wort.317
+    lemmas: []
+  - id: wort.318
+    sentence: Sie zeigt uns die ___ Schuhe.
+    gap: {type: order, kind: partizip, words: [in, Italien, gekauften]}
+    answers: [in Italien gekauften]
+    chips: [in, Italien, gekauften]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C2
+    domain: einkauf
+    register: neutral
+    frame: wort.318
+    lemmas: []
+  - id: wort.319
+    sentence: Der ___ Kuchen ist schon weg.
+    gap: {type: order, kind: partizip, words: [für, die, Kinder, gebackene]}
+    answers: [für die Kinder gebackene]
+    chips: [für, die, Kinder, gebackene]
+    rc: [WO.KX.PARTIZIP]
+    primary: WO.KX.PARTIZIP
+    trigger: {kind: construction, id: wortstellung_partizip, text_de: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen."}
+    number_forced_by: {kind: fixed}
+    cefr: C2
+    domain: familie
+    register: neutral
+    frame: wort.319
     lemmas: []

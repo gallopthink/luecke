@@ -12,7 +12,7 @@ PH = {"given","expected","word","trigger_de","case_expected_de","case_given_de",
 FACET_KEYS = {"verb_form","word_class","det_type","case","gn","decl","person","pron_type","phenomenon","plural_class","ending","typed"}
 TYPED = {"singular","plural_without_dat_n","gen_without_s","ndecl_unchanged","plural_without_umlaut","bare_adjective"}
 ENDINGS = {"e","en","er","es","em"}
-CEFR = ["A1","A2","B1","B2","C1"]
+CEFR = ["A1","A2","B1","B2","C1","C2"]
 rcs = [r["code"] for r in m.TAX["rule_contexts"] if r.get("active", True) is not False]
 cov = collections.defaultdict(list)
 for cid, c in CARDS.items():

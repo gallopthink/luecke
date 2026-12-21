@@ -49,7 +49,7 @@ module Learning
     end
 
     TRIGGER_LIKE = "exercises.trigger_key LIKE 'verb:%' OR exercises.trigger_key LIKE 'prep:%'".freeze
-    CEFR = %w[A1 A2 B1 B2 C1].freeze
+    CEFR = %w[A1 A2 B1 B2 C1 C2].freeze
     COUNTS = Concurrent::Map.new
 
     # The verbs / prepositions the learner is learning right now (Learning::TriggerFocus). Derived from the attempts every time, so there is no

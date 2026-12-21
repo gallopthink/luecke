@@ -1,6 +1,6 @@
 class RuleContext < ApplicationRecord
-  CEFR = %w[A1 A2 B1 B2 C1].freeze
-  BAND_BY_CEFR = { "A1" => 1, "A2" => 1, "B1" => 2, "B2" => 2, "C1" => 3 }.freeze
+  CEFR = %w[A1 A2 B1 B2 C1 C2].freeze
+  BAND_BY_CEFR = { "A1" => 1, "A2" => 1, "B1" => 2, "B2" => 2, "C1" => 3, "C2" => 3 }.freeze
 
   has_many :exercise_rule_contexts, dependent: nil
   has_many :exercises, through: :exercise_rule_contexts

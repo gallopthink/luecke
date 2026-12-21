@@ -3,7 +3,7 @@ module Learning
   # The focus triggers take turns inside a round: the one used least so far (and longest ago) comes next, never the same one twice in a row
   # while another is available, so every focus word is met several times per round with other words in between.
   module TriggerPicker
-    CEFR = %w[A1 A2 B1 B2 C1].freeze
+    CEFR = %w[A1 A2 B1 B2 C1 C2].freeze
 
     module_function
 

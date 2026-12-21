@@ -41,7 +41,7 @@ for f in amb: print(" AMBIG",f)
 # structural checks
 import yaml
 tax=m.TAX; codes={r["code"] for r in tax["rule_contexts"]}; rules={r["id"] for r in tax["rules"]}; topics={t["id"] for t in tax["topics"]}
-LV="A1 A2 B1 B2 C1".split()
+LV="A1 A2 B1 B2 C1 C2".split()
 for r in tax["rules"]:
     if r["topic"] not in topics: errs.append(("rule topic",r["id"]))
 for r in tax["rule_contexts"]:

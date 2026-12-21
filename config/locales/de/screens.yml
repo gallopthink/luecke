@@ -106,6 +106,7 @@ de:
       subtitle_b1: Ich bin ein B1-Liner.
       subtitle_b2: Tooor! Tooor! Tooor!
       subtitle_c1: Ich bin ein Berliner.
+      subtitle_c2: Ich bin ein C2-Liner.
       next: "Nächstes Ziel: %{next}. Dazu gehören %{rules} Regeln."
       title: Neues Niveau %{level}
     repair:

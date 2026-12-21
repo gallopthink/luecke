@@ -29,7 +29,7 @@ module Ui
     def path_percent = ((path[:progress].to_f * 100).round)
     def chart? = trend.size >= 2
 
-    LEVEL_NAMES = %w[A1 A2 B1 B2 C1].freeze
+    LEVEL_NAMES = %w[A1 A2 B1 B2 C1 C2].freeze
 
     # Where a level score stands in plain words: [level reached or nil, percent of the way to the next level]. Score 2.4 = A2 reached, 40 % on the way to B1.
     def self.position(score)

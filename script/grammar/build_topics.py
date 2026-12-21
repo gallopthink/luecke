@@ -14,7 +14,7 @@ def main(out):
         L.append(f"    cefr_min: {c}")
         L.append(f"    weight: {wt}")
         L.append(f"    prompt_hint: {sc(h)}")
-    L += ["","vocab_ceiling:","  A1: A1","  A2: A2","  B1: B1","  B2: B2","  C1: C1","  gap_extra_levels: 1","",
+    L += ["","vocab_ceiling:","  A1: A1","  A2: A2","  B1: B1","  B2: B2","  C1: C1","  C2: C2","  gap_extra_levels: 1","",
           "cliche_policy:","  max_share: 0.03","  lemmas: " + flow(CLICHE_LEMMAS),"  banned_frames:"]
     for r in ["der hund beißt den mann","ich esse einen apfel","der mann liest die zeitung","die katze (sitzt|schläft) auf dem (tisch|sofa)",
               "die oma (backt|kocht) (einen|den) kuchen","das wetter ist (heute )?(schön|schlecht)","wo ist der bahnhof","ich gehe zum bahnhof",

@@ -1,6 +1,8 @@
 module Learning
   # Cold start and level estimation (docs/02-architecture.md 6.2/6.3, AC-11/12). Pure.
   module PlacementMath
+    # Placement climbs to C1 at most: C2 has only a few rules, too few for a short test to tell (C2 is reached through learning).
+    TOP = Catalog::LEVELS.index("C1")
     Estimate = Data.define(:level, :score, :confidence, :reliable)
 
     module_function
@@ -18,7 +20,7 @@ module Learning
         if ok
           streak += 1
           if streak >= p.ramp_streak
-            index = [ index + 1, Catalog::LEVELS.size - 1 ].min
+            index = [ index + 1, TOP ].min
             streak = 0
             window = []
           end

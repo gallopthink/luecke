@@ -1,7 +1,7 @@
 module Content
   # Difficulty tier 1..5 (docs/02-architecture.md 6.4, assumption A-19). Pure.
   module Tier
-    FRAME_BAND = { "A1" => 0, "A2" => 0, "B1" => 1, "B2" => 1, "C1" => 2 }.freeze
+    FRAME_BAND = { "A1" => 0, "A2" => 0, "B1" => 1, "B2" => 1, "C1" => 2, "C2" => 2 }.freeze
 
     module_function
 

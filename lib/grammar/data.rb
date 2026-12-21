@@ -5,7 +5,7 @@ module Grammar
   # Pure Ruby: no Rails constants. GRAMMAR_DATA_DIR overrides the folder.
   module Data
     SUPPORTED_VERSION = 1
-    CEFR = %w[A1 A2 B1 B2 C1].freeze
+    CEFR = %w[A1 A2 B1 B2 C1 C2].freeze
     CASES = %w[nom akk dat gen].freeze
     GNS = %w[m f n pl].freeze
     DET_TYPES = %w[def indef neg poss dem none].freeze

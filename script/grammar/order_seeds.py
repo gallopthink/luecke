@@ -12,7 +12,7 @@ RC = {"ns_konj": "WO.NS.KONJ", "ns_w": "WO.NS.WFRAGE", "ns_gruppe": "WO.NS.VERBG
       "konditional": "WO.KX.KONDITIONAL", "partizip": "WO.KX.PARTIZIP"}
 CEFR = {"ns_konj": "A2", "ns_w": "B1", "ns_gruppe": "B1", "v2": "A2", "klammer": "A2",
         "frage": "A1", "nicht": "A2", "mittelfeld": "B1", "relativ": "B1", "zu_inf": "B1", "ersatzinf": "B2",
-        "ns_vorfeld": "B1", "verschachtelt": "C1", "tekamolo": "B2", "je_desto": "B2", "konditional": "C1", "partizip": "C1"}
+        "ns_vorfeld": "B1", "verschachtelt": "C1", "tekamolo": "B2", "je_desto": "B2", "konditional": "C1", "partizip": "C2"}
 def why_konj(w): return f"Nach „{w}“ steht das konjugierte Verb am Ende des Nebensatzes."
 WHY = {
  "ns_w": lambda w: f"Eine indirekte Frage mit „{w}“ ist ein Nebensatz: Das konjugierte Verb steht am Ende.",
@@ -324,6 +324,71 @@ K = "partizip"
 a(K, "Das ist die", "seit Jahren leer stehende", " Fabrik.", "wohnen")
 a(K, "Wir warten auf den", "um zehn Uhr ankommenden", " Zug.", "mobilitaet")
 a(K, "Sie liest den", "gestern veröffentlichten", " Bericht.", "arbeit_projekt")
+# ---- more for the thin rules (owner, 2026-12-21: "Both": C2 and more sentences); appended, so the ids above stay
+K = "tekamolo"
+a(K, "Er geht", "jeden Morgen mit dem Hund in den Park", ".", "freizeit")
+a(K, "Wir", "fliegen nächste Woche mit der Familie nach Spanien", ".", "reisen")
+a(K, "Ich", "komme heute mit dem Taxi nach Hause", ".", "mobilitaet")
+a(K, "Sie fährt", "am Wochenende mit ihrer Schwester an die Ostsee", ".", "familie")
+a(K, "Der Chef", "kommt morgen mit dem Kunden ins Büro", ".", "arbeit_meeting")
+a(K, "Meine Eltern", "ziehen im Sommer mit dem Hund aufs Land", ".", "familie")
+a(K, "Ich gehe", "nach der Arbeit mit Kollegen in die Kneipe", ".", "arbeit_team")
+a(K, "Er", "fährt jeden Tag mit der U-Bahn zur Uni", ".", "bildung")
+a(K, "Wir", "laufen heute Abend mit Freunden zum Stadion", ".", "freizeit")
+a(K, "Sie bringt", "morgens ihre Tochter mit dem Auto zur Schule", ".", "familie")
+a(K, "Ich", "fahre am Montag mit dem Nachtzug nach Wien", ".", "reisen")
+a(K, "Die Kinder", "gehen nachmittags mit der Oma auf den Spielplatz", ".", "familie")
+a(K, "Wir", "fahren übermorgen mit dem Wohnmobil in die Berge", ".", "reisen")
+a(K, "Er", "geht heute ohne Schirm aus dem Haus", ".", "alltag")
+a(K, "Ich bringe", "gleich mit dem Fahrrad die Pakete zur Post", ".", "einkauf")
+K = "verschachtelt"
+a(K, "Ich weiß, dass die Wohnung, die wir gestern gesehen haben,", "zu teuer ist", ".", "wohnen")
+a(K, "Er hofft, dass der Zug, mit dem er fahren will,", "pünktlich kommt", ".", "mobilitaet")
+a(K, "Sie erzählt, dass der Arzt, bei dem sie war,", "sehr freundlich war", ".", "gesundheit")
+a(K, "Wir glauben, dass das Projekt, an dem wir arbeiten,", "bald fertig wird", ".", "arbeit_projekt")
+a(K, "Er sagt, dass die Frau, die neben ihm wohnt,", "Lehrerin ist", ".", "wohnen")
+a(K, "Ich finde, dass der Film, den wir gesehen haben,", "zu lang war", ".", "freizeit")
+a(K, "Weißt du, ob der Kollege, der heute fehlt,", "krank ist", "?", "arbeit_team", reg="informal")
+a(K, "Sie fragt, ob das Paket, das ich bestellt habe,", "schon angekommen ist", ".", "einkauf")
+a(K, "Wir hoffen, dass das Wetter, das sie angekündigt haben,", "wirklich besser wird", ".", "freizeit")
+a(K, "Es ist klar, dass die Fehler, die wir gemacht haben,", "teuer waren", ".", "arbeit_projekt")
+a(K, "Ich glaube nicht, dass das Restaurant, in dem wir gegessen haben,", "noch offen ist", ".", "essen")
+a(K, "Er merkt, dass die Schuhe, die er gekauft hat,", "zu klein sind", ".", "einkauf")
+a(K, "Sie weiß, dass der Mann, mit dem sie spricht,", "ihr neuer Chef ist", ".", "arbeit_team")
+a(K, "Ich habe gehört, dass die Kollegin, die nach Berlin gezogen ist,", "jetzt Kinder hat", ".", "arbeit_team")
+a(K, "Wir wussten nicht, dass der Laden, in dem wir immer einkaufen,", "schließen muss", ".", "einkauf")
+K = "konditional"
+a(K, "Ohne „wenn“:", "hätte ich mehr Geld", ", würde ich ein Haus kaufen.", "wohnen")
+a(K, "Ohne „wenn“:", "wäre ich früher aufgestanden", ", hätte ich den Bus erreicht.", "mobilitaet")
+a(K, "Ohne „wenn“:", "hättest du mich gefragt", ", hätte ich dir geholfen.", "freunde", reg="informal")
+a(K, "Ohne „wenn“:", "wäre der Zug pünktlich gewesen", ", wären wir rechtzeitig angekommen.", "reisen")
+a(K, "Ohne „wenn“:", "hätten wir mehr Zeit", ", könnten wir ins Museum gehen.", "freizeit")
+a(K, "Ohne „wenn“:", "wäre ich du", ", würde ich das Angebot annehmen.", "arbeit_team")
+a(K, "Ohne „wenn“:", "hätte er besser gelernt", ", hätte er die Prüfung bestanden.", "bildung")
+a(K, "Ohne „wenn“:", "sollte es morgen regnen", ", bleiben wir zu Hause.", "familie")
+a(K, "Ohne „wenn“:", "sollten Sie Fragen haben", ", rufen Sie uns bitte an.", "behoerde", reg="formal")
+a(K, "Ohne „wenn“:", "hätte sie den Termin nicht vergessen", ", wäre alles gut gegangen.", "arbeit_meeting")
+a(K, "Ohne „wenn“:", "wäre das Essen nicht so scharf", ", würden die Kinder es essen.", "essen")
+a(K, "Ohne „wenn“:", "hätten wir das früher gewusst", ", hätten wir anders entschieden.", "arbeit_projekt")
+a(K, "Ohne „wenn“:", "könnte ich Französisch sprechen", ", würde ich in Paris arbeiten.", "arbeit_team")
+a(K, "Ohne „wenn“:", "wäre die Wohnung größer", ", könnten wir einen Hund haben.", "wohnen")
+a(K, "Ohne „wenn“:", "sollte der Drucker wieder streiken", ", melden Sie sich bei der IT.", "arbeit_it", reg="formal")
+K = "partizip"
+a(K, "Wir wohnen in einem", "vor hundert Jahren gebauten", " Haus.", "wohnen")
+a(K, "Er trinkt einen", "frisch gepressten", " Orangensaft.", "essen")
+a(K, "Die", "seit Wochen geplante", " Feier fällt leider aus.", "party")
+a(K, "Sie hat die", "von allen gelobte", " Präsentation gehalten.", "arbeit_meeting")
+a(K, "Das ist der", "gestern im Park gefundene", " Schlüssel.", "alltag")
+a(K, "Wir sprechen über die", "im letzten Jahr gestiegenen", " Preise.", "einkauf")
+a(K, "Der", "seit drei Stunden wartende", " Kunde wird langsam ungeduldig.", "arbeit_team")
+a(K, "Ich suche das", "von meiner Oma geschriebene", " Rezept.", "essen")
+a(K, "Die", "im Garten spielenden", " Kinder lachen laut.", "familie")
+a(K, "Er liest den", "heute Morgen angekommenen", " Brief.", "alltag")
+a(K, "Das", "nur am Wochenende geöffnete", " Café ist sehr beliebt.", "freizeit")
+a(K, "Wir haben die", "für Montag geplante", " Besprechung verschoben.", "arbeit_meeting")
+a(K, "Die", "an der Grenze wartenden", " Lastwagen stehen seit Stunden im Stau.", "mobilitaet")
+a(K, "Sie zeigt uns die", "in Italien gekauften", " Schuhe.", "einkauf")
+a(K, "Der", "für die Kinder gebackene", " Kuchen ist schon weg.", "familie")
 lines = ["version: 1", "sentences:"]
 for i, (kind, before, words, after, dom, alts, reg) in enumerate(S, 1):
     sid = f"wort.{i:03d}"

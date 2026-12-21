@@ -2,7 +2,7 @@ class User < ApplicationRecord
   include PublicId
   public_id_prefix "usr"
 
-  LEVELS = %w[A1 A2 B1 B2 C1].freeze
+  LEVELS = %w[A1 A2 B1 B2 C1 C2].freeze
   PLACEMENT_TARGET = 20
   LAST_SEEN_RESOLUTION = 10.minutes
 

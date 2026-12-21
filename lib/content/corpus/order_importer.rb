@@ -8,7 +8,7 @@ module Content
       FILE = Rails.root.join("data/order_corpus.tsv")
       CEFR = { "frage" => "A1", "v2" => "A2", "klammer" => "A2", "nicht" => "A2", "ns_konj" => "A2", "ns_w" => "B1", "ns_gruppe" => "B1",
                "relativ" => "B1", "zu_inf" => "B1", "mittelfeld" => "B1", "ersatzinf" => "B2",
-               "ns_vorfeld" => "B1", "tekamolo" => "B2", "je_desto" => "B2", "verschachtelt" => "C1", "konditional" => "C1", "partizip" => "C1" }.freeze
+               "ns_vorfeld" => "B1", "tekamolo" => "B2", "je_desto" => "B2", "verschachtelt" => "C1", "konditional" => "C1", "partizip" => "C2" }.freeze
       # data/order_corpus_hard.tsv (script/grammar/order_corpus_hard.py): B1 to C2 (owner, 2026-12-20: "this needs to go up to C2")
       HARD_FILE = Rails.root.join("data/order_corpus_hard.tsv")
       # gaps that open the sentence (the first word is written small, so its capital gives nothing away)

@@ -8,7 +8,7 @@ module Learning
     MAX_NEW = 4
     MAX_PER_GENDER = 6
     RELATED = 2
-    LEVEL_ORDER = { "A1" => 0, "A2" => 1, "B1" => 2, "B2" => 3, "C1" => 4 }.freeze
+    LEVEL_ORDER = { "A1" => 0, "A2" => 1, "B1" => 2, "B2" => 3, "C1" => 4, "C2" => 5 }.freeze
 
     module_function
 

@@ -2,7 +2,7 @@
 # poster <LEVEL>.jpg), cut from the public-domain film of his speech of 26 June 1963 (US federal government work), with the pun
 # "Ich bin ein <Level>-Liner." laid over it as a subtitle, word by word, and one link for the historical context.
 module CelebrationHelper
-  LEVELS = %w[A2 B1 B2 C1].freeze
+  LEVELS = %w[A2 B1 B2 C1 C2].freeze
   CONTEXT_URL = "https://www.jfklibrary.org/learn/about-jfk/historic-speeches/remarks-at-the-rudolph-wilde-platz-berlin"
 
   # One scene per level, all from the same film: A2 a laughing woman in the crowd, B1 a woman with a camera, B2 the crowd, C1 Kennedy himself.

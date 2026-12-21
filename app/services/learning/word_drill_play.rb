@@ -377,7 +377,7 @@ module Learning
     # The kind of one card: its own in a mixed drill, else the drill's.
     def card_kind(drill, card) = card["drill_kind"] || drill.kind
 
-    LEVELS = %w[A1 A2 B1 B2 C1].freeze
+    LEVELS = %w[A1 A2 B1 B2 C1 C2].freeze
     RECENT_ATTEMPTS = 150 # "recent Lücke exercises": the learner's last this many answers in the sentence rounds
     FILLERS = 2           # words from outside them a drill may add
     MIN_RECENT = 5        # fewer recent words than this (a new learner): the whole list as before

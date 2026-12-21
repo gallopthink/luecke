@@ -2,7 +2,7 @@ import _boot
 import sys, re, importlib, glob, os; sys.path.insert(0,'.')
 import miniinfl as m, seedlib, yaml, itertools
 from collections import Counter, defaultdict
-LV="A1 A2 B1 B2 C1".split()
+LV="A1 A2 B1 B2 C1 C2".split()
 def lvi(x): return LV.index(x)
 CASES=["nom","akk","dat","gen"]
 def build_forms():
