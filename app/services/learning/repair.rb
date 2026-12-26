@@ -86,14 +86,17 @@ module Learning
       return false if Array(plan["cues"]).include?(item.position)
       return false unless repair_item?(session, item)
 
-      shown = Array(plan["cues"])
-      return true if shown.empty?
-      # twice a round at most: once before, once more after a miss, then the round moves on (owner, 2026-12-20: "I'm seeing this for
-      # the 3rd time in a row")
-      return false if shown.size >= 2
+      # Faded like a worked example (owner, 2026-12-26: "I see too much of those, they have little value, pick carefully when we show
+      # them"; worked examples help at first and get in the way once the learner can do it, the expertise-reversal effect, Kalyuga
+      # 2007): the screen comes once in a round at most, and only
+      #   - before the first sentence of the very first repair round of this rule (the learning), or
+      #   - right after a repair sentence of this round was answered wrong.
+      return false if Array(plan["cues"]).any?
 
       prev = session.session_items.where("position < ?", item.position).order(position: :desc).includes(:attempt).find { |i| repair_item?(session, i) }
-      prev&.attempt && !prev.attempt.correct && !shown.include?(prev.position + 1) && shown.max < item.position
+      return true if prev&.attempt && !prev.attempt.correct
+
+      prev.nil? && history(session.user, plan["repair"]).none? { |s| s.id != session.id && Array(s.plan["cues"]).any? }
     end
 
     def repair_item?(session, item)

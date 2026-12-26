@@ -116,7 +116,7 @@ module Learning
             "Sie bekommt die Plätze #{Repair::SLOTS.join(', ')} der normalen Runden (Platz #{Repair::SLOTS.last}: die Gegen-Regel)" ],
           [ "Reparatur-Plan", "Regel hängt", "#{Repair::FIRST_DAY_ROUNDS} Runden am 1. Tag, dann #{Repair::GAPS.join(', ')} Tage Abstand",
             "Frei nach #{Repair::RELEASE_DAYS} Tagen mit allen Reparatur-Antworten richtig" ],
-          [ "Erinnerung (ganzer Bildschirm)", "Vor einem Satz der Regel oder ihrer Gegen-Regel", "Knopf 3 s grau", "Höchstens zweimal pro Runde" ],
+          [ "Erinnerung (ganzer Bildschirm)", "Erste Reparatur-Runde einer Regel, oder direkt nach einem Fehler in der Reparatur", "Knopf 3 s grau", "Höchstens einmal pro Runde; sonst keine (wird ausgeblendet, sobald du es kannst)" ],
           [ "Verpasste Wörter", "Wörter, die du in der Regel falsch hattest", "ab dem nächsten Tag", "Eins nach dem anderen, bis zu #{Turbo::WORD_REPEAT} pro Runde" ]
         ] ],
         [ "Quiz", [
