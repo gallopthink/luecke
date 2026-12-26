@@ -28,7 +28,7 @@ module Learning
         plan = Selection.plan_session(state: state, rng: rng, params: params)
         # a rule that does not get in is repaired inside the round, spaced over days (Learning::Repair; the whole Turbo round is retired)
         if (repair = Repair.pick(user, state, params, now: now))
-          plan = plan.merge(repair: repair, repair_contrast: Turbo.contrast(repair))
+          plan = plan.merge(repair: repair, repair_contrast: Repair.contrast(user, repair) || Turbo.contrast(repair))
         end
         session = LearningSession.create!(user: user, status: "in_progress", size: plan[:slots].size, placement: state.placement?(params),
                                           plan: stored_plan(plan, state, params, user), started_at: now, last_activity_at: now)

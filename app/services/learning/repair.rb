@@ -101,11 +101,71 @@ module Learning
       [ session.plan["repair"], session.plan["repair_contrast"] ].compact.include?(code)
     end
 
-    # A sentence of the rule for a repair slot when the learner's missed words have none left: any active one not yet in the round.
+    # A sentence of the rule for a repair slot when the learner's missed words have none left: one not yet in the round, of the same
+    # shape as the learner's misses (owner, 2026-12-26: "the rule didn't show my actual failure, it showed the simple case; I struggle
+    # with the weak/strong stuff": the misses were "diese neue Chef", "diese neuer Vertrag", the repair asked "dieser Drucker").
     def any_exercise(session, code)
       rc = ::RuleContext.find_by(code: code) or return nil
       used = session.session_items.pluck(:exercise_id)
+      if with_adjective?(session.user, code)
+        ex = ::Exercise.where(status: "active").where.not(id: used)
+                       .where(id: ::ExerciseRuleContext.where(rule_context_id: rc.id).select(:exercise_id))
+                       .where("json_array_length(json_extract(gap, '$.adj')) > 0").order(Arel.sql("RANDOM()")).first
+        return ex if ex
+      end
       ::Exercise.where(status: "active", primary_rule_context_id: rc.id).where.not(id: used).order(Arel.sql("RANDOM()")).first
+    end
+
+    # The learner's last misses that counted against this rule-context, newest first: [[exercise, what they wrote], …]
+    def recent_misses(user, code, limit: 6)
+      ::Attempt.joins(attempt_rule_contexts: :rule_context).includes(:exercise)
+               .where(user_id: user.id, rule_contexts: { code: code }, attempt_rule_contexts: { correct: false })
+               .order(created_at: :desc).limit(limit).map { |a| [ a.exercise, a.raw_answer.to_s ] }
+    end
+
+    # Most of the recent misses had an adjective in the phrase: the trouble is the phrase with its adjective, not the bare article
+    def with_adjective?(user, code)
+      misses = recent_misses(user, code, limit: 4)
+      misses.size >= 2 && misses.count { |ex, _| Array(ex&.gap&.dig("adj")).any? } * 2 >= misses.size
+    end
+
+    GN_PART = { "m" => "M", "f" => "F", "n" => "N", "pl" => "PL" }.freeze
+    DER_ENDINGS = { "NOM" => { "M" => "er", "F" => "e", "N" => "es", "PL" => "e" }, "AKK" => { "M" => "en", "F" => "e", "N" => "es", "PL" => "e" },
+                    "DAT" => { "M" => "em", "F" => "er", "N" => "em", "PL" => "en" }, "GEN" => { "M" => "es", "F" => "er", "N" => "es", "PL" => "er" } }.freeze
+    DER_STEMS = %w[dies jen jed welch manch solch].freeze
+
+    # The look-alike the learner actually confused it with: the gender their wrong article belongs to ("diese neue Chef" -> feminine:
+    # ART.NOM.F.DEM), not the textbook neighbour in another case. nil when the misses do not show one.
+    def contrast(user, code)
+      parts = code.to_s.split(".")
+      kase = parts.find { |p| DER_ENDINGS.key?(p) } or return nil
+      gi = parts.index { |p| GN_PART.value?(p) } or return nil
+      votes = Hash.new(0)
+      recent_misses(user, code).each do |_, raw|
+        word = raw.split.first.to_s.downcase
+        stem = DER_STEMS.find { |s| word.start_with?(s) } or next
+        ending = word.delete_prefix(stem)
+        DER_ENDINGS[kase].each { |gn, e| votes[gn] += 1 if e == ending && gn != parts[gi] }
+      end
+      gn = votes.max_by { |g, n| [ n, g == "F" ? 1 : 0 ] }&.first or return nil
+      other = parts.dup.tap { |x| x[gi] = gn }.join(".")
+      Turbo.supply(other).positive? ? other : nil
+    end
+
+    # What the learner wrote, said back with why it does not fit (only for der-words: dieser, jener, jeder, welcher …)
+    def mistake_line(user, code)
+      ex, raw = recent_misses(user, code, limit: 1).first
+      return nil unless ex && raw.present?
+
+      right = Array(ex.answers).first.to_s
+      given_word = raw.split.first.to_s
+      stem = DER_STEMS.find { |s| given_word.downcase.start_with?(s) } or return nil
+      kase = code.to_s.split(".").find { |p| DER_ENDINGS.key?(p) } or return nil
+      fits = DER_ENDINGS[kase].select { |_, e| e == given_word.downcase.delete_prefix(stem) }.keys
+      names = { "M" => "maskulin", "F" => "feminin", "N" => "neutral", "PL" => "Plural" }
+      return nil if fits.empty? || raw.casecmp?(right)
+
+      "Du hattest „#{raw}“. „#{given_word}“ passt im #{CASE_NAMES[kase]} nur zu #{fits.map { names[_1] }.join(' oder ')}. Richtig: „#{right}“."
     end
 
     def cue_shown!(session, item)
@@ -125,10 +185,43 @@ module Learning
       if code.to_s.start_with?("NOUN.")
         return { question: Turbo.title(code), title: Turbo.title(code), example: this&.first(3), counter: nil, rule: cue(code, cefr: "A2") || cue(code, cefr: cefr) }
       end
+      # the learner's own last miss as the example, when it is of this rule (owner, 2026-12-26: "it didn't show my actual failure")
+      own = recent_misses(session.user, code, limit: 1).first&.first
+      this = [ own.sentence_before.to_s, Array(own.answers).first.to_s, own.sentence_after.to_s, own.trigger_key.to_s, own.trigger_text_de.to_s ] if own
+      other = contrast && (example_like(contrast, adjective: Array(own&.gap&.dig("adj")).any?) || other)
       forms = [ this, other ].compact.map { |_, answer, _| answer }.uniq
       { question: forms.size == 2 ? "#{forms[0]} oder #{forms[1]}?" : Turbo.title(code), title: Turbo.title(code),
         example: this&.first(3), counter: (other&.first(3) if forms.size == 2),
-        rule: own_why(this, (other if forms.size == 2), code: code) || verb_why(code, this, contrast, (other if forms.size == 2)) || cue(code, cefr: cefr) }
+        rule: [ mistake_line(session.user, code),
+                gender_why(code, contrast, this, (other if forms.size == 2)) ||
+                own_why(this, (other if forms.size == 2), code: code) || verb_why(code, this, contrast, (other if forms.size == 2)) || cue(code, cefr: cefr) ].compact.join(" ") }
+    end
+
+    # The two differ only in gender: the noun's gender is the reason, and after dieser/diese/dieses the adjective ends in -e
+    def gender_why(code, contrast, this, other)
+      return nil unless this && other && contrast
+      a = code.to_s.split(".")
+      b = contrast.to_s.split(".")
+      diff = a.each_index.reject { |i| a[i] == b[i] }
+      return nil unless diff.size == 1 && GN_PART.value?(a[diff.first]) && GN_PART.value?(b[diff.first])
+
+      names = { "M" => "maskulin", "F" => "feminin", "N" => "neutral", "PL" => "Plural" }
+      lines = [ [ this, a[diff.first] ], [ other, b[diff.first] ] ].map do |(_, answer, _), gn|
+        words = answer.split
+        "„#{words.last}“ ist #{names[gn]}: „#{words.first}“."
+      end
+      adj = [ this, other ].any? { |_, answer, _| answer.split.size > 2 }
+      tail = adj ? " Das Adjektiv danach endet auf -e (schwach), weil „dieser/diese/dieses“ das Genus schon zeigt: dieser neue Chef, diese neue Chefin, dieses neue Büro." : ""
+      "#{lines.join(' ')} Die Endung von dieser / diese / dieses zeigt das Genus des Nomens.#{tail}"
+    end
+
+    # A sentence of a rule-context, with an adjective in the phrase when the learner's trouble is with one
+    def example_like(code, adjective:)
+      rc = ::RuleContext.find_by(code: code) or return nil
+      scope = ::Exercise.where(status: "active", primary_rule_context_id: rc.id)
+      scope = scope.where("json_array_length(json_extract(gap, '$.adj')) > 0") if adjective
+      ex = scope.where(source: "seed").first || scope.first or return nil
+      [ ex.sentence_before.to_s, Array(ex.answers).first.to_s, ex.sentence_after.to_s, ex.trigger_key.to_s, ex.trigger_text_de.to_s ]
     end
 
     # Each sentence's own reason (its stored explanation), so "Warum" explains these two sentences and not the whole topic (owner,
