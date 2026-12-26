@@ -25,14 +25,21 @@
     <% partial = (fb[:points_breakdown] || {})[:awarded].to_i %>
     <% if partial.positive? %><p class="points-line"><%= t("ui.feedback.points_partial_html", points: points_gain_text(partial)) %></p><% end %>
     <div class="diff" role="group" aria-label="<%= t("ui.feedback.compare") %>">
+      <% if order_only?(fb[:diff]) %>
+        <%# only the order is off: two plain lines to read, yours and the right one, the words out of place marked (owner, 2026-12-26:
+            a grid of word columns with ⇄ marks "is not to be read") %>
+        <p class="diff__line" lang="de"><span class="diff__label"><%= t("ui.feedback.you_wrote") %>:</span>
+          <% fb[:diff].each do |token| %><% next if token[:given].blank? %><span class="<%= token[:ok] ? "diff__w" : "diff__w diff__w--moved" %>"><%= token[:given] %></span> <% end %></p>
+        <p class="diff__line" lang="de"><span class="diff__label"><%= t("ui.feedback.correct_is") %>:</span>
+          <% fb[:diff].each do |token| %><% w = token[:expected].presence || (token[:given] if token[:ok]) %><% next if w.blank? %><span class="<%= token[:ok] ? "diff__w" : "diff__w diff__w--right" %>"><%= w %></span> <% end %></p>
+        <p class="diff__order small muted"><%= t("ui.feedback.order_marker") %>: <%= t("ui.feedback.order_sr") %></p>
+      <% else %>
       <%# one column per word: what was typed, and ONLY under a wrong word its correction (right words are not repeated) %>
       <p class="diff__cols" lang="de"><span class="vh"><%= t("ui.feedback.you_wrote") %></span>
         <% fb[:diff].each do |token| %>
           <span class="diff__col"><%= diff_token(token, :given) || tag.span("", class: "tok tok--gap") %><% unless token[:ok] || token[:expected].blank? %><span class="vh"> <%= t("ui.feedback.correct_is") %></span><span class="diff__fix"><%= diff_token(token, :expected) %></span><% end %></span>
         <% end %>
       </p>
-      <% if order_only?(fb[:diff]) %>
-        <p class="diff__order"><span class="tok tok--order"><%= t("ui.feedback.order_marker") %></span> <%= t("ui.feedback.order_sr") %></p>
       <% end %>
     </div>
     <% trigger_text = fb.dig(:trigger, :text) %>

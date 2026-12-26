@@ -766,3 +766,9 @@ dl.kv dt { color: var(--c-text-muted); font-size: var(--fs-sm); } dl.kv dd { mar
 .ins-f--a { fill: #2f4fa2; } .ins-f--b { fill: #e08a2c; } .ins-f--c { fill: #8a5cc2; }
 svg .ins-st--mastered { fill: #2e8b57; } svg .ins-st--nearly { fill: #84b9f3; } svg .ins-st--learning { fill: #2f4fa2; }
 svg .ins-st--weak { fill: #d9534f; } svg .ins-st--new { fill: #d1d5db; }
+
+/* order-only mistakes: two plain lines, yours and the right one (owner, 2026-12-26) */
+.diff__line { font-size: 1.15rem; line-height: 1.7; margin: .2rem 0; }
+.diff__label { display: inline-block; min-width: 6.5rem; font-size: .85rem; color: var(--c-text-muted, #6B7280); }
+.diff__w--moved { text-decoration: underline wavy #b52b27; text-underline-offset: 4px; }
+.diff__w--right { font-weight: 600; color: #2e6b3f; }
