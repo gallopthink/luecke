@@ -139,6 +139,8 @@ module WordDrillHelper
     return nil unless card["format"] == "adj" && card["decl"] && card["case"] && card["gn"]
 
     picked = card["result"] == false ? Learning::AdjCards.adj_part(card["answer"], card) : nil
+    # the adjective was right and only the noun was wrong ("voller Blume"): no ending to mark as wrong (it marked Nominativ maskulin -er)
+    picked = nil if picked && picked == Learning::AdjCards.adj_part(card["form"], card)
     Content::WordExplainer.adj_grid(decl: card["decl"], kase: card["case"], gn: card["gn"], given: picked)
   end
 
@@ -179,7 +181,7 @@ module WordDrillHelper
     return nil unless card["format"] == "adj" && card["case"] && card["gn"]
 
     asked = [ t("ui.drill.adj.case.#{card["case"]}", default: card["case"]), t("ui.drill.adj.gn.#{card["gn"]}", default: card["gn"]) ].join(" · ")
-    { asked: asked, given: (card["answer"].to_s if card["result"] == false), expected: card["form"].to_s }
+    { asked: asked, given: (card["answer"].to_s if card["result"] == false), expected: card["form"].to_s, typed: card["typed"] }
   end
 
   def decl_confusion_known?(card)
@@ -200,6 +202,10 @@ module WordDrillHelper
   end
 
   def choice_strip(card)
+    # a typed card had no choices: showing four options afterwards turns it into a multiple-choice card (owner, 2026-12-27: "this is not
+    # an mc"); its result is the line "you wrote / right" above the grid
+    return nil if card["typed"]
+
     if card["format"] == "gender"
       choices = %w[der die das].map { |a| [ a, "#{a} #{card["lemma"]}" ] }
       right = card["article"]

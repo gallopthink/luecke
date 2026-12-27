@@ -276,7 +276,7 @@ module UiHelper
 
     recall = recall.to_h.with_indifferent_access
     parts = [ tag.span(safe_join([ t("ui.feedback.table_asked"), " ", tag.b(recall[:asked]) ]), class: "case-table__asked") ]
-    parts << tag.span(safe_join([ t("ui.feedback.table_yours"), " ", tag.b(recall[:given], lang: "de") ]), class: "case-table__key--given") if recall[:given].present?
+    parts << tag.span(safe_join([ t(recall[:typed] ? "ui.feedback.table_typed" : "ui.feedback.table_yours"), " ", tag.b(recall[:given], lang: "de") ]), class: "case-table__key--given") if recall[:given].present?
     parts << tag.span(safe_join([ t("ui.feedback.table_right"), " ", tag.b(recall[:expected], lang: "de") ]), class: "case-table__key--expected")
     tag.p(safe_join(parts), class: "case-table__recall")
   end
