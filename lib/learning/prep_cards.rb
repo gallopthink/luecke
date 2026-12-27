@@ -175,6 +175,20 @@ module Learning
         [ "gen", "Bezüglich ___ Umzugs melde ich mich später.", "der" ],
         [ "gen", "Bezüglich ___ Fehlers haben wir eine Lösung.", "der" ],
         [ "gen", "Bezüglich ___ Plans sprechen wir am Montag.", "der" ]
+      ],
+      # gegenüber came back as the same few sentences (owner, 2026-12-27: "too few gegenüber, so this way too many times")
+      "gegenüber" => [
+        [ "dat", "Die Bäckerei ist gegenüber ___ Supermarkt.", "der" ],
+        [ "dat", "Wir wohnen direkt gegenüber ___ Bahnhof.", "der" ],
+        [ "dat", "Mein Büro liegt gegenüber ___ Aufzug.", "der" ],
+        [ "dat", "Der Parkplatz ist gegenüber ___ Friedhof.", "der" ],
+        [ "dat", "Das Kino liegt gegenüber ___ Dom.", "der" ],
+        [ "dat", "Er ist immer fair gegenüber ___ Kunden.", "der" ],
+        [ "dat", "Sie ist sehr freundlich gegenüber ___ Nachbarn.", "der" ],
+        [ "dat", "Er hat großen Respekt gegenüber ___ Lehrer.", "der" ],
+        [ "dat", "Wir haben einen Vorteil gegenüber ___ Konkurrenten.", "der" ],
+        [ "dat", "Der Kiosk steht gegenüber ___ Eingang.", "der" ],
+        [ "dat", "Er war ehrlich gegenüber ___ Chef.", "der" ]
       ]
       }
     ) { |_, own, more| own + more }.freeze
@@ -198,7 +212,9 @@ module Learning
     def pick(lemma, rng)
       own = TEMPLATES[lemma] or return nil
       found = corpus.fetch(lemma, [])
-      pool = found.empty? || rng.rand < 0.5 ? own : found
+      # every sentence equally often, own and corpus together: with three own sentences and a coin toss, a preposition with few corpus
+      # sentences came back as the same three (owner, 2026-12-27); near-copies (Fluss / Fluß) count once
+      pool = (own + found).uniq { |_, text, _| text.downcase.tr("ß", "s").gsub("ss", "s") }
       if WECHSEL.include?(lemma)
         kase = %w[dat akk].sample(random: rng)
         pool = pool.select { |c, _, _| c == kase }.presence || own.select { |c, _, _| c == kase }.presence || pool
