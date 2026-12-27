@@ -132,44 +132,106 @@ module Learning
       misses.size >= 2 && misses.count { |ex, _| Array(ex&.gap&.dig("adj")).any? } * 2 >= misses.size
     end
 
+    # The look-alike the learner actually confused it with, read from what they wrote (owner, 2026-12-26/27: "find only the relevant
+    # rule"; "den Nummern oder die Nachbarn? useless, I know both … you're probably showing me this because of some failure in the noun"):
+    #   - the article was right and only the noun or adjective was off: no case look-alike at all (false: the screen is about the form)
+    #   - their article belongs to another gender or number of the same case ("dieser Sprache" for "diesen Sprachen": DAT.F)
+    #   - their adjective ending belongs to another declension of the same case ("alten Bilder" for "alte Bilder": AKK.PL.WEAK)
+    # nil when the misses do not show one (then the textbook neighbour is used).
+    def contrast(user, code)
+      parts = code.to_s.split(".")
+      kase = parts.find { |p| DER_ENDINGS.key?(p) } or return nil
+      misses = recent_misses(user, code)
+      return nil if misses.empty?
+
+      votes = Hash.new(0)
+      article_right = 0
+      misses.each do |ex, raw|
+        given = raw.downcase.split
+        right = Array(ex.answers).first.to_s.downcase.split
+        next if given.empty? || right.empty?
+
+        if parts.first == "ADJ"
+          adj_g, adj_r = given[-2], right[-2]
+          next unless adj_g && adj_r
+          if adj_g == adj_r then article_right += 1; next end
+          ending = adj_g[/(em|en|er|es|e)\z/].to_s
+          di = parts.index { |p| ADJ_ENDINGS.key?(p) } or next
+          gn = parts[parts.index { |p| GN_PART.value?(p) }]
+          ADJ_ENDINGS.each { |decl, t| votes[[ di, decl ]] += 1 if decl != parts[di] && t.dig(kase, gn) == ending }
+        else
+          if given.first == right.first then article_right += 1; next end
+          gi = parts.index { |p| GN_PART.value?(p) } or next
+          article_genders(given.first, kase).each { |gn| votes[[ gi, gn ]] += 1 if gn != parts[gi] }
+        end
+      end
+      return false if article_right * 2 > misses.size && votes.empty?
+
+      (i, value), = votes.max_by { |(_, v), n| [ n, v == "F" ? 1 : 0 ] }
+      return nil unless i
+
+      other = parts.dup.tap { |x| x[i] = value }.join(".")
+      Turbo.supply(other).positive? ? other : nil
+    end
+
     GN_PART = { "m" => "M", "f" => "F", "n" => "N", "pl" => "PL" }.freeze
     DER_ENDINGS = { "NOM" => { "M" => "er", "F" => "e", "N" => "es", "PL" => "e" }, "AKK" => { "M" => "en", "F" => "e", "N" => "es", "PL" => "e" },
                     "DAT" => { "M" => "em", "F" => "er", "N" => "em", "PL" => "en" }, "GEN" => { "M" => "es", "F" => "er", "N" => "es", "PL" => "er" } }.freeze
     DER_STEMS = %w[dies jen jed welch manch solch].freeze
+    DEF_FORMS = { "NOM" => { "M" => "der", "F" => "die", "N" => "das", "PL" => "die" }, "AKK" => { "M" => "den", "F" => "die", "N" => "das", "PL" => "die" },
+                  "DAT" => { "M" => "dem", "F" => "der", "N" => "dem", "PL" => "den" }, "GEN" => { "M" => "des", "F" => "der", "N" => "des", "PL" => "der" } }.freeze
+    EIN_ENDINGS = { "NOM" => { "M" => "", "F" => "e", "N" => "", "PL" => "e" }, "AKK" => { "M" => "en", "F" => "e", "N" => "", "PL" => "e" },
+                    "DAT" => { "M" => "em", "F" => "er", "N" => "em", "PL" => "en" }, "GEN" => { "M" => "es", "F" => "er", "N" => "es", "PL" => "er" } }.freeze
+    EIN_STEMS = %w[kein mein dein sein ihr unser euer eur ein].freeze
+    ADJ_ENDINGS = {
+      "STRONG" => { "NOM" => { "M" => "er", "F" => "e", "N" => "es", "PL" => "e" }, "AKK" => { "M" => "en", "F" => "e", "N" => "es", "PL" => "e" },
+                    "DAT" => { "M" => "em", "F" => "er", "N" => "em", "PL" => "en" }, "GEN" => { "M" => "en", "F" => "er", "N" => "en", "PL" => "er" } },
+      "WEAK" => { "NOM" => { "M" => "e", "F" => "e", "N" => "e", "PL" => "en" }, "AKK" => { "M" => "en", "F" => "e", "N" => "e", "PL" => "en" },
+                  "DAT" => { "M" => "en", "F" => "en", "N" => "en", "PL" => "en" }, "GEN" => { "M" => "en", "F" => "en", "N" => "en", "PL" => "en" } },
+      "MIXED" => { "NOM" => { "M" => "er", "F" => "e", "N" => "es", "PL" => "en" }, "AKK" => { "M" => "en", "F" => "e", "N" => "es", "PL" => "en" },
+                   "DAT" => { "M" => "en", "F" => "en", "N" => "en", "PL" => "en" }, "GEN" => { "M" => "en", "F" => "en", "N" => "en", "PL" => "en" } }
+    }.freeze
 
-    # The look-alike the learner actually confused it with: the gender their wrong article belongs to ("diese neue Chef" -> feminine:
-    # ART.NOM.F.DEM), not the textbook neighbour in another case. nil when the misses do not show one.
-    def contrast(user, code)
-      parts = code.to_s.split(".")
-      kase = parts.find { |p| DER_ENDINGS.key?(p) } or return nil
-      gi = parts.index { |p| GN_PART.value?(p) } or return nil
-      votes = Hash.new(0)
-      recent_misses(user, code).each do |_, raw|
-        word = raw.split.first.to_s.downcase
-        stem = DER_STEMS.find { |s| word.start_with?(s) } or next
-        ending = word.delete_prefix(stem)
-        DER_ENDINGS[kase].each { |gn, e| votes[gn] += 1 if e == ending && gn != parts[gi] }
+    # the genders/numbers a determiner form fits in this case: "der" in DAT -> [F]; "dieser" in DAT -> [F]; "meinen" in DAT -> [PL]
+    def article_genders(word, kase)
+      return DEF_FORMS[kase].select { |_, f| f == word }.keys if DEF_FORMS[kase].value?(word)
+      if (stem = DER_STEMS.find { |st| word.start_with?(st) })
+        e = word.delete_prefix(stem)
+        return DER_ENDINGS[kase].select { |_, x| x == e }.keys
       end
-      gn = votes.max_by { |g, n| [ n, g == "F" ? 1 : 0 ] }&.first or return nil
-      other = parts.dup.tap { |x| x[gi] = gn }.join(".")
-      Turbo.supply(other).positive? ? other : nil
+      if (stem = EIN_STEMS.find { |st| word.start_with?(st) })
+        e = word.delete_prefix(stem)
+        return EIN_ENDINGS[kase].select { |_, x| x == e }.keys
+      end
+      []
     end
 
-    # What the learner wrote, said back with why it does not fit (only for der-words: dieser, jener, jeder, welcher …)
+    # What the learner wrote, said back with what was off: the first word that differs, and why when it can be said plainly
     def mistake_line(user, code)
       ex, raw = recent_misses(user, code, limit: 1).first
       return nil unless ex && raw.present?
 
       right = Array(ex.answers).first.to_s
-      given_word = raw.split.first.to_s
-      stem = DER_STEMS.find { |s| given_word.downcase.start_with?(s) } or return nil
-      kase = code.to_s.split(".").find { |p| DER_ENDINGS.key?(p) } or return nil
-      fits = DER_ENDINGS[kase].select { |_, e| e == given_word.downcase.delete_prefix(stem) }.keys
-      names = { "M" => "maskulin", "F" => "feminin", "N" => "neutral", "PL" => "Plural" }
-      return nil if fits.empty? || raw.casecmp?(right)
+      return nil if raw.casecmp?(right)
 
-      "Du hattest „#{raw}“. „#{given_word}“ passt im #{CASE_NAMES[kase]} nur zu #{fits.map { names[_1] }.join(' oder ')}. Richtig: „#{right}“."
+      g = raw.split
+      r = right.split
+      i = r.each_index.find { |k| g[k].to_s.downcase != r[k].to_s.downcase } or return nil
+      parts = code.to_s.split(".")
+      kase = parts.find { |p| DER_ENDINGS.key?(p) }
+      names = { "M" => "maskulin", "F" => "feminin", "N" => "neutral", "PL" => "Plural" }
+      line = "Du hattest „#{raw}“. Richtig: „#{right}“."
+      if i.zero? && kase && (fits = article_genders(g[0].to_s.downcase, kase)).any?
+        line += " „#{g[0]}“ passt im #{CASE_NAMES[kase]} nur zu #{fits.map { names[_1] }.join(' oder ')}."
+      elsif i == r.size - 1 && r.size > 1
+        line += " #{i == 1 ? 'Der Artikel' : 'Artikel und Adjektiv'} #{i == 1 ? 'stimmt' : 'stimmen'}, nur das Nomen nicht: „#{r[i]}“, nicht „#{g[i]}“."
+        line += " Im Dativ Plural bekommt das Nomen ein -n." if kase == "DAT" && parts.include?("PL") && r[i].end_with?("n")
+      elsif i < r.size - 1 && r.size > 2 && parts.first == "ADJ"
+        line += " Nur die Adjektivendung: „#{r[i]}“, nicht „#{g[i]}“."
+      end
+      line
     end
+
 
     def cue_shown!(session, item)
       session.update!(plan: session.plan.merge("cues" => (Array(session.plan["cues"]) | [ item.position ])))
@@ -196,7 +258,7 @@ module Learning
       { question: forms.size == 2 ? "#{forms[0]} oder #{forms[1]}?" : Turbo.title(code), title: Turbo.title(code),
         example: this&.first(3), counter: (other&.first(3) if forms.size == 2),
         rule: [ mistake_line(session.user, code),
-                gender_why(code, contrast, this, (other if forms.size == 2)) ||
+                gender_why(code, contrast, this, (other if forms.size == 2)) || decl_why(code, contrast, this, (other if forms.size == 2)) ||
                 own_why(this, (other if forms.size == 2), code: code) || verb_why(code, this, contrast, (other if forms.size == 2)) || cue(code, cefr: cefr) ].compact.join(" ") }
     end
 
@@ -215,7 +277,24 @@ module Learning
       end
       adj = [ this, other ].any? { |_, answer, _| answer.split.size > 2 }
       tail = adj ? " Das Adjektiv danach endet auf -e (schwach), weil „dieser/diese/dieses“ das Genus schon zeigt: dieser neue Chef, diese neue Chefin, dieses neue Büro." : ""
-      "#{lines.join(' ')} Die Endung von dieser / diese / dieses zeigt das Genus des Nomens.#{tail}"
+      "#{lines.join(' ')} Der Artikel zeigt Genus und Zahl des Nomens: erst das Nomen ansehen (welches Genus? Plural?), dann der Artikel.#{tail}"
+    end
+
+    # The two differ only in declension (strong / weak / mixed): who shows the case, the adjective or the article before it
+    DECL_WHO = { "STRONG" => "Ohne Artikel (auch nach Zahlen wie drei, nach mehrere, viele, einige) zeigt das Adjektiv selbst den Fall",
+                 "WEAK" => "Nach der, die, das, dieser, jeder zeigt der Artikel den Fall, das Adjektiv bekommt nur -e oder -en",
+                 "MIXED" => "Nach ein, kein, mein … zeigt der Artikel den Fall nur zum Teil; wo er keine Endung hat, zeigt sie das Adjektiv" }.freeze
+
+    def decl_why(code, contrast, this, other)
+      return nil unless this && other && contrast
+      a = code.to_s.split(".")
+      b = contrast.to_s.split(".")
+      diff = a.each_index.reject { |i| a[i] == b[i] }
+      return nil unless a.first == "ADJ" && diff.size == 1 && ADJ_ENDINGS.key?(a[diff.first]) && ADJ_ENDINGS.key?(b[diff.first])
+
+      [ [ this, a[diff.first] ], [ other, b[diff.first] ] ].map do |(_, answer, _), decl|
+        "„#{answer}“: #{DECL_WHO[decl]}."
+      end.join(" ")
     end
 
     # A sentence of a rule-context, with an adjective in the phrase when the learner's trouble is with one
