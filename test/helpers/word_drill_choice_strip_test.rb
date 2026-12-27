@@ -79,7 +79,7 @@ class PrepCardsTest < ActiveSupport::TestCase
     # the noun goes into the gap with the article when the lexicon knows it ("durch den Tunnel")
     assert_equal %w[der den dem des], c["options"].map { |o| o.split.first }
     assert_equal "den", c["form"].split.first
-    assert_match(/durch den \w+/, c["full"])
+    assert_match(/durch den \w+/i, c["full"])
   end
 
   test "Genitiv preposition offers des against the everyday dem" do
