@@ -240,13 +240,30 @@ module Content
     end
 
     def diff(typed_tokens, exp, wrong, typo: [], order: false)
+      misplaced = order ? [] : misplaced_indices(typed_tokens, exp, wrong)
       typed_tokens.each_index.map do |i|
-        status = if wrong.include?(i) then order ? "order" : "wrong"
+        status = if misplaced.include?(i) then "misplaced"
+        elsif wrong.include?(i) then order ? "order" : "wrong"
         elsif typo.include?(i) then "typo"
         else "ok"
         end
         { index: i, given: typed_tokens[i], expected: exp[i], status: status, ok: status == "ok" || status == "typo",
-          ending_diff: wrong.include?(i) && !order ? self.class.ending_diff(typed_tokens[i], exp[i]) : nil }
+          ending_diff: wrong.include?(i) && !order && !misplaced.include?(i) ? self.class.ending_diff(typed_tokens[i], exp[i]) : nil }
+      end
+    end
+
+    # A wrong slot whose word is right but belongs in another wrong slot ("zeich euch sie gleich" for "zeige sie euch gleich": euch and sie
+    # are swapped, only "zeich" is a wrong word). Without this a typo elsewhere turned the swap into two "wrong words" ("Auch bei „euch"
+    # stimmt die Endung nicht", owner 2026-12-27).
+    def misplaced_indices(typed_tokens, exp, wrong)
+      pool = Hash.new(0)
+      wrong.each { |j| pool[TextNormalizer.fold(exp[j].to_s)] += 1 if exp[j] }
+      wrong.select do |i|
+        key = TextNormalizer.fold(typed_tokens[i].to_s)
+        next false unless pool[key].positive? && key != TextNormalizer.fold(exp[i].to_s)
+
+        pool[key] -= 1
+        true
       end
     end
 

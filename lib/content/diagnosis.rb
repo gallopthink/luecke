@@ -20,7 +20,7 @@ module Content
       diff.each_with_index do |d, i|
         correct = d[:ok]
         outcomes << { slot: i, correct: correct, weight: attributable || correct ? 1.0 : UNATTRIBUTABLE_WEIGHT }
-        next if correct || d[:expected].nil?
+        next if correct || d[:expected].nil? || d[:status].to_s == "misplaced" # a right word in the wrong place: an order error, no form to explain
 
         errors << error_for(i, d, info[i] || {}, inflector) if attributable
       end
