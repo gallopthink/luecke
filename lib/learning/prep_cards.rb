@@ -213,8 +213,8 @@ module Learning
       own = TEMPLATES[lemma] or return nil
       found = corpus.fetch(lemma, [])
       # every sentence equally often, own and corpus together: with three own sentences and a coin toss, a preposition with few corpus
-      # sentences came back as the same three (owner, 2026-12-27); near-copies (Fluss / Fluß) count once
-      pool = (own + found).uniq { |_, text, _| text.downcase.tr("ß", "s").gsub("ss", "s") }
+      # sentences came back as the same three (owner, 2026-12-27)
+      pool = own + found
       if WECHSEL.include?(lemma)
         kase = %w[dat akk].sample(random: rng)
         pool = pool.select { |c, _, _| c == kase }.presence || own.select { |c, _, _| c == kase }.presence || pool
