@@ -103,7 +103,7 @@ class RoundFlowApiTest < ActionDispatch::IntegrationTest
     SessionItem.find_by!(public_id: item["id"]).update!(exercise: exercise, rule_context: exercise.primary_rule_context)
     api_answer(token, item, exercise.answers.first)
     assert_equal "correct", json_body["verdict"]
-    assert_equal base + 1, json_body["points_breakdown"]["awarded"]
+    assert_equal base, json_body["points_breakdown"]["awarded"], "no extra point for ß (owner, 2026-12-20)"
   end
 
   test "AC-49: a repeat with the same client_attempt_id replays the stored feedback; another id is 409 already_answered" do

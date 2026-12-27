@@ -57,8 +57,16 @@
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>
       <p lang="de"><b><%= glossed(card["full"].to_s) %></b></p>
+      <%# what was picked or typed, at a glance (owner, 2026-12-27: "this is an mc, it should have shown the regular correction, here we
+          don't quickly see what the mistake was"), and what the learner's preposition is for %>
+      <% if !correct && card["answer"].present? %>
+        <p lang="de"><span class="tok tok--bad"><%= card["answer"] %> ✗</span> → <span class="tok tok--good"><%= card["form"] %> ✓</span></p>
+        <% use = Content::WordExplainer::PREP_USE[card["answer"].to_s.downcase] %>
+        <% if use %><p class="small">Wofür „<%= card["answer"] %>“ ist: <%= use %></p><% end %>
+      <% end %>
       <% if card["why"].present? %><p><%= card["why"] %></p><% end %>
     <% end %>
+    <%= choice_strip(card) %>
   <% elsif card["format"] == "vfinal" %>
     <%= banner(correct ? :ok : :bad, title: drill_result_title(card, correct), role: "status") do %>
       <% if card["points"].to_i.positive? %><p class="points-line"><%= points_gain_text(card["points"]) %></p><% end %>

@@ -85,12 +85,27 @@ module Learning
       { "error" => "#{e.class}: #{e.message}" }
     end
 
+    # A preposition gap carries only its preposition's rule-context, but the learner also declines the article and the adjectives of its
+    # phrase: "vor einer schwierigen Aufgabe" is three decisions, not one (owner, 2026-12-27: "just one Punkt wtf"). One base per word of
+    # the phrase before its noun (preposition, article, adjectives), for a right answer.
+    def phrase_decisions(breakdown, exercise, grading)
+      return breakdown unless grading.correct && exercise.gap.is_a?(Hash) && exercise.gap["type"] == "prep"
+
+      words = grading.matched_variant.to_s.split.size
+      factor = [ words - 1, 1 ].max
+      return breakdown if factor == 1
+
+      base = breakdown[:base] * factor
+      breakdown.merge(base: base, awarded: base + breakdown[:bonus].to_i)
+    end
+
     def award_points(user, attempt, exercise, grading, raw_answer, rc_ids, at, params)
       typed_eszett = %w[correct correct_typo].include?(grading.verdict) &&
                      Points.eszett_typed?(typed: raw_answer, expected: grading.matched_variant)
       breakdown = Points.breakdown(correct: grading.correct, band: exercise.points_band, eszett_typed: typed_eszett,
                                    eszett_bonus: params.points.eszett_bonus, outcomes: grading.outcomes, cefr_of: Points.cefr_lookup(CatalogCache.fetch))
       breakdown = partial_for_wrong(breakdown, grading) unless grading.correct
+      breakdown = phrase_decisions(breakdown, exercise, grading)
       return breakdown if breakdown[:awarded].zero?
 
       event = PointsEvent.create!(user: user, attempt: attempt, points: breakdown[:awarded], base_points: breakdown[:base],

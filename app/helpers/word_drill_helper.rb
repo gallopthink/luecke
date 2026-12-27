@@ -202,13 +202,24 @@ module WordDrillHelper
   end
 
   def choice_strip(card)
-    # a typed card had no choices: showing four options afterwards turns it into a multiple-choice card (owner, 2026-12-27: "this is not
-    # an mc"); its result is the line "you wrote / right" above the grid
-    return nil if card["typed"]
+    # a typed card had no choices: not the four options afterwards (owner, 2026-12-27: "this is not an mc"), but the same correction
+    # bar, with what was typed (red) and the right form (green) only (owner: "it was good the way it was before")
+    if card["typed"]
+      typed = card["answer"].to_s
+      right = card["form"].to_s
+      cells = [ ([ typed, "bad" ] if card["result"] == false && typed.present?), [ right, "ok" ] ].compact.map do |text, state|
+        sr = { "ok" => t("ui.feedback.right_sr"), "bad" => t("ui.feedback.table_given_sr") }[state]
+        content_tag(:li, safe_join([ text, content_tag(:span, " #{sr}", class: "vh") ]), class: "casebar__c casebar__c--#{state}", lang: "de")
+      end
+      return content_tag(:ul, safe_join(cells), class: "casebar casebar--words")
+    end
 
     if card["format"] == "gender"
       choices = %w[der die das].map { |a| [ a, "#{a} #{card["lemma"]}" ] }
       right = card["article"]
+    elsif card["format"] == "prepchoice"
+      choices = Array(card["options"]).map { |o| [ o, o ] }
+      right = card["form"]
     elsif %w[adj vocab].include?(card["format"])
       choices = Array(card["options"]).map { |o| [ o, o ] }
       right = card["form"]
