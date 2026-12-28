@@ -58,7 +58,7 @@ class DomContractTest < ActionDispatch::IntegrationTest
     assert_select "#sentence .gap--order .gw--order", 2
     assert_select "#sentence .gw--bad, #sentence .gw--ok", false
     assert_select ".tok--bad", false
-    assert_select ".diff__order", text: /Reihenfolge/
+    assert_select ".diff__line", 2 # yours and the right one; no "Reihenfolge" line (owner, 2026-12-28: "useless")
   end
 
   test "wrong-answer panel: Warum dieser Kasus? shows the trigger sentence first, then the government card" do

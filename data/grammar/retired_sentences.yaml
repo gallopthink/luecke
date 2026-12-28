@@ -58,3 +58,5 @@ retired:
     reason: "only time/manner/place adverbials to order: several orders are fine ('mit Freunden am Wochenende ans Meer' marked wrong, owner 2026-12-27)"
   - source_ref: "wort.181"
     reason: "only time/manner/place adverbials to order: several orders are fine ('mit Freunden am Wochenende ans Meer' marked wrong, owner 2026-12-27)"
+  - source_ref: "wort.184"
+    reason: "time/reason/manner adverbials: 'heute später wegen des Streiks' is fine too (owner, 2026-12-28)"

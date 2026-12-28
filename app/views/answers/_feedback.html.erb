@@ -32,7 +32,6 @@
           <% fb[:diff].each do |token| %><% next if token[:given].blank? %><span class="<%= token[:ok] ? "diff__w" : "diff__w diff__w--moved" %>"><%= token[:given] %></span> <% end %></p>
         <p class="diff__line" lang="de"><span class="diff__label"><%= t("ui.feedback.correct_is") %>:</span>
           <% fb[:diff].each do |token| %><% w = token[:expected].presence || (token[:given] if token[:ok]) %><% next if w.blank? %><span class="<%= token[:ok] ? "diff__w" : "diff__w diff__w--right" %>"><%= w %></span> <% end %></p>
-        <p class="diff__order small muted"><%= t("ui.feedback.order_marker") %>: <%= t("ui.feedback.order_sr") %></p>
       <% else %>
       <%# one column per word: what was typed, and ONLY under a wrong word its correction (right words are not repeated) %>
       <p class="diff__cols" lang="de"><span class="vh"><%= t("ui.feedback.you_wrote") %></span>
