@@ -157,7 +157,14 @@ module Grammar
         list
       else
         gn = rest_gender(spec.rest)
-        spec.rest.map { |w| Token.new(role: :word, lemma: w, chip: rest_chip(w, gn), forms: [ w ], stem_len_fold: Content::TextNormalizer.fold(w).length, facets: []) }
+        rest = spec.rest
+        rest.each_with_index.map do |w, i|
+          chip = rest_chip(w, gn)
+          # an adjective the lexicon does not know ("einem fernen Land"): between a determiner or adjective and the noun its ending would
+          # still show the case, so the chip is the bare stem like the rest (owner, 2026-12-28: "adjective is declined but shouldn't be")
+          chip = adjective_stem(w) if chip == w && i.positive? && i < rest.size - 1 && rest.last.match?(/\A[[:upper:]]/) && w.match?(/\A[[:lower:]]/)
+          Token.new(role: :word, lemma: w, chip: chip, forms: [ w ], stem_len_fold: Content::TextNormalizer.fold(w).length, facets: [])
+        end
       end
       facets = [ facet ]
       if contraction && spec.np
@@ -186,6 +193,16 @@ module Grammar
     DEF_ART = %w[der die das dem den des].freeze
     EIN_WORDS = %w[ein kein mein dein sein ihr unser euer].freeze
     DER_WORDS = %w[dies jed jen manch welch solch].freeze
+
+    NOT_ADJ_STEM = %w[beiden beide vielen viele wenigen wenige meisten meiste sieben sechzehn siebzehn mehreren mehrere einigen einige
+                      allen alle selben gleichen].freeze
+
+    def adjective_stem(word)
+      return word if NOT_ADJ_STEM.include?(word.downcase)
+
+      stem = word.sub(/(em|en|er|es|e)\z/, "")
+      stem.length >= 3 ? stem : word
+    end
 
     def rest_chip(word, gn)
       w = word.to_s
