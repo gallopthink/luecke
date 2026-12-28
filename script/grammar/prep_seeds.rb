@@ -236,10 +236,10 @@ s k, "Alle waren da", "außer", "def Chef", ".", "arbeit_team", "", kase: "dat"
 s k, "Ich fahre jeden Tag", "mit", "def Bus", " ins Büro.", "mobilitaet", "", kase: "dat"
 s k, "Sie kommt gerade", "aus", "def Supermarkt", ".", "einkauf", "", kase: "dat"
 k = "fest_gen"
-s k, "Das Spiel fällt", "wegen", "def Regen", " aus.", "freizeit", "", kase: "gen"
+s k, "Das Spiel fällt", "wegen", "def Regen", " aus.", "freizeit", "", kase: "gen", alts: [ "aufgrund des Regens" ]
 s k, "Wir wandern", "trotz", "def Kälte", " auf den Berg.", "freizeit", "", kase: "gen"
 s k, "Bitte schalte das Handy", "während", "def Besprechung", " aus.", "arbeit_team", "", kase: "gen"
-s k, "Ich nehme heute", "statt", "def Auto", " das Fahrrad.", "mobilitaet", "", kase: "gen"
+s k, "Ich nehme heute", "statt", "def Auto", " das Fahrrad.", "mobilitaet", "", kase: "gen", alts: [ "anstatt des Autos" ]
 
 
 A1_Q = { "ort_wo" => "Wo?", "ort_wohin" => "Wohin?", "zeit_punkt" => "Wann?" }

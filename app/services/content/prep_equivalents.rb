@@ -14,7 +14,10 @@ module Content
       [ %w[ort_wo], %w[Post], %w[auf bei] ],
       [ %w[ort_wo], %w[Schule Grundschule], %w[an in] ], # an der Universität studiert man, "in der Universität" is the building
       [ %w[zeit_punkt], %w[Weihnachten Ostern Pfingsten], %w[zu an über] ],
-      [ %w[verb_akk], %w[Stelle Job Position Ausbildungsplatz Studienplatz], %w[um auf] ] # sich bewerben um / auf
+      [ %w[verb_akk], %w[Stelle Job Position Ausbildungsplatz Studienplatz], %w[um auf] ], # sich bewerben um / auf
+      # the reason, the replacement: same meaning, same Genitiv (owner, 2026-12-28: "aufgrund des Regens should have been accepted")
+      [ %w[fest_gen], nil, %w[wegen aufgrund] ],
+      [ %w[fest_gen], nil, %w[statt anstatt] ]
     ].freeze
     AMBIGUOUS_HEADS = %w[Tisch Bett Sofa Stuhl Sessel Dach Ecke Wald Berg Berge Fluss See Straße Insel Wand Boden Teppich Schrank Regal].freeze
 

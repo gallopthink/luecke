@@ -5838,8 +5838,11 @@ sentences:
         type: def
       adj: []
       noun: Regen
+    alts:
+    - aufgrund des Regens
   answers:
   - wegen des Regens
+  - aufgrund des Regens
   chips:
   - der
   - Regen
@@ -5938,8 +5941,11 @@ sentences:
         type: def
       adj: []
       noun: Auto
+    alts:
+    - anstatt des Autos
   answers:
   - statt des Autos
+  - anstatt des Autos
   chips:
   - das
   - Auto
