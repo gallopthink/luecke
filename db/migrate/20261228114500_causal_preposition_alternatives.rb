@@ -6,7 +6,7 @@ class CausalPrepositionAlternatives < ActiveRecord::Migration[8.1]
 
     Content::SeedLoader.load!
     n = 0
-    Exercise.where(status: "active").where("json_extract(gap, '$.type') = 'prep' AND json_extract(gap, '$.kind') = 'fest_gen'").find_each do |ex|
+    Exercise.where(status: "active").where("#{JsonSql.field("gap", "type")} = 'prep' AND #{JsonSql.field("gap", "kind")} = 'fest_gen'").find_each do |ex|
       answers = Array(ex.answers)
       alts = Content::PrepEquivalents.alternatives("fest_gen", answers.first) - answers
       next if alts.empty?

@@ -113,7 +113,7 @@ module Learning
       if with_adjective?(session.user, code)
         ex = ::Exercise.where(status: "active").where.not(id: used)
                        .where(id: ::ExerciseRuleContext.where(rule_context_id: rc.id).select(:exercise_id))
-                       .where("json_array_length(json_extract(gap, '$.adj')) > 0").order(Arel.sql("RANDOM()")).first
+                       .where("#{JsonSql.array_length("gap", "adj")} > 0").order(Arel.sql("RANDOM()")).first
         return ex if ex
       end
       ::Exercise.where(status: "active", primary_rule_context_id: rc.id).where.not(id: used).order(Arel.sql("RANDOM()")).first
@@ -315,7 +315,7 @@ module Learning
     def example_like(code, adjective:)
       rc = ::RuleContext.find_by(code: code) or return nil
       scope = ::Exercise.where(status: "active", primary_rule_context_id: rc.id)
-      scope = scope.where("json_array_length(json_extract(gap, '$.adj')) > 0") if adjective
+      scope = scope.where("#{JsonSql.array_length("gap", "adj")} > 0") if adjective
       ex = scope.where(source: "seed").first || scope.first or return nil
       [ ex.sentence_before.to_s, Array(ex.answers).first.to_s, ex.sentence_after.to_s, ex.trigger_key.to_s, ex.trigger_text_de.to_s ]
     end

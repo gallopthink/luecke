@@ -6,7 +6,7 @@ class RechipPrepGaps < ActiveRecord::Migration[8.1]
 
     inflector = Grammar::Registry.current.inflector
     rechip = Content::Rechip.new
-    Exercise.where("json_extract(gap, '$.type') = 'prep'").find_each do |ex|
+    Exercise.where("#{JsonSql.field("gap", "type")} = 'prep'").find_each do |ex|
       fresh = inflector.inflect(ex.gap, trap: false).chips
       old = Array(ex.chips)
       next if old == fresh

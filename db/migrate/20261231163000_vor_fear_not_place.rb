@@ -10,7 +10,7 @@ class VorFearNotPlace < ActiveRecord::Migration[8.1]
 
     rc = RuleContext.find_by(code: "PREP.VERB.DAT") or return
     n = 0
-    Exercise.where(status: "active").where("source_ref LIKE 'tatoeba:%' AND json_extract(gap, '$.type') = 'prep' AND json_extract(gap, '$.prep') = 'vor' AND json_extract(gap, '$.kind') LIKE 'ort_%'").find_each do |ex|
+    Exercise.where(status: "active").where("source_ref LIKE 'tatoeba:%' AND #{JsonSql.field("gap", "type")} = 'prep' AND #{JsonSql.field("gap", "prep")} = 'vor' AND #{JsonSql.field("gap", "kind")} LIKE 'ort_%'").find_each do |ex|
       text = "#{ex.sentence_before} #{ex.sentence_after}"
       if text.include?("Ruhe")
         ex.update_columns(status: "retired", retired_at: Time.current)
