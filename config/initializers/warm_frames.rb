@@ -4,7 +4,12 @@
 unless Rails.env.test? || ENV["SKIP_WARM_FRAMES"] == "1" || ENV["RUN_PREPARE_ON_BOOT"] == "1" || Rails.const_defined?(:Console) || File.basename($PROGRAM_NAME) == "rake"
   Rails.application.config.to_prepare do
     Thread.new do
-      Rails.application.executor.wrap { Grammar::Registry.current.frames.rc_codes("") }
+      Rails.application.executor.wrap do
+        Grammar::Registry.current.frames.rc_codes("")
+        # the pool answers a round start needs (Learning::PoolCache): computed here, not while the learner waits
+        Learning::DeclIndex.warm!
+        Learning::StateLoader::CEFR.each { |lv| Learning::StateLoader.send(:trigger_counts, lv) }
+      end
     rescue StandardError => e
       Rails.logger.warn("frame warm-up failed: #{e.class}: #{e.message}")
     end

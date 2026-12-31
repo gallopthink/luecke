@@ -20,6 +20,7 @@ if Rails.env.development?
               Maintenance::DatabaseBackup.call(reason: "migrate") rescue Rails.logger.warn("auto-migrate: backup failed: #{$!.message}")
               ActiveRecord::Tasks::DatabaseTasks.migrate
               ActiveRecord::Tasks::DatabaseTasks.dump_schema(ActiveRecord::Base.connection_db_config) rescue nil
+              Learning::PoolCache.clear! # a migration can retire or move sentences
               Rails.logger.info("auto-migrate: done")
             end
           end

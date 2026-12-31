@@ -428,17 +428,15 @@ module Learning
     # (sentences they answered, else sentences at their level or below). A short list (fresh database) falls back to the whole bank.
     # Only nouns whose PLURAL is used in a live sentence: practising "die Radtouren" is pointless when no exercise will ever ask for it
     # (owner, 2026-12-19: "pointless to review plural if there is no chance for me to see the noun in another exercise again").
-    PLURAL_TOKENS_TTL = 30 * 60
 
     def plural_in_sentences(words)
       words.select { |w| live_tokens.include?(w.plural.downcase) }
     end
 
-    # Every word of every live sentence, lowercased; cached for PLURAL_TOKENS_TTL (about 0.3 s to build on 100,000 sentences).
+    # Every word of every live sentence, lowercased; kept until the pool changes (Learning::PoolCache). It was a 30-minute cache in this module,
+    # lost at every code reload in development, so an answer now and then waited a second for the rebuild.
     def live_tokens
-      @live_tokens = nil if @live_tokens_at.nil? || Time.current - @live_tokens_at > PLURAL_TOKENS_TTL
-      @live_tokens ||= begin
-        @live_tokens_at = Time.current
+      PoolCache.fetch(:live_tokens) do
         set = Set.new
         Exercise.where(status: "active").in_batches(of: 20_000) do |batch|
           batch.pluck(:sentence_before, :sentence_after, :answers).flatten.compact.join(" ").scan(Content::Glossary::TOKEN) { |t| set << t.downcase }
@@ -447,7 +445,7 @@ module Learning
       end
     end
 
-    def reset_live_tokens! = (@live_tokens = nil)
+    def reset_live_tokens! = PoolCache.clear!
 
     def noun_words(words, user)
       tokens = noun_tokens(user)
@@ -455,7 +453,12 @@ module Learning
       found.size >= MIN_NOUNS ? found : words
     end
 
+    # the learner's sentences change slowly: rebuilt once a day (and when the pool changes), not on every answer
     def noun_tokens(user)
+      PoolCache.fetch([ :noun_tokens, user&.id, Date.current ]) { build_noun_tokens(user) }
+    end
+
+    def build_noun_tokens(user)
       scope = Exercise.where(status: "active")
       seen = user ? scope.where(id: Attempt.where(user_id: user.id).select(:exercise_id)) : scope.none
       rows = seen.pluck(:sentence_before, :sentence_after, :answers, :lemmas)

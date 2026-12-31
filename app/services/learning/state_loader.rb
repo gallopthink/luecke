@@ -50,7 +50,6 @@ module Learning
 
     TRIGGER_LIKE = "exercises.trigger_key LIKE 'verb:%' OR exercises.trigger_key LIKE 'prep:%'".freeze
     CEFR = %w[A1 A2 B1 B2 C1 C2].freeze
-    COUNTS = Concurrent::Map.new
 
     # The verbs / prepositions the learner is learning right now (Learning::TriggerFocus). Derived from the attempts every time, so there is no
     # stored state that could drift; a stale or missing value cannot happen.
@@ -94,13 +93,7 @@ module Learning
     # Servable exercises per trigger up to the learner's level (10 minutes cache per process).
     def trigger_counts(level)
       allowed = CEFR.first((CEFR.index(level.to_s) || 0) + 1)
-      now = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-      hit = COUNTS[allowed]
-      return hit[1] if hit && now - hit[0] < 600 && !Rails.env.test?
-
-      counts = Exercise.servable.where(cefr: allowed).where(TRIGGER_LIKE).group(:trigger_key).count
-      COUNTS[allowed] = [ now, counts ]
-      counts
+      PoolCache.fetch([ :trigger_counts, allowed ]) { Exercise.servable.where(cefr: allowed).where(TRIGGER_LIKE).group(:trigger_key).count }
     end
 
     # Chronological correctness of the learner's attempts: all of them during placement, afterwards the last ones the challenge
