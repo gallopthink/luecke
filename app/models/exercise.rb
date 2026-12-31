@@ -35,7 +35,8 @@ class Exercise < ApplicationRecord
   end
 
   validates :frame_id, :cefr, :normalized_digest, presence: true
-  validates :sentence_before, presence: true
+  validates :sentence_before, presence: true, unless: -> { gap.is_a?(Hash) && gap["type"] == "order" && Content::Corpus::OrderImporter::OPENING.include?(gap["kind"].to_s) }
+  validates :sentence_before, exclusion: { in: [ nil ] }
   validates :sentence_after, exclusion: { in: [ nil ] }
   validates :cefr, inclusion: { in: RuleContext::CEFR }
   validates :tier, inclusion: { in: 1..5 }

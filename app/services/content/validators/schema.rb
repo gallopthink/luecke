@@ -5,9 +5,15 @@ module Content
       NAME = "schema".freeze
       MAX_CHARS = 280
 
+      # A gap that opens the sentence ("___, würde ich kommen.") has nothing before it; a lead like "Ohne „wenn“:" gave the task away
+      # (owner, 2026-12-31: "this is part of the exercise, to figure it out")
+      def opening_gap?(c)
+        c.gap.is_a?(Hash) && c.gap["type"] == "order" && Content::Corpus::OrderImporter::OPENING.include?(c.gap["kind"].to_s)
+      end
+
       def call(c, ctx)
         return bad("not_a_candidate") unless c.is_a?(Candidate)
-        return bad("sentence_before") unless c.sentence_before.is_a?(String) && !c.sentence_before.strip.empty?
+        return bad("sentence_before") unless c.sentence_before.is_a?(String) && (!c.sentence_before.strip.empty? || opening_gap?(c))
         return bad("sentence_after") unless c.sentence_after.is_a?(String)
         return bad("gap_marker") if c.sentence_before.include?("___") || c.sentence_after.include?("___")
         return bad("control_chars") if (c.sentence_before + c.sentence_after).match?(/[\n\r\t]/)

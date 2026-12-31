@@ -62,8 +62,8 @@ module Content
           next unless WHY.key?(kind) && words.to_s.strip.present?
           next if self.class.wh_extraction?(before, words.split)
 
-          # a gap that opens the sentence gets a short lead, as yes/no questions do ("Kurze Frage:"): nothing of the sentence stands before it
-          before = before.to_s.strip.empty? ? (OPENING.include?(kind) ? "Ohne „wenn“:" : "Kurze Frage:") : before.to_s # yes/no questions: the verb comes first, so nothing of the sentence stands before the gap
+          # yes/no questions get a short lead ("Kurze Frage:"); a condition without wenn opens the sentence with the gap (nothing before it)
+          before = before.to_s.strip.empty? ? (OPENING.include?(kind) ? "" : "Kurze Frage:") : before.to_s # yes/no questions: the verb comes first, so nothing of the sentence stands before the gap
           kind = "ns_ersatz" if kind == "ersatzinf" && NS_ERSATZ_SUB.include?(before.to_s.split.last.to_s.downcase)
           { id: id, kind: kind, before: before, words: words.split, after: after.to_s }
         end
