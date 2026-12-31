@@ -157,15 +157,20 @@ module Learning
           if adj_g == adj_r then article_right += 1; next end
           ending = adj_g[/(em|en|er|es|e)\z/].to_s
           di = parts.index { |p| ADJ_ENDINGS.key?(p) } or next
-          gn = parts[parts.index { |p| GN_PART.value?(p) }]
+          gi = parts.index { |p| GN_PART.value?(p) } or next
+          gn = parts[gi]
           ADJ_ENDINGS.each { |decl, t| votes[[ di, decl ]] += 1 if decl != parts[di] && t.dig(kase, gn) == ending }
+          # the ending of another gender in the same declension ("starkes Stress": neuter): a gender mistake
+          ADJ_ENDINGS[parts[di]][kase].each { |g, e| votes[[ gi, g ]] += 1 if g != gn && e == ending }
         else
           if given.first == right.first then article_right += 1; next end
           gi = parts.index { |p| GN_PART.value?(p) } or next
           article_genders(given.first, kase).each { |gn| votes[[ gi, gn ]] += 1 if gn != parts[gi] }
         end
       end
-      return false if article_right * 2 > misses.size && votes.empty?
+      # nothing in the misses points to a look-alike: no contrast at all, rather than the textbook case neighbour, which for a verb or
+      # preposition with a fixed case is meaningless (owner, 2026-12-31: "this is not a rule with contrast, just knowing by rote")
+      return false if votes.empty?
 
       (i, value), = votes.max_by { |(_, v), n| [ n, v == "F" ? 1 : 0 ] }
       return nil unless i
