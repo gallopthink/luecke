@@ -168,8 +168,27 @@ module Learning
         track_pair(user, exercise, slot, ok, reading, at)
         track_strong_copy(user, exercise, slot, raw_answer, at) unless ok
       end
+      track_case_word(user, exercise, grading, raw_answer, at)
     rescue StandardError => e
       Rails.logger.warn("track_word failed: #{e.class}: #{e.message}")
+    end
+
+    # The verb / preposition the case depends on ("verb:begleiten", "prep:mit"): every sentence answer counts for its word memory, by the
+    # same rules as WordTracker.backfill_case!. Only that backfill fed it, once, so "begleiten" missed four times in sentences since 12-18
+    # stayed "settled" and never came back in the quiz (owner, 2026-12-31: Akk/Dat of some verbs "don't seem to stick").
+    def track_case_word(user, exercise, grading, raw_answer, at)
+      kind, lemma = exercise.trigger_key.to_s.split(":", 2)
+      return unless %w[verb prep].include?(kind) && lemma.present? && CaseWords.find(kind, lemma)
+
+      inflector = Grammar::Registry.current.inflector
+      token_info = exercise.token_info.is_a?(String) ? JSON.parse(exercise.token_info) : exercise.token_info
+      if grading.correct
+        gap = exercise.gap.is_a?(String) ? JSON.parse(exercise.gap) : exercise.gap
+        return if Content::CaseEvidence.ambiguous?(gap, inflector) # right in another case too: says nothing about the word
+      elsif !CaseSlip.case_error?(nil, token_info, raw_answer: raw_answer, inflector: inflector)
+        return # a form slip (ihr for ihnen, es for ihn), not the verb's case
+      end
+      WordTracker.record!(user, lemma, grading.correct, at: at, kind: kind)
     end
 
     # "ein müde Mann" in a sentence: the ending of the look-alike article type (Learning::ContrastCards) counts against the pair, so the
