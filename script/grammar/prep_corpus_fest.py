@@ -26,9 +26,11 @@ FIXED = {"durch": A, "für": A, "gegen": A, "ohne": A, "um": A,
 # the common ones are everywhere already: fewer of them, every rare one
 CAP = {"für": 120, "mit": 120, "aus": 80, "bei": 80, "nach": 60, "von": 80, "zu": 60, "um": 40, "seit": 40}
 DEFAULT_CAP = 400
+# "Angst vor", "sich verstecken vor", "sicher vor": vor is no place there (owner, 2026-12-31: "what is vor for")
+FEAR = re.compile(r"versteck|schütz|flieh|floh|rett|warn|Angst|fürcht|Respekt|sicher|Ruhe vor", re.I)
 TWO_WAY = {"hinter", "neben", "zwischen", "unter", "über", "vor"}
 STATIC = {"liegen", "stehen", "sitzen", "hängen", "sein", "wohnen", "warten", "bleiben", "schlafen", "parken", "arbeiten", "spielen",
-          "verstecken", "befinden", "leben", "halten", "landen", "sterben", "essen", "treffen"}
+          "befinden", "leben", "halten", "landen", "sterben", "essen", "treffen"}
 MOTION = {"legen", "stellen", "setzen", "hängen", "gehen", "fahren", "laufen", "kommen", "fallen", "springen", "werfen", "bringen",
           "stecken", "schieben", "ziehen", "fliegen", "kriechen", "rollen", "schauen", "gucken", "blicken", "klettern", "schwimmen", "rennen"}
 VISIBLE = {"ART", "PPOSAT", "PDAT", "PIAT", "PIDAT", "PPER", "PRF", "ADJA"}  # the case can be seen in the phrase
@@ -64,7 +66,7 @@ def classify(doc):
         kind = None
         if base in FIXED and c == FIXED[base]:
             kind = "fest_" + c
-        elif base in TWO_WAY and c in {A, D} and words[-1] not in TIME:  # "vor einer Woche" is time, not place
+        elif base in TWO_WAY and c in {A, D} and words[-1] not in TIME and not FEAR.search(doc.text):  # "vor einer Woche" is time, not place
             if c == D and verbs & STATIC and not verbs & MOTION:
                 kind = "ort_wo"
             elif c == A and verbs & MOTION and not verbs & STATIC:
