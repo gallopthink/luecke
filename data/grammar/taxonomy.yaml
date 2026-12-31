@@ -2060,6 +2060,16 @@ rule_contexts:
     attrs: {word_class: syntax, phenomenon: wo_ns_vorfeld}
     triggers: ["construction:wortstellung_ns_vorfeld"]
     confusions: [WO.V2.VORFELD]
+  - code: WO.NS.ERSATZ
+    rule: WO.NEBENSATZ
+    cefr: C1
+    title_de: "Zwei Infinitive im Nebensatz: dass ich habe absagen müssen"
+    difficulty_weight: 2.6
+    parent: WO.NEBENSATZ
+    prerequisites: [WO.INF.ERSATZ]
+    attrs: {word_class: syntax, phenomenon: wo_ns_ersatz}
+    triggers: ["construction:wortstellung_ns_ersatz"]
+    confusions: [WO.INF.ERSATZ]
   - code: WO.NS.VERSCHACHTELT
     rule: WO.NEBENSATZ
     cefr: C1

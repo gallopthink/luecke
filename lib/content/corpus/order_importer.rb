@@ -7,10 +7,12 @@ module Content
     class OrderImporter
       FILE = Rails.root.join("data/order_corpus.tsv")
       CEFR = { "frage" => "A1", "v2" => "A2", "klammer" => "A2", "nicht" => "A2", "ns_konj" => "A2", "ns_w" => "B1", "ns_gruppe" => "B1",
-               "relativ" => "B1", "zu_inf" => "B1", "mittelfeld" => "B1", "ersatzinf" => "B2",
+               "relativ" => "B1", "zu_inf" => "B1", "mittelfeld" => "B1", "ersatzinf" => "B2", "ns_ersatz" => "C1",
                "ns_vorfeld" => "B1", "tekamolo" => "B2", "je_desto" => "B2", "verschachtelt" => "C1", "konditional" => "C1", "partizip" => "C2" }.freeze
       # data/order_corpus_hard.tsv (script/grammar/order_corpus_hard.py): B1 to C2 (owner, 2026-12-20: "this needs to go up to C2")
       HARD_FILE = Rails.root.join("data/order_corpus_hard.tsv")
+      # "…, dass er hat kommen müssen": the subordinate-clause case of two infinitives is its own C1 rule (owner, 2026-12-31)
+      NS_ERSATZ_SUB = %w[dass weil ob wenn obwohl als da nachdem bevor damit falls sodass während].freeze
       # gaps that open the sentence (the first word is written small, so its capital gives nothing away)
       OPENING = %w[konditional].freeze
       # the same explanations as the hand-written word-order sentences (script/grammar/order_seeds.py)
@@ -25,6 +27,7 @@ module Content
         "mittelfeld" => ->(_) { "Zwei Pronomen: Akkusativ vor Dativ (Ich gebe es dir). Zwei Nomen: Dativ vor Akkusativ (Ich gebe dem Kind das Buch). Pronomen vor Nomen (Ich gebe ihm das Buch)." },
         "relativ" => ->(_) { "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende." },
         "zu_inf" => ->(_) { "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen)." },
+        "ns_ersatz" => ->(_) { "dass ich habe absagen müssen: Im Nebensatz steht das Verb sonst am Ende. Mit zwei Infinitiven (absagen müssen) steht „haben“ aber vor ihnen. Im Alltag sagt man meistens: dass ich absagen musste." },
         "ersatzinf" => ->(_) { "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven." },
         "ns_vorfeld" => ->(_) { "Weil es regnet, bleibe ich zu Hause. Der ganze Nebensatz steht auf Platz 1. Darum kommt danach sofort das Verb (Platz 2), dann das Subjekt. Nicht: „…, ich bleibe zu Hause“." },
         "verschachtelt" => ->(_) { "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende." },
@@ -61,6 +64,7 @@ module Content
 
           # a gap that opens the sentence gets a short lead, as yes/no questions do ("Kurze Frage:"): nothing of the sentence stands before it
           before = before.to_s.strip.empty? ? (OPENING.include?(kind) ? "Ohne „wenn“:" : "Kurze Frage:") : before.to_s # yes/no questions: the verb comes first, so nothing of the sentence stands before the gap
+          kind = "ns_ersatz" if kind == "ersatzinf" && NS_ERSATZ_SUB.include?(before.to_s.split.last.to_s.downcase)
           { id: id, kind: kind, before: before, words: words.split, after: after.to_s }
         end
       end

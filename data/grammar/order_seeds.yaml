@@ -3208,28 +3208,28 @@ sentences:
     lemmas: []
   - id: wort.230
     sentence: "Es tut mir leid, ___."
-    gap: {type: order, kind: ersatzinf, words: [dass, ich, habe, absagen, müssen]}
+    gap: {type: order, kind: ns_ersatz, words: [dass, ich, habe, absagen, müssen]}
     answers: [dass ich habe absagen müssen]
     chips: [dass, ich, habe, absagen, müssen]
-    rc: [WO.INF.ERSATZ]
-    primary: WO.INF.ERSATZ
-    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    rc: [WO.NS.ERSATZ]
+    primary: WO.NS.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ns_ersatz, text_de: "dass ich habe absagen müssen: Im Nebensatz steht das Verb sonst am Ende. Mit zwei Infinitiven (absagen müssen) steht „haben“ aber vor ihnen. Im Alltag sagt man meistens: dass ich absagen musste."}
     number_forced_by: {kind: fixed}
-    cefr: B2
+    cefr: C1
     domain: freunde
     register: neutral
     frame: wort.230
     lemmas: []
   - id: wort.231
     sentence: "Er erzählt, ___."
-    gap: {type: order, kind: ersatzinf, words: [dass, er, lange, hat, warten, müssen], alts: [[dass, er, hat, lange, warten, müssen]]}
+    gap: {type: order, kind: ns_ersatz, words: [dass, er, lange, hat, warten, müssen], alts: [[dass, er, hat, lange, warten, müssen]]}
     answers: [dass er lange hat warten müssen, dass er hat lange warten müssen]
     chips: [dass, er, lange, hat, warten, müssen]
-    rc: [WO.INF.ERSATZ]
-    primary: WO.INF.ERSATZ
-    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    rc: [WO.NS.ERSATZ]
+    primary: WO.NS.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ns_ersatz, text_de: "dass ich habe absagen müssen: Im Nebensatz steht das Verb sonst am Ende. Mit zwei Infinitiven (absagen müssen) steht „haben“ aber vor ihnen. Im Alltag sagt man meistens: dass ich absagen musste."}
     number_forced_by: {kind: fixed}
-    cefr: B2
+    cefr: C1
     domain: mobilitaet
     register: neutral
     frame: wort.231
@@ -3292,14 +3292,14 @@ sentences:
     lemmas: []
   - id: wort.236
     sentence: "Sie ist sauer, ___."
-    gap: {type: order, kind: ersatzinf, words: [weil, sie, hat, arbeiten, müssen]}
+    gap: {type: order, kind: ns_ersatz, words: [weil, sie, hat, arbeiten, müssen]}
     answers: [weil sie hat arbeiten müssen]
     chips: [weil, sie, hat, arbeiten, müssen]
-    rc: [WO.INF.ERSATZ]
-    primary: WO.INF.ERSATZ
-    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    rc: [WO.NS.ERSATZ]
+    primary: WO.NS.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ns_ersatz, text_de: "dass ich habe absagen müssen: Im Nebensatz steht das Verb sonst am Ende. Mit zwei Infinitiven (absagen müssen) steht „haben“ aber vor ihnen. Im Alltag sagt man meistens: dass ich absagen musste."}
     number_forced_by: {kind: fixed}
-    cefr: B2
+    cefr: C1
     domain: arbeit_team
     register: neutral
     frame: wort.236
@@ -3334,14 +3334,14 @@ sentences:
     lemmas: []
   - id: wort.239
     sentence: "Ich weiß, ___."
-    gap: {type: order, kind: ersatzinf, words: [dass, du, nicht, hast, kommen, können], alts: [[dass, du, hast, nicht, kommen, können]]}
+    gap: {type: order, kind: ns_ersatz, words: [dass, du, nicht, hast, kommen, können], alts: [[dass, du, hast, nicht, kommen, können]]}
     answers: [dass du nicht hast kommen können, dass du hast nicht kommen können]
     chips: [dass, du, nicht, hast, kommen, können]
-    rc: [WO.INF.ERSATZ]
-    primary: WO.INF.ERSATZ
-    trigger: {kind: construction, id: wortstellung_ersatzinf, text_de: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven."}
+    rc: [WO.NS.ERSATZ]
+    primary: WO.NS.ERSATZ
+    trigger: {kind: construction, id: wortstellung_ns_ersatz, text_de: "dass ich habe absagen müssen: Im Nebensatz steht das Verb sonst am Ende. Mit zwei Infinitiven (absagen müssen) steht „haben“ aber vor ihnen. Im Alltag sagt man meistens: dass ich absagen musste."}
     number_forced_by: {kind: fixed}
-    cefr: B2
+    cefr: C1
     domain: party
     register: neutral
     frame: wort.239

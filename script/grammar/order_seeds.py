@@ -7,11 +7,11 @@ The Ruby engine recomputes and checks every seed (grammar:check)."""
 import yaml
 from yamlout import record
 RC = {"ns_konj": "WO.NS.KONJ", "ns_w": "WO.NS.WFRAGE", "ns_gruppe": "WO.NS.VERBGRUPPE", "v2": "WO.V2.VORFELD", "klammer": "WO.KLAMMER",
-      "frage": "WO.FRAGE.VERB", "nicht": "WO.NICHT", "mittelfeld": "WO.MF.ORDER", "relativ": "WO.NS.RELATIV", "zu_inf": "WO.INF.ZU", "ersatzinf": "WO.INF.ERSATZ",
+      "frage": "WO.FRAGE.VERB", "nicht": "WO.NICHT", "mittelfeld": "WO.MF.ORDER", "relativ": "WO.NS.RELATIV", "zu_inf": "WO.INF.ZU", "ersatzinf": "WO.INF.ERSATZ", "ns_ersatz": "WO.NS.ERSATZ",
       "ns_vorfeld": "WO.NS.VORFELD", "verschachtelt": "WO.NS.VERSCHACHTELT", "tekamolo": "WO.MF.TEKAMOLO", "je_desto": "WO.KX.JE_DESTO",
       "konditional": "WO.KX.KONDITIONAL", "partizip": "WO.KX.PARTIZIP"}
 CEFR = {"ns_konj": "A2", "ns_w": "B1", "ns_gruppe": "B1", "v2": "A2", "klammer": "A2",
-        "frage": "A1", "nicht": "A2", "mittelfeld": "B1", "relativ": "B1", "zu_inf": "B1", "ersatzinf": "B2",
+        "frage": "A1", "nicht": "A2", "mittelfeld": "B1", "relativ": "B1", "zu_inf": "B1", "ersatzinf": "B2", "ns_ersatz": "C1",
         "ns_vorfeld": "B1", "verschachtelt": "C1", "tekamolo": "B2", "je_desto": "B2", "konditional": "C1", "partizip": "C2"}
 def why_konj(w): return f"Nach „{w}“ steht das konjugierte Verb am Ende des Nebensatzes."
 WHY = {
@@ -25,6 +25,7 @@ WHY = {
  "relativ": lambda w: "Der Relativsatz ist ein Nebensatz: Das Relativpronomen steht vorne, das konjugierte Verb am Ende.",
  "zu_inf": lambda w: "zu + Infinitiv steht ganz am Ende; bei trennbaren Verben steht „zu“ in der Mitte (anzurufen).",
  "ersatzinf": lambda w: "Perfekt mit Modalverb: zwei Infinitive am Ende (kommen können). Im Nebensatz steht „haben“ vor den beiden Infinitiven.",
+ "ns_ersatz": lambda w: "dass ich habe absagen müssen: Im Nebensatz steht das Verb sonst am Ende. Mit zwei Infinitiven (absagen müssen) steht „haben“ aber vor ihnen. Im Alltag sagt man meistens: dass ich absagen musste.",
  "ns_vorfeld": lambda w: "Weil es regnet, bleibe ich zu Hause. Der ganze Nebensatz steht auf Platz 1. Darum kommt danach sofort das Verb (Platz 2), dann das Subjekt. Nicht: „…, ich bleibe zu Hause“.",
  "verschachtelt": lambda w: "…, dass der Mann, der dort steht, mein Nachbar ist. Der innere Satz (der dort steht) ist eingeschoben. Danach geht der äußere Nebensatz weiter, und sein Verb steht ganz am Ende.",
  "tekamolo": lambda w: "Ich fahre morgen mit dem Zug nach Berlin. In der Mitte: zuerst die Zeit (wann?), dann die Art (wie?), dann der Ort (wohin?): Te-Mo-Lo.",
@@ -33,7 +34,11 @@ WHY = {
  "partizip": lambda w: "die seit Jahren leer stehende Fabrik = die Fabrik, die seit Jahren leer steht. Alles, was zum Partizip gehört, steht zwischen Artikel und Partizip; das Partizip steht direkt vor dem Nomen.",
 }
 S = []
+# "dass ich habe absagen müssen": two infinitives in a subordinate clause, a C1 rule of its own (owner, 2026-12-31: "move to a higher level")
+SUB = {"dass", "weil", "ob", "wenn", "obwohl", "als", "da", "nachdem", "bevor", "damit", "falls", "sodass", "während"}
 def a(kind, before, words, after, dom, alts=(), reg="neutral"):
+    if kind == "ersatzinf" and (words.split()[0].lower() in SUB or (before.split() or [""])[-1].lower() in SUB):
+        kind = "ns_ersatz"
     S.append((kind, before, words.split(), after, dom, [x.split() for x in alts], reg))
 # ---- verb at the end after a conjunction (A2)
 K = "ns_konj"
