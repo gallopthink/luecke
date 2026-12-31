@@ -221,7 +221,16 @@ module Learning
       kase = parts.find { |p| DER_ENDINGS.key?(p) }
       names = { "M" => "maskulin", "F" => "feminin", "N" => "neutral", "PL" => "Plural" }
       line = "Du hattest „#{raw}“. Richtig: „#{right}“."
-      if i.zero? && kase && (fits = article_genders(g[0].to_s.downcase, kase)).any?
+      use = Content::WordExplainer::PREP_USE
+      given_prep = Content::WordExplainer::PREP_LONG.fetch(g[0].to_s.downcase, g[0].to_s.downcase)
+      right_prep = Content::WordExplainer::PREP_LONG.fetch(r[0].to_s.downcase, r[0].to_s.downcase)
+      if i.zero? && given_prep != right_prep && use.key?(given_prep) && use.key?(right_prep)
+        # the wrong preposition, contrasted with the right one (owner, 2026-12-31: "you should contrast with the error here: zu")
+        fixed = { "zu" => "Dativ", "bei" => "Dativ", "mit" => "Dativ", "nach" => "Dativ", "aus" => "Dativ", "von" => "Dativ", "seit" => "Dativ",
+                  "für" => "Akkusativ", "durch" => "Akkusativ", "ohne" => "Akkusativ", "gegen" => "Akkusativ", "um" => "Akkusativ" }[given_prep]
+        line += " Wofür „#{given_prep}“ ist: #{use[given_prep]}"
+        line += " Und „#{given_prep}“ hat immer #{fixed}." if fixed
+      elsif i.zero? && kase && (fits = article_genders(g[0].to_s.downcase, kase)).any?
         line += " „#{g[0]}“ passt im #{CASE_NAMES[kase]} nur zu #{fits.map { names[_1] }.join(' oder ')}."
       elsif i == r.size - 1 && r.size > 1
         line += " #{i == 1 ? 'Der Artikel' : 'Artikel und Adjektiv'} #{i == 1 ? 'stimmt' : 'stimmen'}, nur das Nomen nicht: „#{r[i]}“, nicht „#{g[i]}“."
