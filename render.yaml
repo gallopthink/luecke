@@ -1,13 +1,13 @@
-# Render Blueprint, free plan (owner, 2026-12-06): a free web service (sleeps after 15 idle minutes, first visit then takes ~1 min) and
-# a free Postgres (Render deletes free databases after their free period, check the dashboard). Free instances have no pre-deploy
-# command, so the container prepares the database itself on boot (RUN_PREPARE_ON_BOOT). APP_HOST falls back to the service's own
+# Render Blueprint, paid since 2026-12-31 (owner: "the basic paying one so it actually works and doesn't sleep"): a Starter web
+# service ($7/month, always on) and a Basic-256mb Postgres ($6/month; the free one would have been deleted on 2027-01-05). The
+# container still prepares the database itself on boot (RUN_PREPARE_ON_BOOT). APP_HOST falls back to the service's own
 # onrender.com host name (config/environments/production.rb).
 services:
   - type: web
     name: luecke
     runtime: docker
     region: frankfurt
-    plan: free
+    plan: starter
     numInstances: 1                  # keep ONE instance: rate-limit counters and the leaderboard cache are in-process
     dockerfilePath: ./Dockerfile
     healthCheckPath: /up
@@ -42,4 +42,4 @@ services:
 databases:
   - name: luecke-db
     region: frankfurt
-    plan: free
+    plan: basic_256mb
