@@ -16,6 +16,11 @@
   <% chrome(topbar: :session, progress: { position: s.position, of: s.of }, tabs: false, footer: false) %>
 
   <% if @turbo %><%= render "rounds/turbo_banner", title: @turbo, answered: s.answered? %><% end %>
+  <%# the first round is the level check: say so, and which level this sentence is (owner, 2027-01-01: "make the test clearer so the
+      user knows what is going on") %>
+  <% if @placement_level %>
+    <p class="placement-note small muted" role="note"><%= t("ui.exercise.placement_note", level: @placement_level) %></p>
+  <% end %>
   <%# .exercise-wrap: the "report a mistake" flag sits at its top right, beside the sentence (owner, 2026-12-20: "here goes the flag") %>
   <div data-controller="answer-form" class="exercise-wrap<%= " turbo" if @turbo %>"
        data-answer-form-empty-value="<%= t("ui.exercise.empty") %>"

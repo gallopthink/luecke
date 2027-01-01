@@ -50,6 +50,7 @@ class RoundsController < ApplicationController
     end
     @screen = exercise_screen(session, item)
     @turbo = turbo_title(session)
+    @placement_level = item.exercise&.cefr if session.placement # the level check says what it is (owner, 2027-01-01)
   end
 
   # "Weiter": binds the next item (idempotent while unanswered); after the 10th answer the recap.
