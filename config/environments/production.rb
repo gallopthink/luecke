@@ -53,6 +53,7 @@ Rails.application.configure do
 
   # Host allow-list (APP_HOST is required in production); /up stays reachable for platform health checks.
   app_host = ENV["APP_HOST"].presence
-  config.hosts = [ app_host ] if app_host
+  # the public host, its www form (Render redirects it) and the service's own onrender.com name
+  config.hosts = [ app_host, "www.#{app_host}", ENV["RENDER_EXTERNAL_HOSTNAME"] ].compact.uniq if app_host
   config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
 end

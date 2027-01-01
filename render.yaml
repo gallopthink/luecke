@@ -11,7 +11,11 @@ services:
     numInstances: 1                  # keep ONE instance: rate-limit counters and the leaderboard cache are in-process
     dockerfilePath: ./Dockerfile
     healthCheckPath: /up
+    domains:                         # owner's domain at Porkbun (2027-01-01); Render also serves www.luecke.fun and redirects it here
+      - luecke.fun
     envVars:
+      - key: APP_HOST                 # the public host: mailer links and the host allow-list
+        value: luecke.fun
       - key: DATABASE_URL
         fromDatabase:
           name: luecke-db
