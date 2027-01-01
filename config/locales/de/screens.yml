@@ -457,11 +457,10 @@ de:
       show: Übersetzung zeigen
       pending: "Noch keine Übersetzung: kommt bald, das Wort ist gemerkt."
     save_progress:
-      title: Dein Fortschritt ist noch nicht gesichert
-      stakes: "%{points}, %{words} und %{rules}: das hat die App über dich gelernt – welche Fehler du machst und wann du sie wiederholen musst."
-      risk: Das alles liegt nur in diesem Browser. Löscht er seine Daten oder wechselst du das Gerät, ist es weg. Ein Konto dauert 30 Sekunden und ist kostenlos.
-      action: Fortschritt sichern
-      login: Ich habe schon ein Konto – anmelden
+      title: Erstelle ein Konto und sichere deine Punkte.
+      detail: "%{points}, %{words} und %{rules} liegen bisher nur in diesem Browser. Kostenlos, 30 Sekunden."
+      action: Konto erstellen
+      login: Schon ein Konto? Anmelden
     home:
       back_title: Willkommen zurück!
       level_points: Niveau %{level} · %{points}

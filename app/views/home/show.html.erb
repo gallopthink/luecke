@@ -1,6 +1,8 @@
 <% screen = @screen %>
 <% page_title t("ui.home.title") %>
 <% chrome(topbar: :brand, tab: :practice) %>
+<%# guests after a round: create an account, at the top (owner, 2027-01-01) %>
+<%= render "shared/save_progress" if screen.banner == :save_progress %>
 
 <div class="hero">
   <% if screen.open_round %>
@@ -29,7 +31,3 @@
   <% end %>
 </div>
 
-<% case screen.banner %>
-<% when :save_progress %>
-  <%= render "shared/save_progress" %>
-<% end %>

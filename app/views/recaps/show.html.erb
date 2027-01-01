@@ -3,6 +3,8 @@
 <% page_title t("ui.recap.title") %>
 <% chrome(topbar: :brand, title: t("ui.recap.title"), tab: :practice) %>
 
+<%# guests: at the top of every result page (owner, 2027-01-01); nothing for registered users %>
+<%= render "shared/save_progress" %>
 <% if @turbo %><%= render "rounds/turbo_banner", title: @turbo, done: true %><% end %>
 <h1 id="recap-h" class="rise<%= " grand" if s.perfect? %>" tabindex="-1" data-controller="focus" data-autofocus><%= s.headline %></h1>
 <p class="rise rise--late"><%= s.subline %></p>
@@ -112,9 +114,4 @@
   <% end %>
 <% end %>
 
-<%# on every result page for guests (owner, 2026-12-13: "propose more often to register, on every result page"); the partial shows
-    nothing to registered users %>
-<div class="mt-4 mb-4">
-  <%= render "shared/save_progress" %>
-</div>
 

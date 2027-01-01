@@ -3,6 +3,7 @@
 <% chrome(topbar: :brand, title: t("ui.drill.recap_title"), tab: :practice) %>
 <% ratio = r[:of].positive? ? r[:correct].fdiv(r[:of]) : 0.0 %>
 <% perfect = Learning::Celebration.perfect?(r[:correct], r[:of]) %>
+<%= render "shared/save_progress" %>
 
 <h1 id="recap-h" class="rise<%= " grand" if perfect %>" tabindex="-1" data-controller="focus" data-autofocus>
   <%= perfect ? t("ui.drill.headline_perfect") : ratio >= 0.8 ? t("ui.drill.headline_great") : ratio >= 0.6 ? t("ui.drill.headline_good") : t("ui.drill.headline_low") %>
@@ -92,4 +93,3 @@
     <% end %>
   </ul>
 <% end %>
-<div class="mt-4 mb-4"><%= render "shared/save_progress" %></div>
